@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "built_at_utc": "2026-11-30T22:45:43Z",
+  "built_at_utc": "2026-12-01T09:20:42Z",
   "source": "https://data.dappgo.com/v1/markets",
   "markets": {
     "us": {
@@ -129,90 +129,90 @@
       ]
     },
     "tw": {
-      "report_date": "2026-11-30",
-      "generated_at_utc": "2026-11-30T08:53:20Z",
+      "report_date": "2026-12-01",
+      "generated_at_utc": "2026-12-01T08:43:32Z",
       "schema_version": "1.2.0",
-      "data_hash": "e78a4492daee85fd4815abc33b9aa2024a3e83b49cfbeb33cc4ffc6570477906",
+      "data_hash": "1ad10bceacb483848750ae437901f46a7bd7448a8de9de24a2fe9b15250bd9e3",
       "coverage": {
-        "covered": 93,
+        "covered": 101,
         "expected": 101,
-        "status": "partial"
+        "status": "complete"
       },
       "web_url": "https://stocks.dappgo.com/tw/",
       "regime": "risk_off",
-      "breadth_score": 0.387,
-      "advance_decline_ratio": 8.3,
+      "breadth_score": 0.515,
+      "advance_decline_ratio": 1.85,
       "vol_regime": "high",
       "one_liner": {
-        "en": "Today's report: 3 bullish / 0 bearish signals, market regime: risk-off.",
-        "zh": "今日 3 檔偏多訊號 / 0 檔偏空訊號，市場環境風險規避（加權指數跌破 200MA + 波動偏高 = 風險規避）。"
+        "en": "Today's report: 5 bullish / 1 bearish signals, market regime: risk-off.",
+        "zh": "今日 5 檔偏多訊號 / 1 檔偏空訊號，市場環境風險規避（波動偏高 = 風險規避）。"
       },
       "gainers": [
         {
-          "symbol": "3653",
-          "name": "健策",
-          "return_pct": 41.38,
-          "close": 5210
-        },
-        {
-          "symbol": "2059",
-          "name": "川湖",
-          "return_pct": 34.84,
-          "close": 7605
-        },
-        {
           "symbol": "2313",
           "name": "華通",
-          "return_pct": 31.07,
-          "close": 202.5
+          "return_pct": 31.27,
+          "close": 222.5
         },
         {
-          "symbol": "2368",
-          "name": "金像電",
-          "return_pct": 30.43,
-          "close": 1020
+          "symbol": "3653",
+          "name": "健策",
+          "return_pct": 30.99,
+          "close": 5305
+        },
+        {
+          "symbol": "3037",
+          "name": "欣興",
+          "return_pct": 27.41,
+          "close": 781
+        },
+        {
+          "symbol": "2360",
+          "name": "致茂",
+          "return_pct": 27.09,
+          "close": 1290
         }
       ],
       "losers": [
         {
-          "symbol": "2892",
-          "name": "第一金",
-          "return_pct": -5.05,
-          "close": 35.75
+          "symbol": "2880",
+          "name": "華南金",
+          "return_pct": -11.47,
+          "close": 42.05
         },
         {
           "symbol": "2886",
           "name": "兆豐金",
-          "return_pct": -4.2,
-          "close": 47.9
+          "return_pct": -9.36,
+          "close": 49.85
         },
         {
           "symbol": "2890",
           "name": "永豐金",
-          "return_pct": -4.09,
-          "close": 35.2
+          "return_pct": -8.3,
+          "close": 37
         },
         {
-          "symbol": "2412",
-          "name": "中華電",
-          "return_pct": 0.3,
-          "close": 165
+          "symbol": "5871",
+          "name": "中租-KY",
+          "return_pct": -6.76,
+          "close": 96.5
         }
       ],
       "picks": [
         {
-          "symbol": "2880",
-          "name": "華南金",
+          "symbol": "2891",
+          "name": "中信金",
           "score": 69,
           "signals": {
             "en": [
-              "Below MA20 5.7%",
-              "RSI 45 near oversold",
+              "Below MA20 6.1%",
+              "RSI 43 near oversold",
               "Golden KD cross"
             ],
             "zh": [
-              "低於 MA20 -5.7%",
-              "RSI 45 接近超賣",
+              "低於 MA20 -6.1%",
+              "RSI 43 接近超賣",
               "KD 黃金交叉"
             ]
           }
@@ -223,30 +223,30 @@
           "score": 67,
           "signals": {
             "en": [
-              "Below MA20 7.6%",
-              "RSI 39 near oversold",
+              "Below MA20 8.1%",
+              "RSI 38 near oversold",
               "Golden KD cross"
             ],
             "zh": [
-              "低於 MA20 -7.6%",
-              "RSI 39 接近超賣",
+              "低於 MA20 -8.1%",
+              "RSI 38 接近超賣",
               "KD 黃金交叉"
             ]
           }
         },
         {
-          "symbol": "2883",
-          "name": "凱基金",
+          "symbol": "2890",
+          "name": "永豐金",
           "score": 67,
           "signals": {
             "en": [
-              "Below MA20 7.5%",
-              "RSI 39 near oversold",
+              "Below MA20 7.3%",
+              "RSI 40 near oversold",
               "Golden KD cross"
             ],
             "zh": [
-              "低於 MA20 -7.5%",
-              "RSI 39 接近超賣",
+              "低於 MA20 -7.3%",
+              "RSI 40 接近超賣",
               "KD 黃金交叉"
             ]
           }
@@ -482,11 +482,11 @@
       "symbol": "2317",
       "name": "鴻海",
       "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBHVnQ0NktJczFJTGRudjZ3cUI3UVViNW15YjdJZjRzOVVHUmpETkZ0X3RoakdGOGJ0SVVOSWlaOGN0NUF1T2ZEamdjRFpxV3BvYVJldzc3S20?oc=5",
-      "published_at_utc": "2026-11-30T04:17:10Z",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE14VnA4YTYxdGZCY2pmYkNic0RaN2c5bGdvNGVHNFBNOXMyZk93ZkU4Q1hCWmd5SHhaQ290Z2xOWGNqSWtlY0JMcG8wbkFWMTJCeVhXanFlRkI?oc=5",
+      "published_at_utc": "2026-12-01T06:52:45Z",
       "title": {
-        "original": "2317 鴻海 - 放心499對海公公沒用要買的來 - 股市爆料同學會",
-        "en": "2317 Foxconn - Rest assured 499 Hai Gonggong is useless, those who want to buy will come - Stock Market Exposé Club"
+        "original": "2317 鴻海 - 投信+87 緯創+3,246 廣達+1,991 - 股市爆料同學會",
+        "en": "2317 Hon Hai - investment trust +87 Wistron +3,246 Quanta +1,991 - Stock Market Exposé Classmates Club"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=2317"
@@ -496,11 +496,11 @@
       "symbol": "2330",
       "name": "台積電",
       "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE42WEhnaGRLaVRkeXJVVTdvdXRWdWVnM0NWNldZamNXMEI0TnhlUWVYeTEyQ2hpNEtwNTJfTE1ZZlQwN2tLZjZ6R2ZKdXpKdE80dS1NRURpVTY?oc=5",
-      "published_at_utc": "2026-11-30T07:35:34Z",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9ud2F6dExIc2t2LUlZRXFYTE9lUHBhbkVucjNTTl9tWjgzRTEwY2hYZm55UG8tX204ZWJ6M3VsTWU4OWZ6akJIcHB4RmRUWGZscWVQRmdBSTE?oc=5",
+      "published_at_utc": "2026-12-01T07:58:22Z",
       "title": {
-        "original": "2330 台積電 - 11／30 台股盤後籌碼快報，外資連10賣轉買🩷🩷🩷 - 股市爆料同學會",
-        "en": "2330 TSMC - 11/30 Taiwan stocks after-hours shareholding quick report, foreign investors consecutive 10 sell turn buy 🩷🩷🩷 - Stock Market Exposé Classmates Association"
+        "original": "台積電副總經理章勳明：富士電子材料新竹新廠縮短與台積電構想到實現距離",
+        "en": "TSMC Deputy General Manager Zhang Xunming: Fuji Electronic Materials Hsinchu new plant shortens distance from TSMC concept to realization"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=2330"
@@ -510,10 +510,10 @@
       "symbol": "3231",
       "name": "緯創",
       "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBDNlpkXzU5RmpIbWMzbkxHejRhU0VpOURUamRxTk5IRjJ0M0ZRVzROeHhqN3RsenZvM2JmUlppWkI2Wl9NNGpraDNtZVN0VUVCZHlJ?oc=5",
-      "published_at_utc": "2026-11-30T02:04:13Z",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE96akJfSk9ZYzNUWGYxU0hvc1lPbHRKNmYyUHpGOEphUWlDRkRpOWlISW5SNTBhZm1DQXY5Z0lZbkZCcmlzMVRXdTJ2cUxSUHQ5QjEyclNLOFQ?oc=5",
+      "published_at_utc": "2026-11-30T18:23:57Z",
       "title": {
-        "original": "緯創(3231) 個股概覽 | 個股 - 股市",
+        "original": "3231 緯創- 《緯創》盤中2 次起漲訊號、收 +3.09%，明天你會續抱還是先觀望？ - 股市爆料同學會",
         "en": null
       },
       "image": null,
@@ -521,27 +521,13 @@
     },
     {
       "market": "tw",
-      "symbol": "2382",
-      "name": "廣達",
-      "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9FTHk2OXpVdGE3R2dLeVZrMDE3QWNCYmFnbHFxOTJOaHBtYmZ5UnFiaTFqSnFHeG5sLUl0ZTM3ZnZwRXh0bGh3LW03YjRmeGVUMXk5Ymc5V1owTEZtYUplZ01pQUhlcVJnOXlGSzFJaWVGNzZLWXRIRQ?oc=5",
-      "published_at_utc": "2026-11-29T05:40:47Z",
-      "title": {
-        "original": "廣達（2382）本益比10倍殖利率9%－熱門話題｜股市爆料同學會",
-        "en": null
-      },
-      "image": null,
-      "news_url": "https://news.dappgo.com/tw/?stock=2382"
-    },
-    {
-      "market": "tw",
       "symbol": "3036",
       "name": "文曄",
       "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE51aFJLUExpM0s1N0NSdUJqd1ZNN1U2VkRlTmxDYk1xaHFkNm50S3dNcko1ajk2YWVUeVF2Ni1fMVFDbWdjajk0WVFPQWZBQTNmb3ZGNy1LM3Q?oc=5",
-      "published_at_utc": "2026-11-30T04:54:31Z",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE14c2FiWnA2MzdUaU9YRkxONjk4a3VJTFZvNVhMMGRid2lVTzNoNmNOcmFIWVRmVlItb1l1NDRsRXdURVNFQkt1emNac0ZTa3hxUl9zcHNORHJEZWJFUDctZ3MzMHZ1YmlpTV9aLXdJVHZkRlN5amRCVw?oc=5",
+      "published_at_utc": "2026-11-30T08:58:39Z",
       "title": {
-        "original": "3036 文曄- 到底為什麼那麼倒霉會買到你- 股市爆料同學會",
+        "original": "文曄（3036）站上172後又落後－熱門話題｜股市爆料同學會",
         "en": null
       },
       "image": null,
@@ -552,7 +538,7 @@
       "symbol": "4938",
       "name": "和碩",
       "source": "UDN",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE94WFZhajhRbE56OWxLdHZ6aFZ6b2R6dWFIWVFrSkNVWnVEMWlDNnZmV09iYlRSTUlSMFMwcEZGSERfWWY5dUdTdGlwa3lDajA00gFWQVVfeXFMTkRLSHdVOWxyZ1FUVGVqUmhBXzNVTWRpU1ZXYVZibXJ0WkNEbl9rNy0tYThCM3BHV0lZazRwUnF6Nm0xZnpfVWJqbWFZaXN1WUNkR3BlM3c?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1sSWJHdkxhYWpWMDVlTlVKekNwM1lTdGsycjJqeElkRlZ2SjhPd0paaFZJcHRsUEU0T3VRalkzSVZ5ZUdTTW1zanFTakViUjlkUGQxWlJ0QXFtYVpVMmxiY2VvVmdBMkMyRkJCOTBaWGRQQQ?oc=5",
       "published_at_utc": "2026-11-29T07:16:22Z",
       "title": {
         "original": "和碩10月營收優於市場預期 法人估今年EPS為6.3元",
@@ -560,6 +546,20 @@
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=4938"
+    },
+    {
+      "market": "tw",
+      "symbol": "6669",
+      "name": "緯穎",
+      "source": "CMoney",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE00Z3lIN0J2YjdnYWIxTVZheTVzSEN2OWgxQzlHb1VvR3pkQ0sxVmYzbXVadDFKNEZoMTZXcFhKeWxRWkNFR3F2WlNpSkdQalBEb25EaS1UTTQ?oc=5",
+      "published_at_utc": "2026-12-01T06:03:41Z",
+      "title": {
+        "original": "6669 緯穎 - 休息是為了走更長遠路 - 股市爆料同學會",
+        "en": null
+      },
+      "image": null,
+      "news_url": "https://news.dappgo.com/tw/?stock=6669"
     }
   ]
 }
