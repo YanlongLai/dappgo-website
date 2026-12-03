@@ -14,6 +14,10 @@ class MobileAdvancedPrivacyTests(unittest.TestCase):
             'all four consent purposes denied by default',
             'does not grant ad storage',
             'without a separate migration flow',
+            'analytics stays off until you consent',
+            '分析在您於 Google 隱私提示（UMP）中同意前一律維持關閉',
+            'turning the switch off in Settings always takes priority',
+            '在設定關閉此開關一律優先生效',
         ):
             self.assertIn(text, page)
         self.assertNotIn('the stock apps do not use Firebase Analytics', page)
