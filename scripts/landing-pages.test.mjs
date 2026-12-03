@@ -7,7 +7,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { APPS } from "./lib/landing-content.mjs";
 import { StoreLinks } from "./lib/store-links.mjs";
-import { root, pageFile, pagePath, renderAll } from "./build-landing-pages.mjs";
+import { root, pageFile, pagePath, renderAll, latestReport } from "./build-landing-pages.mjs";
 
 const read = (file) => fs.readFileSync(file, "utf8");
 const hrefs = (html) => [...html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&"));
@@ -103,7 +103,11 @@ test("six landing pages exist, are current, and carry both store links with camp
     for (const href of stores) assert.ok(StoreLinks.identify(href)?.app === app.store, `${href} points at another app`);
     assert.match(html, new RegExp(`<meta name="apple-itunes-app" content="app-id=${app.appId}, app-argument=https://dappgo.com${pagePath(app, lang)}" />`));
     assert.match(html, new RegExp(`<link rel="canonical" href="https://dappgo.com${pagePath(app, lang)}" />`));
-    assert.ok(html.includes(app.web), "web app link");
+    assert.doesNotMatch(html, /(stocks|options)\.dappgo\.com/, "retired web dashboards must not be linked");
+    assert.equal((html.match(new RegExp(`${app.shots}-${lang}-\\d\\.webp`, "g")) || []).length, 4, `${app.slug}/${lang} screenshots`);
+    for (const m of html.matchAll(new RegExp(`${app.shots}-${lang}-\\d\\.webp`, "g"))) assert.ok(fs.existsSync(path.join(root, m[0])), m[0]);
+    const report = latestReport(app, lang);
+    assert.ok(html.includes(`href="${report.path}"`) && fs.existsSync(path.join(root, report.path, "index.html")), `${app.slug}/${lang} latest report link`);
     assert.match(html, /not personalized investment advice|不構成個人投資建議/);
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
   }

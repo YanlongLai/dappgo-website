@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+### Changed
+- The three app pages (English and Traditional Chinese) now carry the approved listing text, four store screenshots and the latest daily report summary; every link to the web dashboards points to them instead.
+
 ### Added
 - Search presence: an IndexNow key file with a `indexnow` workflow that submits changed pages after each push to `master`; VideoGame structured data and Open Graph tags on the Number RPG pages.
 - Shorter titles and descriptions on the daily report pages so search results do not cut them off.

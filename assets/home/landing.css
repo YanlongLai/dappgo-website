@@ -52,3 +52,15 @@ html[lang="zh-Hant"] .landing .hero-title { font-size: clamp(36px, 7.2vw, 100px)
   .phone { justify-self: start; width: min(240px, 62vw); }
   .feature-grid, .more-apps { grid-template-columns: 1fr; }
 }
+
+/* Store screenshots, listing text and the latest report. */
+.shot-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.shot-grid img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+.about-title { margin: 40px 0 8px; }
+.about-text, .report-summary { max-width: 75ch; margin: 0; }
+.report-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; }
+.report-links a { color: var(--brand); font-weight: 600; }
+@media (max-width: 760px) {
+  .shot-grid { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 68%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .shot-grid li { scroll-snap-align: start; }
+}

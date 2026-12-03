@@ -22,13 +22,10 @@ Resolve data_url_v2 relative to https://data.dappgo.com/v1/markets/<market>/ (no
 
 - [Homepage pulse](https://dappgo.com/data/pulse.json): a compact derived summary (report dates, market regime, five-day movers, top-scored options setups, latest headline links) rebuilt on trading days from the canonical pointers above. Each market entry carries the source `data_hash`; cite the canonical pointer and immutable payload, not this summary, as the publication identity.
 
-## Web applications
+## Apps and web pages
 
 - The checked-in [product catalog](https://dappgo.com/config/product-catalog.json) is the canonical map of public routes and store availability.
-- [Taiwan stocks Web](https://stocks.dappgo.com/tw/)
-- [US stocks Web](https://stocks.dappgo.com/us/)
-- [US options Web](https://options.dappgo.com/us/)
-- App landing pages: [TW Stocks](https://dappgo.com/tw-stocks/) ([中文](https://dappgo.com/zh/tw-stocks/)), [US Stocks](https://dappgo.com/us-stocks/) ([中文](https://dappgo.com/zh/us-stocks/)), [Options Explorer](https://dappgo.com/options/) ([中文](https://dappgo.com/zh/options/)); each links the App Store, Google Play and web app.
+- App landing pages: [TW Stocks](https://dappgo.com/tw-stocks/) ([中文](https://dappgo.com/zh/tw-stocks/)), [US Stocks](https://dappgo.com/us-stocks/) ([中文](https://dappgo.com/zh/us-stocks/)), [Options Explorer](https://dappgo.com/options/) ([中文](https://dappgo.com/zh/options/)); each links the App Store, Google Play and the latest daily report.
 - [DappGo News — Taiwan](https://news.dappgo.com/tw/)
 - [DappGo News — United States](https://news.dappgo.com/us/)
 - [Market claim verifier](https://hackathon.dappgo.com): Hackathon experiment that checks finance-post numbers against SEC filings and links each checked number to its proof.

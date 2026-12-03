@@ -479,7 +479,7 @@ export const PAGES = [
     ads: false,
     en: {
       title: "About DappGo | DappGo",
-      description: "DappGo publishes daily research reports on US stocks, Taiwan stocks and US options, with free apps on iOS, Android and the web.",
+      description: "DappGo publishes daily research reports on US stocks, Taiwan stocks and US options, with free apps on iOS and Android.",
       kicker: "About",
       h1: "About DappGo",
       lede: "DappGo publishes daily market research for individual investors and builds the apps that deliver it.",
@@ -487,7 +487,7 @@ export const PAGES = [
       <h2>What we publish</h2>
       <p>Every trading day DappGo produces three research reports: one on US stocks, one on Taiwan stocks and one on US options. Each report measures the same things in the same way every session, including market regime, breadth, sector moves, momentum and, for options, the premiums on offer and their risks. The reports are free to read in our apps and on the web.</p>
       <ul>
-        <li><a href="${p("/us-stocks/")}">US Stocks</a>, <a href="${p("/tw-stocks/")}">TW Stocks</a> and <a href="${p("/options/")}">Options Explorer</a> on iOS, Android and the web.</li>
+        <li><a href="${p("/us-stocks/")}">US Stocks</a>, <a href="${p("/tw-stocks/")}">TW Stocks</a> and <a href="${p("/options/")}">Options Explorer</a> on iOS and Android.</li>
         <li>The <a href="${p("/reports/")}">daily report archive</a> on this site: one readable page per session for each market.</li>
         <li><a href="https://news.dappgo.com/">DappGo News</a>: headlines for the companies we track, each linked to its publisher.</li>
         <li><a href="${p("/guides/")}">Guides</a> that explain how to read the reports and how every figure is computed.</li>
@@ -509,7 +509,7 @@ export const PAGES = [
     },
     zh: {
       title: "關於 DappGo｜DappGo",
-      description: "DappGo 每日發布美股、台股與美股選擇權研究報告，並提供 iOS、Android 與網頁版的免費 App。",
+      description: "DappGo 每日發布美股、台股與美股選擇權研究報告，並提供 iOS 與 Android 免費 App。",
       kicker: "關於",
       h1: "關於 DappGo",
       lede: "DappGo 為個人投資者發布每日市場研究，並開發用來閱讀這些研究的 App。",
@@ -517,7 +517,7 @@ export const PAGES = [
       <h2>我們發布什麼</h2>
       <p>每個交易日，DappGo 產出三份研究報告：美股、台股與美股選擇權各一份。每份報告每天用同一套方法量同樣的東西，包括市場環境、市場廣度、類股表現與動能；選擇權報告則涵蓋可收取的權利金及其風險。報告可在我們的 App 與網頁上免費閱讀。</p>
       <ul>
-        <li><a href="${p("/us-stocks/")}">US Stocks</a>、<a href="${p("/tw-stocks/")}">TW Stocks</a> 與 <a href="${p("/options/")}">Options Explorer</a>，提供 iOS、Android 與網頁版。</li>
+        <li><a href="${p("/us-stocks/")}">US Stocks</a>、<a href="${p("/tw-stocks/")}">TW Stocks</a> 與 <a href="${p("/options/")}">Options Explorer</a>，提供 iOS 與 Android 版。</li>
         <li>本站的<a href="${p("/reports/")}">每日報告檔案庫</a>：三個市場的每個交易日各有一頁。</li>
         <li><a href="https://news.dappgo.com/">DappGo News</a>：追蹤公司的新聞標題，每則都連回原發布媒體。</li>
         <li><a href="${p("/guides/")}">閱讀指南</a>：說明報告怎麼讀、每個數字怎麼算。</li>

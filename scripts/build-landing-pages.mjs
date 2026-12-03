@@ -9,6 +9,8 @@ import { APPS, UI, DISCLAIMER } from "./lib/landing-content.mjs";
 import { StoreLinks } from "./lib/store-links.mjs";
 import { esc } from "./lib/home-html.mjs";
 import { BRAND_HTML, displayFontPreload, themeColorMeta } from "./lib/brand.mjs";
+import { loadRecords } from "./build-content.mjs";
+import { renderDay } from "./lib/report-render.mjs";
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = "https://dappgo.com";
@@ -44,6 +46,39 @@ function otherApps(app, lang) {
           <li data-reveal><a class="more-app" href="${pagePath(a, lang)}"><img src="${a.icon}" alt="" width="48" height="48" /><span><b>${esc(a[lang].brand)}</b><small>${esc(a[lang].subtitle)}</small></span><span aria-hidden="true">→</span></a></li>`).join("");
   return `<ul class="more-apps">${items}
         </ul>`;
+}
+
+// The newest archived report of this app's market, summarised with the report page's own description.
+export function latestReport(app, lang, records = loadRecords()) {
+  const record = records[app.market]?.at(-1);
+  if (!record) return null;
+  const summary = renderDay(lang, record, null, null).match(/<meta name="description" content="([^"]*)"/)[1];
+  const base = `${lang === "zh" ? "/zh" : ""}/reports/${app.market}/`;
+  return { date: record.session_date, summary, path: `${base}${record.session_date}/`, archive: base };
+}
+
+function reportSection(app, lang) {
+  const ui = UI[lang];
+  const report = latestReport(app, lang);
+  if (!report) return "";
+  return `
+      <section class="section" id="report" aria-labelledby="report-title">
+        <div class="wrap">
+          <header class="section-head" data-reveal>
+            <span class="index">03</span>
+            <h2 id="report-title">${esc(ui.reportTitle)}</h2>
+            <p><time datetime="${report.date}">${report.date}</time></p>
+          </header>
+          <p class="report-summary" data-reveal>${report.summary}</p>
+          <p class="report-links" data-reveal><a href="${report.path}">${esc(ui.reportRead)} →</a> <a href="${report.archive}">${esc(ui.reportAll)}</a></p>
+        </div>
+      </section>
+`;
+}
+
+function shots(app, lang) {
+  return app[lang].shots.map((alt, i) => `
+          <li data-reveal style="--i:${i}"><img src="${app.shots}-${lang}-${i + 1}.webp" width="660" height="1434" loading="lazy" alt="${esc(`${app[lang].brand}: ${alt}`)}" /></li>`).join("");
 }
 
 export function renderLanding(app, lang) {
@@ -131,7 +166,7 @@ export function renderLanding(app, lang) {
 ${jsonld}
     </script>
     <link rel="stylesheet" href="/assets/home/home.css?v=20261126-brand" />
-    <link rel="stylesheet" href="/assets/home/landing.css?v=20261126-brand" />
+    <link rel="stylesheet" href="/assets/home/landing.css?v=20261203-shots" />
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body class="landing">
@@ -169,9 +204,6 @@ ${jsonld}
             <div class="landing-badges">
               ${badges(app, lang, "hero")}
             </div>
-            <div class="hero-cta">
-              <a class="btn btn-glass" href="${app.web}" target="_blank" rel="noopener noreferrer"><span>${esc(ui.openWeb)}</span><span aria-hidden="true">↗</span></a>
-            </div>
             <p class="stats-note">${esc(DISCLAIMER[lang])}</p>
           </div>
           ${phone(app, lang)}
@@ -187,14 +219,28 @@ ${jsonld}
           </header>
           <ol class="feature-grid">${features}
           </ol>
+          <h3 class="about-title" data-reveal>${esc(ui.aboutTitle)}</h3>
+          <p class="about-text" data-reveal>${esc(c.about)}</p>
           <p class="updated" data-reveal><span class="updated-dot" aria-hidden="true"></span><b>${esc(ui.updatedTitle)}</b> ${esc(ui.updatedBody)}</p>
         </div>
       </section>
 
-      <section class="section" id="more" aria-labelledby="more-title">
+      <section class="section" id="screens" aria-labelledby="screens-title">
         <div class="wrap">
           <header class="section-head" data-reveal>
             <span class="index">02</span>
+            <h2 id="screens-title">${esc(ui.shotsTitle)}</h2>
+            <p>${esc(ui.shotsLede)}</p>
+          </header>
+          <ul class="shot-grid">${shots(app, lang)}
+          </ul>
+        </div>
+      </section>
+${reportSection(app, lang)}
+      <section class="section" id="more" aria-labelledby="more-title">
+        <div class="wrap">
+          <header class="section-head" data-reveal>
+            <span class="index">04</span>
             <h2 id="more-title">${esc(ui.moreTitle)}</h2>
             <p>${esc(ui.moreLede)}</p>
           </header>

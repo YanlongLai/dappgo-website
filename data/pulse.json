@@ -13,7 +13,7 @@
         "expected": 36,
         "status": "complete"
       },
-      "web_url": "https://stocks.dappgo.com/us/",
+      "web_url": "https://dappgo.com/us-stocks/",
       "regime": "risk_off",
       "breadth_score": 0.639,
       "advance_decline_ratio": 1.12,
@@ -138,7 +138,7 @@
         "expected": 101,
         "status": "complete"
       },
-      "web_url": "https://stocks.dappgo.com/tw/",
+      "web_url": "https://dappgo.com/tw-stocks/",
       "regime": "risk_off",
       "breadth_score": 0.594,
       "advance_decline_ratio": 5.12,
@@ -263,7 +263,7 @@
         "expected": 36,
         "status": "complete"
       },
-      "web_url": "https://options.dappgo.com/us/",
+      "web_url": "https://dappgo.com/options/",
       "ideas": [
         {
           "symbol": "SOXL",

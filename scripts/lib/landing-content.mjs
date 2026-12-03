@@ -11,11 +11,12 @@ export const APPS = {
   "tw-stocks": {
     store: "tw-stocks",
     slug: "tw-stocks",
+    market: "tw",
+    shots: "/assets/screenshots/tw-stocks/store",
     page: "tw",
     icon: "/assets/app-icons/tw-stocks-icon-128.webp?v=20261028",
     iconLarge: "/assets/app-icons/tw-stocks-icon.png",
     appId: "6768116538",
-    web: "https://stocks.dappgo.com/tw/",
     ogImage: { en: "https://dappgo.com/og-brand-en.png", zh: "https://dappgo.com/og-brand-zh.png" },
     ogImageAlt: { en: "DappGo market research and automation", zh: "DappGo 市場研究與自動化" },
     phone: { src: "/assets/screenshots/tw-stocks/dashboard-{lang}.jpg", width: 432, height: 960 },
@@ -23,37 +24,42 @@ export const APPS = {
       brand: "TW Stocks",
       descriptor: "Taiwan Stock Market",
       subtitle: "TWSE signals, sectors & flows",
-      kicker: "Taiwan stocks · iOS, Android & web",
+      kicker: "Taiwan stocks · iOS & Android",
       title: "TW Stocks: Taiwan Stock Market Signals & Flows | DappGo",
-      description: "TW Stocks: daily TWSE signals, institutional flows, sector rotation and AI summaries for Taiwan stocks. Free on iOS, Android and the web. Research only.",
+      description: "TW Stocks: after-close research on 100 Taiwan stocks and the 0050 ETF, with signal scores, trend charts, institutional flows and AI summary. Research only.",
+      about: "After-close research on 100 Taiwan-listed stocks and the 0050 ETF: daily signal scores, trend charts with moving averages, RSI and MACD, a sector rotation map, institutional flows, announcements and AI summary. Not real-time. Free with ads. Optional Remove Ads and DappGo Pro. For information only, not investment advice.",
       features: [
-        ["Daily signals for 100+ TWSE stocks", "After the close, each stock is sorted into buy, hold or watch, with its trend on one page."],
-        ["Institutional flows and sector rotation", "See where foreign investors, investment trusts and dealers are buying, and which sectors the money is moving into."],
-        ["AI summary on every stock page", "A short plain-language read of the day’s signal, price action and flows, grounded in the published data."]
-      ]
+        ["Signal scores and trend charts", "Daily signal scores for 100 Taiwan-listed stocks and the 0050 ETF, with moving averages, RSI and MACD."],
+        ["Sector rotation and institutional flows", "A sector rotation map and institutional flows after the close."],
+        ["Announcements and AI summary", "Company announcements and AI summary next to the data. Not real-time."]
+      ],
+      shots: ["Today’s Taiwan market at a glance", "The trend in one chart", "Where prices sit", "Stock search with industry chips"]
     },
     zh: {
       brand: "TW Stocks",
       descriptor: "台股訊號・盤後籌碼",
       subtitle: "三大法人、類股輪動、AI 摘要，每日更新",
-      kicker: "台股 · iOS、Android 與網頁版",
+      kicker: "台股 · iOS 與 Android",
       title: "TW Stocks：台股訊號・盤後籌碼｜DappGo",
-      description: "TW Stocks 每日整理台股訊號、三大法人動向、類股輪動與 AI 摘要。可在 iOS、Android 與網頁使用，僅供研究參考。",
+      description: "TW Stocks：100 檔台股與 0050 的盤後研究，含每日訊號分數、走勢圖、類股輪動、三大法人籌碼與 AI summary。非即時報價，僅供研究參考。",
+      about: "100 檔台股上市股票與 0050 的盤後研究：每日訊號分數、均線／RSI／MACD 走勢圖、類股輪動、三大法人籌碼、公開公告與 AI summary。非即時報價。免費使用含廣告，可選購去廣告或 DappGo Pro。僅供參考，非投資建議。",
       features: [
-        ["100 檔以上個股的每日訊號", "收盤後，每檔個股分成買進、持有或觀望，走勢與訊號集中在同一頁。"],
-        ["三大法人與類股輪動", "看外資、投信、自營商買超在哪裡，資金正在流向哪些類股。"],
-        ["每檔個股都有 AI 摘要", "用淺白文字整理當日訊號、價格表現與資金動向，內容以已發布的資料為依據。"]
-      ]
+        ["訊號分數與走勢圖", "100 檔台股上市股票與 0050 的每日訊號分數，附均線、RSI 與 MACD 走勢圖。"],
+        ["類股輪動與三大法人", "盤後查看類股輪動與三大法人籌碼。"],
+        ["公開公告與 AI summary", "公開公告與 AI summary 和數據放在一起。非即時報價。"]
+      ],
+      shots: ["台股今天一眼看懂", "走勢一張圖看完", "股價在估值區間的位置", "用產業標籤找股票"]
     }
   },
   "us-stocks": {
     store: "us-stocks",
     slug: "us-stocks",
+    market: "us",
+    shots: "/assets/screenshots/us-stocks/store",
     page: "us",
     icon: "/assets/app-icons/us-stocks-icon-128.webp?v=20261028",
     iconLarge: "/assets/app-icons/us-stocks-icon.png",
     appId: "6768116546",
-    web: "https://stocks.dappgo.com/us/",
     ogImage: { en: "https://dappgo.com/og-brand-en.png", zh: "https://dappgo.com/og-brand-zh.png" },
     ogImageAlt: { en: "DappGo market research and automation", zh: "DappGo 市場研究與自動化" },
     phone: { src: "/assets/screenshots/us-stocks/dashboard-{lang}.jpg", width: 432, height: 960 },
@@ -61,37 +67,42 @@ export const APPS = {
       brand: "US Stocks",
       descriptor: "AI Stock Signals",
       subtitle: "Insider, 13F & sector rotation",
-      kicker: "US stocks · iOS, Android & web",
+      kicker: "US stocks · iOS & Android",
       title: "US Stocks: AI Stock Signals, Insider & 13F | DappGo",
-      description: "US Stocks: daily AI stock signals with insider trades, 13F institutional holdings and sector rotation. Free on iOS, Android and the web. Research only.",
+      description: "US Stocks: daily research on 36 reviewed US stocks, with technical readings, charts, sector heat map, holdings, insider filings and AI summary commentary.",
+      about: "Daily research on 36 reviewed US stocks: technical readings, price charts, an 11-sector heat map, institutional holdings, insider filings, options activity and AI summary commentary. Daily closing data, not real-time. Free with ads. Optional Remove Ads and DappGo Pro. For information only, not investment advice.",
       features: [
-        ["Daily signals for curated US tickers", "After the US close, each ticker is sorted into buy, hold or watch, with market breadth and regime in view."],
-        ["Insider trades and 13F holdings", "Follow insider transactions and institutional 13F positions next to each stock’s signal."],
-        ["Sector rotation and AI summaries", "See which sectors lead or lag, and read a short AI summary grounded in the published data."]
-      ]
+        ["Technical readings and charts", "Daily technical readings and price charts for 36 reviewed US stocks."],
+        ["Sectors, holdings and filings", "An 11-sector heat map, institutional holdings, insider filings and options activity."],
+        ["AI summary commentary", "Plain-language commentary next to daily closing data. Not real-time."]
+      ],
+      shots: ["Today’s market at a glance", "The trend in one chart", "Where prices sit against the model range", "Stock search with industry chips"]
     },
     zh: {
       brand: "US Stocks",
       descriptor: "美股訊號・AI 分析",
       subtitle: "機構持股、內部人交易、產業輪動，每日更新",
-      kicker: "美股 · iOS、Android 與網頁版",
+      kicker: "美股 · iOS 與 Android",
       title: "US Stocks：美股訊號・AI 分析｜DappGo",
-      description: "US Stocks 每日整理美股訊號、機構持股 13F、內部人交易與產業輪動，附 AI 摘要。可在 iOS、Android 與網頁使用，僅供研究參考。",
+      description: "US Stocks：36 檔精選美股的每日研究，含技術面解讀、股價圖表、類股熱圖、機構持股、內部人申報與 AI summary 解析。非即時報價，僅供研究參考。",
+      about: "36 檔精選美股的每日研究：技術面解讀、股價圖表、11 大類股熱圖、機構持股、內部人申報、選擇權動向與 AI summary 解析。使用每日收盤資料，非即時報價。免費使用含廣告，可選購移除廣告或 DappGo Pro。僅供參考，非投資建議。",
       features: [
-        ["精選美股的每日訊號", "美股收盤後，每檔個股分成買進、持有或觀望，並附上市場廣度與多空環境。"],
-        ["內部人交易與機構持股", "在每檔個股的訊號旁，查看內部人交易與機構 13F 持股。"],
-        ["產業輪動與 AI 摘要", "看哪些產業領先或落後，並閱讀以已發布資料為依據的 AI 摘要。"]
-      ]
+        ["技術面解讀與股價圖表", "36 檔精選美股的每日技術面解讀與股價圖表。"],
+        ["類股、持股與申報", "11 大類股熱圖、機構持股、內部人申報與選擇權動向。"],
+        ["AI summary 解析", "以每日收盤資料為基礎的文字解析，非即時報價。"]
+      ],
+      shots: ["今日市場一眼看懂", "走勢一張圖看完", "股價相對模型區間的位置", "用產業標籤找股票"]
     }
   },
   options: {
     store: "options-explorer",
     slug: "options",
+    market: "options",
+    shots: "/assets/screenshots/options/store",
     page: "options",
     icon: "/assets/app-icons/options-icon-128.webp?v=20261028",
     iconLarge: "/assets/app-icons/options-icon.png",
     appId: "6768116720",
-    web: "https://options.dappgo.com/us/",
     ogImage: { en: "https://dappgo.com/og-options.png", zh: "https://dappgo.com/og-options.png" },
     ogImageAlt: { en: "Options Explorer by DappGo", zh: "DappGo Options Explorer" },
     phone: { srcset: "/assets/screenshots/options/dashboard", width: 660, height: 1434 },
@@ -99,27 +110,31 @@ export const APPS = {
       brand: "Options Explorer",
       descriptor: "Option Chain",
       subtitle: "Put selling, open interest, IV",
-      kicker: "US options · iOS, Android & web",
+      kicker: "US options · iOS & Android",
       title: "Options Explorer: Option Chain, Open Interest & IV | DappGo",
-      description: "Options Explorer: ranked put-selling setups, open interest and implied volatility for US stock options, updated daily. Free on iOS, Android and the web.",
+      description: "Options Explorer: compare options on 36 US stocks and ETFs, with open interest, premium, Delta, Theta, implied volatility and model-ranked research.",
+      about: "Compare options on 36 supported US stocks and ETFs: quotes with update times, open interest, premium, Delta, Theta, implied volatility, model-ranked research and AI-assisted notes. Read-only, no broker connection. Free with ads. Optional Remove Ads and DappGo Pro. Options carry substantial risk. Not investment advice.",
       features: [
-        ["Ranked put-selling setups", "Each day’s top-scored short-put candidates, with strike, expiry, probability of profit and annualised return."],
-        ["Open interest and implied volatility", "Compare contracts by open interest, IV and premium before deciding what to study."],
-        ["Contracts side by side", "Line up strikes and expiries for the US stocks and ETFs we cover."]
-      ]
+        ["Strikes and expiries side by side", "Quotes with update times, open interest and premium for 36 supported US stocks and ETFs."],
+        ["Greeks and implied volatility", "Delta, Theta and implied volatility next to each contract."],
+        ["Model-ranked research", "Model-ranked research with AI-assisted notes. Read-only, no broker connection. Options carry substantial risk."]
+      ],
+      shots: ["Options research, ready each day", "Ranked sell-put and sell-call research", "A chart for every ticker", "Put and call activity heat map"]
     },
     zh: {
       brand: "Options Explorer",
       descriptor: "美股選擇權",
       subtitle: "賣方研究、未平倉量、隱含波動率，每日更新",
-      kicker: "美股選擇權 · iOS、Android 與網頁版",
+      kicker: "美股選擇權 · iOS 與 Android",
       title: "Options Explorer：美股選擇權研究｜DappGo",
-      description: "Options Explorer 每日整理美股選擇權的賣出賣權排行、未平倉量與隱含波動率。可在 iOS、Android 與網頁使用，僅供研究參考。",
+      description: "Options Explorer：比較 36 檔美股與 ETF 的選擇權，含未平倉量、權利金、Delta、Theta、隱含波動率、模型排名研究。唯讀研究，不連接券商。",
+      about: "比較 36 檔美股與 ETF 的選擇權：報價與更新時間、未平倉量、權利金、Delta、Theta、隱含波動率、模型排名與 AI 輔助解讀。唯讀研究，不連接券商。免費使用含廣告，可選購移除廣告或 DappGo Pro。選擇權風險高，非投資建議。",
       features: [
-        ["賣出賣權排行", "每天依分數排序的賣出賣權候選，列出履約價、到期日、獲利機率與年化報酬。"],
-        ["未平倉量與隱含波動率", "用未平倉量、隱含波動率與權利金比較合約，再決定要研究哪一檔。"],
-        ["合約並排比較", "把我們涵蓋的美股與 ETF 的履約價和到期日並排檢視。"]
-      ]
+        ["履約價與到期日並排比較", "36 檔美股與 ETF 的報價與更新時間、未平倉量與權利金。"],
+        ["希臘值與隱含波動率", "每個合約附 Delta、Theta 與隱含波動率。"],
+        ["模型排名研究", "模型排名與 AI 輔助解讀。唯讀研究，不連接券商。選擇權風險高。"]
+      ],
+      shots: ["每日選擇權研究", "賣出賣權／買權排行", "每檔標的都有走勢圖", "賣權與買權熱度"]
     }
   }
 };
@@ -136,15 +151,20 @@ export const UI = {
     skip: "Skip to content",
     homeLabel: "DappGo home",
     heroDownload: "Download",
-    openWeb: "Open web app",
+    shotsTitle: "On the screen",
+    shotsLede: "Screens from the current App Store listing.",
+    aboutTitle: "About the app",
+    reportTitle: "Latest daily report",
+    reportRead: "Read the full report",
+    reportAll: "All reports",
     featuresTitle: "What you get",
     featuresLede: "Three things the app does every trading day.",
     updatedTitle: "Updated daily",
-    updatedBody: "Reports are rebuilt after each market close and published to the app and the web. Report dates and data sources are shown in the app.",
+    updatedBody: "Reports are rebuilt after each market close and published to the app and the report archive. Report dates and data sources are shown in the app.",
     moreTitle: "More from DappGo",
     moreLede: "The same daily research, one app per market.",
     ctaTitle: "Get {brand}",
-    ctaLede: "Free on iOS and Android. Prefer a browser? The web app has the same reports.",
+    ctaLede: "Free on iOS and Android, with ads. Prefer a browser? Every daily report is also in the archive on this site.",
     appStoreAlt: "Download on the App Store",
     playAlt: "Get it on Google Play",
     legalNav: "Legal and support",
@@ -165,15 +185,20 @@ export const UI = {
     skip: "跳至主要內容",
     homeLabel: "DappGo 首頁",
     heroDownload: "下載",
-    openWeb: "開啟網頁版",
+    shotsTitle: "畫面",
+    shotsLede: "目前 App Store 上架畫面。",
+    aboutTitle: "關於這個 App",
+    reportTitle: "最新每日報告",
+    reportRead: "閱讀完整報告",
+    reportAll: "全部報告",
     featuresTitle: "你會得到",
     featuresLede: "每個交易日，App 都會幫你整理這三件事。",
     updatedTitle: "每日更新",
-    updatedBody: "每個市場收盤後重新產出報告，同步發布到 App 與網頁。報告日期與資料來源會顯示在 App 內。",
+    updatedBody: "每個市場收盤後重新產出報告，同步發布到 App 與本站的報告檔案庫。報告日期與資料來源會顯示在 App 內。",
     moreTitle: "DappGo 的其他 App",
     moreLede: "同樣的每日研究，每個市場一個 App。",
     ctaTitle: "下載 {brand}",
-    ctaLede: "iOS 與 Android 免費下載。想先用瀏覽器看？網頁版有同樣的報告。",
+    ctaLede: "iOS 與 Android 免費下載，含廣告。想先用瀏覽器看？每日報告也收錄在本站檔案庫。",
     appStoreAlt: "Download on the App Store",
     playAlt: "Get it on Google Play",
     legalNav: "法律與支援",

@@ -12,7 +12,7 @@
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1B3D" />
     <meta name="apple-itunes-app" content="app-id=6768116720, app-argument=https://dappgo.com/zh/options/" />
-    <meta name="description" content="Options Explorer 每日整理美股選擇權的賣出賣權排行、未平倉量與隱含波動率。可在 iOS、Android 與網頁使用，僅供研究參考。" />
+    <meta name="description" content="Options Explorer：比較 36 檔美股與 ETF 的選擇權，含未平倉量、權利金、Delta、Theta、隱含波動率、模型排名研究。唯讀研究，不連接券商。" />
     <meta name="author" content="DappGo" />
     <link rel="canonical" href="https://dappgo.com/zh/options/" />
     <link rel="alternate" hreflang="en" href="https://dappgo.com/options/" />
@@ -21,7 +21,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://dappgo.com/zh/options/" />
     <meta property="og:title" content="Options Explorer：美股選擇權研究｜DappGo" />
-    <meta property="og:description" content="Options Explorer 每日整理美股選擇權的賣出賣權排行、未平倉量與隱含波動率。可在 iOS、Android 與網頁使用，僅供研究參考。" />
+    <meta property="og:description" content="Options Explorer：比較 36 檔美股與 ETF 的選擇權，含未平倉量、權利金、Delta、Theta、隱含波動率、模型排名研究。唯讀研究，不連接券商。" />
     <meta property="og:image" content="https://dappgo.com/og-options.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -31,7 +31,7 @@
     <meta property="og:locale:alternate" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Options Explorer：美股選擇權研究｜DappGo" />
-    <meta name="twitter:description" content="Options Explorer 每日整理美股選擇權的賣出賣權排行、未平倉量與隱含波動率。可在 iOS、Android 與網頁使用，僅供研究參考。" />
+    <meta name="twitter:description" content="Options Explorer：比較 36 檔美股與 ETF 的選擇權，含未平倉量、權利金、Delta、Theta、隱含波動率、模型排名研究。唯讀研究，不連接券商。" />
     <meta name="twitter:image" content="https://dappgo.com/og-options.png" />
     <meta name="twitter:image:alt" content="DappGo Options Explorer" />
     <title>Options Explorer：美股選擇權研究｜DappGo</title>
@@ -60,7 +60,7 @@
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   "name": "Options Explorer",
-  "description": "Options Explorer 每日整理美股選擇權的賣出賣權排行、未平倉量與隱含波動率。可在 iOS、Android 與網頁使用，僅供研究參考。",
+  "description": "Options Explorer：比較 36 檔美股與 ETF 的選擇權，含未平倉量、權利金、Delta、Theta、隱含波動率、模型排名研究。唯讀研究，不連接券商。",
   "url": "https://dappgo.com/zh/options/",
   "inLanguage": "zh-Hant",
   "applicationCategory": "FinanceApplication",
@@ -80,7 +80,7 @@
 }
     </script>
     <link rel="stylesheet" href="/assets/home/home.css?v=20261126-brand" />
-    <link rel="stylesheet" href="/assets/home/landing.css?v=20261126-brand" />
+    <link rel="stylesheet" href="/assets/home/landing.css?v=20261203-shots" />
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body class="landing">
@@ -109,7 +109,7 @@
         <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
         <div class="wrap landing-hero-grid">
           <div class="landing-hero-copy">
-            <p class="kicker"><img src="/assets/app-icons/options-icon-128.webp?v=20261028" alt="" width="20" height="20" /><span>美股選擇權 · iOS、Android 與網頁版</span></p>
+            <p class="kicker"><img src="/assets/app-icons/options-icon-128.webp?v=20261028" alt="" width="20" height="20" /><span>美股選擇權 · iOS 與 Android</span></p>
             <h1 class="hero-title">
               <span>Options Explorer</span>
               <span class="hero-accent">美股選擇權</span>
@@ -117,9 +117,6 @@
             <p class="hero-lede">賣方研究、未平倉量、隱含波動率，每日更新</p>
             <div class="landing-badges">
               <div class="store-downloads" aria-label="Options Explorer downloads"><a class="badge" data-store="ios" data-store-position="hero" href="https://apps.apple.com/app/id6768116720?pt=128886683&amp;ct=web-zh-options-hero&amp;mt=8" target="_blank" rel="noopener noreferrer"><img src="/assets/store-badges/app-store-official.svg" alt="Download on the App Store" width="132" height="44" /></a><a class="badge" data-store="android" data-store-position="hero" href="https://play.google.com/store/apps/details?id=com.dappgo.optionsapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dzh-options-hero" target="_blank" rel="noopener noreferrer"><img src="/assets/store-badges/google-play-official.svg" alt="Get it on Google Play" width="149" height="44" /></a></div>
-            </div>
-            <div class="hero-cta">
-              <a class="btn btn-glass" href="https://options.dappgo.com/us/" target="_blank" rel="noopener noreferrer"><span>開啟網頁版</span><span aria-hidden="true">↗</span></a>
             </div>
             <p class="stats-note">內容僅供研究與學習參考，報價可能有延遲。本服務不串接券商、不代為下單，也不構成個人投資建議。</p>
           </div>
@@ -135,18 +132,48 @@
             <p>每個交易日，App 都會幫你整理這三件事。</p>
           </header>
           <ol class="feature-grid">
-          <li class="card spot feature-card" data-reveal style="--i:0"><span class="feature-no">01</span><h3>賣出賣權排行</h3><p>每天依分數排序的賣出賣權候選，列出履約價、到期日、獲利機率與年化報酬。</p></li>
-          <li class="card spot feature-card" data-reveal style="--i:1"><span class="feature-no">02</span><h3>未平倉量與隱含波動率</h3><p>用未平倉量、隱含波動率與權利金比較合約，再決定要研究哪一檔。</p></li>
-          <li class="card spot feature-card" data-reveal style="--i:2"><span class="feature-no">03</span><h3>合約並排比較</h3><p>把我們涵蓋的美股與 ETF 的履約價和到期日並排檢視。</p></li>
+          <li class="card spot feature-card" data-reveal style="--i:0"><span class="feature-no">01</span><h3>履約價與到期日並排比較</h3><p>36 檔美股與 ETF 的報價與更新時間、未平倉量與權利金。</p></li>
+          <li class="card spot feature-card" data-reveal style="--i:1"><span class="feature-no">02</span><h3>希臘值與隱含波動率</h3><p>每個合約附 Delta、Theta 與隱含波動率。</p></li>
+          <li class="card spot feature-card" data-reveal style="--i:2"><span class="feature-no">03</span><h3>模型排名研究</h3><p>模型排名與 AI 輔助解讀。唯讀研究，不連接券商。選擇權風險高。</p></li>
           </ol>
-          <p class="updated" data-reveal><span class="updated-dot" aria-hidden="true"></span><b>每日更新</b> 每個市場收盤後重新產出報告，同步發布到 App 與網頁。報告日期與資料來源會顯示在 App 內。</p>
+          <h3 class="about-title" data-reveal>關於這個 App</h3>
+          <p class="about-text" data-reveal>比較 36 檔美股與 ETF 的選擇權：報價與更新時間、未平倉量、權利金、Delta、Theta、隱含波動率、模型排名與 AI 輔助解讀。唯讀研究，不連接券商。免費使用含廣告，可選購移除廣告或 DappGo Pro。選擇權風險高，非投資建議。</p>
+          <p class="updated" data-reveal><span class="updated-dot" aria-hidden="true"></span><b>每日更新</b> 每個市場收盤後重新產出報告，同步發布到 App 與本站的報告檔案庫。報告日期與資料來源會顯示在 App 內。</p>
+        </div>
+      </section>
+
+      <section class="section" id="screens" aria-labelledby="screens-title">
+        <div class="wrap">
+          <header class="section-head" data-reveal>
+            <span class="index">02</span>
+            <h2 id="screens-title">畫面</h2>
+            <p>目前 App Store 上架畫面。</p>
+          </header>
+          <ul class="shot-grid">
+          <li data-reveal style="--i:0"><img src="/assets/screenshots/options/store-zh-1.webp" width="660" height="1434" loading="lazy" alt="Options Explorer: 每日選擇權研究" /></li>
+          <li data-reveal style="--i:1"><img src="/assets/screenshots/options/store-zh-2.webp" width="660" height="1434" loading="lazy" alt="Options Explorer: 賣出賣權／買權排行" /></li>
+          <li data-reveal style="--i:2"><img src="/assets/screenshots/options/store-zh-3.webp" width="660" height="1434" loading="lazy" alt="Options Explorer: 每檔標的都有走勢圖" /></li>
+          <li data-reveal style="--i:3"><img src="/assets/screenshots/options/store-zh-4.webp" width="660" height="1434" loading="lazy" alt="Options Explorer: 賣權與買權熱度" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="report" aria-labelledby="report-title">
+        <div class="wrap">
+          <header class="section-head" data-reveal>
+            <span class="index">03</span>
+            <h2 id="report-title">最新每日報告</h2>
+            <p><time datetime="2026-12-02">2026-12-02</time></p>
+          </header>
+          <p class="report-summary" data-reveal>2026-12-02 美股選擇權：25 檔標的、108 筆賣方候選合約，到期天數中位數 9 天。綜合分數最高 69.9（MU 655，2026-12-04）。含權利金、隱含波動率、機率與分數組成。</p>
+          <p class="report-links" data-reveal><a href="/zh/reports/options/2026-12-02/">閱讀完整報告 →</a> <a href="/zh/reports/options/">全部報告</a></p>
         </div>
       </section>
 
       <section class="section" id="more" aria-labelledby="more-title">
         <div class="wrap">
           <header class="section-head" data-reveal>
-            <span class="index">02</span>
+            <span class="index">04</span>
             <h2 id="more-title">DappGo 的其他 App</h2>
             <p>同樣的每日研究，每個市場一個 App。</p>
           </header>
@@ -160,7 +187,7 @@
       <section class="section landing-cta" id="get" aria-labelledby="get-title">
         <div class="wrap" data-reveal>
           <h2 id="get-title">下載 Options Explorer</h2>
-          <p>iOS 與 Android 免費下載。想先用瀏覽器看？網頁版有同樣的報告。</p>
+          <p>iOS 與 Android 免費下載，含廣告。想先用瀏覽器看？每日報告也收錄在本站檔案庫。</p>
           <div class="store-downloads" aria-label="Options Explorer downloads"><a class="badge" data-store="ios" data-store-position="footer" href="https://apps.apple.com/app/id6768116720?pt=128886683&amp;ct=web-zh-options-footer&amp;mt=8" target="_blank" rel="noopener noreferrer"><img src="/assets/store-badges/app-store-official.svg" alt="Download on the App Store" width="132" height="44" /></a><a class="badge" data-store="android" data-store-position="footer" href="https://play.google.com/store/apps/details?id=com.dappgo.optionsapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dzh-options-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/store-badges/google-play-official.svg" alt="Get it on Google Play" width="149" height="44" /></a></div>
           <p class="fineprint"><b>免責聲明.</b> 內容僅供研究與學習參考，報價可能有延遲。本服務不串接券商、不代為下單，也不構成個人投資建議。</p>
         </div>
