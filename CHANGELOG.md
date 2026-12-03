@@ -6,6 +6,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+### Added
+- Search presence: an IndexNow key file with a `indexnow` workflow that submits changed pages after each push to `master`; VideoGame structured data and Open Graph tags on the Number RPG pages.
+- Shorter titles and descriptions on the daily report pages so search results do not cut them off.
+
 ### Changed
 - Brand W4 "Pulse link" sitewide: navy `#0F1B3D` and amber `#E8A33D` on warm neutrals, Manrope display type (Inter on Chinese pages), the Dapp + pulse + Go logo in every header, flat colour instead of gradients, a navy hero in English and a white hero in Traditional Chinese. New favicon, app icons and share images (banner B1, English and Chinese) come from `scripts/build-brand-assets.py`.
 - The Taiwan wire lists the largest companies first (by latest monthly revenue; the TW payload has no market cap), one recent story each, with repeated headlines skipped.
