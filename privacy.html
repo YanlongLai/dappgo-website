@@ -361,7 +361,7 @@
         <span class="lang-en">Privacy Policy</span>
         <span class="lang-zh">隱私政策</span>
             </h1>
-            <p class="updated"><span class="lang-en">Last updated: 2026-11-21</span><span class="lang-zh">最後更新：2026-11-21</span></p>
+            <p class="updated"><span class="lang-en">Last updated: 2026-12-03</span><span class="lang-zh">最後更新：2026-12-03</span></p>
         </div>
 
         <div class="legal-content">
@@ -369,24 +369,26 @@
     <div class="summary">
         <div class="lang-zh">
             <strong>重點摘要：</strong>
-            TW Stocks、US Stocks、Options Explorer、DappGo News 與 Number Merge 的資料流程不同。三款研究 App 的「選擇性詳細使用分析」在您未曾選擇時預設開啟，可隨時在設定關閉；Firebase Crashlytics 當機報告也依同一開關。開啟推播時，App 會在後端保存推播 token（Apple APNs／Google FCM）與一組匿名 Firebase uid。去除廣告與訂閱透過 Apple／Google 結帳並由 RevenueCat 驗證；US Stocks 估值頁會把 RevenueCat 匿名 App User ID 送到 DappGo 資料服務以確認訂閱。廣告同意由 Google UMP、Apple ATT 與裝置設定各自管理。AI 分析只使用公開市場數據。
+            TW Stocks、US Stocks、Options Explorer、DappGo News 與 Number Merge 的資料流程不同。三款研究 App 的「選擇性詳細使用分析」在您未曾選擇時預設開啟（歐洲經濟區、英國與瑞士除外：在您於隱私提示中同意前維持關閉），可隨時在設定關閉；Firebase Crashlytics 當機報告依同一開關，在歐洲經濟區、英國與瑞士也須同樣先取得您的同意。開啟推播時，App 會在後端保存推播 token（Apple APNs／Google FCM）與一組匿名 Firebase uid。去除廣告與訂閱透過 Apple／Google 結帳並由 RevenueCat 驗證；US Stocks 估值頁會把 RevenueCat 匿名 App User ID 送到 DappGo 資料服務以確認訂閱。廣告同意由 Google UMP、Apple ATT 與裝置設定各自管理。AI 分析只使用公開市場數據。
         </div>
         <div class="lang-en">
             <strong>TL;DR:</strong>
-            TW Stocks, US Stocks, Options Explorer, DappGo News, and Number Merge have different data flows. In the three research apps, “Optional detailed usage analytics” is on by default when you have not made a choice, and you can turn it off in Settings anytime; Firebase Crashlytics crash reports follow the same switch. When you turn on push notifications, the app stores a push token (Apple APNs / Google FCM) and an anonymous Firebase uid on our backend. Ad removal and subscriptions are paid through Apple or Google and verified by RevenueCat; the US Stocks valuation page sends the anonymous RevenueCat App User ID to the DappGo data service to confirm a subscription. Advertising choices are handled separately by Google UMP, Apple ATT, and device settings. AI research uses public market data only.
+            TW Stocks, US Stocks, Options Explorer, DappGo News, and Number Merge have different data flows. In the three research apps, “Optional detailed usage analytics” is on by default when you have not made a choice (except in the EEA, the UK and Switzerland, where it stays off until you consent in the privacy message), and you can turn it off in Settings anytime; Firebase Crashlytics crash reports follow the same switch and, in the EEA, the UK and Switzerland, the same consent. When you turn on push notifications, the app stores a push token (Apple APNs / Google FCM) and an anonymous Firebase uid on our backend. Ad removal and subscriptions are paid through Apple or Google and verified by RevenueCat; the US Stocks valuation page sends the anonymous RevenueCat App User ID to the DappGo data service to confirm a subscription. Advertising choices are handled separately by Google UMP, Apple ATT, and device settings. AI research uses public market data only.
         </div>
     </div>
 
     <section id="mobile-advanced-consent">
         <div class="lang-zh">
             <h2>研究 App：使用分析、當機報告與您的選擇</h2>
-            <p>此說明適用於 Options Explorer、US Stocks 與 TW Stocks 的 iOS／Android 版本（設定中顯示「選擇性詳細使用分析」）。Firebase Analytics（Google）採用 Advanced Consent Mode：SDK 啟動時四項同意目的預設拒絕，再依您的選擇更新；既有明確選擇沿用，沒有另外的遷移流程。您尚未做出選擇時，此開關<strong>預設開啟</strong>，App 會授予分析儲存並傳送 App 使用與廣告成效的詳細自訂事件，用於產品分析與改善。</p>
+            <p>此說明適用於 Options Explorer、US Stocks 與 TW Stocks 的 iOS／Android 版本（設定中顯示「選擇性詳細使用分析」）。Firebase Analytics（Google）採用 Advanced Consent Mode：SDK 啟動時四項同意目的預設拒絕，再依您的選擇更新；既有明確選擇沿用，沒有另外的遷移流程。在歐洲經濟區、英國與瑞士以外的地區，您尚未做出選擇時，此開關<strong>預設開啟</strong>，App 會授予分析儲存並傳送 App 使用與廣告成效的詳細自訂事件，用於產品分析與改善。</p>
+            <p>在歐洲經濟區、英國與瑞士，分析在您於 Google 隱私提示（UMP）中同意前一律維持關閉：尚未回答或選擇「不同意」時，App 不授予分析儲存，也不傳送詳細自訂事件；您同意（含「在裝置上儲存或存取資訊」目的）後才開啟，且每次啟動都會依您儲存的選擇重新套用。無論身處何地，在設定關閉此開關一律優先生效。Firebase Crashlytics 當機報告也適用相同規則：須開啟開關，且在這些地區須先取得您的同意，才會收集。</p>
             <p>您可隨時在設定關閉，以停止後續詳細自訂事件與 Firebase Crashlytics 當機報告；關閉後 SDK 仍可能傳送有限的衡量訊號（App／裝置環境、時間、同意狀態及自動事件），這不是「完全不收集資料」模式，也不會自動刪除已處理資料。Firebase 依同意狀態與 SDK 設定處理分析識別碼；當機報告包含當機堆疊、裝置與系統資訊及畫面名稱，不包含使用者 ID、email 或自選清單。我們不傳送姓名、email 或使用者輸入的持倉內容。</p>
             <p>分析開關不授予廣告儲存、廣告使用者資料、個人化廣告或 Apple 跨 App 追蹤權限。廣告選擇請使用設定中的廣告隱私選項與系統控制。Google 為衡量服務處理資料，詳見 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隱私政策</a>。如需查詢或請求刪除可識別的資料，請聯絡 <a href="mailto:admin@dappgo.com">admin@dappgo.com</a>；已彙總且無法識別的統計無法依個人定位刪除。</p>
         </div>
         <div class="lang-en">
             <h2>Research apps: analytics, crash reports and your choices</h2>
-            <p>This section applies to the iOS and Android versions of Options Explorer, US Stocks, and TW Stocks that show “Optional detailed usage analytics” in Settings. Google Firebase Analytics uses Advanced Consent Mode: the SDK starts with all four consent purposes denied by default and is then updated from your choice. Existing explicit choices are used directly, without a separate migration flow. When you have not made a choice, the switch is <strong>on by default</strong>: the app grants analytics storage and sends detailed custom app-usage and ad-performance events for product analytics and improvement.</p>
+            <p>This section applies to the iOS and Android versions of Options Explorer, US Stocks, and TW Stocks that show “Optional detailed usage analytics” in Settings. Google Firebase Analytics uses Advanced Consent Mode: the SDK starts with all four consent purposes denied by default and is then updated from your choice. Existing explicit choices are used directly, without a separate migration flow. Outside the EEA, the UK and Switzerland, when you have not made a choice, the switch is <strong>on by default</strong>: the app grants analytics storage and sends detailed custom app-usage and ad-performance events for product analytics and improvement.</p>
+            <p>In the EEA, the UK and Switzerland, analytics stays off until you consent in Google's privacy message (UMP). If you have not answered, or chose “Do not consent”, the app does not grant analytics storage or send detailed custom events. It turns on only after you consent (including the “store and/or access information on a device” purpose), and your saved answer is re-applied at every launch. Wherever you are, turning the switch off in Settings always takes priority. Firebase Crashlytics crash reports follow the same rule: the switch must be on and, in these regions, you must have consented before any crash report is collected.</p>
             <p>Turn it off in Settings anytime to stop future detailed custom events and Firebase Crashlytics crash reports. While it is off, the SDK may still send limited measurement signals (app/device context, time, consent state, and automatic events). This is not a no-data-collection mode, and turning it off does not automatically delete previously processed data. Firebase handles analytics identifiers according to consent and SDK configuration. Crash reports contain the stack trace, device and OS details, and the screen name, but no user ID, email, or watchlist. We do not send your name, email, or user-entered holdings.</p>
             <p>The analytics switch does not grant ad storage, ad user data, personalized advertising, or Apple cross-app tracking permission. Use the separate advertising privacy options and system controls for advertising choices. Google processes measurement data as described in its <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>. Contact <a href="mailto:admin@dappgo.com">admin@dappgo.com</a> to ask about or request deletion of identifiable data; aggregated statistics that cannot identify you cannot be individually located for deletion.</p>
         </div>
@@ -494,12 +496,12 @@
     <!-- DappGo News app-specific disclosure -->
     <div class="lang-zh">
         <h2>DappGo News（News Markets）</h2>
-        <p>DappGo News 不需要帳號。Firebase Analytics 只在 UMP 同意狀態允許且您未在 App 內關閉分析時收集閱讀與廣告成效事件。App 也會在您開啟 AI 觀點時，把匿名閱讀次數（事件 ID、每天更換的隨機訪客 ID、市場、代號、語言、平台）送到 news.dappgo.com，用於統計熱門主題；不含廣告或裝置識別碼，關閉 App 內分析即停止並刪除此 ID。</p>
+        <p>DappGo News 不需要帳號。Firebase Analytics 只在 UMP 同意狀態允許且您未在 App 內關閉分析時收集閱讀與廣告成效事件；在歐洲經濟區、英國與瑞士，您於隱私提示中同意前不會收集。App 也會在您開啟 AI 觀點時，把匿名閱讀次數（事件 ID、每天更換的隨機訪客 ID、市場、代號、語言、平台）送到 news.dappgo.com，用於統計熱門主題；不含廣告或裝置識別碼，關閉 App 內分析即停止並刪除此 ID。</p>
         <p>App 顯示 Google AdMob 廣告，廣告資料處理方式同上方 Google Mobile Ads 說明，並由 UMP 管理同意。選購「去除廣告」時由 Google Play 結帳，RevenueCat 以匿名 App User ID 驗證購買並接收廣告曝光與收益事件；DappGo 不接觸付款資訊。</p>
     </div>
     <div class="lang-en">
         <h2>DappGo News (News Markets)</h2>
-        <p>DappGo News needs no account. Firebase Analytics collects reading and ad-performance events only when the UMP consent state allows it and you have not turned analytics off in the app. When you open an AI view, the app also sends an anonymous reading count (event ID, a random visitor ID that changes every day, market, ticker, language and platform) to news.dappgo.com to measure popular topics. It contains no advertising or device identifier; turning analytics off in the app stops it and deletes that ID.</p>
+        <p>DappGo News needs no account. Firebase Analytics collects reading and ad-performance events only when the UMP consent state allows it and you have not turned analytics off in the app; in the EEA, the UK and Switzerland nothing is collected until you consent in the privacy message. When you open an AI view, the app also sends an anonymous reading count (event ID, a random visitor ID that changes every day, market, ticker, language and platform) to news.dappgo.com to measure popular topics. It contains no advertising or device identifier; turning analytics off in the app stops it and deletes that ID.</p>
         <p>The app shows Google AdMob ads, handled as described for Google Mobile Ads in this policy, with consent managed by UMP. The optional "Remove ads" purchase is paid through Google Play; RevenueCat validates it with an anonymous App User ID and receives ad impression and revenue events. DappGo never receives payment details.</p>
     </div>
 
@@ -537,7 +539,7 @@
             <li><strong>匿名 Firebase uid</strong>（Firebase Anonymous Auth 自動產生，存在裝置上）— 三款研究 App 在您開啟推播時使用，Options Explorer 的 App 內刪除功能也會用它找到您的紀錄；<u>未綁定您的姓名或 email</u>。詳見上方「推播通知、購買與訂閱」。</li>
             <li><strong>推播 token</strong>（Apple APNs／Google FCM）與通知偏好 — 僅在您開啟推播後收集。</li>
             <li><strong>RevenueCat 匿名 App User ID</strong> — 用於購買驗證；US Stocks 估值頁也會送到 DappGo 資料服務確認訂閱。</li>
-            <li><strong>使用事件與當機報告</strong>：研究 App 依上方說明處理有限衡量訊號、詳細自訂事件與 Crashlytics 當機報告（預設開啟，可在設定關閉）。Google Mobile Ads 的廣告資料處理獨立依廣告設定、同意與裝置控制進行。</li>
+            <li><strong>使用事件與當機報告</strong>：研究 App 依上方說明處理有限衡量訊號、詳細自訂事件與 Crashlytics 當機報告（歐洲經濟區、英國與瑞士以外預設開啟，這些地區須先同意；可隨時在設定關閉）。Google Mobile Ads 的廣告資料處理獨立依廣告設定、同意與裝置控制進行。</li>
         </ul>
 
         <h3>訂閱 email</h3>
@@ -573,7 +575,7 @@
             <li>Anonymous Firebase uid (auto-generated by Firebase Anonymous Auth, stored on device) — used by the three research apps when you turn on push notifications, and by Options Explorer's in-app deletion to find your records; <u>it is not linked to your name or email</u>. See "push notifications, purchases and subscriptions" above.</li>
             <li>Push token (Apple APNs / Google FCM) and notification preferences — collected only after you turn on notifications.</li>
             <li>Anonymous RevenueCat App User ID — used for purchase validation; the US Stocks valuation page also sends it to the DappGo data service to confirm a subscription.</li>
-            <li>Usage events and crash reports: research apps process limited measurement signals, detailed custom events, and Crashlytics crash reports as described above (on by default, can be turned off in Settings). Google Mobile Ads data handling is independent and follows advertising configuration, consent, and device controls.</li>
+            <li>Usage events and crash reports: research apps process limited measurement signals, detailed custom events, and Crashlytics crash reports as described above (on by default outside the EEA, the UK and Switzerland, where they need your consent first; can be turned off in Settings). Google Mobile Ads data handling is independent and follows advertising configuration, consent, and device controls.</li>
         </ul>
 
         <h3>Subscription email</h3>
@@ -695,8 +697,8 @@
         <h2>第三方服務</h2>
         <ul>
             <li><strong>Google Analytics 4</strong>（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy</a>，Google LLC）— 網站匿名訪客分析，IP 已自動匿名化；資料中心 US。</li>
-            <li><strong>Firebase Analytics（GA4 in-app，Google LLC）</strong> — 研究 App 使用上方說明的 Advanced Consent Mode，詳細自訂事件依「選擇性詳細使用分析」開關（預設開啟）；DappGo News 與 Number Merge 依 UMP 同意狀態。產品分析事件不存於 Firestore。</li>
-            <li><strong>Firebase Crashlytics</strong>（Google LLC）— 研究 App 的當機報告，依同一分析開關。</li>
+            <li><strong>Firebase Analytics（GA4 in-app，Google LLC）</strong> — 研究 App 使用上方說明的 Advanced Consent Mode，詳細自訂事件依「選擇性詳細使用分析」開關（歐洲經濟區、英國與瑞士以外預設開啟，這些地區須先同意）；DappGo News 與 Number Merge 依 UMP 同意狀態。產品分析事件不存於 Firestore。</li>
+            <li><strong>Firebase Crashlytics</strong>（Google LLC）— 研究 App 的當機報告，依同一分析開關；在歐洲經濟區、英國與瑞士也須先取得 UMP 同意。</li>
             <li><strong>Firebase Firestore &amp; Anonymous Auth</strong>（Google LLC）— 研究 App 的推播註冊與回饋後端；儲存 users、push_log、feedback、iv_history 及舊事件資料，以匿名 uid 連結。資料中心 US（multi-region nam5）；歐盟傳輸依 Google 的 DPF 認證與 Firebase DPA 中的 SCCs。</li>
             <li><strong>Apple Push Notification Service (APNs) 與 Firebase Cloud Messaging (FCM)</strong>（Apple Inc.／Google LLC）— 傳遞推播通知至您的 iOS／Android 裝置。我們將不透明的推播 token 儲存於 <code>users/{uid}</code>，並透過 Apple／Google 伺服器傳送通知 payload。Apple 不向我們透露您的 Apple ID。資料處理依 <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 隱私政策</a>規範。</li>
             <li><strong>Google Forms</strong>（Google LLC）— 處理 Contact Form 與 Feedback Form 提交；data sub-processor for DappGo。</li>
@@ -716,8 +718,8 @@
         <h2>Third parties</h2>
         <ul>
             <li><strong>Google Analytics 4</strong> (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy</a>, Google LLC) — anonymized website visitor analytics; IP anonymization enabled; US data center.</li>
-            <li><strong>Firebase Analytics (GA4 in-app, Google LLC)</strong> — research apps use Advanced Consent Mode as described above, with detailed custom events following the "Optional detailed usage analytics" switch (on by default); DappGo News and Number Merge follow the UMP consent state. Product-analytics events are not stored in Firestore.</li>
-            <li><strong>Firebase Crashlytics</strong> (Google LLC) — crash reports in the research apps, following the same analytics switch.</li>
+            <li><strong>Firebase Analytics (GA4 in-app, Google LLC)</strong> — research apps use Advanced Consent Mode as described above, with detailed custom events following the "Optional detailed usage analytics" switch (on by default outside the EEA, the UK and Switzerland, where it needs your consent first); DappGo News and Number Merge follow the UMP consent state. Product-analytics events are not stored in Firestore.</li>
+            <li><strong>Firebase Crashlytics</strong> (Google LLC) — crash reports in the research apps, following the same analytics switch and, in the EEA, the UK and Switzerland, the same UMP consent.</li>
             <li><strong>Firebase Firestore &amp; Anonymous Auth</strong> (Google LLC) — push-registration and feedback backend for the research apps, storing users, push_log, feedback, shared market-data, and legacy event records, linked by the anonymous uid. US data center (multi-region nam5); EU transfers are governed by Google's DPF certification and SCCs in the Firebase DPA.</li>
             <li><strong>Apple Push Notification Service (APNs) and Firebase Cloud Messaging (FCM)</strong> (Apple Inc. / Google LLC) — deliver push notifications to your iOS / Android device. We store the opaque push token in <code>users/{uid}</code> and send notification payloads via Apple's or Google's servers. Apple does not disclose your Apple ID to us. Governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's privacy policy</a>.</li>
             <li><strong>Google Forms</strong> (Google LLC) — processes Contact and Feedback form submissions on DappGo's behalf.</li>
