@@ -106,7 +106,7 @@ export const PAGES = [
     updated: "2026-11-18",
     en: {
       title: "How to read the DappGo options report | DappGo",
-      description: "What each column of the DappGo US options report means: premium, distance from the share price, days to expiry, implied volatility, annualized yield, probability and the composite score.",
+      description: "What each column of the DappGo US options report means: premium, strike distance, days to expiry, implied volatility, annualized yield, probability and composite score.",
       kicker: "Guide",
       h1: "How to read the options report",
       lede: "The options report ranks contracts that an option seller might study. This guide explains each column, why short-dated yields look enormous, and what the backtest does and does not show.",
@@ -187,8 +187,8 @@ export const PAGES = [
     ads: true,
     updated: "2026-11-18",
     en: {
-      title: "How DappGo computes its signals: the rules behind the reports | DappGo",
-      description: "The exact rules behind DappGo's reports: market regime thresholds, the four per-ticker signals, sector temperature, the mean-reversion screen score and the options composite score.",
+      title: "How DappGo computes its signals | DappGo",
+      description: "The exact rules behind DappGo's reports: market regime thresholds, per-ticker signals, sector temperature, the mean-reversion screen score and the options score.",
       kicker: "Methodology",
       h1: "How DappGo computes its signals",
       lede: "Every label in a DappGo report comes from a fixed rule applied to market data. This page states those rules, with the thresholds, so you can check any reading yourself.",

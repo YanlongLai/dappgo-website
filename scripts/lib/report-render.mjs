@@ -272,12 +272,12 @@ export function renderEquityDay(lang, record, prev, next) {
   const moverRow = (r) => [sym(r), tickerName(lang, r), money(market, r.c), pct(r.d1), pct(r.d5), pct(r.d30), nf(r.rsi, 1, 1)];
   const moverHead = [L(lang, "Ticker", "代號"), L(lang, "Name", "名稱"), priceHead, L(lang, "1 day", "1 日"), L(lang, "5 days", "5 日"), L(lang, "30 days", "30 日"), "RSI 14"];
 
-  const title = L(lang, `${m.name.en} report, ${shortDate("en", record.session_date)}: ${label(REGIME, g.regime, "en")}, ${b.advancers} up and ${b.decliners} down | DappGo`, `${m.name.zh}每日報告 ${record.session_date}：${label(REGIME, g.regime, "zh")}，${b.advancers} 漲 ${b.decliners} 跌｜DappGo`);
+  const title = L(lang, `${m.name.en} report, ${shortDate("en", record.session_date)}: ${label(REGIME, g.regime, "en")} | DappGo`, `${m.name.zh}每日報告 ${record.session_date}：${label(REGIME, g.regime, "zh")}，${b.advancers} 漲 ${b.decliners} 跌｜DappGo`);
   const lead = gainers[0];
   const lag = losers[0];
   const description = L(
     lang,
-    `${m.name.en} on ${shortDate("en", record.session_date)}: regime ${label(REGIME, g.regime, "en")}, ${pct20 ?? "—"}% of ${b.n} tracked tickers above the 20-day average, median move ${pctText(b.median_change)}.${lead ? ` Strongest ${lead.s} ${pctText(lead.d1)}` : ""}${lag ? `, weakest ${lag.s} ${pctText(lag.d1)}.` : "."} Sector table, RSI extremes and every ticker.`,
+    `${m.name.en} on ${shortDate("en", record.session_date)}: regime ${label(REGIME, g.regime, "en")}, ${pct20 ?? "—"}% of ${b.n} tickers above the 20-day average, median move ${pctText(b.median_change)}.${lead ? ` Strongest ${lead.s} ${pctText(lead.d1)}` : ""}${lag ? `, weakest ${lag.s} ${pctText(lag.d1)}.` : "."}`,
     `${record.session_date} ${m.name.zh}：市場環境${label(REGIME, g.regime, "zh")}，${b.n} 檔追蹤標的中 ${pct20 ?? "—"}% 高於 20 日均線，漲跌幅中位數 ${pctText(b.median_change)}。${lead ? `最強 ${lead.s} ${pctText(lead.d1)}` : ""}${lag ? `，最弱 ${lag.s} ${pctText(lag.d1)}。` : "。"}含類股表、RSI 極端值與全部個股。`
   );
 
@@ -430,10 +430,10 @@ export function renderOptionsDay(lang, record, prev, next) {
   const m = MARKETS.options;
   const s = record.setups;
   const top = s.best_per_symbol[0];
-  const title = L(lang, `US options report, ${shortDate("en", record.session_date)}: ${s.rows} put-selling candidates on ${s.symbols} underlyings | DappGo`, `美股選擇權每日報告 ${record.session_date}：${s.symbols} 檔標的、${s.rows} 筆賣方候選｜DappGo`);
+  const title = L(lang, `US options report, ${shortDate("en", record.session_date)}: ${s.rows} candidates | DappGo`, `美股選擇權每日報告 ${record.session_date}：${s.symbols} 檔標的、${s.rows} 筆賣方候選｜DappGo`);
   const description = L(
     lang,
-    `US options on ${shortDate("en", record.session_date)}: ${s.rows} option-selling candidates across ${s.symbols} underlyings, median ${nf(s.dte.median, 1)} days to expiry.${top ? ` Top composite score ${nf(top.cp, 1, 1)} (${top.s} ${nf(top.strike, 2)}, ${top.expiry}).` : ""} Premium, implied volatility, probability and score components.`,
+    `US options on ${shortDate("en", record.session_date)}: ${s.rows} option-selling candidates across ${s.symbols} underlyings, median ${nf(s.dte.median, 1)} days to expiry.${top ? ` Top composite score ${nf(top.cp, 1, 1)} (${top.s} ${nf(top.strike, 2)}, ${top.expiry}).` : ""}`,
     `${record.session_date} 美股選擇權：${s.symbols} 檔標的、${s.rows} 筆賣方候選合約，到期天數中位數 ${nf(s.dte.median, 1)} 天。${top ? `綜合分數最高 ${nf(top.cp, 1, 1)}（${top.s} ${nf(top.strike, 2)}，${top.expiry}）。` : ""}含權利金、隱含波動率、機率與分數組成。`
   );
   const figures = `      <dl class="figures wide">
@@ -591,7 +591,7 @@ ${records.slice(0, 6).map((r) => `            <li><a href="${p(dayPath(market, r
         </section>`;
   };
   const total = Object.values(byMarket).reduce((sum, list) => sum + list.length, 0);
-  const title = L(lang, "Daily market report archive: US stocks, Taiwan stocks and US options | DappGo", "每日市場報告檔案庫：美股、台股與美股選擇權｜DappGo");
+  const title = L(lang, "Daily report archive: US, Taiwan and options | DappGo", "每日市場報告檔案庫：美股、台股與美股選擇權｜DappGo");
   const description = L(lang, `${total} daily report pages for US stocks, Taiwan stocks and US options, each built from one published DappGo report with its generation time and source hash.`, `美股、台股與美股選擇權共 ${total} 頁每日報告，每頁皆由一份已發布的 DappGo 報告產生，並標明產生時間與來源雜湊。`);
   const body = `      <header class="doc-head">
         <p class="doc-kicker">${esc(L(lang, "Reports", "每日報告"))}</p>

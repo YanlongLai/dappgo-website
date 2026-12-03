@@ -1,0 +1,25 @@
+name: indexnow
+
+# After a change reaches master (GitHub is canonical, GitHub Pages deploys it, and
+# Gitea receives it through the mirror), tell IndexNow which pages changed.
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: dappgo-ci
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Submit changed pages
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: node scripts/indexnow-ping.mjs --from "$BEFORE"
