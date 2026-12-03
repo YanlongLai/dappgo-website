@@ -30,7 +30,15 @@
     <link rel="preload" href="/assets/home/fonts/manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/home/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="google-adsense-account" content="ca-pub-7851819017318644" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7851819017318644" crossorigin="anonymous"></script>
+    <script>
+      window.addEventListener("load", function () {
+        var ads = document.createElement("script");
+        ads.async = true;
+        ads.crossOrigin = "anonymous";
+        ads.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7851819017318644";
+        document.head.appendChild(ads);
+      });
+    </script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {

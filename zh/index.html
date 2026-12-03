@@ -17,8 +17,17 @@
     />
     <meta name="author" content="DappGo" />
     <meta name="google-adsense-account" content="ca-pub-7851819017318644" />
-    <!-- Owner-approved site review/CMP loader; no manual ad slots are enabled. -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7851819017318644" crossorigin="anonymous"></script>
+    <!-- Owner-approved site review/CMP loader; no manual ad slots are enabled.
+         Added once the page has loaded so it does not compete with first paint. -->
+    <script>
+      window.addEventListener("load", function () {
+        var ads = document.createElement("script");
+        ads.async = true;
+        ads.crossOrigin = "anonymous";
+        ads.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7851819017318644";
+        document.head.appendChild(ads);
+      });
+    </script>
     <meta
       name="keywords"
       content="market research, options research, AI workflow automation, DappGo"

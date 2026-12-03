@@ -69,7 +69,8 @@ test("the ad loader is on daily reports and guides only", () => {
     const url = urlOf(file).replace(/^\/zh/, "");
     const article = /^\/reports\/(us|tw|options)\/\d{4}-\d{2}-\d{2}\/$/.test(url) || (/^\/guides\/[a-z-]+\/$/.test(url));
     assert.equal(ADS.test(html), article, `${urlOf(file)} ad loader`);
-    assert.equal((html.match(/<script[^>]+adsbygoogle\.js/g) || []).length, article ? 1 : 0, url);
+    assert.equal((html.match(/ads\.src = "https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/g) || []).length, article ? 1 : 0, url);
+    assert.doesNotMatch(html, /<script[^>]+src="[^"]*adsbygoogle\.js/, url);
     assert.doesNotMatch(html, /<ins[^>]+adsbygoogle/, url);
   }
   for (const page of ["privacy.html", "terms.html", "support.html", "us-stocks/index.html", "zh/us-stocks/index.html", "tw-stocks/index.html", "options/index.html", "number-rpg/index.html"]) {

@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-test('review loader includes approved publishers, is async in head, without manual slots', () => {
+test('review loader includes approved publishers, is added from head after load, without manual slots', () => {
   const nativeLines = fs.readFileSync(path.join(root, 'app-ads.txt'), 'utf8').trim().split(/\r?\n/).filter(Boolean);
   const webAdsLines = fs.readFileSync(path.join(root, 'ads.txt'), 'utf8').trim().split(/\r?\n/).filter(Boolean);
   for (const line of nativeLines) assert.ok(webAdsLines.includes(line));
@@ -14,8 +14,10 @@ test('review loader includes approved publishers, is async in head, without manu
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.ok(html.includes(`name="google-adsense-account" content="ca-${publisher}"`));
   const head = html.split('</head>')[0];
-  assert.ok(head.includes(`<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${publisher}" crossorigin="anonymous"></script>`));
-  assert.equal((html.match(/<script[^>]+adsbygoogle\.js/g) || []).length, 1);
+  assert.ok(head.includes(`ads.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${publisher}";`));
+  assert.match(head, /addEventListener\("load", function \(\) \{\s*var ads = document\.createElement\("script"\)/);
+  assert.equal((html.match(/adsbygoogle\.js/g) || []).length, 1);
+  assert.doesNotMatch(html, /<script[^>]+src="[^"]*adsbygoogle\.js/);
   assert.doesNotMatch(html, /<ins[^>]+adsbygoogle|adsbygoogle\s*\|\|\s*\[\]\)\.push/);
   assert.match(head, /object-src 'none'/);
   assert.match(head, /fundingchoicesmessages\.google\.com/);
