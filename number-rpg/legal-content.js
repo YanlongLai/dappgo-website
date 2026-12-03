@@ -1539,12 +1539,12 @@ const storePages = {
     "home": {
       "official": "Number RPG is published by DappGo. This is the official website.",
       "title": "Number RPG",
-      "summary": "Explore five lands with twelve stages each. Grow your pets, face bosses, and collect relics. Take on the Endless and Boss towers, and share the adventure with friends.",
+      "summary": "Explore nine lands with 108 stages and 27 boss battles. Merge numbers to attack, raise your pets, collect treasures, and see how far you can go in Endless Merge.",
       "heading": "Grow your pets. Find your next adventure.",
       "lands": "Lands to explore",
       "stages": "Stages in each land",
       "closingTitle": "Keep growing",
-      "closing": "Pets, bosses, relics, and friends — bring them together as you make your way through Number RPG."
+      "closing": "Pets, bosses, treasures, and friends — bring them together as you make your way through Number RPG."
     }
   },
   "zh-TW": {
@@ -1605,12 +1605,12 @@ const storePages = {
     "home": {
       "official": "Number RPG 由 DappGo 發行，此為官方網站。",
       "title": "Number RPG",
-      "summary": "探索五大國度，每個國度都有十二個關卡。培育寵物、挑戰首領、收集遺物，登上無盡之塔與首領之塔，和好友一起冒險。",
+      "summary": "探索九片大地、108 個關卡與 27 場首領戰。合併數字發動攻擊、養成寵物、收集寶藏，再到無限合併看你能合到多大。",
       "heading": "培育寵物，展開下一段冒險。",
       "lands": "可探索的國度",
       "stages": "每個國度的關卡數",
       "closingTitle": "一起成長",
-      "closing": "讓寵物、首領、遺物與好友，陪您走過 Number RPG 的冒險旅程。"
+      "closing": "讓寵物、首領、寶藏與好友，陪您走過 Number RPG 的冒險旅程。"
     }
   },
   "zh-CN": {
@@ -1671,12 +1671,12 @@ const storePages = {
     "home": {
       "official": "Number RPG 由 DappGo 发行，此为官方网站。",
       "title": "Number RPG",
-      "summary": "探索五大国度，每个国度都有十二个关卡。培养宠物、挑战首领、收集遗物，登上无尽之塔与首领之塔，和好友一起冒险。",
+      "summary": "探索九片大地、108 个关卡与 27 场首领战。合并数字发动攻击、培养宠物、收集宝藏，再到无限合并看你能合到多大。",
       "heading": "培养宠物，开启下一段冒险。",
       "lands": "可探索的国度",
       "stages": "每个国度的关卡数",
       "closingTitle": "一起成长",
-      "closing": "让宠物、首领、遗物与好友，陪您走过 Number RPG 的冒险旅程。"
+      "closing": "让宠物、首领、宝藏与好友，陪您走过 Number RPG 的冒险旅程。"
     }
   },
   "ja": {
@@ -1737,12 +1737,12 @@ const storePages = {
     "home": {
       "official": "Number RPG の配信元は DappGo です。このサイトは公式サイトです。",
       "title": "Number RPG",
-      "summary": "5 つの大地、それぞれ 12 のステージを探索。ペットを育て、ボスに挑み、遺物を集めましょう。無限の塔やボスの塔に挑戦し、フレンドと冒険を楽しめます。",
+      "summary": "9つの大地、108ステージ、27のボス戦を冒険。数字を合体して攻撃し、ペットを育て、お宝を集めましょう。むげん合体ではどこまで大きくできるかに挑戦。",
       "heading": "ペットを育て、次の冒険へ。",
       "lands": "探索する大地",
       "stages": "各大地のステージ",
       "closingTitle": "ともに成長しよう",
-      "closing": "ペット、ボス、遺物、そしてフレンド。Number RPG の冒険で、そのつながりを育てましょう。"
+      "closing": "ペット、ボス、お宝、そしてフレンド。Number RPG の冒険で、そのつながりを育てましょう。"
     }
   },
   "ko": {
@@ -1803,12 +1803,12 @@ const storePages = {
     "home": {
       "official": "Number RPG는 DappGo가 배포합니다. 이곳은 공식 웹사이트입니다.",
       "title": "Number RPG",
-      "summary": "각각 12개 스테이지로 구성된 다섯 지역을 탐험하세요. 펫을 키우고 보스에 도전하며 유물을 모으세요. 무한의 탑과 보스의 탑을 오르고 친구와 모험을 함께하세요.",
+      "summary": "아홉 지역, 108개 스테이지, 27번의 보스전을 모험하세요. 숫자를 합쳐 공격하고, 펫을 키우고, 보물을 모으고, 무한 합치기에서 어디까지 키울 수 있는지 도전하세요.",
       "heading": "펫을 키우고, 다음 모험으로.",
       "lands": "탐험할 지역",
       "stages": "지역별 스테이지",
       "closingTitle": "함께 성장하세요",
-      "closing": "펫, 보스, 유물 그리고 친구들과 함께 Number RPG의 모험을 이어가세요."
+      "closing": "펫, 보스, 보물 그리고 친구들과 함께 Number RPG의 모험을 이어가세요."
     }
   },
   "es": {
@@ -1869,12 +1869,12 @@ const storePages = {
     "home": {
       "official": "DappGo publica Number RPG. Este es el sitio web oficial.",
       "title": "Number RPG",
-      "summary": "Explora cinco tierras con doce fases cada una. Haz crecer a tus mascotas, enfréntate a jefes y reúne reliquias. Supera las torres Infinita y de Jefes, y comparte la aventura con amigos.",
+      "summary": "Explora nueve tierras con 108 niveles y 27 combates contra jefes. Fusiona números para atacar, cría a tus mascotas, reúne tesoros y descubre hasta dónde llegas en Fusión infinita.",
       "heading": "Haz crecer a tus mascotas. Sigue la aventura.",
       "lands": "Tierras por explorar",
       "stages": "Fases en cada tierra",
       "closingTitle": "Crece en compañía",
-      "closing": "Mascotas, jefes, reliquias y amigos: reúne todo en tu aventura por Number RPG."
+      "closing": "Mascotas, jefes, tesoros y amigos: reúne todo en tu aventura por Number RPG."
     }
   },
   "fr": {
@@ -1935,12 +1935,12 @@ const storePages = {
     "home": {
       "official": "Number RPG est publié par DappGo. Ceci est le site officiel.",
       "title": "Number RPG",
-      "summary": "Explorez cinq contrées de douze niveaux chacune. Faites grandir vos compagnons, affrontez des boss et collectionnez des reliques. Relevez les défis des tours Infinie et des Boss, et partagez l’aventure avec vos amis.",
+      "summary": "Explorez neuf contrées, 108 niveaux et 27 combats de boss. Fusionnez des nombres pour attaquer, faites grandir vos compagnons, collectionnez des trésors et voyez jusqu’où vous irez en Fusion infinie.",
       "heading": "Faites grandir vos compagnons. Partez à l’aventure.",
       "lands": "Contrées à explorer",
       "stages": "Niveaux par contrée",
       "closingTitle": "Grandissez ensemble",
-      "closing": "Compagnons, boss, reliques et amis : réunissez-les au fil de votre aventure dans Number RPG."
+      "closing": "Compagnons, boss, trésors et amis : réunissez-les au fil de votre aventure dans Number RPG."
     }
   },
   "de": {
@@ -2001,12 +2001,12 @@ const storePages = {
     "home": {
       "official": "Number RPG wird von DappGo veröffentlicht. Dies ist die offizielle Website.",
       "title": "Number RPG",
-      "summary": "Erkunde fünf Länder mit jeweils zwölf Stufen. Lass deine Begleiter wachsen, besiege Bosse und sammle Relikte. Stelle dich dem Endlos- und dem Boss-Turm und erlebe das Abenteuer mit Freunden.",
+      "summary": "Erkunde neun Länder mit 108 Leveln und 27 Bosskämpfen. Verschmelze Zahlen zum Angriff, zieh deine Gefährten groß, sammle Schätze und teste in der Endlos-Fusion, wie weit du kommst.",
       "heading": "Lass deine Begleiter wachsen. Zieh weiter.",
       "lands": "Länder zum Erkunden",
       "stages": "Stufen je Land",
       "closingTitle": "Gemeinsam wachsen",
-      "closing": "Begleiter, Bosse, Relikte und Freunde begleiten dich auf deinem Weg durch Number RPG."
+      "closing": "Begleiter, Bosse, Schätze und Freunde begleiten dich auf deinem Weg durch Number RPG."
     }
   },
   "pt-BR": {
@@ -2067,12 +2067,12 @@ const storePages = {
     "home": {
       "official": "Number RPG é publicado pela DappGo. Este é o site oficial.",
       "title": "Number RPG",
-      "summary": "Explore cinco terras com doze fases cada. Faça seus companheiros crescerem, enfrente chefes e reúna relíquias. Desafie as torres Infinita e dos Chefes e compartilhe a aventura com amigos.",
+      "summary": "Explore nove terras com 108 fases e 27 batalhas contra chefes. Funda números para atacar, crie seus companheiros, colete tesouros e veja até onde chega na Fusão infinita.",
       "heading": "Crie seus companheiros. Viva a próxima aventura.",
       "lands": "Terras para explorar",
       "stages": "Fases em cada terra",
       "closingTitle": "Cresça em companhia",
-      "closing": "Companheiros, chefes, relíquias e amigos fazem parte da sua jornada pelo Number RPG."
+      "closing": "Companheiros, chefes, tesouros e amigos fazem parte da sua jornada pelo Number RPG."
     }
   },
   "th": {
@@ -2133,12 +2133,12 @@ const storePages = {
     "home": {
       "official": "Number RPG เผยแพร่โดย DappGo นี่คือเว็บไซต์ทางการ",
       "title": "Number RPG",
-      "summary": "สำรวจห้าดินแดน ดินแดนละสิบสองด่าน เลี้ยงคู่หูให้เติบโต ต่อสู้กับบอส และสะสมวัตถุโบราณ ท้าทายหอคอยไร้สิ้นสุดและหอคอยบอส พร้อมแบ่งปันการผจญภัยกับเพื่อน",
+      "summary": "สำรวจเก้าดินแดน 108 ด่าน และการต่อสู้กับบอส 27 ครั้ง รวมตัวเลขเพื่อโจมตี เลี้ยงสัตว์เลี้ยง สะสมสมบัติ แล้วลองดูว่าคุณจะไปได้ไกลแค่ไหนในโหมดรวมไม่รู้จบ",
       "heading": "เลี้ยงคู่หูให้เติบโต แล้วออกผจญภัยต่อ",
       "lands": "ดินแดนให้สำรวจ",
       "stages": "ด่านในแต่ละดินแดน",
       "closingTitle": "เติบโตไปด้วยกัน",
-      "closing": "พบกับคู่หู บอส วัตถุโบราณ และเพื่อน ๆ ตลอดเส้นทางผจญภัยใน Number RPG"
+      "closing": "พบกับคู่หู บอส สมบัติ และเพื่อน ๆ ตลอดเส้นทางผจญภัยใน Number RPG"
     }
   },
   "vi": {
@@ -2199,12 +2199,12 @@ const storePages = {
     "home": {
       "official": "Number RPG do DappGo phát hành. Đây là trang web chính thức.",
       "title": "Number RPG",
-      "summary": "Khám phá năm vùng đất, mỗi vùng mười hai màn. Nuôi thú cưng lớn lên, đối đầu trùm và thu thập di vật. Thử sức ở Tháp Vô Tận, Tháp Trùm và chia sẻ hành trình cùng bạn bè.",
+      "summary": "Khám phá chín vùng đất với 108 màn chơi và 27 trận đấu trùm. Ghép số để tấn công, nuôi thú cưng, thu thập báu vật và thử xem bạn đi được bao xa trong Ghép vô tận.",
       "heading": "Nuôi thú cưng. Tiếp bước phiêu lưu.",
       "lands": "Vùng đất để khám phá",
       "stages": "Màn chơi mỗi vùng",
       "closingTitle": "Cùng nhau lớn lên",
-      "closing": "Thú cưng, trùm, di vật và bạn bè đồng hành trên hành trình Number RPG của bạn."
+      "closing": "Thú cưng, trùm, báu vật và bạn bè đồng hành trên hành trình Number RPG của bạn."
     }
   },
   "id": {
@@ -2265,12 +2265,12 @@ const storePages = {
     "home": {
       "official": "Number RPG diterbitkan oleh DappGo. Ini adalah situs web resmi.",
       "title": "Number RPG",
-      "summary": "Jelajahi lima wilayah dengan dua belas tahap di masing-masingnya. Besarkan peliharaan, hadapi bos, dan kumpulkan relik. Tantang Menara Tanpa Akhir dan Menara Bos, lalu berbagi petualangan dengan teman.",
+      "summary": "Jelajahi sembilan wilayah dengan 108 tahap dan 27 pertarungan bos. Gabungkan angka untuk menyerang, besarkan sahabatmu, kumpulkan harta, dan lihat sejauh apa kamu bisa di Gabung Tanpa Batas.",
       "heading": "Besarkan peliharaanmu. Lanjutkan petualangan.",
       "lands": "Wilayah untuk dijelajahi",
       "stages": "Tahap per wilayah",
       "closingTitle": "Tumbuh bersama",
-      "closing": "Peliharaan, bos, relik dan teman menemani perjalananmu di Number RPG."
+      "closing": "Peliharaan, bos, harta dan teman menemani perjalananmu di Number RPG."
     }
   }
 };
