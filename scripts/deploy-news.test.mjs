@@ -251,6 +251,12 @@ if (process.env.FIXTURE_CHANGE === "pulse") fs.appendFileSync("index.html", " re
   fs.writeFileSync(path.join(directory, "scripts/verify-pulse.mjs"), "// Offline fixture verification\n");
   // Report archive refresh: offline no-op in this fixture; its own contract lives in content-pages.test.mjs.
   fs.writeFileSync(path.join(directory, "scripts/build-content.mjs"), "// Offline fixture archive refresh\n");
+  fs.writeFileSync(path.join(directory, "scripts/build-landing-pages.mjs"), "// Offline fixture landing refresh\n");
+  const landing = ["us-stocks", "tw-stocks", "options", "zh/us-stocks", "zh/tw-stocks", "zh/options"];
+  for (const dir of landing) {
+    fs.mkdirSync(path.join(directory, dir), { recursive: true });
+    fs.writeFileSync(path.join(directory, dir, "index.html"), "fixture\n");
+  }
   fs.mkdirSync(path.join(directory, "data/reports"), { recursive: true });
   fs.mkdirSync(path.join(directory, "reports"), { recursive: true });
   fs.mkdirSync(path.join(directory, "zh/reports"), { recursive: true });
@@ -261,7 +267,7 @@ if (process.env.FIXTURE_CHANGE === "news") fs.writeFileSync("news/us/index.html"
 const flag = process.argv.indexOf("--generated-at-file");
 if (flag < 0) throw new Error("Missing build timestamp handoff");
 fs.writeFileSync(process.argv[flag + 1], timestamp + "\\n");`);
-  git("add", "scripts", "data", "index.html", "zh", "reports", "sitemap.xml");
+  git("add", "scripts", "data", "index.html", "zh", "reports", "sitemap.xml", "us-stocks", "tw-stocks", "options");
   git("commit", "--quiet", "-m", "offline pulse fixture");
   git("update-ref", "refs/remotes/origin/master", "HEAD");
   Object.assign(env, {

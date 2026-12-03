@@ -23,7 +23,7 @@
       newsTitle: "On the wire", newsLede: "The latest headlines our engines picked up, one market at a time, linked to their source and to the stock in DappGo News.",
       newsUs: "United States newsroom", newsTw: "Taiwan newsroom", tabUs: "United States", tabTw: "Taiwan",
       wireEmpty: "No new headlines for this market yet.",
-      productsTitle: "Where the research lands", productsLede: "Open on the web today, or take it with you.",
+      productsTitle: "Where the research lands", productsLede: "See what each app does, then take it with you.",
       experimentsTitle: "Labs & experiments", experimentsLede: "Small projects we build to test a useful idea in public.",
       expLabel: "Hackathon experiment", expTitle: "Market claim verifier",
       expDesc: "Paste a finance post and check its numbers against SEC filings; every checked number links to the filing that proves it.",
@@ -33,7 +33,7 @@
       p1: "Collect", p1t: "Prices, filings, news and options chains for every ticker in the universe.",
       p2: "Analyze", p2t: "Regime, breadth, valuation ranges, signals and AI readings grounded in the data.",
       p3: "Check", p3t: "Coverage, freshness and an immutable hash before anything is published.",
-      p4: "Deliver", p4t: "The same verified payload feeds the web apps, mobile apps, newsroom and this page.",
+      p4: "Deliver", p4t: "The same verified payload feeds the mobile apps, newsroom and this page.",
       bizKicker: "Beyond our own products", bizTitle: "Run your workflow<br />like we run markets.",
       bizLede: "The pipeline behind today’s report — collect, analyze, check, deliver — works for your business too. Tell us the process; we’ll find what to automate.",
       bizCta: "Let’s talk",
@@ -139,6 +139,9 @@
   const tone = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
   const ICONS = { "us-stocks": "us-stocks-icon-128.webp?v=20261028", "taiwan-stocks": "tw-stocks-icon-128.webp?v=20261028", "options-explorer": "options-icon-128.webp?v=20261028" };
 
+  // The Chinese homepage links the Chinese app pages.
+  const appUrl = (url, lang) => (lang === "zh" ? url.replace(/^https:\/\/dappgo\.com\/(?=(us-stocks|tw-stocks|options)\/)/, "https://dappgo.com/zh/") : url);
+
   function createPulseRenderer(pulse, lang, stores, now = Date.now()) {
     const t = () => I18N[lang];
     const isStale = (m) => !m || now - Date.parse(m.generated_at_utc) > STALE_HOURS * 3600e3;
@@ -171,7 +174,7 @@
           <div class="meter"><div class="meter-label"><span>${esc(t().breadth)}</span><span>${breadth}% · ${esc(t().adv)} ${esc(m.advance_decline_ratio ?? "—")}</span></div><div class="meter-bar"><i style="--w:${Math.min(100, Math.max(0, breadth))}%"></i></div></div></div>
         ${line ? `<p class="one-liner">${esc(line)}</p>` : ""}
         <div class="movers">${moverList(t().gainers, m.gainers.slice(0, 4))}${moverList(t().losers, m.losers.slice(0, 4))}</div>
-        <div class="card-actions"><a class="open-link" href="${esc(m.web_url)}">${esc(fill(t().open, { name }))} <span aria-hidden="true">↗</span></a>${storeLinks(productId)}</div>
+        <div class="card-actions"><a class="open-link" href="${esc(appUrl(m.web_url, lang))}">${esc(fill(t().open, { name }))} <span aria-hidden="true">↗</span></a>${storeLinks(productId)}</div>
       </article>`;
     }
 
@@ -183,7 +186,7 @@
       return `<article class="card spot">${cardHead(t().mOpt, name, m, "options-explorer")}
         <div><div class="movers"><div><h3>${esc(t().ideas)}</h3></div></div><ul class="ideas">${ideas}</ul></div>
         <div class="movers">${moverList(t().today, m.gainers.slice(0, 3))}${moverList(t().todayDown, m.losers.slice(0, 3))}</div>
-        <div class="card-actions"><a class="open-link" href="${esc(m.web_url)}">${esc(fill(t().open, { name }))} <span aria-hidden="true">↗</span></a>${storeLinks("options-explorer")}</div>
+        <div class="card-actions"><a class="open-link" href="${esc(appUrl(m.web_url, lang))}">${esc(fill(t().open, { name }))} <span aria-hidden="true">↗</span></a>${storeLinks("options-explorer")}</div>
       </article>`;
     }
 
@@ -284,7 +287,7 @@
     $("[data-pulse-source]").textContent = fill(t().sourceLine, { built: pulse.built_at_utc.replace("T", " ").replace("Z", "") });
 
     const tape = [[t().tabUs, pulse.markets.us], [t().tabTw, pulse.markets.tw], [t().mOptShort, pulse.markets.options]].flatMap(([tag, m]) =>
-      [...m.gainers, ...m.losers].map((r) => `<a class="tape-item" href="${esc(m.web_url)}"><em>${esc(tag)}</em>${esc(r.symbol)} <span class="${tone(r.return_pct)}">${pct(r.return_pct)}</span></a>`));
+      [...m.gainers, ...m.losers].map((r) => `<a class="tape-item" href="${esc(appUrl(m.web_url, lang))}"><em>${esc(tag)}</em>${esc(r.symbol)} <span class="${tone(r.return_pct)}">${pct(r.return_pct)}</span></a>`));
     $("[data-tape]").innerHTML = tape.join("") + tape.join("").replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ');
 
     renderBrief();
@@ -352,12 +355,12 @@
       const kind = { bullish: "bull", risk_on: "bull", bearish: "bear", risk_off: "bear", mixed: "mixed" }[m.regime] || "neutral";
       const share = m.breadth_score == null ? null : Math.round(m.breadth_score * 100);
       const breadth = share == null ? "" : `<i class="brief-meter" style="--w:${Math.min(100, Math.max(0, share))}%" aria-hidden="true"></i>${esc(t().breadth)} ${share}%`;
-      return `<li style="--i:${i}"><a href="${esc(m.web_url)}"><span class="brief-market">${esc(name)}<time datetime="${esc(m.report_date)}">${esc(m.report_date)}</time></span>`
+      return `<li style="--i:${i}"><a href="${esc(appUrl(m.web_url, lang))}"><span class="brief-market">${esc(name)}<time datetime="${esc(m.report_date)}">${esc(m.report_date)}</time></span>`
         + `<span class="pill pill-${kind}">${esc(t().regime[m.regime] || m.regime || "—")}</span><span class="brief-fact">${breadth}</span><span class="brief-move">${move(m.gainers[0])}</span></a></li>`;
     });
     const o = pulse.markets.options;
     const best = o.ideas[0];
-    rows.push(`<li style="--i:2"><a href="${esc(o.web_url)}"><span class="brief-market">${esc(t().mOpt)}<time datetime="${esc(o.report_date)}">${esc(o.report_date)}</time></span>`
+    rows.push(`<li style="--i:2"><a href="${esc(appUrl(o.web_url, lang))}"><span class="brief-market">${esc(t().mOpt)}<time datetime="${esc(o.report_date)}">${esc(o.report_date)}</time></span>`
       + `<span class="pill pill-neutral">${esc(t().topSetup)}</span><span class="brief-fact">${best ? `${esc(best.strategy === "sell_call" ? t().sellCall : t().sellPut)} $${esc(best.strike)} · ${esc(best.dte)}d` : ""}</span>`
       + `<span class="brief-move">${best ? `<b>${esc(best.symbol)}</b> <span class="score">${esc(best.score)}</span>` : ""}</span></a></li>`);
     return rows;

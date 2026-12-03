@@ -11,7 +11,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0F1B3D" />
     <meta name="apple-itunes-app" content="app-id=6768116538, app-argument=https://dappgo.com/tw-stocks/" />
-    <meta name="description" content="TW Stocks: daily TWSE signals, institutional flows, sector rotation and AI summaries for Taiwan stocks. Free on iOS, Android and the web. Research only." />
+    <meta name="description" content="TW Stocks: after-close research on 100 Taiwan stocks and the 0050 ETF, with signal scores, trend charts, institutional flows and AI summary. Research only." />
     <meta name="author" content="DappGo" />
     <link rel="canonical" href="https://dappgo.com/tw-stocks/" />
     <link rel="alternate" hreflang="en" href="https://dappgo.com/tw-stocks/" />
@@ -20,7 +20,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://dappgo.com/tw-stocks/" />
     <meta property="og:title" content="TW Stocks: Taiwan Stock Market Signals &amp; Flows | DappGo" />
-    <meta property="og:description" content="TW Stocks: daily TWSE signals, institutional flows, sector rotation and AI summaries for Taiwan stocks. Free on iOS, Android and the web. Research only." />
+    <meta property="og:description" content="TW Stocks: after-close research on 100 Taiwan stocks and the 0050 ETF, with signal scores, trend charts, institutional flows and AI summary. Research only." />
     <meta property="og:image" content="https://dappgo.com/og-brand-en.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -30,7 +30,7 @@
     <meta property="og:locale:alternate" content="zh_TW" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="TW Stocks: Taiwan Stock Market Signals &amp; Flows | DappGo" />
-    <meta name="twitter:description" content="TW Stocks: daily TWSE signals, institutional flows, sector rotation and AI summaries for Taiwan stocks. Free on iOS, Android and the web. Research only." />
+    <meta name="twitter:description" content="TW Stocks: after-close research on 100 Taiwan stocks and the 0050 ETF, with signal scores, trend charts, institutional flows and AI summary. Research only." />
     <meta name="twitter:image" content="https://dappgo.com/og-brand-en.png" />
     <meta name="twitter:image:alt" content="DappGo market research and automation" />
     <title>TW Stocks: Taiwan Stock Market Signals &amp; Flows | DappGo</title>
@@ -59,7 +59,7 @@
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   "name": "TW Stocks",
-  "description": "TW Stocks: daily TWSE signals, institutional flows, sector rotation and AI summaries for Taiwan stocks. Free on iOS, Android and the web. Research only.",
+  "description": "TW Stocks: after-close research on 100 Taiwan stocks and the 0050 ETF, with signal scores, trend charts, institutional flows and AI summary. Research only.",
   "url": "https://dappgo.com/tw-stocks/",
   "inLanguage": "en",
   "applicationCategory": "FinanceApplication",
@@ -79,7 +79,7 @@
 }
     </script>
     <link rel="stylesheet" href="/assets/home/home.css?v=20261126-brand" />
-    <link rel="stylesheet" href="/assets/home/landing.css?v=20261126-brand" />
+    <link rel="stylesheet" href="/assets/home/landing.css?v=20261203-shots" />
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body class="landing">
@@ -108,7 +108,7 @@
         <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
         <div class="wrap landing-hero-grid">
           <div class="landing-hero-copy">
-            <p class="kicker"><img src="/assets/app-icons/tw-stocks-icon-128.webp?v=20261028" alt="" width="20" height="20" /><span>Taiwan stocks · iOS, Android &amp; web</span></p>
+            <p class="kicker"><img src="/assets/app-icons/tw-stocks-icon-128.webp?v=20261028" alt="" width="20" height="20" /><span>Taiwan stocks · iOS &amp; Android</span></p>
             <h1 class="hero-title">
               <span>TW Stocks</span>
               <span class="hero-accent">Taiwan Stock Market</span>
@@ -116,9 +116,6 @@
             <p class="hero-lede">TWSE signals, sectors &amp; flows</p>
             <div class="landing-badges">
               <div class="store-downloads" aria-label="TW Stocks downloads"><a class="badge" data-store="ios" data-store-position="hero" href="https://apps.apple.com/app/id6768116538?pt=128886683&amp;ct=web-tw-hero&amp;mt=8" target="_blank" rel="noopener noreferrer"><img src="/assets/store-badges/app-store-official.svg" alt="Download on the App Store" width="132" height="44" /></a><a class="badge" data-store="android" data-store-position="hero" href="https://play.google.com/store/apps/details?id=com.dappgo.twstocksapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dtw-hero" target="_blank" rel="noopener noreferrer"><img src="/assets/store-badges/google-play-official.svg" alt="Get it on Google Play" width="149" height="44" /></a></div>
-            </div>
-            <div class="hero-cta">
-              <a class="btn btn-glass" href="https://stocks.dappgo.com/tw/" target="_blank" rel="noopener noreferrer"><span>Open web app</span><span aria-hidden="true">↗</span></a>
             </div>
             <p class="stats-note">Research and education only. Quotes may be delayed. No brokerage connection or trade execution; not personalized investment advice.</p>
           </div>
@@ -134,18 +131,48 @@
             <p>Three things the app does every trading day.</p>
           </header>
           <ol class="feature-grid">
-          <li class="card spot feature-card" data-reveal style="--i:0"><span class="feature-no">01</span><h3>Daily signals for 100+ TWSE stocks</h3><p>After the close, each stock is sorted into buy, hold or watch, with its trend on one page.</p></li>
-          <li class="card spot feature-card" data-reveal style="--i:1"><span class="feature-no">02</span><h3>Institutional flows and sector rotation</h3><p>See where foreign investors, investment trusts and dealers are buying, and which sectors the money is moving into.</p></li>
-          <li class="card spot feature-card" data-reveal style="--i:2"><span class="feature-no">03</span><h3>AI summary on every stock page</h3><p>A short plain-language read of the day’s signal, price action and flows, grounded in the published data.</p></li>
+          <li class="card spot feature-card" data-reveal style="--i:0"><span class="feature-no">01</span><h3>Signal scores and trend charts</h3><p>Daily signal scores for 100 Taiwan-listed stocks and the 0050 ETF, with moving averages, RSI and MACD.</p></li>
+          <li class="card spot feature-card" data-reveal style="--i:1"><span class="feature-no">02</span><h3>Sector rotation and institutional flows</h3><p>A sector rotation map and institutional flows after the close.</p></li>
+          <li class="card spot feature-card" data-reveal style="--i:2"><span class="feature-no">03</span><h3>Announcements and AI summary</h3><p>Company announcements and AI summary next to the data. Not real-time.</p></li>
           </ol>
-          <p class="updated" data-reveal><span class="updated-dot" aria-hidden="true"></span><b>Updated daily</b> Reports are rebuilt after each market close and published to the app and the web. Report dates and data sources are shown in the app.</p>
+          <h3 class="about-title" data-reveal>About the app</h3>
+          <p class="about-text" data-reveal>After-close research on 100 Taiwan-listed stocks and the 0050 ETF: daily signal scores, trend charts with moving averages, RSI and MACD, a sector rotation map, institutional flows, announcements and AI summary. Not real-time. Free with ads. Optional Remove Ads and DappGo Pro. For information only, not investment advice.</p>
+          <p class="updated" data-reveal><span class="updated-dot" aria-hidden="true"></span><b>Updated daily</b> Reports are rebuilt after each market close and published to the app and the report archive. Report dates and data sources are shown in the app.</p>
+        </div>
+      </section>
+
+      <section class="section" id="screens" aria-labelledby="screens-title">
+        <div class="wrap">
+          <header class="section-head" data-reveal>
+            <span class="index">02</span>
+            <h2 id="screens-title">On the screen</h2>
+            <p>Screens from the current App Store listing.</p>
+          </header>
+          <ul class="shot-grid">
+          <li data-reveal style="--i:0"><img src="/assets/screenshots/tw-stocks/store-en-1.webp" width="660" height="1434" loading="lazy" alt="TW Stocks: Today’s Taiwan market at a glance" /></li>
+          <li data-reveal style="--i:1"><img src="/assets/screenshots/tw-stocks/store-en-2.webp" width="660" height="1434" loading="lazy" alt="TW Stocks: The trend in one chart" /></li>
+          <li data-reveal style="--i:2"><img src="/assets/screenshots/tw-stocks/store-en-3.webp" width="660" height="1434" loading="lazy" alt="TW Stocks: Where prices sit" /></li>
+          <li data-reveal style="--i:3"><img src="/assets/screenshots/tw-stocks/store-en-4.webp" width="660" height="1434" loading="lazy" alt="TW Stocks: Stock search with industry chips" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="report" aria-labelledby="report-title">
+        <div class="wrap">
+          <header class="section-head" data-reveal>
+            <span class="index">03</span>
+            <h2 id="report-title">Latest daily report</h2>
+            <p><time datetime="2026-12-03">2026-12-03</time></p>
+          </header>
+          <p class="report-summary" data-reveal>Taiwan stocks on Dec 3, 2026: regime risk-off, 59% of 101 tickers above the 20-day average, median move +2.63%. Strongest 2383 +9.93%, weakest 1590 −3.96%.</p>
+          <p class="report-links" data-reveal><a href="/reports/tw/2026-12-03/">Read the full report →</a> <a href="/reports/tw/">All reports</a></p>
         </div>
       </section>
 
       <section class="section" id="more" aria-labelledby="more-title">
         <div class="wrap">
           <header class="section-head" data-reveal>
-            <span class="index">02</span>
+            <span class="index">04</span>
             <h2 id="more-title">More from DappGo</h2>
             <p>The same daily research, one app per market.</p>
           </header>
@@ -159,7 +186,7 @@
       <section class="section landing-cta" id="get" aria-labelledby="get-title">
         <div class="wrap" data-reveal>
           <h2 id="get-title">Get TW Stocks</h2>
-          <p>Free on iOS and Android. Prefer a browser? The web app has the same reports.</p>
+          <p>Free on iOS and Android, with ads. Prefer a browser? Every daily report is also in the archive on this site.</p>
           <div class="store-downloads" aria-label="TW Stocks downloads"><a class="badge" data-store="ios" data-store-position="footer" href="https://apps.apple.com/app/id6768116538?pt=128886683&amp;ct=web-tw-footer&amp;mt=8" target="_blank" rel="noopener noreferrer"><img src="/assets/store-badges/app-store-official.svg" alt="Download on the App Store" width="132" height="44" /></a><a class="badge" data-store="android" data-store-position="footer" href="https://play.google.com/store/apps/details?id=com.dappgo.twstocksapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dtw-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/store-badges/google-play-official.svg" alt="Get it on Google Play" width="149" height="44" /></a></div>
           <p class="fineprint"><b>Disclaimer.</b> Research and education only. Quotes may be delayed. No brokerage connection or trade execution; not personalized investment advice.</p>
         </div>

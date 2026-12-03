@@ -63,14 +63,19 @@ jobs:
               git checkout --quiet HEAD -- data/reports reports zh/reports sitemap.xml || true
               git clean -fdq -- data/reports reports zh/reports || true
             fi
-            git add -- news/ data/reports reports zh/reports sitemap.xml
-            if git diff --quiet HEAD -- data/pulse.json index.html zh/index.html news/ data/reports reports zh/reports sitemap.xml; then
+            # App landing pages quote the newest archived report, so they are rebuilt with it.
+            if ! node scripts/build-landing-pages.mjs; then
+              echo "::warning::landing page refresh failed; publishing the pulse without it" >&2
+              git checkout --quiet HEAD -- us-stocks tw-stocks options zh/us-stocks zh/tw-stocks zh/options || true
+            fi
+            git add -- news/ data/reports reports zh/reports sitemap.xml us-stocks tw-stocks options zh/us-stocks zh/tw-stocks zh/options
+            if git diff --quiet HEAD -- data/pulse.json index.html zh/index.html news/ data/reports reports zh/reports sitemap.xml us-stocks tw-stocks options zh/us-stocks zh/tw-stocks zh/options; then
               echo "pulse and news unchanged; nothing to publish"
               published=true
               break
             fi
             dates="$(node -e 'const m=require("./data/pulse.json").markets;console.log(["us","tw","options"].map(k=>`${k} ${m[k].report_date}`).join(", "))')"
-            git commit --quiet -m "chore(pulse): refresh homepage pulse (${dates})" -- data/pulse.json index.html zh/index.html news/ data/reports reports zh/reports sitemap.xml
+            git commit --quiet -m "chore(pulse): refresh homepage pulse (${dates})" -- data/pulse.json index.html zh/index.html news/ data/reports reports zh/reports sitemap.xml us-stocks tw-stocks options zh/us-stocks zh/tw-stocks zh/options
             if git -c http.extraheader="$auth" push --quiet origin HEAD:master; then
               pushed_commit="$(git rev-parse HEAD)"
               echo "published $pushed_commit"

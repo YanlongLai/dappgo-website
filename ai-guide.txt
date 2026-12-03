@@ -2,11 +2,11 @@
 
 ## Public products
 
-Taiwan stocks: https://stocks.dappgo.com/tw
+Taiwan stocks: https://dappgo.com/tw-stocks/
 
-US stocks: https://stocks.dappgo.com/us
+US stocks: https://dappgo.com/us-stocks/
 
-US options: https://options.dappgo.com/us
+US options: https://dappgo.com/options/
 
 This guide contains no private operational information or account-specific data.
 
