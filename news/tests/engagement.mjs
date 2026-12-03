@@ -17,7 +17,13 @@ function database({ migrations = ['0001_ai_engagement.sql', '0002_ai_open_dedupe
     prepare(query) { return { bind(...values) { return { query, values }; } }; },
     async batch(statements) {
       sql.exec('BEGIN');
-      try { const results = statements.map(item => sql.prepare(item.query).run(...item.values)); sql.exec('COMMIT'); return results; }
+      // D1 binds numbered ?NNN parameters; older node:sqlite (22.14 in CI) cannot, so expand them to plain ?.
+      const run = ({ query, values }) => {
+        const bound = [];
+        const plain = query.replace(/\?(\d+)/g, (_, n) => { bound.push(values[n - 1]); return '?'; });
+        return sql.prepare(plain).run(...(bound.length ? bound : values));
+      };
+      try { const results = statements.map(run); sql.exec('COMMIT'); return results; }
       catch (error) { sql.exec('ROLLBACK'); throw error; }
     },
   } };
