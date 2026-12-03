@@ -41,7 +41,7 @@ ORDER BY day DESC, opens DESC;
 - Pages：`dappgo-news`，正式網域 `news.dappgo.com`。
 - D1：`dappgo-news-engagement`，ID `910b02e2-089b-4c36-8760-a23b388d2302`。
 - 綁定：`NEWS_ENGAGEMENT`，定義於 `news/wrangler.toml`。
-- 結構：`news/migrations/0001_ai_engagement.sql`，已套用遠端資料庫。
+- 結構：`news/migrations/0001_ai_engagement.sql`，已套用遠端資料庫；`0002_ai_open_dedupe.sql` 由部署者在合併後套用。
 - 寫入：`POST /api/engagement`，瀏覽器同源；App 使用 HTTPS 且不送 Origin。
 
 事件格式（UUID 均由客戶端產生，不能使用廣告或裝置識別碼）：
@@ -50,7 +50,13 @@ ORDER BY day DESC, opens DESC;
 {"v":1,"event":"ai_open","event_id":"UUIDv4","visitor_id":"daily UUIDv4","market":"us","stock":"AAPL","platform":"web","language":"zh"}
 ```
 
-Function 限制 JSON 1KB、嚴格欄位與股票代號、參數化 SQL、event_id 去重；伺服器決定時間並儲存每日加鹽雜湊。預覽部署不寫入正式資料。每次有效寫入最多刪除 100 筆超過 90 天的事件；這是隨寫入清理，停止流量或積壓時不保證第 90 天即刪除。報表最多查 90 天。
+Function 限制 JSON 1KB、嚴格欄位與股票代號、參數化 SQL、event_id 去重；伺服器決定時間並儲存每日加鹽雜湊。預覽部署不寫入正式資料。報表最多查 90 天。
+
+防灌量（安全稽核 N3，2026-12）：
+
+- 每個來源 IP（IPv4 單一位址；IPv6 以 /64 計）每分鐘最多 60 次 POST，超過回 `429`（`Retry-After: 60`），不讀 body、不碰 D1。計數器在 Function isolate 記憶體內，正常流量不增加任何儲存讀寫；不同 isolate／機房各自計數，屬盡力限流。
+- 同一每日匿名訪客、同一市場、同一股票每天只記一筆（`INSERT OR IGNORE ... WHERE NOT EXISTS`；遷移 `0002_ai_open_dedupe.sql` 加唯一索引）。因此 `opens` 自此代表「訪客 × 股票」的每日展開數，同一人重複展開同一檔不再重複計次。
+- 約 1% 的有效寫入在回應之後（`waitUntil`）刪除最多 500 筆超過 90 天的事件；停止流量或積壓時不保證第 90 天即刪除。
 
 ## 隱私與 App 發佈交接
 
