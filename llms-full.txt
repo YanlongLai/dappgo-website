@@ -1,0 +1,194 @@
+# DappGo: full text for language models
+
+> Public pages of https://dappgo.com in one file. Reading, searching and citing are permitted; model training is not (robots.txt: search=yes, ai-input=yes, ai-train=no). Short index: https://dappgo.com/llms.txt
+
+## How DappGo works
+
+Source: https://dappgo.com/how-dappgo-works/
+
+DappGo uses AI and automation to turn market information into published research, audio and video, without manual work in day-to-day production.
+
+### From information to products
+
+DappGo delivers daily market research as reports, short summaries, audio and video, through its apps, this site and its channels. Some text, audio and video are produced with AI.
+
+### Quality and responsibility
+
+Automated checks and monitoring run alongside production, and a person reviews and approves software releases. They reduce errors and do not remove them. If you find one, tell us through the contact page (https://dappgo.com/contact/). See also how we use AI (https://dappgo.com/ai-disclosure/).
+
+### What is built on it
+
+- US Stocks (https://dappgo.com/us-stocks/), TW Stocks (https://dappgo.com/tw-stocks/) and Options Explorer (https://dappgo.com/options/) on iOS and Android.
+
+- News Markets (https://play.google.com/store/apps/details?id=com.dappgo.newsapp) on Android and DappGo News (https://news.dappgo.com/) on the web.
+
+- The DappGo podcasts, in English (https://rss.dappgo.com/en/) and Chinese (https://rss.dappgo.com/zh/).
+
+- Our YouTube channels, @DappGo (https://www.youtube.com/@DappGo) and @DappGoTW (https://www.youtube.com/@DappGoTW).
+
+We also make mobile games, such as Number RPG (https://dappgo.com/number-rpg/), which has nothing to do with markets.
+
+### What it is not
+
+The output is research and educational material. DappGo is not a broker or an investment adviser, executes no trades and gives no personal advice. Prices can be delayed.
+
+## Products
+
+### TW Stocks
+
+Page: https://dappgo.com/tw-stocks/
+
+After-close research on 100 Taiwan-listed stocks and the 0050 ETF: daily signal scores, trend charts with moving averages, RSI and MACD, a sector rotation map, institutional flows, announcements and AI summary. Not real-time. Free with ads. Optional Remove Ads and DappGo Pro. For information only, not investment advice.
+
+#### Which stocks does TW Stocks cover?
+100 stocks listed on the Taiwan Stock Exchange and the 0050 ETF. Coverage may change.
+
+#### How often is it updated?
+After the Taiwan market close each trading day. The report shows its date and generation time.
+
+#### Are prices real-time?
+No. It is not a live quote service.
+
+#### Where does the data come from?
+Market and exchange data for TWSE-listed companies, institutional flows, public company announcements and publishers' news headlines.
+
+#### Is it investment advice?
+No. It is research and educational material. DappGo is not a broker or an investment adviser, the apps do not place trades, and nothing is tailored to your circumstances.
+
+#### How do I remove ads?
+The apps are free with ads. A one-time Remove Ads purchase removes ads permanently in the app you buy it in. DappGo Pro is an optional auto-renewing subscription that unlocks the full valuation pages and removes ads: US$4.99 per month or US$29.99 per year, with a 1-week free trial for eligible new subscribers. Prices vary by country and are shown in the app before you buy.
+
+### US Stocks
+
+Page: https://dappgo.com/us-stocks/
+
+Daily research on 36 reviewed US stocks: technical readings, price charts, an 11-sector heat map, institutional holdings, insider filings, options activity and AI summary commentary. Daily closing data, not real-time. Free with ads. Optional Remove Ads and DappGo Pro. For information only, not investment advice.
+
+#### Which stocks does US Stocks cover?
+36 reviewed US stocks and ETFs, plus a view of all 11 GICS sectors.
+
+#### How often is it updated?
+Each US trading day, from end-of-day public data. The report shows its date and generation time.
+
+#### Are prices real-time?
+No. Prices and signals use end-of-day public data.
+
+#### Where does the data come from?
+Public market data, public company filings including insider and institutional ownership, and publishers' news headlines.
+
+#### Is it investment advice?
+No. It is research and educational material. DappGo is not a broker or an investment adviser, the apps do not place trades, and nothing is tailored to your circumstances.
+
+#### How do I remove ads?
+The apps are free with ads. A one-time Remove Ads purchase removes ads permanently in the app you buy it in. DappGo Pro is an optional auto-renewing subscription that unlocks the full valuation pages and removes ads: US$4.99 per month or US$29.99 per year, with a 1-week free trial for eligible new subscribers. Prices vary by country and are shown in the app before you buy.
+
+### Options Explorer
+
+Page: https://dappgo.com/options/
+
+Compare options on 36 supported US stocks and ETFs: quotes with update times, open interest, premium, Delta, Theta, implied volatility, model-ranked research and AI-assisted notes. Read-only, no broker connection. Free with ads. Optional Remove Ads and DappGo Pro. Options carry substantial risk. Not investment advice.
+
+#### Which symbols does Options Explorer cover?
+36 supported US-listed stocks and ETFs. A coverage notice appears when a symbol or field is unavailable.
+
+#### How often is it updated?
+On US trading days. Each quote shows its update time.
+
+#### Are quotes real-time?
+No. Market data may be delayed, and availability varies by symbol and trading day.
+
+#### Where does the data come from?
+Market data providers, public company filings and publishers' news headlines.
+
+#### Is it investment advice?
+No. It is research and educational material. DappGo is not a broker or an investment adviser, the apps do not place trades, and nothing is tailored to your circumstances. Options involve substantial risk. Rankings, probabilities and annualized rates are model estimates, not forecasts.
+
+#### How do I remove ads?
+The apps are free with ads. A one-time Remove Ads purchase removes ads permanently in the app you buy it in. DappGo Pro is an optional auto-renewing subscription that unlocks the full valuation pages and removes ads: US$4.99 per month or US$29.99 per year, with a 1-week free trial for eligible new subscribers. Prices vary by country and are shown in the app before you buy.
+
+## Frequently asked questions
+
+Source: https://dappgo.com/faq/
+
+Short answers about DappGo and its apps.
+
+### What is DappGo?
+
+DappGo builds AI automation that turns data into published research, audio and video without manual work in day-to-day production; a person reviews and approves software releases. The stock apps, the news app and the podcasts are products of it, and DappGo also makes mobile games.
+
+### How often is it updated?
+
+The reports are rebuilt on trading days, and each one shows the session it describes and the time it was generated. Podcast episodes are published on Mondays and Thursdays.
+
+### Is the data real-time?
+
+No. The research uses end-of-day or delayed market data. Do not use it as a live quote service.
+
+### Is this investment advice?
+
+No. It is research and educational material. DappGo is not a broker or an investment adviser, the apps do not place trades, and nothing is tailored to your circumstances.
+
+### How do I remove ads?
+
+The apps are free with ads. A one-time Remove Ads purchase removes ads permanently in the app you buy it in. DappGo Pro is an optional auto-renewing subscription that unlocks the full valuation pages and removes ads: US$4.99 per month or US$29.99 per year, with a 1-week free trial for eligible new subscribers. Prices vary by country and are shown in the app before you buy.
+
+### Which markets are covered?
+
+US stocks, Taiwan stocks and US options. Each app page states how many names its report covers.
+
+### Where does the data come from?
+
+Market data providers and exchange data, public company filings and announcements, and publishers' news headlines.
+
+### Does DappGo use AI?
+
+Yes. Some text, audio and video are produced with AI. AI-written content can be wrong, and none of it is personal advice.
+
+More: data sources and AI use policy (https://dappgo.com/data-and-ai/), how DappGo works (https://dappgo.com/how-dappgo-works/) and the app pages for US Stocks (https://dappgo.com/us-stocks/), TW Stocks (https://dappgo.com/tw-stocks/) and Options Explorer (https://dappgo.com/options/).
+
+## Data sources and AI use policy
+
+Source: https://dappgo.com/data-and-ai/
+
+One page on where the data comes from, how AI is used and how often it changes.
+
+### Where the data comes from
+
+- US stocks: public market data and public company filings.
+
+- Taiwan stocks: market and exchange data, institutional flows and public company announcements.
+
+- US options: market data from data providers.
+
+- News: the publisher's headline, name and link. We do not republish article text.
+
+Sources can be delayed or wrong. A report shows the session it describes and when it was generated.
+
+### How AI is used
+
+Some text, audio and video are produced with AI, including synthetic voice. AI-written content can be wrong, and none of it is personal advice. See how we use AI (https://dappgo.com/ai-disclosure/).
+
+### Quality and responsibility
+
+Automated checks and monitoring run alongside production, and a person reviews and approves software releases. They reduce errors and do not remove them. Report one through the contact page (https://dappgo.com/contact/); the editorial policy (https://dappgo.com/editorial-policy/) says how we correct it.
+
+### How often it updates
+
+- Reports are updated on trading days; the Taiwan report after the Taiwan close.
+
+- Market data is end-of-day or delayed, never a live quote service.
+
+- Podcast episodes are published on Mondays and Thursdays.
+
+### Disclaimers
+
+Everything DappGo publishes is research and educational material, not investment advice or an offer to buy or sell. DappGo is not a broker or investment adviser. Options involve substantial risk. Past results do not predict future results. How personal data is handled is in the privacy policy (https://dappgo.com/privacy).
+
+## Policies
+
+- Editorial policy: https://dappgo.com/editorial-policy/
+- AI use: https://dappgo.com/ai-disclosure/
+
+## Disclaimer
+
+Research and education only. Quotes may be delayed. No brokerage connection or trade execution; not personalized investment advice.

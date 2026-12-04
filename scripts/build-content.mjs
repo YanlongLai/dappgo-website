@@ -9,6 +9,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { esc, localPath, ORIGIN, renderPage, UI } from "./lib/content-shell.mjs";
 import { PAGES } from "./lib/guides-content.mjs";
+import { faqJsonLd } from "./lib/faq-content.mjs";
+import { renderLlmsFull } from "./lib/llms-full.mjs";
 import { renderDay, renderHub, renderMarketIndex } from "./lib/report-render.mjs";
 import { extract } from "./lib/report-extract.mjs";
 
@@ -54,7 +56,9 @@ ${c.items.map(([href, name, text]) => `        <li><a href="${p(href)}">${esc(na
       ${c.after(p)}`
     : c.body(p).replace(/^\n/, "");
   const updated = page.updated && !page.hub ? `\n      <p class="note">${lang === "zh" ? `最後更新：${page.updated}。` : `Last updated ${page.updated}.`}</p>` : "";
-  const jsonld = page.updated
+  const jsonld = page.faq
+    ? [faqJsonLd(page.faq[lang], ORIGIN + p(page.path), lang)]
+    : page.updated
     ? [{ "@context": "https://schema.org", "@type": "Article", headline: c.h1, description: c.description, inLanguage: ui.htmlLang, dateModified: page.updated, datePublished: page.updated, mainEntityOfPage: ORIGIN + p(page.path), author: { "@type": "Organization", name: "DappGo", url: ORIGIN + p("/about/") }, publisher: { "@type": "Organization", name: "DappGo", url: ORIGIN } }]
     : page.path === "/about/"
       ? [{ "@context": "https://schema.org", "@type": "Organization", name: "DappGo", url: ORIGIN, logo: `${ORIGIN}/icons/icon-512.png`, email: "admin@dappgo.com", founder: { "@type": "Person", name: "Yenlung Lai" }, address: { "@type": "PostalAddress", addressRegion: "CA", addressCountry: "US" }, sameAs: ["https://www.facebook.com/dappgo", "https://www.instagram.com/dappgo/", "https://www.threads.com/@dappgo", "https://www.linkedin.com/company/dappgo/", "https://www.youtube.com/@DappGo", "https://www.youtube.com/@DappGoTW", "https://www.crunchbase.com/organization/dappgo", "https://rss.dappgo.com/en/", "https://rss.dappgo.com/zh/", "https://www.instagram.com/dappgo_tw/"] }]
@@ -153,6 +157,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         changed++;
       }
     }
+  }
+  const llmsFile = path.join(root, "llms-full.txt");
+  const llms = renderLlmsFull();
+  if (!fs.existsSync(llmsFile) || fs.readFileSync(llmsFile, "utf8") !== llms) {
+    if (check) throw new Error("llms-full.txt is out of date; run node scripts/build-content.mjs");
+    fs.writeFileSync(llmsFile, llms);
+    changed++;
   }
   const sitemapFile = path.join(root, "sitemap.xml");
   const xml = fs.readFileSync(sitemapFile, "utf8");

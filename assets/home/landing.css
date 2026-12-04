@@ -64,3 +64,8 @@ html[lang="zh-Hant"] .landing .hero-title { font-size: clamp(36px, 7.2vw, 100px)
   .shot-grid { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 68%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
   .shot-grid li { scroll-snap-align: start; }
 }
+
+/* Frequently asked questions. */
+.faq-list { max-width: 75ch; margin: 0; }
+.faq-list dt { font-weight: 600; margin-top: 20px; }
+.faq-list dd { margin: 6px 0 0; }

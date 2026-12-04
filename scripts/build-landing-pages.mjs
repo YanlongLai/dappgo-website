@@ -11,6 +11,7 @@ import { esc } from "./lib/home-html.mjs";
 import { BRAND_HTML, displayFontPreload, themeColorMeta } from "./lib/brand.mjs";
 import { loadRecords } from "./build-content.mjs";
 import { renderDay } from "./lib/report-render.mjs";
+import { APP_FAQ, faqJsonLd } from "./lib/faq-content.mjs";
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = "https://dappgo.com";
@@ -79,6 +80,25 @@ function reportSection(app, lang) {
 function shots(app, lang) {
   return app[lang].shots.map((alt, i) => `
           <li data-reveal style="--i:${i}"><img src="${app.shots}-${lang}-${i + 1}.webp" width="660" height="1434" loading="lazy" alt="${esc(`${app[lang].brand}: ${alt}`)}" /></li>`).join("");
+}
+
+function faqSection(app, lang) {
+  const items = APP_FAQ[app.slug][lang].map(([q, a]) => `
+          <dt>${esc(q)}</dt>
+          <dd>${esc(a)}</dd>`).join("");
+  return `
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="wrap">
+          <header class="section-head" data-reveal>
+            <span class="index">04</span>
+            <h2 id="faq-title">${lang === "zh" ? "常見問題" : "Questions"}</h2>
+            <p><a href="${lang === "zh" ? "/zh" : ""}/data-and-ai/">${lang === "zh" ? "資料來源與 AI 使用政策" : "Data sources and AI use policy"}</a></p>
+          </header>
+          <dl class="faq-list">${items}
+          </dl>
+        </div>
+      </section>
+`;
 }
 
 export function renderLanding(app, lang) {
@@ -165,8 +185,9 @@ export function renderLanding(app, lang) {
     <script type="application/ld+json">
 ${jsonld}
     </script>
+    <script type="application/ld+json">${JSON.stringify(faqJsonLd(APP_FAQ[app.slug][lang], url, lang)).replace(/</g, "\\u003c")}</script>
     <link rel="stylesheet" href="/assets/home/home.css?v=20261126-brand" />
-    <link rel="stylesheet" href="/assets/home/landing.css?v=20261203-shots" />
+    <link rel="stylesheet" href="/assets/home/landing.css?v=20261203-faq" />
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body class="landing">
@@ -236,11 +257,11 @@ ${jsonld}
           </ul>
         </div>
       </section>
-${reportSection(app, lang)}
+${reportSection(app, lang)}${faqSection(app, lang)}
       <section class="section" id="more" aria-labelledby="more-title">
         <div class="wrap">
           <header class="section-head" data-reveal>
-            <span class="index">04</span>
+            <span class="index">05</span>
             <h2 id="more-title">${esc(ui.moreTitle)}</h2>
             <p>${esc(ui.moreLede)}</p>
           </header>
