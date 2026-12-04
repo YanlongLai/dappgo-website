@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+### Changed
+- The two custom scores are described in outline on the signals guide and report pages.
+
 ### Added
 - How DappGo works page (English and Traditional Chinese); About, llms.txt (products, podcasts, YouTube) and the home Organization data now describe DappGo as an AI automation pipeline.
 

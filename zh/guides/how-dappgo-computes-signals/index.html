@@ -47,7 +47,7 @@
       });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://dappgo.com/zh/"},{"@type":"ListItem","position":2,"name":"閱讀指南","item":"https://dappgo.com/zh/guides/"},{"@type":"ListItem","position":3,"name":"DappGo 訊號怎麼算","item":"https://dappgo.com/zh/guides/how-dappgo-computes-signals/"}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"DappGo 訊號怎麼算","description":"DappGo 報告背後的確切規則：市場環境門檻、個股四項訊號、類股溫度、均值回歸篩選分數與選擇權綜合分數。","inLanguage":"zh-Hant","dateModified":"2026-11-18","datePublished":"2026-11-18","mainEntityOfPage":"https://dappgo.com/zh/guides/how-dappgo-computes-signals/","author":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com/zh/about/"},"publisher":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"DappGo 訊號怎麼算","description":"DappGo 報告背後的確切規則：市場環境門檻、個股四項訊號、類股溫度、均值回歸篩選分數與選擇權綜合分數。","inLanguage":"zh-Hant","dateModified":"2026-12-04","datePublished":"2026-12-04","mainEntityOfPage":"https://dappgo.com/zh/guides/how-dappgo-computes-signals/","author":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com/zh/about/"},"publisher":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com"}}</script>
     <link rel="stylesheet" href="/assets/home/home.css?v=20261126-brand" />
     <link rel="stylesheet" href="/assets/content/content.css?v=20261126-brand" />
   </head>
@@ -126,28 +126,15 @@
         <li>20 日歷史波動率不超過追蹤範圍中位數的 1.2 倍；</li>
         <li>尚未被標為最弱的兩種總結標籤之一。</li>
       </ul>
-      <p>通過者計分後取前三名：</p>
-      <p class="formula">分數 = min(低於 20 日均線的幅度 % × 5, 30)
-      + max(0, 50 − |RSI − 45|) × 0.5
-      + （MACD 與 KD 同時轉強得 10，否則得 5）
-      + （波動低於追蹤範圍中位數的 0.85 倍得 10，否則得 5）</p>
-      <p>分數偏好較大的均線折價、接近 45 的 RSI、兩項動能指標一致，以及較低的波動。它是同一天內符合者之間的排序，不是報酬預測。</p>
+      <p>通過者計分後取前三名。分數偏好較大的均線折價、較平穩的價格走勢，以及動能指標一致。它是同一天內符合者之間的排序，不是報酬預測。</p>
 
       <h2>選擇權綜合分數</h2>
-      <p>候選合約為買價介於 $1.00 至 $7.00 的賣權與買權。報告針對每一筆計算年化報酬、以合約隱含波動率算出的 Black-Scholes Delta 與 Theta，以及到期時處於價外的模型機率。綜合分數為：</p>
-      <p class="formula">分數 = 0.30 × 報酬 + 0.25 × 安全邊際 + 0.25 × Delta + 0.20 × Theta 效率</p>
-      <ul>
-        <li><b>報酬</b>（0 至 100）：年化報酬；不滿 30 天的合約先乘上 √(天數 ÷ 30)，再以 200% 為上限換算。</li>
-        <li><b>安全邊際</b>（0 至 100）：履約價與股價的距離，價外 10% 時達 100。</li>
-        <li><b>Delta</b>（0 至 100）：(1 − |Delta|) × 100，到期落入價內的機率越低，分數越高。</li>
-        <li><b>Theta 效率</b>（0 至 100）：每日時間價值流失占權利金的比例，上限 100。</li>
-      </ul>
-      <p>之所以對短天期打折，是因為把一天的權利金年化等於乘上 365，會掩蓋股價急變的風險。表列的年化數字維持原樣，讓你看得到原始值；調整的只有分數。</p>
+      <p>候選合約為買價介於 $1.00 至 $7.00 的賣權與買權。綜合分數衡量報酬、價外距離、落入價內的機率與時間價值流失，並對極短天期的報酬打折。它是同一天內合約之間的排序。表列的年化數字是原始值。</p>
 
       <h2>資料從哪裡來</h2>
       <p>台股價格與法人買賣超來自交易所與行情資料來源，台股追蹤範圍依交易所公布的收盤價與發行股數重新計算。美股估值所用的基本面資料來自 SEC EDGAR 上的公司申報文件。選擇權報價來自券商行情資料。App 內的新聞以標題、發布媒體名稱與原文連結呈現。資料來源可能延遲或有誤，因此每一頁都標示產生時間，我們也公開<a href="/zh/editorial-policy/">更正政策</a>。</p>
       <p>這些規則套用在實際交易日的結果，見<a href="/zh/reports/">報告檔案庫</a>。</p>
-      <p class="note">最後更新：2026-11-18。</p>
+      <p class="note">最後更新：2026-12-04。</p>
       <p class="disclaimer">DappGo 發布的內容僅供研究與學習參考，不構成投資建議、推薦或任何證券的買賣要約。報價可能延遲或有誤，實際操作前請以券商或交易所資料為準。過去結果不代表未來表現。</p>
     </main>
 

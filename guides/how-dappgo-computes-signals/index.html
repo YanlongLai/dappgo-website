@@ -7,7 +7,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google.com https://static.cloudflareinsights.com https://ep2.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://pagead2.googlesyndication.com https://cloudflareinsights.com https://*.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://fundingchoicesmessages.google.com https://ep2.adtrafficquality.google; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0F1B3D" />
-    <meta name="description" content="The exact rules behind DappGo's reports: market regime thresholds, per-ticker signals, sector temperature, the mean-reversion screen score and the options score." />
+    <meta name="description" content="The exact rules behind DappGo's reports: market regime thresholds, per-ticker signals, sector temperature, the mean-reversion screen and the options score." />
     <meta name="author" content="DappGo" />
     <link rel="canonical" href="https://dappgo.com/guides/how-dappgo-computes-signals/" />
     <link rel="alternate" hreflang="en" href="https://dappgo.com/guides/how-dappgo-computes-signals/" />
@@ -16,7 +16,7 @@
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://dappgo.com/guides/how-dappgo-computes-signals/" />
     <meta property="og:title" content="How DappGo computes its signals | DappGo" />
-    <meta property="og:description" content="The exact rules behind DappGo's reports: market regime thresholds, per-ticker signals, sector temperature, the mean-reversion screen score and the options score." />
+    <meta property="og:description" content="The exact rules behind DappGo's reports: market regime thresholds, per-ticker signals, sector temperature, the mean-reversion screen and the options score." />
     <meta property="og:image" content="https://dappgo.com/og-brand-en.png" />
     <meta property="og:site_name" content="DappGo" />
     <meta property="og:locale" content="en_US" />
@@ -46,7 +46,7 @@
       });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dappgo.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dappgo.com/guides/"},{"@type":"ListItem","position":3,"name":"How DappGo computes its signals","item":"https://dappgo.com/guides/how-dappgo-computes-signals/"}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How DappGo computes its signals","description":"The exact rules behind DappGo's reports: market regime thresholds, per-ticker signals, sector temperature, the mean-reversion screen score and the options score.","inLanguage":"en","dateModified":"2026-11-18","datePublished":"2026-11-18","mainEntityOfPage":"https://dappgo.com/guides/how-dappgo-computes-signals/","author":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com/about/"},"publisher":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How DappGo computes its signals","description":"The exact rules behind DappGo's reports: market regime thresholds, per-ticker signals, sector temperature, the mean-reversion screen and the options score.","inLanguage":"en","dateModified":"2026-12-04","datePublished":"2026-12-04","mainEntityOfPage":"https://dappgo.com/guides/how-dappgo-computes-signals/","author":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com/about/"},"publisher":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com"}}</script>
     <link rel="stylesheet" href="/assets/home/home.css?v=20261126-brand" />
     <link rel="stylesheet" href="/assets/content/content.css?v=20261126-brand" />
   </head>
@@ -125,28 +125,15 @@
         <li>20-day historical volatility no more than 1.2 times the median of the universe;</li>
         <li>not already carrying one of the two weakest summary labels.</li>
       </ul>
-      <p>Survivors are scored and the top three are listed:</p>
-      <p class="formula">score = min(gap below 20-day average in % × 5, 30)
-      + max(0, 50 − |RSI − 45|) × 0.5
-      + (10 if MACD and stochastic both turned up, else 5)
-      + (10 if volatility is under 0.85 × universe median, else 5)</p>
-      <p>The score rewards a larger discount to the average, an RSI near 45, agreement between two momentum measures and lower volatility. It ranks matches on one day. It is not a forecast of return.</p>
+      <p>Survivors are scored and the top three are listed. The score favours a larger discount to the average, calmer price action and agreement between momentum measures. It ranks matches on one day. It is not a forecast of return.</p>
 
       <h2>Options composite score</h2>
-      <p>Candidates are puts and calls with a bid between $1.00 and $7.00. For each one the report computes an annualized yield, the Black-Scholes delta and theta from the contract's implied volatility, and the model probability of expiring out of the money. The composite is:</p>
-      <p class="formula">score = 0.30 × return + 0.25 × safety margin + 0.25 × delta + 0.20 × theta efficiency</p>
-      <ul>
-        <li><b>Return</b> (0 to 100): annualized yield, first multiplied by √(days ÷ 30) for contracts shorter than 30 days, then capped at 200% and rescaled.</li>
-        <li><b>Safety margin</b> (0 to 100): distance of the strike from the share price, reaching 100 at 10% out of the money.</li>
-        <li><b>Delta</b> (0 to 100): (1 − |delta|) × 100, so a lower chance of finishing in the money scores higher.</li>
-        <li><b>Theta efficiency</b> (0 to 100): daily time decay as a fraction of the premium, capped at 100.</li>
-      </ul>
-      <p>The short-dated haircut exists because annualizing a one-day premium multiplies it by 365 and hides the risk of a sharp move. The displayed annualized figure is left untouched so you can see the raw number; only the score is adjusted.</p>
+      <p>Candidates are puts and calls with a bid between $1.00 and $7.00. The composite score weighs yield, distance from the share price, the chance of finishing in the money and time decay, and discounts very short-dated yields. It ranks contracts on one day. The displayed annualized figure is the raw number.</p>
 
       <h2>Where the data comes from</h2>
       <p>Taiwan prices and institutional flows come from exchange and market-data feeds for TWSE-listed companies, and the Taiwan universe is rebuilt from official exchange closing prices and share counts. US fundamentals used in valuation views come from company filings on SEC EDGAR. Option chains come from a brokerage market-data feed. News items in the apps are shown as a headline, the publisher's name and a link to the publisher. Sources can be delayed or wrong, which is why each page carries its generation time and why we publish a <a href="/editorial-policy/">corrections policy</a>.</p>
       <p>See the rules applied to real sessions in the <a href="/reports/">report archive</a>.</p>
-      <p class="note">Last updated 2026-11-18.</p>
+      <p class="note">Last updated 2026-12-04.</p>
       <p class="disclaimer">DappGo publishes research and educational material only. Nothing on this page is investment advice, a recommendation, or an offer to buy or sell any security. Prices can be delayed and may contain errors; check them against your broker or the exchange before acting. Past results do not predict future results.</p>
     </main>
 
