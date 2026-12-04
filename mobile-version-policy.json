@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-02.2",
+  "revision": "2026-12-04.1",
   "apps": {
     "com.dappgo.usstocksapp": {
-      "ios": { "minimumVersion": "2.0.4" },
-      "android": { "minimumVersion": "2.0.4" }
+      "ios": { "minimumVersion": "2.0.5" },
+      "android": { "minimumVersion": "2.0.5" }
     },
     "com.dappgo.twstocksapp": {
-      "ios": { "minimumVersion": "2.0.4" },
-      "android": { "minimumVersion": "2.0.4" }
+      "ios": { "minimumVersion": "2.0.5" },
+      "android": { "minimumVersion": "2.0.5" }
     },
     "com.dappgo.optionsapp": {
-      "ios": { "minimumVersion": "2.0.4" },
-      "android": { "minimumVersion": "2.0.4" }
+      "ios": { "minimumVersion": "2.0.5" },
+      "android": { "minimumVersion": "2.0.5" }
     }
   }
 }
