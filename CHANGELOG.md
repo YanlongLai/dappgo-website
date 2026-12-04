@@ -7,6 +7,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 ## [Unreleased]
 
 ### Changed
+- The AI reading guides point readers to the report pages for citation and no longer describe how to download the report data.
+
+### Changed
 - The three app pages (English and Traditional Chinese) now carry the approved listing text, four store screenshots and the latest daily report summary; every link to the web dashboards points to them instead.
 
 ### Added

@@ -31,14 +31,13 @@ def verify(root: Path) -> None:
     assert 'User-agent: Google-adstxt\nDisallow:' in robots
     assert 'Allow: /' in robots
     documents = [(root / name).read_text() for name in ('llms.txt', 'ai-guide.txt')]
-    allowed = {'dappgo.com', 'stocks.dappgo.com', 'options.dappgo.com', 'news.dappgo.com', 'data.dappgo.com', 'hackathon.dappgo.com'}
+    allowed = {'dappgo.com', 'stocks.dappgo.com', 'options.dappgo.com', 'news.dappgo.com', 'hackathon.dappgo.com'}
     for text in documents:
         for url in re.findall(r'https://[^\s)]+', text):
             assert urlparse(url).hostname in allowed, f'Non-public discovery host: {url}'
-        for market in ('tw', 'us', 'options'):
-            assert f'https://data.dappgo.com/v1/markets/{market}/dashboard/latest.json' in text
-        assert 'data_hash' in text and 'report_date' in text
-        assert 'data_url_v2' in text
+        # Readers cite the report pages; the public guides do not describe how to download the data.
+        assert 'https://dappgo.com/reports/' in text and 'https://dappgo.com/data/pulse.json' in text
+        assert not re.search(r'data\.dappgo\.com|data_url|data_hash|latest\.json', text), 'Data download details in a public guide'
         assert 'ai-train=no' in text
     locations = [node.text for node in ET.parse(root / 'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
     for resource in ('https://dappgo.com/ai-guide.txt', 'https://dappgo.com/mobile-version-policy.json', 'https://dappgo.com/data/pulse.json'):
