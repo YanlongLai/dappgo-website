@@ -511,7 +511,7 @@ export const PAGES = [
         <li>The DappGo podcasts, in <a href="https://rss.dappgo.com/en/">English</a> and <a href="https://rss.dappgo.com/zh/">Chinese</a>, with new episodes on Mondays and Thursdays.</li>
         <li>Our YouTube channels, <a href="https://www.youtube.com/@DappGo">@DappGo</a> and <a href="https://www.youtube.com/@DappGoTW">@DappGoTW</a>.</li>
       </ul>
-      <p>We also make mobile games. <a href="/number-rpg/">Number RPG</a> is a number-merge puzzle RPG whose art is made with AI tools; it has nothing to do with markets.</p>
+      <p>We also make mobile games. <a href="/number-rpg/">Number RPG</a> is a number-merge puzzle RPG; it has nothing to do with markets.</p>
 
       <h2>What it is not</h2>
       <p>The output is research and educational material. DappGo is not a broker or an investment adviser, executes no trades and gives no personal advice. Prices can be delayed.</p>`
@@ -549,7 +549,7 @@ export const PAGES = [
         <li>DappGo Podcast，分<a href="https://rss.dappgo.com/zh/">中文</a>與<a href="https://rss.dappgo.com/en/">英文</a>節目，每週一、四更新。</li>
         <li>YouTube 頻道 <a href="https://www.youtube.com/@DappGoTW">@DappGoTW</a> 與 <a href="https://www.youtube.com/@DappGo">@DappGo</a>。</li>
       </ul>
-      <p>我們也開發手機遊戲。<a href="/number-rpg/">Number RPG</a> 是數字合成解謎 RPG，美術以 AI 工具製作，與金融市場無關。</p>
+      <p>我們也開發手機遊戲。<a href="/number-rpg/">Number RPG</a> 是數字合成解謎 RPG，與金融市場無關。</p>
 
       <h2>它不是什麼</h2>
       <p>產出的內容是研究與教育資料。DappGo 不是券商或投資顧問，不代為下單，也不提供個人化建議。報價可能延遲。</p>`
