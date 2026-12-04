@@ -36,7 +36,7 @@ export const COMPANY_FAQ = {
 export const APP_FAQ = {
   "us-stocks": {
     en: [
-      ["Which stocks does US Stocks cover?", "36 reviewed US stocks and ETFs, plus a view of all 11 GICS sectors."],
+      ["Which stocks does US Stocks cover?", "44 reviewed US stocks and ETFs, plus a view of all 11 GICS sectors."],
       ["How often is it updated?", "Each US trading day, from end-of-day public data. The report shows its date and generation time."],
       ["Are prices real-time?", "No. Prices and signals use end-of-day public data."],
       ["Where does the data come from?", "Public market data, public company filings including insider and institutional ownership, and publishers' news headlines."],
@@ -44,7 +44,7 @@ export const APP_FAQ = {
       ["How do I remove ads?", ADS_EN]
     ],
     zh: [
-      ["US Stocks 涵蓋哪些股票？", "36 檔精選美股與 ETF，以及 11 大 GICS 類股的總覽。"],
+      ["US Stocks 涵蓋哪些股票？", "44 檔精選美股與 ETF，以及 11 大 GICS 類股的總覽。"],
       ["多久更新一次？", "每個美股交易日，使用收盤公開資料。報告標示日期與產生時間。"],
       ["股價是即時的嗎？", "不是。股價與訊號使用收盤公開資料。"],
       ["資料從哪裡來？", "公開市場資料、公開的公司申報文件（含內部人與機構持股），以及媒體的新聞標題。"],
@@ -54,7 +54,7 @@ export const APP_FAQ = {
   },
   "tw-stocks": {
     en: [
-      ["Which stocks does TW Stocks cover?", "100 stocks listed on the Taiwan Stock Exchange and the 0050 ETF. Coverage may change."],
+      ["Which stocks does TW Stocks cover?", "100 stocks listed on the Taiwan Stock Exchange and 5 ETFs (0050, 006208, 0056, 00878, 00919). Coverage may change."],
       ["How often is it updated?", "After the Taiwan market close each trading day. The report shows its date and generation time."],
       ["Are prices real-time?", "No. It is not a live quote service."],
       ["Where does the data come from?", "Market and exchange data for TWSE-listed companies, institutional flows, public company announcements and publishers' news headlines."],
@@ -62,7 +62,7 @@ export const APP_FAQ = {
       ["How do I remove ads?", ADS_EN]
     ],
     zh: [
-      ["TW Stocks 涵蓋哪些股票？", "100 檔台灣上市股票與 0050 ETF，涵蓋範圍可能調整。"],
+      ["TW Stocks 涵蓋哪些股票？", "100 檔台灣上市股票與 5 檔 ETF（0050、006208、0056、00878、00919），涵蓋範圍可能調整。"],
       ["多久更新一次？", "每個交易日台股收盤後。報告標示日期與產生時間。"],
       ["股價是即時的嗎？", "不是，本服務不提供即時報價。"],
       ["資料從哪裡來？", "台灣上市公司的行情與交易所資料、法人籌碼、公開公告，以及媒體的新聞標題。"],

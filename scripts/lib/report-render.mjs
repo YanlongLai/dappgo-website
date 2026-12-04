@@ -24,7 +24,10 @@ const MARKETS = {
     tz: "Asia/Taipei", close: "13:30", benchmark: { en: "the TAIEX", zh: "加權指數" },
     name: { en: "Taiwan stocks", zh: "台股" }, city: { en: "Taipei", zh: "台北" },
     app: "/tw-stocks/",
-    universe: (n) => ({ en: `${n} Taiwan-listed names: the 100 largest companies by market value plus the 0050 ETF`, zh: `${n} 檔台灣上市標的：市值前 100 大公司加上 0050 ETF` })
+    universe: (n) => n <= 101
+      // Reports before 2026-12-04 tracked 100 companies + 0050; keep their wording byte-stable.
+      ? { en: `${n} Taiwan-listed names: the 100 largest companies by market value plus the 0050 ETF`, zh: `${n} 檔台灣上市標的：市值前 100 大公司加上 0050 ETF` }
+      : { en: `${n} Taiwan-listed names: the 100 largest companies by market value plus ${n - 100} ETFs`, zh: `${n} 檔台灣上市標的：市值前 100 大公司加上 ${n - 100} 檔 ETF` }
   },
   options: {
     tz: "America/New_York", close: "16:00",
