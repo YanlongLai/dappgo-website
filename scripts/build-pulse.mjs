@@ -157,7 +157,7 @@ const latest = [...heavyweightNews(news("us", us), us.payload), ...largestFirstN
 const pulse = {
   schema_version: "1.0.0",
   built_at_utc: new Date().toISOString().replace(/\.\d+Z$/, "Z"),
-  source: GATEWAY,
+  source: "https://dappgo.com/reports/",
   markets: { us: equities("us", us), tw: equities("tw", tw), options: options(opt) },
   news: latest
 };

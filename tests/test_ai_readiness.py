@@ -35,8 +35,8 @@ class ReadinessTests(unittest.TestCase):
     def test_private_host_rejected(self):
         self.altered_contract('llms.txt', 'https://dappgo.com/support', 'https://git.dappgo.com/support')
 
-    def test_old_cdn_pointer_rejected(self):
-        self.altered_contract('llms.txt', 'https://data.dappgo.com/v1/markets/tw/dashboard/latest.json', 'https://cdn.jsdelivr.net/old.json')
+    def test_data_download_path_rejected(self):
+        self.altered_contract('llms.txt', 'https://dappgo.com/data/pulse.json', 'https://data.dappgo.com/v1/markets/tw/dashboard/latest.json')
 
     def test_missing_chinese_discovery_rejected(self):
         self.altered_contract('llms.txt', 'https://dappgo.com/zh/', 'https://dappgo.com/')

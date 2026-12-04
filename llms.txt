@@ -8,19 +8,11 @@ Public search, reading and citation are permitted. Model training is not permitt
 
 ## Public Markdown guide
 
-- [AI reading guide](https://dappgo.com/ai-guide.txt): plain-text Markdown, data identity, freshness and citation instructions
+- [AI reading guide](https://dappgo.com/ai-guide.txt): plain-text Markdown with what is public, allowed use and how to cite
 
-## Canonical latest pointers
+## Citing the daily reports
 
-- [Taiwan stocks](https://data.dappgo.com/v1/markets/tw/dashboard/latest.json)
-- [US stocks](https://data.dappgo.com/v1/markets/us/dashboard/latest.json)
-- [US options](https://data.dappgo.com/v1/markets/options/dashboard/latest.json)
-
-Resolve data_url_v2 relative to https://data.dappgo.com/v1/markets/<market>/ (not the pointer's dashboard directory), then check payload data_hash matches pointer hash. Accept only the corresponding dashboard/data-*.json immutable path. Read report_date, schema_version, timestamps and coverage from the payload. HTTP 200 does not establish freshness, complete coverage or live prices. Do not guess immutable filenames or use a moving CDN alias as the primary publication identity.
-
-## Homepage pulse
-
-- [Homepage pulse](https://dappgo.com/data/pulse.json): a compact derived summary (report dates, market regime, five-day movers, top-scored options setups, latest headline links) rebuilt on trading days from the canonical pointers above. Each market entry carries the source `data_hash`; cite the canonical pointer and immutable payload, not this summary, as the publication identity.
+Cite the dated report page, with its session date, from the [daily report archive](https://dappgo.com/reports/) ([中文](https://dappgo.com/zh/reports/)). The [homepage pulse](https://dappgo.com/data/pulse.json) is a compact summary of the latest session with its report dates. Market data can be delayed or incomplete: state the report date, and never invent prices or company news.
 
 ## Apps and web pages
 
