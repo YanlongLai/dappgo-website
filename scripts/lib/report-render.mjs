@@ -475,7 +475,7 @@ ${paras(optionsAnalysis(lang, record, prev))}
 ${paras([L(lang, "One row per underlying, ordered by composite score. Distance is how far the strike sits from the share price. Probability is the model's estimate that the option expires out of the money. These are cash-secured or covered positions to study; selling options can lose far more than the premium received.", "每檔標的列一筆，依綜合分數排序。價外幅度為履約價與股價的距離，價外機率為模型估計到期時處於價外的機率。這些是供研究用的現金擔保或掩護性部位；賣出選擇權的虧損可能遠大於所收權利金。")])}
 ${table(null, setupHead, setupRows, 2)}
 ${partRows.length ? `      <h3>${L(lang, "Score components", "分數組成")}</h3>
-${paras([L(lang, "Each component is scaled 0 to 100. The composite is 30% return, 25% safety margin, 25% delta and 20% theta efficiency.", "各組成皆為 0 至 100 分。綜合分數為報酬 30%、安全邊際 25%、Delta 25%、Theta 效率 20%。")])}
+${paras([L(lang, "Each component is scaled 0 to 100.", "各組成皆為 0 至 100 分。")])}
 ${table(null, [L(lang, "Contract", "合約"), L(lang, "Return", "報酬"), L(lang, "Safety margin", "安全邊際"), "Delta", L(lang, "Theta efficiency", "Theta 效率"), L(lang, "Composite", "綜合")], partRows)}` : ""}
       <h2>${L(lang, "Implied volatility by underlying", "各標的隱含波動率")}</h2>
 ${paras([L(lang, "Median implied volatility across each underlying's listed candidates, highest first. The count is how many of its contracts are in the list.", "各標的表列候選合約的隱含波動率中位數，由高至低。筆數為該標的列入的合約數。")])}

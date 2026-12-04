@@ -103,7 +103,7 @@ export const PAGES = [
     path: "/guides/how-to-read-the-options-report/",
     section: "guides",
     ads: true,
-    updated: "2026-11-18",
+    updated: "2026-12-04",
     en: {
       title: "How to read the DappGo options report | DappGo",
       description: "What each column of the DappGo US options report means: premium, strike distance, days to expiry, implied volatility, annualized yield, probability and composite score.",
@@ -131,7 +131,7 @@ export const PAGES = [
       <h3>Probability out of the money</h3>
       <p>This is a model estimate, from the Black-Scholes formula using the contract's implied volatility, of the chance that the option expires worthless and the seller keeps the whole premium. A figure of 80% does not mean the trade is safe. It means the model expects the bad outcome about one time in five, and says nothing about how bad it is when it comes.</p>
       <h3>Composite score</h3>
-      <p>The score puts four things on one 0 to 100 scale: yield, distance, delta and the speed of time decay. It deliberately discounts yields from contracts shorter than 30 days. The exact weights are in <a href="${p("/guides/how-dappgo-computes-signals/")}">how DappGo computes its signals</a>. The score ranks contracts against each other on the same day. It is not a probability and it has no meaning across days.</p>
+      <p>The score puts four things on one 0 to 100 scale: yield, distance, delta and the speed of time decay. It deliberately discounts yields from contracts shorter than 30 days. The score ranks contracts against each other on the same day. It is not a probability and it has no meaning across days.</p>
 
       <h2>Reading the daily page</h2>
       <p>The archive page for each session starts with how many candidates passed the filters and how their expiries are distributed. A day on which most candidates expire within a week is a day when the list is dominated by fast, sensitive contracts. Next comes the highest-scored candidate for each underlying, then a breakdown of the score for the top rows, so you can see whether a high score came from yield or from distance. The implied-volatility table shows which underlyings the market expects to move most.</p>
@@ -169,7 +169,7 @@ export const PAGES = [
       <h3>價外機率</h3>
       <p>這是模型估計值：以該合約的隱含波動率代入 Black-Scholes 公式，估算選擇權到期時毫無價值、賣方保留全部權利金的機率。80% 不代表這筆交易安全，而是模型預期大約每五次會出現一次不利結果，至於不利時有多糟，它完全沒說。</p>
       <h3>綜合分數</h3>
-      <p>分數把四件事放到同一個 0 到 100 的尺度上：報酬、價外距離、Delta 與時間價值流失的速度，並刻意對不滿 30 天的合約報酬打折。確切權重見<a href="${p("/guides/how-dappgo-computes-signals/")}">DappGo 訊號怎麼算</a>。分數是同一天內合約之間的相對排序，不是機率，跨日比較也沒有意義。</p>
+      <p>分數把四件事放到同一個 0 到 100 的尺度上：報酬、價外距離、Delta 與時間價值流失的速度，並刻意對不滿 30 天的合約報酬打折。分數是同一天內合約之間的相對排序，不是機率，跨日比較也沒有意義。</p>
 
       <h2>怎麼讀每日頁面</h2>
       <p>每個交易日的檔案頁，先說明有多少候選合約通過篩選、到期日如何分布。多數候選在一週內到期的那一天，清單就是由反應快、敏感度高的合約主導。接著是各標的分數最高的候選，再來是前幾名的分數組成，讓你看出高分是來自報酬還是來自價外距離。隱含波動率表則顯示市場預期哪些標的波動最大。</p>
@@ -185,10 +185,10 @@ export const PAGES = [
     path: "/guides/how-dappgo-computes-signals/",
     section: "guides",
     ads: true,
-    updated: "2026-11-18",
+    updated: "2026-12-04",
     en: {
       title: "How DappGo computes its signals | DappGo",
-      description: "The exact rules behind DappGo's reports: market regime thresholds, per-ticker signals, sector temperature, the mean-reversion screen score and the options score.",
+      description: "The exact rules behind DappGo's reports: market regime thresholds, per-ticker signals, sector temperature, the mean-reversion screen and the options score.",
       kicker: "Methodology",
       h1: "How DappGo computes its signals",
       lede: "Every label in a DappGo report comes from a fixed rule applied to market data. This page states those rules, with the thresholds, so you can check any reading yourself.",
@@ -242,23 +242,10 @@ export const PAGES = [
         <li>20-day historical volatility no more than 1.2 times the median of the universe;</li>
         <li>not already carrying one of the two weakest summary labels.</li>
       </ul>
-      <p>Survivors are scored and the top three are listed:</p>
-      <p class="formula">score = min(gap below 20-day average in % × 5, 30)
-      + max(0, 50 − |RSI − 45|) × 0.5
-      + (10 if MACD and stochastic both turned up, else 5)
-      + (10 if volatility is under 0.85 × universe median, else 5)</p>
-      <p>The score rewards a larger discount to the average, an RSI near 45, agreement between two momentum measures and lower volatility. It ranks matches on one day. It is not a forecast of return.</p>
+      <p>Survivors are scored and the top three are listed. The score favours a larger discount to the average, calmer price action and agreement between momentum measures. It ranks matches on one day. It is not a forecast of return.</p>
 
       <h2>Options composite score</h2>
-      <p>Candidates are puts and calls with a bid between $1.00 and $7.00. For each one the report computes an annualized yield, the Black-Scholes delta and theta from the contract's implied volatility, and the model probability of expiring out of the money. The composite is:</p>
-      <p class="formula">score = 0.30 × return + 0.25 × safety margin + 0.25 × delta + 0.20 × theta efficiency</p>
-      <ul>
-        <li><b>Return</b> (0 to 100): annualized yield, first multiplied by √(days ÷ 30) for contracts shorter than 30 days, then capped at 200% and rescaled.</li>
-        <li><b>Safety margin</b> (0 to 100): distance of the strike from the share price, reaching 100 at 10% out of the money.</li>
-        <li><b>Delta</b> (0 to 100): (1 − |delta|) × 100, so a lower chance of finishing in the money scores higher.</li>
-        <li><b>Theta efficiency</b> (0 to 100): daily time decay as a fraction of the premium, capped at 100.</li>
-      </ul>
-      <p>The short-dated haircut exists because annualizing a one-day premium multiplies it by 365 and hides the risk of a sharp move. The displayed annualized figure is left untouched so you can see the raw number; only the score is adjusted.</p>
+      <p>Candidates are puts and calls with a bid between $1.00 and $7.00. The composite score weighs yield, distance from the share price, the chance of finishing in the money and time decay, and discounts very short-dated yields. It ranks contracts on one day. The displayed annualized figure is the raw number.</p>
 
       <h2>Where the data comes from</h2>
       <p>Taiwan prices and institutional flows come from exchange and market-data feeds for TWSE-listed companies, and the Taiwan universe is rebuilt from official exchange closing prices and share counts. US fundamentals used in valuation views come from company filings on SEC EDGAR. Option chains come from a brokerage market-data feed. News items in the apps are shown as a headline, the publisher's name and a link to the publisher. Sources can be delayed or wrong, which is why each page carries its generation time and why we publish a <a href="${p("/editorial-policy/")}">corrections policy</a>.</p>
@@ -320,23 +307,10 @@ export const PAGES = [
         <li>20 日歷史波動率不超過追蹤範圍中位數的 1.2 倍；</li>
         <li>尚未被標為最弱的兩種總結標籤之一。</li>
       </ul>
-      <p>通過者計分後取前三名：</p>
-      <p class="formula">分數 = min(低於 20 日均線的幅度 % × 5, 30)
-      + max(0, 50 − |RSI − 45|) × 0.5
-      + （MACD 與 KD 同時轉強得 10，否則得 5）
-      + （波動低於追蹤範圍中位數的 0.85 倍得 10，否則得 5）</p>
-      <p>分數偏好較大的均線折價、接近 45 的 RSI、兩項動能指標一致，以及較低的波動。它是同一天內符合者之間的排序，不是報酬預測。</p>
+      <p>通過者計分後取前三名。分數偏好較大的均線折價、較平穩的價格走勢，以及動能指標一致。它是同一天內符合者之間的排序，不是報酬預測。</p>
 
       <h2>選擇權綜合分數</h2>
-      <p>候選合約為買價介於 $1.00 至 $7.00 的賣權與買權。報告針對每一筆計算年化報酬、以合約隱含波動率算出的 Black-Scholes Delta 與 Theta，以及到期時處於價外的模型機率。綜合分數為：</p>
-      <p class="formula">分數 = 0.30 × 報酬 + 0.25 × 安全邊際 + 0.25 × Delta + 0.20 × Theta 效率</p>
-      <ul>
-        <li><b>報酬</b>（0 至 100）：年化報酬；不滿 30 天的合約先乘上 √(天數 ÷ 30)，再以 200% 為上限換算。</li>
-        <li><b>安全邊際</b>（0 至 100）：履約價與股價的距離，價外 10% 時達 100。</li>
-        <li><b>Delta</b>（0 至 100）：(1 − |Delta|) × 100，到期落入價內的機率越低，分數越高。</li>
-        <li><b>Theta 效率</b>（0 至 100）：每日時間價值流失占權利金的比例，上限 100。</li>
-      </ul>
-      <p>之所以對短天期打折，是因為把一天的權利金年化等於乘上 365，會掩蓋股價急變的風險。表列的年化數字維持原樣，讓你看得到原始值；調整的只有分數。</p>
+      <p>候選合約為買價介於 $1.00 至 $7.00 的賣權與買權。綜合分數衡量報酬、價外距離、落入價內的機率與時間價值流失，並對極短天期的報酬打折。它是同一天內合約之間的排序。表列的年化數字是原始值。</p>
 
       <h2>資料從哪裡來</h2>
       <p>台股價格與法人買賣超來自交易所與行情資料來源，台股追蹤範圍依交易所公布的收盤價與發行股數重新計算。美股估值所用的基本面資料來自 SEC EDGAR 上的公司申報文件。選擇權報價來自券商行情資料。App 內的新聞以標題、發布媒體名稱與原文連結呈現。資料來源可能延遲或有誤，因此每一頁都標示產生時間，我們也公開<a href="${p("/editorial-policy/")}">更正政策</a>。</p>
