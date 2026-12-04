@@ -2,6 +2,8 @@
 
 > DappGo builds AI automation that turns data into published research, audio and video without manual work in day-to-day production; a person reviews and approves software releases. Its stock apps, news app and podcasts are products of that pipeline, and it also makes mobile games. Market quotes may be delayed; research is informational, not personalized investment advice.
 
+- [Full text of the key pages](https://dappgo.com/llms-full.txt): overview, products, FAQ and policy in one plain-text file.
+- [FAQ](https://dappgo.com/faq/) ([中文](https://dappgo.com/zh/faq/)) and [data sources and AI use policy](https://dappgo.com/data-and-ai/) ([中文](https://dappgo.com/zh/data-and-ai/)).
 - [How DappGo works](https://dappgo.com/how-dappgo-works/) ([中文](https://dappgo.com/zh/how-dappgo-works/)): a high-level overview.
 
 ## Products

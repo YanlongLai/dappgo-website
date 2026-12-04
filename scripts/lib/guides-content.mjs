@@ -2,6 +2,11 @@
 // The thresholds quoted in the guides restate the report engines' rules; when an engine rule changes,
 // update the matching paragraph here and bump `updated`.
 // `body` receives p(path) which maps an English path to the page language.
+import { COMPANY_FAQ } from "./faq-content.mjs";
+
+const esc = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const faqBody = (items) => items.map(([q, a]) => `\n      <h2>${esc(q)}</h2>\n      <p>${esc(a)}</p>`).join("");
+
 export const PAGES = [
   {
     path: "/guides/how-to-read-the-daily-stock-report/",
@@ -501,6 +506,101 @@ export const PAGES = [
 
       <h2>它不是什麼</h2>
       <p>產出的內容是研究與教育資料。DappGo 不是券商或投資顧問，不代為下單，也不提供個人化建議。報價可能延遲。</p>`
+    }
+  },
+  {
+    path: "/faq/",
+    section: "about",
+    ads: false,
+    updated: "2026-12-03",
+    faq: COMPANY_FAQ,
+    en: {
+      title: "Frequently asked questions | DappGo",
+      description: "What DappGo is, how often it updates, whether data is real-time, how to remove ads, which markets are covered and where the data comes from.",
+      kicker: "About",
+      h1: "Frequently asked questions",
+      lede: "Short answers about DappGo and its apps.",
+      body: (p) => `${faqBody(COMPANY_FAQ.en)}
+      <p>More: <a href="${p("/data-and-ai/")}">data sources and AI use policy</a>, <a href="${p("/how-dappgo-works/")}">how DappGo works</a> and the app pages for <a href="${p("/us-stocks/")}">US Stocks</a>, <a href="${p("/tw-stocks/")}">TW Stocks</a> and <a href="${p("/options/")}">Options Explorer</a>.</p>`
+    },
+    zh: {
+      title: "常見問題｜DappGo",
+      description: "DappGo 是什麼、多久更新、資料是否即時、如何移除廣告、涵蓋哪些市場，以及資料從哪裡來。",
+      kicker: "關於",
+      h1: "常見問題",
+      lede: "關於 DappGo 與其 App 的簡短回答。",
+      body: (p) => `${faqBody(COMPANY_FAQ.zh)}
+      <p>延伸閱讀：<a href="${p("/data-and-ai/")}">資料來源與 AI 使用政策</a>、<a href="${p("/how-dappgo-works/")}">DappGo 如何運作</a>，以及 <a href="${p("/us-stocks/")}">US Stocks</a>、<a href="${p("/tw-stocks/")}">TW Stocks</a>、<a href="${p("/options/")}">Options Explorer</a> 的介紹頁。</p>`
+    }
+  },
+  {
+    path: "/data-and-ai/",
+    section: "about",
+    ads: false,
+    updated: "2026-12-03",
+    en: {
+      title: "Data sources and AI use policy | DappGo",
+      description: "Where DappGo's data comes from, how AI is used, who is responsible and how often it updates.",
+      kicker: "Policy",
+      h1: "Data sources and AI use policy",
+      lede: "One page on where the data comes from, how AI is used and how often it changes.",
+      body: (p) => `
+      <h2>Where the data comes from</h2>
+      <ul>
+        <li><b>US stocks:</b> public market data and public company filings.</li>
+        <li><b>Taiwan stocks:</b> market and exchange data, institutional flows and public company announcements.</li>
+        <li><b>US options:</b> market data from data providers.</li>
+        <li><b>News:</b> the publisher's headline, name and link. We do not republish article text.</li>
+      </ul>
+      <p>Sources can be delayed or wrong. A report shows the session it describes and when it was generated.</p>
+
+      <h2>How AI is used</h2>
+      <p>Some text, audio and video are produced with AI, including synthetic voice. AI-written content can be wrong, and none of it is personal advice. See <a href="${p("/ai-disclosure/")}">how we use AI</a>.</p>
+
+      <h2>Quality and responsibility</h2>
+      <p>Automated checks and monitoring run alongside production, and a person reviews and approves software releases. They reduce errors and do not remove them. Report one through the <a href="${p("/contact/")}">contact page</a>; the <a href="${p("/editorial-policy/")}">editorial policy</a> says how we correct it.</p>
+
+      <h2>How often it updates</h2>
+      <ul>
+        <li>Reports are updated on trading days; the Taiwan report after the Taiwan close.</li>
+        <li>Market data is end-of-day or delayed, never a live quote service.</li>
+        <li>Podcast episodes are published on Mondays and Thursdays.</li>
+      </ul>
+
+      <h2>Disclaimers</h2>
+      <p>Everything DappGo publishes is research and educational material, not investment advice or an offer to buy or sell. DappGo is not a broker or investment adviser. Options involve substantial risk. Past results do not predict future results. How personal data is handled is in the <a href="/privacy">privacy policy</a>.</p>`
+    },
+    zh: {
+      title: "資料來源與 AI 使用政策｜DappGo",
+      description: "DappGo 的資料從哪裡來、如何使用 AI、由誰負責，以及多久更新。",
+      kicker: "政策",
+      h1: "資料來源與 AI 使用政策",
+      lede: "用一頁說明資料從哪裡來、如何使用 AI，以及多久更新一次。",
+      body: (p) => `
+      <h2>資料從哪裡來</h2>
+      <ul>
+        <li><b>美股：</b>公開市場資料與公開的公司申報文件。</li>
+        <li><b>台股：</b>行情與交易所資料、法人籌碼與公開公告。</li>
+        <li><b>美股選擇權：</b>資料供應來源提供的市場資料。</li>
+        <li><b>新聞：</b>呈現原媒體的標題、名稱與連結，不轉載文章內文。</li>
+      </ul>
+      <p>資料來源可能延遲或有誤。報告會標示所描述的交易日與產生時間。</p>
+
+      <h2>AI 的使用</h2>
+      <p>部分文字、聲音（含合成語音）與影片由 AI 產生。AI 產生的內容可能有錯，且都不是個人化建議。詳見 <a href="${p("/ai-disclosure/")}">AI 使用說明</a>。</p>
+
+      <h2>品質與責任</h2>
+      <p>製作過程中有自動檢核與監控，軟體版本發布由人審查與核准。這些能降低錯誤，但無法完全排除。發現錯誤請透過<a href="${p("/contact/")}">聯絡頁面</a>告訴我們；更正方式見<a href="${p("/editorial-policy/")}">編輯政策</a>。</p>
+
+      <h2>多久更新</h2>
+      <ul>
+        <li>報告在交易日更新；台股報告在台股收盤後。</li>
+        <li>市場資料為收盤或延遲資料，不是即時報價服務。</li>
+        <li>Podcast 每週一、四更新。</li>
+      </ul>
+
+      <h2>免責聲明</h2>
+      <p>DappGo 發布的內容是研究與教育資料，不是投資建議，也不是任何買賣要約。DappGo 不是券商或投資顧問。選擇權風險高。過去結果不代表未來表現。個人資料的處理方式見<a href="/privacy">隱私權政策</a>。</p>`
     }
   },
   {

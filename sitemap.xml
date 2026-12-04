@@ -2270,6 +2270,42 @@
         <priority>0.5</priority>
     </url>
     <url>
+        <loc>https://dappgo.com/faq/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/faq/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/faq/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/faq/" />
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/zh/faq/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/faq/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/faq/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/faq/" />
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/data-and-ai/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/data-and-ai/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/data-and-ai/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/data-and-ai/" />
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/zh/data-and-ai/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/data-and-ai/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/data-and-ai/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/data-and-ai/" />
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
         <loc>https://dappgo.com/about/</loc>
         <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/about/" />
         <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/about/" />
