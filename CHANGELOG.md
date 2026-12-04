@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+### Added
+- How DappGo works page (English and Traditional Chinese); About, llms.txt (products, podcasts, YouTube) and the home Organization data now describe DappGo as an AI automation pipeline.
+
 ### Changed
 - The AI reading guides point readers to the report pages for citation and no longer describe how to download the report data.
 
