@@ -939,7 +939,7 @@ export const PAGES = [
       <p>查詢或刪除個人資料，請依<a href="/privacy">隱私權政策</a>中的步驟辦理，或來信上述信箱。</p>
 
       <h2>追蹤 DappGo</h2>
-      <p>我們每日在 <a href="https://www.threads.com/@dappgo" rel="noopener noreferrer">Threads</a>、<a href="https://www.instagram.com/dappgo/" rel="noopener noreferrer">Instagram</a>、<a href="https://www.facebook.com/dappgo" rel="noopener noreferrer">Facebook</a> 與 <a href="https://www.linkedin.com/company/dappgo/" rel="noopener noreferrer">LinkedIn</a> 發布報告摘要。</p>
+      <p>我們每日在 <a href="https://www.threads.com/@dappgo.tw" rel="noopener noreferrer">Threads</a>、<a href="https://www.instagram.com/dappgo_tw/" rel="noopener noreferrer">Instagram</a>、<a href="https://www.facebook.com/profile.php?id=61596203560036" rel="noopener noreferrer">Facebook</a>、<a href="https://www.youtube.com/@DappGoTW" rel="noopener noreferrer">YouTube</a> 與 <a href="https://www.linkedin.com/company/dappgo/" rel="noopener noreferrer">LinkedIn</a> 發布繁體中文的報告摘要與影片。</p>
       <p class="note">我們無法提供個人投資建議，也不評論個別交易。</p>`
     }
   }

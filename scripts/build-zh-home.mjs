@@ -12,6 +12,14 @@ function swapOnce(html, from, to) {
   return html.replace(from, to);
 }
 
+// English account -> Traditional Chinese account (footer social nav). LinkedIn has one company page.
+export const ZH_SOCIAL = [
+  ["https://www.facebook.com/dappgo", "https://www.facebook.com/profile.php?id=61596203560036"],
+  ["https://www.instagram.com/dappgo/", "https://www.instagram.com/dappgo_tw/"],
+  ["https://www.threads.com/@dappgo", "https://www.threads.com/@dappgo.tw"],
+];
+const ZH_SOCIAL_ANCHOR = '<a href="https://www.threads.com/@dappgo.tw" target="_blank" rel="noopener noreferrer">Threads ↗</a>';
+
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 export function translateHome(english, pulse, catalog) {
@@ -48,6 +56,9 @@ export function translateHome(english, pulse, catalog) {
   html = html.replace('<meta property="og:url" content="https://dappgo.com/"', '<meta property="og:url" content="https://dappgo.com/zh/"');
   html = html.replace('property="og:locale" content="en_US"', 'property="og:locale" content="zh_TW"')
     .replace('property="og:locale:alternate" content="zh_TW"', 'property="og:locale:alternate" content="en_US"');
+  // Owner 2026-12-04: the Chinese page links the Traditional Chinese accounts, not the English ones.
+  for (const [from, to] of ZH_SOCIAL) html = swapOnce(html, `<a href="${from}" target="_blank"`, `<a href="${to}" target="_blank"`);
+  html = swapOnce(html, ZH_SOCIAL_ANCHOR, `${ZH_SOCIAL_ANCHOR}\n          <a href="https://www.youtube.com/@DappGoTW" target="_blank" rel="noopener noreferrer">YouTube ↗</a>`);
   html = html.replace(/(<a class="lang" )[^>]*>[\s\S]*?<\/a>/,
     `$1href="/" data-lang-toggle hreflang="en" lang="en" aria-label="${esc(t.switchLanguage)}">${esc(t.languageName)}</a>`);
   return renderPulseHtml(html, pulse, "zh", catalog);
