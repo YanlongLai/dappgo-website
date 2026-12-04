@@ -474,16 +474,100 @@ export const PAGES = [
     }
   },
   {
+    path: "/how-dappgo-works/",
+    section: "about",
+    ads: false,
+    updated: "2026-12-03",
+    en: {
+      title: "How DappGo works: our AI automation pipeline | DappGo",
+      description: "DappGo's pipeline: market data, rule-based analysis engines, AI summaries, synthetic-voice narration, video rendering and scheduled publishing, with checks.",
+      kicker: "About",
+      h1: "How DappGo works",
+      lede: "DappGo builds AI automation that turns data into published research, audio and video without manual work in day-to-day production. A person reviews and approves software releases.",
+      body: (p) => `
+      <h2>The pipeline</h2>
+      <ol>
+        <li><b>Data.</b> Software collects market data, company filings and news headlines from exchanges, publishers and market-data providers.</li>
+        <li><b>Analysis engines.</b> Separate engines for US stocks, Taiwan stocks and US options compute indicators, labels and scores by fixed rules. No language model produces these numbers. Each finished report is one data file identified by a hash.</li>
+        <li><b>AI summaries.</b> Language models write short commentary on the computed observations, translate headlines between English and Traditional Chinese, and draft the scripts and social posts.</li>
+        <li><b>Narration, video and charts.</b> A synthetic voice reads the scripts in English and Chinese, and code renders the videos and chart cards.</li>
+        <li><b>Publishing.</b> Scheduled jobs deliver the results to our apps, the <a href="${p("/reports/")}">report archive</a> on this site, our podcasts, YouTube and our social accounts.</li>
+      </ol>
+
+      <h2>Checks at each step</h2>
+      <ul>
+        <li><b>Data:</b> a report records how many of its tickers have data, and our apps and this site refuse a data file whose hash does not match the published one.</li>
+        <li><b>AI-written text:</b> translations are compared with the original for numbers, dates and script, and social posts are compared with the report's figures. Text that fails is not used.</li>
+        <li><b>Audio:</b> narration passes an automated speech check of language, speaker and wording before it is used.</li>
+        <li><b>Releases:</b> changes to the software are tested, and a person reviews and approves releases.</li>
+        <li><b>Operations:</b> scheduled runs and services are monitored with dashboards and alerts.</li>
+      </ul>
+      <p>These checks reduce errors and do not remove them. If you find one, tell us through the <a href="${p("/contact/")}">contact page</a>. The limits placed on language models are described in <a href="${p("/ai-disclosure/")}">how we use AI</a>.</p>
+
+      <h2>What is built on it</h2>
+      <ul>
+        <li><a href="${p("/us-stocks/")}">US Stocks</a>, <a href="${p("/tw-stocks/")}">TW Stocks</a> and <a href="${p("/options/")}">Options Explorer</a> on iOS and Android.</li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.dappgo.newsapp">News Markets</a> on Android and <a href="https://news.dappgo.com/">DappGo News</a> on the web.</li>
+        <li>The DappGo podcasts, in <a href="https://rss.dappgo.com/en/">English</a> and <a href="https://rss.dappgo.com/zh/">Chinese</a>, with new episodes on Mondays and Thursdays.</li>
+        <li>Our YouTube channels, <a href="https://www.youtube.com/@DappGo">@DappGo</a> and <a href="https://www.youtube.com/@DappGoTW">@DappGoTW</a>.</li>
+      </ul>
+      <p>We also make mobile games. <a href="/number-rpg/">Number RPG</a> is a number-merge puzzle RPG whose art is made with AI tools; it has nothing to do with markets.</p>
+
+      <h2>What it is not</h2>
+      <p>The output is research and educational material. DappGo is not a broker or an investment adviser, executes no trades and gives no personal advice. Prices can be delayed.</p>`
+    },
+    zh: {
+      title: "DappGo 如何運作：AI 自動化流程｜DappGo",
+      description: "DappGo 的流程：市場資料、依固定規則的分析引擎、AI 摘要、合成語音旁白、影片製作與排程發布，每一步都有檢核。",
+      kicker: "關於",
+      h1: "DappGo 如何運作",
+      lede: "DappGo 打造 AI 自動化流程，把資料變成發布出去的研究、聲音與影片，日常製作不需要人工操作。軟體版本發布則由人審查與核准。",
+      body: (p) => `
+      <h2>流程</h2>
+      <ol>
+        <li><b>資料。</b>程式向交易所、媒體與行情資料供應商收集市場資料、公司申報文件與新聞標題。</li>
+        <li><b>分析引擎。</b>美股、台股與美股選擇權各有引擎，依固定規則計算指標、標籤與分數。這些數字不由語言模型產生。每份完成的報告是一個以雜湊值標識的資料檔。</li>
+        <li><b>AI 摘要。</b>語言模型根據算好的觀察值撰寫簡短解讀、在英文與繁體中文之間翻譯新聞標題，並起草影音腳本與社群貼文。</li>
+        <li><b>旁白、影片與圖表。</b>合成語音以英文與中文朗讀腳本，影片與圖卡由程式製作。</li>
+        <li><b>發布。</b>排程工作把成果送到我們的 App、本站的<a href="${p("/reports/")}">報告檔案庫</a>、Podcast、YouTube 與社群帳號。</li>
+      </ol>
+
+      <h2>每一步的檢核</h2>
+      <ul>
+        <li><b>資料：</b>報告會記錄有多少檔標的取得資料；資料檔的雜湊值與發布值不符時，App 與本站拒絕採用。</li>
+        <li><b>AI 撰寫的文字：</b>翻譯會與原文比對數字、日期與文字系統，社群貼文會比對報告中的數字；未通過的文字不採用。</li>
+        <li><b>聲音：</b>旁白在使用前須通過自動語音檢查，核對語言、說話者與用字。</li>
+        <li><b>版本發布：</b>軟體變更經過測試，版本發布由人審查與核准。</li>
+        <li><b>營運：</b>排程工作與服務以儀表板和告警監控。</li>
+      </ul>
+      <p>這些檢核能降低錯誤，但無法完全排除。發現錯誤請透過<a href="${p("/contact/")}">聯絡頁面</a>告訴我們。語言模型受到的限制，見 <a href="${p("/ai-disclosure/")}">AI 使用說明</a>。</p>
+
+      <h2>建立在這套流程上的產品</h2>
+      <ul>
+        <li><a href="${p("/us-stocks/")}">US Stocks</a>、<a href="${p("/tw-stocks/")}">TW Stocks</a> 與 <a href="${p("/options/")}">Options Explorer</a>，提供 iOS 與 Android 版。</li>
+        <li>Android 版的 <a href="https://play.google.com/store/apps/details?id=com.dappgo.newsapp">News Markets</a>，以及網頁版新聞 <a href="https://news.dappgo.com/">DappGo News</a>。</li>
+        <li>DappGo Podcast，分<a href="https://rss.dappgo.com/zh/">中文</a>與<a href="https://rss.dappgo.com/en/">英文</a>節目，每週一、四更新。</li>
+        <li>YouTube 頻道 <a href="https://www.youtube.com/@DappGoTW">@DappGoTW</a> 與 <a href="https://www.youtube.com/@DappGo">@DappGo</a>。</li>
+      </ul>
+      <p>我們也開發手機遊戲。<a href="/number-rpg/">Number RPG</a> 是數字合成解謎 RPG，美術以 AI 工具製作，與金融市場無關。</p>
+
+      <h2>它不是什麼</h2>
+      <p>產出的內容是研究與教育資料。DappGo 不是券商或投資顧問，不代為下單，也不提供個人化建議。報價可能延遲。</p>`
+    }
+  },
+  {
     path: "/about/",
     section: "about",
     ads: false,
     en: {
       title: "About DappGo | DappGo",
-      description: "DappGo publishes daily research reports on US stocks, Taiwan stocks and US options, with free apps on iOS and Android.",
+      description: "DappGo builds AI automation that turns data into published research, audio and video. Our stock apps, news app and podcasts are products of it.",
       kicker: "About",
       h1: "About DappGo",
-      lede: "DappGo publishes daily market research for individual investors and builds the apps that deliver it.",
+      lede: "DappGo builds AI automation that turns data into published research, audio and video without manual work in day-to-day production. Our stock apps, news app and podcasts are products of it, and we also make mobile games.",
       body: (p) => `
+      <p>The pipeline, from data to analysis, AI summaries, narration, video and publishing, is described in <a href="${p("/how-dappgo-works/")}">how DappGo works</a>.</p>
+
       <h2>What we publish</h2>
       <p>Every trading day DappGo produces three research reports: one on US stocks, one on Taiwan stocks and one on US options. Each report measures the same things in the same way every session, including market regime, breadth, sector moves, momentum and, for options, the premiums on offer and their risks. The reports are free to read in our apps and on the web.</p>
       <ul>
@@ -492,7 +576,7 @@ export const PAGES = [
         <li><a href="https://news.dappgo.com/">DappGo News</a>: headlines for the companies we track, each linked to its publisher.</li>
         <li><a href="${p("/guides/")}">Guides</a> that explain how to read the reports and how every figure is computed.</li>
       </ul>
-      <p>We also make <a href="/number-rpg/">Number RPG</a>, a mobile game that has nothing to do with markets.</p>
+      <p>We also make the mobile games <a href="/number-rpg/">Number RPG</a> and Number Merge, which have nothing to do with markets.</p>
 
       <h2>How we work</h2>
       <p>The reports are produced by software. Data is collected from exchanges, company filings and market-data providers, indicators and labels are computed by fixed rules, and each finished report is published as a single data file with a hash that identifies it. Our apps and this site only display a report whose data matches its published hash. The rules are written down in <a href="${p("/guides/how-dappgo-computes-signals/")}">how DappGo computes its signals</a>.</p>
@@ -509,11 +593,13 @@ export const PAGES = [
     },
     zh: {
       title: "關於 DappGo｜DappGo",
-      description: "DappGo 每日發布美股、台股與美股選擇權研究報告，並提供 iOS 與 Android 免費 App。",
+      description: "DappGo 打造把資料變成研究、聲音與影片的 AI 自動化流程；股票 App、新聞 App 與 Podcast 都是它的產品。",
       kicker: "關於",
       h1: "關於 DappGo",
-      lede: "DappGo 為個人投資者發布每日市場研究，並開發用來閱讀這些研究的 App。",
+      lede: "DappGo 打造 AI 自動化流程，把資料變成發布出去的研究、聲音與影片，日常製作不需要人工操作。股票 App、新聞 App 與 Podcast 都是它的產品，我們也開發手機遊戲。",
       body: (p) => `
+      <p>從資料、分析、AI 摘要、旁白、影片到發布的完整流程，見<a href="${p("/how-dappgo-works/")}">DappGo 如何運作</a>。</p>
+
       <h2>我們發布什麼</h2>
       <p>每個交易日，DappGo 產出三份研究報告：美股、台股與美股選擇權各一份。每份報告每天用同一套方法量同樣的東西，包括市場環境、市場廣度、類股表現與動能；選擇權報告則涵蓋可收取的權利金及其風險。報告可在我們的 App 與網頁上免費閱讀。</p>
       <ul>
@@ -522,7 +608,7 @@ export const PAGES = [
         <li><a href="https://news.dappgo.com/">DappGo News</a>：追蹤公司的新聞標題，每則都連回原發布媒體。</li>
         <li><a href="${p("/guides/")}">閱讀指南</a>：說明報告怎麼讀、每個數字怎麼算。</li>
       </ul>
-      <p>我們也開發手機遊戲 <a href="/number-rpg/">Number RPG</a>，與金融市場無關。</p>
+      <p>我們也開發手機遊戲 <a href="/number-rpg/">Number RPG</a> 與 Number Merge，與金融市場無關。</p>
 
       <h2>我們怎麼做</h2>
       <p>報告由軟體產生。資料取自交易所、公司申報文件與行情資料供應商，指標與標籤依固定規則計算，每份完成的報告以單一資料檔發布，並附上用來識別它的雜湊值。我們的 App 與本站只顯示資料與已發布雜湊相符的報告。這些規則寫在<a href="${p("/guides/how-dappgo-computes-signals/")}">DappGo 訊號怎麼算</a>。</p>

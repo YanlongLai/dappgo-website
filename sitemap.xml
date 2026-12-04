@@ -2252,6 +2252,24 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://dappgo.com/how-dappgo-works/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/how-dappgo-works/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/how-dappgo-works/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/how-dappgo-works/" />
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/zh/how-dappgo-works/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/how-dappgo-works/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/how-dappgo-works/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/how-dappgo-works/" />
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
         <loc>https://dappgo.com/about/</loc>
         <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/about/" />
         <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/about/" />

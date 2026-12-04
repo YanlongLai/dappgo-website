@@ -1,6 +1,25 @@
 # DappGo
 
-> Public Taiwan stocks, US stocks and US options research. Quotes may be delayed; research is informational, not personalized investment advice.
+> DappGo builds AI automation that turns data into published research, audio and video without manual work in day-to-day production; a person reviews and approves software releases. Its stock apps, news app and podcasts are products of that pipeline, and it also makes mobile games. Market quotes may be delayed; research is informational, not personalized investment advice.
+
+- [How DappGo works](https://dappgo.com/how-dappgo-works/) ([中文](https://dappgo.com/zh/how-dappgo-works/)): data, analysis engines, AI summaries, synthetic-voice narration, video rendering, scheduled publishing, and the checks at each step.
+
+## Products
+
+- US Stocks (iOS, Android): daily research on reviewed US stocks. [Page](https://dappgo.com/us-stocks/)
+- TW Stocks (iOS, Android): after-close research on Taiwan stocks. [Page](https://dappgo.com/tw-stocks/)
+- Options Explorer (iOS, Android): US options research. [Page](https://dappgo.com/options/)
+- News Markets (Android): US and Taiwan market news by company, with AI viewpoints. [Google Play](https://play.google.com/store/apps/details?id=com.dappgo.newsapp); web news at [US](https://news.dappgo.com/us/) and [Taiwan](https://news.dappgo.com/tw/).
+- [Number RPG](https://dappgo.com/number-rpg/): number-merge puzzle RPG. [App Store](https://apps.apple.com/us/app/number-rpg/id6827756398), [Google Play](https://play.google.com/store/apps/details?id=com.dappgo.numberrpg)
+- Number Merge (Android): number puzzle game. [Google Play](https://play.google.com/store/apps/details?id=com.dappgo.numbermerge)
+
+## Podcasts and video
+
+New podcast episodes on Mondays and Thursdays, narrated with a synthetic voice.
+
+- DappGo US Stocks Podcast (English): [Website and RSS](https://rss.dappgo.com/en/), [Apple Podcasts](https://podcasts.apple.com/us/podcast/dappgo-us-stocks-podcast/id6836149096), [Spotify](https://open.spotify.com/show/2iYrfZJ93IDUMTUwZDUCsS), [YouTube](https://www.youtube.com/playlist?list=PLS4wpdNXA6Ck), [Amazon Music](https://music.amazon.com/podcasts/3ad5f9ef-e175-4f47-ba6e-1f6f14948b17)
+- DappGo 台股播客 (Chinese): [Website and RSS](https://rss.dappgo.com/zh/), [Apple Podcasts](https://podcasts.apple.com/us/podcast/id6836148714), [Spotify](https://open.spotify.com/show/5qoipAJSyD0PS6WMmXWiIU), [YouTube](https://www.youtube.com/playlist?list=PLS1L2zEFreI0), [Amazon Music](https://music.amazon.com/podcasts/0e31c0e0-2c5b-4be3-98d6-e67a0710705f)
+- YouTube channels: [@DappGo](https://www.youtube.com/@DappGo), [@DappGoTW](https://www.youtube.com/@DappGoTW)
 
 ## Reading policy
 
@@ -26,8 +45,6 @@ Resolve data_url_v2 relative to https://data.dappgo.com/v1/markets/<market>/ (no
 
 - The checked-in [product catalog](https://dappgo.com/config/product-catalog.json) is the canonical map of public routes and store availability.
 - App landing pages: [TW Stocks](https://dappgo.com/tw-stocks/) ([中文](https://dappgo.com/zh/tw-stocks/)), [US Stocks](https://dappgo.com/us-stocks/) ([中文](https://dappgo.com/zh/us-stocks/)), [Options Explorer](https://dappgo.com/options/) ([中文](https://dappgo.com/zh/options/)); each links the App Store, Google Play and the latest daily report.
-- [DappGo News — Taiwan](https://news.dappgo.com/tw/)
-- [DappGo News — United States](https://news.dappgo.com/us/)
 - [Market claim verifier](https://hackathon.dappgo.com): Hackathon experiment that checks finance-post numbers against SEC filings and links each checked number to its proof.
 
 ## Native app availability
@@ -38,6 +55,8 @@ Resolve data_url_v2 relative to https://data.dappgo.com/v1/markets/<market>/ (no
 - Taiwan Stocks: iOS and Android are available.
 - US Stocks: iOS and Android are available.
 - Number Merge: Android only (Google Play).
+- News Markets: Android only (Google Play).
+- Number RPG: iOS and Android are available.
 
 ## Website and policies
 
@@ -56,4 +75,3 @@ Resolve data_url_v2 relative to https://data.dappgo.com/v1/markets/<market>/ (no
 
 Only public read-only resources are advertised. This catalogue grants no login, trading, social publication, Git, SSH or server-operation permission. Native store availability is managed separately. No public MCP or WebMCP action endpoint is advertised. Static Markdown is available at the explicit guide URL; automatic Accept: text/markdown conversion is not enabled.
 
-- [Number RPG](https://dappgo.com/number-rpg/): pet adventure game, available on iOS and Android. Official store downloads, support, privacy, terms, and account deletion are linked from the product page.
