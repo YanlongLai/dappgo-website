@@ -66,7 +66,7 @@ jobs:
             --exclude '^mailto:'
             --exclude 'formsubmit.co'
             --exclude 'docs.google.com/forms/d/e/'
-            --exclude 'www.instagram.com/dappgo/'
+            --exclude 'www.instagram.com/dappgo(_tw)?/'
             --exclude '\.woff2$'
             --exclude 'file:.*/(options|privacy|terms|support)$'
             --exclude '^https://dappgo\.com/(zh/)?(reports|guides|about|editorial-policy|ai-disclosure|contact)/'
