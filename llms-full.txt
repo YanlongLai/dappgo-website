@@ -62,10 +62,10 @@ The apps are free with ads. A one-time Remove Ads purchase removes ads permanent
 
 Page: https://dappgo.com/us-stocks/
 
-Daily research on 36 reviewed US stocks: technical readings, price charts, an 11-sector heat map, institutional holdings, insider filings, options activity and AI summary commentary. Daily closing data, not real-time. Free with ads. Optional Remove Ads and DappGo Pro. For information only, not investment advice.
+Daily research on 37 reviewed US stocks: technical readings, price charts, an 11-sector heat map, institutional holdings, insider filings, options activity and AI summary commentary. Daily closing data, not real-time. Free with ads. Optional Remove Ads and DappGo Pro. For information only, not investment advice.
 
 #### Which stocks does US Stocks cover?
-36 reviewed US stocks and ETFs, plus a view of all 11 GICS sectors.
+37 reviewed US stocks and ETFs, plus a view of all 11 GICS sectors.
 
 #### How often is it updated?
 Each US trading day, from end-of-day public data. The report shows its date and generation time.

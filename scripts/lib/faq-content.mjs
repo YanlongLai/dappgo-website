@@ -36,7 +36,7 @@ export const COMPANY_FAQ = {
 export const APP_FAQ = {
   "us-stocks": {
     en: [
-      ["Which stocks does US Stocks cover?", "36 reviewed US stocks and ETFs, plus a view of all 11 GICS sectors."],
+      ["Which stocks does US Stocks cover?", "37 reviewed US stocks and ETFs, plus a view of all 11 GICS sectors."],
       ["How often is it updated?", "Each US trading day, from end-of-day public data. The report shows its date and generation time."],
       ["Are prices real-time?", "No. Prices and signals use end-of-day public data."],
       ["Where does the data come from?", "Public market data, public company filings including insider and institutional ownership, and publishers' news headlines."],
@@ -44,7 +44,7 @@ export const APP_FAQ = {
       ["How do I remove ads?", ADS_EN]
     ],
     zh: [
-      ["US Stocks 涵蓋哪些股票？", "36 檔精選美股與 ETF，以及 11 大 GICS 類股的總覽。"],
+      ["US Stocks 涵蓋哪些股票？", "37 檔精選美股與 ETF，以及 11 大 GICS 類股的總覽。"],
       ["多久更新一次？", "每個美股交易日，使用收盤公開資料。報告標示日期與產生時間。"],
       ["股價是即時的嗎？", "不是。股價與訊號使用收盤公開資料。"],
       ["資料從哪裡來？", "公開市場資料、公開的公司申報文件（含內部人與機構持股），以及媒體的新聞標題。"],

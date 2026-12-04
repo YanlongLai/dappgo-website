@@ -69,10 +69,10 @@ export const APPS = {
       subtitle: "Insider, 13F & sector rotation",
       kicker: "US stocks · iOS & Android",
       title: "US Stocks: AI Stock Signals, Insider & 13F | DappGo",
-      description: "US Stocks: daily research on 36 reviewed US stocks, with technical readings, charts, sector heat map, holdings, insider filings and AI summary commentary.",
-      about: "Daily research on 36 reviewed US stocks: technical readings, price charts, an 11-sector heat map, institutional holdings, insider filings, options activity and AI summary commentary. Daily closing data, not real-time. Free with ads. Optional Remove Ads and DappGo Pro. For information only, not investment advice.",
+      description: "US Stocks: daily research on 37 reviewed US stocks, with technical readings, charts, sector heat map, holdings, insider filings and AI summary commentary.",
+      about: "Daily research on 37 reviewed US stocks: technical readings, price charts, an 11-sector heat map, institutional holdings, insider filings, options activity and AI summary commentary. Daily closing data, not real-time. Free with ads. Optional Remove Ads and DappGo Pro. For information only, not investment advice.",
       features: [
-        ["Technical readings and charts", "Daily technical readings and price charts for 36 reviewed US stocks."],
+        ["Technical readings and charts", "Daily technical readings and price charts for 37 reviewed US stocks."],
         ["Sectors, holdings and filings", "An 11-sector heat map, institutional holdings, insider filings and options activity."],
         ["AI summary commentary", "Plain-language commentary next to daily closing data. Not real-time."]
       ],
@@ -84,10 +84,10 @@ export const APPS = {
       subtitle: "機構持股、內部人交易、產業輪動，每日更新",
       kicker: "美股 · iOS 與 Android",
       title: "US Stocks：美股訊號・AI 分析｜DappGo",
-      description: "US Stocks：36 檔精選美股的每日研究，含技術面解讀、股價圖表、類股熱圖、機構持股、內部人申報與 AI summary 解析。非即時報價，僅供研究參考。",
-      about: "36 檔精選美股的每日研究：技術面解讀、股價圖表、11 大類股熱圖、機構持股、內部人申報、選擇權動向與 AI summary 解析。使用每日收盤資料，非即時報價。免費使用含廣告，可選購移除廣告或 DappGo Pro。僅供參考，非投資建議。",
+      description: "US Stocks：37 檔精選美股的每日研究，含技術面解讀、股價圖表、類股熱圖、機構持股、內部人申報與 AI summary 解析。非即時報價，僅供研究參考。",
+      about: "37 檔精選美股的每日研究：技術面解讀、股價圖表、11 大類股熱圖、機構持股、內部人申報、選擇權動向與 AI summary 解析。使用每日收盤資料，非即時報價。免費使用含廣告，可選購移除廣告或 DappGo Pro。僅供參考，非投資建議。",
       features: [
-        ["技術面解讀與股價圖表", "36 檔精選美股的每日技術面解讀與股價圖表。"],
+        ["技術面解讀與股價圖表", "37 檔精選美股的每日技術面解讀與股價圖表。"],
         ["類股、持股與申報", "11 大類股熱圖、機構持股、內部人申報與選擇權動向。"],
         ["AI summary 解析", "以每日收盤資料為基礎的文字解析，非即時報價。"]
       ],
