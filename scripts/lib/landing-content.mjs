@@ -26,10 +26,10 @@ export const APPS = {
       subtitle: "TWSE signals, sectors & flows",
       kicker: "Taiwan stocks · iOS & Android",
       title: "TW Stocks: Taiwan Stock Market Signals & Flows | DappGo",
-      description: "TW Stocks: after-close research on 100 Taiwan stocks and the 0050 ETF, with signal scores, trend charts, institutional flows and AI summary. Research only.",
-      about: "After-close research on 100 Taiwan-listed stocks and the 0050 ETF: daily signal scores, trend charts with moving averages, RSI and MACD, a sector rotation map, institutional flows, announcements and AI summary. Not real-time. Free with ads. Optional Remove Ads and DappGo Pro. For information only, not investment advice.",
+      description: "TW Stocks: after-close research on 100 Taiwan stocks and 5 ETFs, with signal scores, trend charts, institutional flows and AI summary. Research only.",
+      about: "After-close research on 100 Taiwan-listed stocks and 5 ETFs (0050, 006208, 0056, 00878, 00919): daily signal scores, trend charts with moving averages, RSI and MACD, a sector rotation map, institutional flows, announcements and AI summary. Not real-time. Free with ads. Optional Remove Ads and DappGo Pro. For information only, not investment advice.",
       features: [
-        ["Signal scores and trend charts", "Daily signal scores for 100 Taiwan-listed stocks and the 0050 ETF, with moving averages, RSI and MACD."],
+        ["Signal scores and trend charts", "Daily signal scores for 100 Taiwan-listed stocks and 5 ETFs (0050, 006208, 0056, 00878, 00919), with moving averages, RSI and MACD."],
         ["Sector rotation and institutional flows", "A sector rotation map and institutional flows after the close."],
         ["Announcements and AI summary", "Company announcements and AI summary next to the data. Not real-time."]
       ],
@@ -41,10 +41,10 @@ export const APPS = {
       subtitle: "三大法人、類股輪動、AI 摘要，每日更新",
       kicker: "台股 · iOS 與 Android",
       title: "TW Stocks：台股訊號・盤後籌碼｜DappGo",
-      description: "TW Stocks：100 檔台股與 0050 的盤後研究，含每日訊號分數、走勢圖、類股輪動、三大法人籌碼與 AI summary。非即時報價，僅供研究參考。",
-      about: "100 檔台股上市股票與 0050 的盤後研究：每日訊號分數、均線／RSI／MACD 走勢圖、類股輪動、三大法人籌碼、公開公告與 AI summary。非即時報價。免費使用含廣告，可選購去廣告或 DappGo Pro。僅供參考，非投資建議。",
+      description: "TW Stocks：100 檔台股與 5 檔 ETF 的盤後研究，含每日訊號分數、走勢圖、類股輪動、三大法人籌碼與 AI summary。非即時報價，僅供研究參考。",
+      about: "100 檔台股上市股票與 5 檔 ETF（0050、006208、0056、00878、00919）的盤後研究：每日訊號分數、均線／RSI／MACD 走勢圖、類股輪動、三大法人籌碼、公開公告與 AI summary。非即時報價。免費使用含廣告，可選購去廣告或 DappGo Pro。僅供參考，非投資建議。",
       features: [
-        ["訊號分數與走勢圖", "100 檔台股上市股票與 0050 的每日訊號分數，附均線、RSI 與 MACD 走勢圖。"],
+        ["訊號分數與走勢圖", "100 檔台股上市股票與 5 檔 ETF 的每日訊號分數，附均線、RSI 與 MACD 走勢圖。"],
         ["類股輪動與三大法人", "盤後查看類股輪動與三大法人籌碼。"],
         ["公開公告與 AI summary", "公開公告與 AI summary 和數據放在一起。非即時報價。"]
       ],
@@ -69,10 +69,10 @@ export const APPS = {
       subtitle: "Insider, 13F & sector rotation",
       kicker: "US stocks · iOS & Android",
       title: "US Stocks: AI Stock Signals, Insider & 13F | DappGo",
-      description: "US Stocks: daily research on 37 reviewed US stocks, with technical readings, charts, sector heat map, holdings, insider filings and AI summary commentary.",
-      about: "Daily research on 37 reviewed US stocks: technical readings, price charts, an 11-sector heat map, institutional holdings, insider filings, options activity and AI summary commentary. Daily closing data, not real-time. Free with ads. Optional Remove Ads and DappGo Pro. For information only, not investment advice.",
+      description: "US Stocks: daily research on 44 reviewed US stocks, with technical readings, charts, sector heat map, holdings, insider filings and AI summary commentary.",
+      about: "Daily research on 44 reviewed US stocks: technical readings, price charts, an 11-sector heat map, institutional holdings, insider filings, options activity and AI summary commentary. Daily closing data, not real-time. Free with ads. Optional Remove Ads and DappGo Pro. For information only, not investment advice.",
       features: [
-        ["Technical readings and charts", "Daily technical readings and price charts for 37 reviewed US stocks."],
+        ["Technical readings and charts", "Daily technical readings and price charts for 44 reviewed US stocks."],
         ["Sectors, holdings and filings", "An 11-sector heat map, institutional holdings, insider filings and options activity."],
         ["AI summary commentary", "Plain-language commentary next to daily closing data. Not real-time."]
       ],
@@ -84,10 +84,10 @@ export const APPS = {
       subtitle: "機構持股、內部人交易、產業輪動，每日更新",
       kicker: "美股 · iOS 與 Android",
       title: "US Stocks：美股訊號・AI 分析｜DappGo",
-      description: "US Stocks：37 檔精選美股的每日研究，含技術面解讀、股價圖表、類股熱圖、機構持股、內部人申報與 AI summary 解析。非即時報價，僅供研究參考。",
-      about: "37 檔精選美股的每日研究：技術面解讀、股價圖表、11 大類股熱圖、機構持股、內部人申報、選擇權動向與 AI summary 解析。使用每日收盤資料，非即時報價。免費使用含廣告，可選購移除廣告或 DappGo Pro。僅供參考，非投資建議。",
+      description: "US Stocks：44 檔精選美股的每日研究，含技術面解讀、股價圖表、類股熱圖、機構持股、內部人申報與 AI summary 解析。非即時報價，僅供研究參考。",
+      about: "44 檔精選美股的每日研究：技術面解讀、股價圖表、11 大類股熱圖、機構持股、內部人申報、選擇權動向與 AI summary 解析。使用每日收盤資料，非即時報價。免費使用含廣告，可選購移除廣告或 DappGo Pro。僅供參考，非投資建議。",
       features: [
-        ["技術面解讀與股價圖表", "37 檔精選美股的每日技術面解讀與股價圖表。"],
+        ["技術面解讀與股價圖表", "44 檔精選美股的每日技術面解讀與股價圖表。"],
         ["類股、持股與申報", "11 大類股熱圖、機構持股、內部人申報與選擇權動向。"],
         ["AI summary 解析", "以每日收盤資料為基礎的文字解析，非即時報價。"]
       ],
