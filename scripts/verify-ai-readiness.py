@@ -31,7 +31,9 @@ def verify(root: Path) -> None:
     assert 'User-agent: Google-adstxt\nDisallow:' in robots
     assert 'Allow: /' in robots
     documents = [(root / name).read_text() for name in ('llms.txt', 'ai-guide.txt')]
-    allowed = {'dappgo.com', 'stocks.dappgo.com', 'options.dappgo.com', 'news.dappgo.com', 'hackathon.dappgo.com'}
+    allowed = {'dappgo.com', 'stocks.dappgo.com', 'options.dappgo.com', 'news.dappgo.com', 'hackathon.dappgo.com',
+               # Public listings of DappGo's own apps, podcasts and channels.
+               'rss.dappgo.com', 'play.google.com', 'apps.apple.com', 'podcasts.apple.com', 'open.spotify.com', 'www.youtube.com', 'music.amazon.com'}
     for text in documents:
         for url in re.findall(r'https://[^\s)]+', text):
             assert urlparse(url).hostname in allowed, f'Non-public discovery host: {url}'
