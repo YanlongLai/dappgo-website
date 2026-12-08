@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "built_at_utc": "2026-12-07T22:45:52Z",
+  "built_at_utc": "2026-12-08T09:20:38Z",
   "source": "https://dappgo.com/reports/",
   "markets": {
     "us": {
@@ -129,10 +129,10 @@
       ]
     },
     "tw": {
-      "report_date": "2026-12-07",
-      "generated_at_utc": "2026-12-07T08:39:45Z",
+      "report_date": "2026-12-08",
+      "generated_at_utc": "2026-12-08T08:42:15Z",
       "schema_version": "1.2.0",
-      "data_hash": "bf208b3f2920f802bcc2d285ea8c92fc6f4d42c59cd3ce8ba2e122b0af417a6b",
+      "data_hash": "d21490b2292905a3a791a146acb47b8cb0fe424a765ebbf57aa0505b90ab0702",
       "coverage": {
         "covered": 105,
         "expected": 105,
@@ -140,114 +140,114 @@
       },
       "web_url": "https://dappgo.com/tw-stocks/",
       "regime": "risk_off",
-      "breadth_score": 0.124,
-      "advance_decline_ratio": 0.04,
+      "breadth_score": 0.171,
+      "advance_decline_ratio": 1.46,
       "vol_regime": "high",
       "one_liner": {
-        "en": "Today's report: 2 bullish / 4 bearish signals, market regime: risk-off.",
-        "zh": "今日 2 檔偏多訊號 / 4 檔偏空訊號，市場環境風險規避（加權指數跌破 200MA + 追蹤標的站上 20 日均線的比）。"
+        "en": "Today's report: 3 bullish / 4 bearish signals, market regime: risk-off.",
+        "zh": "今日 3 檔偏多訊號 / 4 檔偏空訊號，市場環境風險規避（加權指數跌破 200MA + 追蹤標的站上 20 日均線的比）。"
       },
       "gainers": [
         {
           "symbol": "6213",
           "name": "聯茂",
-          "return_pct": 18.12,
-          "close": 528
+          "return_pct": 7.31,
+          "close": 514
+        },
+        {
+          "symbol": "2395",
+          "name": "研華",
+          "return_pct": 5.83,
+          "close": 654
+        },
+        {
+          "symbol": "6446",
+          "name": "藥華藥",
+          "return_pct": 4.37,
+          "close": 1315
         },
         {
           "symbol": "3443",
           "name": "創意",
-          "return_pct": 15.46,
-          "close": 6460
-        },
-        {
-          "symbol": "2890",
-          "name": "永豐金",
-          "return_pct": 10.65,
-          "close": 38.95
-        },
-        {
-          "symbol": "2313",
-          "name": "華通",
-          "return_pct": 7.16,
-          "close": 217
+          "return_pct": 3.9,
+          "close": 6390
         }
       ],
       "losers": [
         {
-          "symbol": "2368",
-          "name": "金像電",
-          "return_pct": -23.33,
-          "close": 782
-        },
-        {
           "symbol": "3665",
           "name": "貿聯-KY",
-          "return_pct": -17.81,
-          "close": 1500
-        },
-        {
-          "symbol": "6669",
-          "name": "緯穎",
-          "return_pct": -17,
+          "return_pct": -21.1,
           "close": 1440
         },
         {
-          "symbol": "3017",
-          "name": "奇鋐",
-          "return_pct": -14.9,
-          "close": 2570
+          "symbol": "2368",
+          "name": "金像電",
+          "return_pct": -20.42,
+          "close": 787
+        },
+        {
+          "symbol": "3189",
+          "name": "景碩",
+          "return_pct": -17.63,
+          "close": 500
+        },
+        {
+          "symbol": "2059",
+          "name": "川湖",
+          "return_pct": -16.57,
+          "close": 6545
         }
       ],
       "picks": [
         {
-          "symbol": "2885",
-          "name": "元大金",
-          "score": 67,
+          "symbol": "2357",
+          "name": "華碩",
+          "score": 64,
           "signals": {
             "en": [
-              "Below MA20 6.1%",
+              "Below MA20 5.4%",
               "RSI 39 near oversold",
               "MACD bullish turn"
             ],
             "zh": [
-              "低於 MA20 -6.1%",
+              "低於 MA20 -5.4%",
               "RSI 39 接近超賣",
               "MACD 翻多"
             ]
           }
         },
         {
-          "symbol": "1590",
-          "name": "亞德客-KY",
-          "score": 66,
+          "symbol": "3036",
+          "name": "文曄",
+          "score": 64,
           "signals": {
             "en": [
-              "Below MA20 6.5%",
-              "RSI 37 near oversold",
+              "Below MA20 5.6%",
+              "RSI 38 near oversold",
               "MACD bullish turn"
             ],
             "zh": [
-              "低於 MA20 -6.5%",
-              "RSI 37 接近超賣",
+              "低於 MA20 -5.6%",
+              "RSI 38 接近超賣",
               "MACD 翻多"
             ]
           }
         },
         {
-          "symbol": "2357",
-          "name": "華碩",
-          "score": 65,
+          "symbol": "2880",
+          "name": "華南金",
+          "score": 63,
           "signals": {
             "en": [
-              "Below MA20 8.3%",
-              "RSI 35 near oversold",
-              "MACD bullish turn"
+              "Below MA20 7.8%",
+              "RSI 41 near oversold",
+              "Golden KD cross"
             ],
             "zh": [
-              "低於 MA20 -8.3%",
-              "RSI 35 接近超賣",
-              "MACD 翻多"
+              "低於 MA20 -7.8%",
+              "RSI 41 接近超賣",
+              "KD 黃金交叉"
             ]
           }
         }
@@ -481,12 +481,12 @@
       "market": "tw",
       "symbol": "2317",
       "name": "鴻海",
-      "source": "CMoney投資網誌",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUWs2RllnYW52N2pWUFN3cHdVNkYyZjFickEtdWd1Znp5OVp2Tm1jVWZ1dmJHcXZ4VHQtaC16b1lIWnc4NXhOSFExRXVRWE9ENkVjWkhMUDhzM1QtOWxNTDdFZXhhNzFRODIyTWoxdGhYcko4a0lzSTdHUktrdXVHX0NpbW9CMHVFcWdnSS0tak4?oc=5",
-      "published_at_utc": "2026-12-07T05:53:54Z",
+      "source": "CMoney",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9RNXVNbkF2bGdlSFZaTUZFTERsOThfeHI3SmFpUGdTd3VGX1UycHFLSXNQZjlpMjVIbDJ3LUVYQmxhU2lDZG14b3lfLW55UU1tSXlqN0F0WTE?oc=5",
+      "published_at_utc": "2026-12-08T01:28:00Z",
       "title": {
-        "original": "【即時新聞】輝達重查出貨引爆賣壓！鴻海配合KYC審查，股價隨台股大跌承壓",
-        "en": "[Breaking News] Nvidia Re-inspects Shipments Triggering Selling Pressure! Foxconn Cooperates with KYC Review, Stock Price Pressured Amid Taiwan Stock Plunge"
+        "original": "2317 鴻海 - 鴻家軍，高EPS、低本益比- 股市爆料同學會",
+        "en": "2317 Hon Hai - Hon Hai family, high EPS, low P/E - Stock Market Leaks Club"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=2317"
@@ -496,11 +496,11 @@
       "symbol": "2330",
       "name": "台積電",
       "source": "CMoney投資網誌",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNOUdublVXU3pLRFpnYkp1cGl2a2U1b1NObUo2ZzAyeTlZRWZvV25HMWp5bmNCekJmcE9MRUx5N2psc1hWUVNGamFTRHR4OXpPVGFlOEhvck9GcUxIZTR5dk0yU0d0NGRmckYxVGF4TkdGa19PNEdLN0twVjJYNTlFTzlyNERZS05rTktuSllEV0Y?oc=5",
-      "published_at_utc": "2026-12-07T06:57:14Z",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUzZUb05iY3dJQzRZYVhQQlAzYWtUUVRWbndFbkl1cVpXQ2ZjMzdEVWt3aldlMlNkTllrRGl4NTNmNFhxSHYyaldTYnVPak9pbE9fd0FsNkpSOV8ycnFFblR6NG1QbEtOTFlOUlprejktWFpzQVpvWUpEeFJ6ZTNZUUE1QkRBU2JwcC1iSEF0Ry0?oc=5",
+      "published_at_utc": "2026-12-08T07:56:40Z",
       "title": {
-        "original": "【即時新聞】台積電受美AI管制變數衝擊，盤中股價急跌95元跌破關鍵防線！",
-        "en": "【Breaking News】TSMC hit by US AI regulation variables, intraday stock price plunges 95 yuan breaks key support line!"
+        "original": "【即時新聞】台積電(2330)零股交易熱度爆發，盤中成交量達186萬躋身前五大！",
+        "en": "【Breaking News】 TSMC(2330) odd-lot trading frenzy, intraday volume reaches 1860000 ranks among top five!"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=2330"
@@ -509,12 +509,12 @@
       "market": "tw",
       "symbol": "3231",
       "name": "緯創",
-      "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBUNWNjZlFJTjZJY1VQQVdxUVZqUnFIcjRnSnpMWEZoMXlMa0Y0SzhHbjhxWFVOU19lU08xUms3QklMZlhkRkkyamduX2lNQ3p0Mm9RTGo4LWE?oc=5",
-      "published_at_utc": "2026-12-06T19:02:34Z",
+      "source": "優分析 UAnalyze",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9RWHQtU0E5QVV3SVVzclRGTVJMLWw1bU5IZHdIcEpWTVRZenNlazFIVkp0YWJ4UEdZV0dzVW9YR1FpWW9pYkRtSkhhSUpkZTdLTUd0elhR?oc=5",
+      "published_at_utc": "2026-12-08T08:08:00Z",
       "title": {
-        "original": "2317 鴻海 - 伺服器鏈喊出貨無虞鴻海、廣達、緯創稱嚴格執行KYC流程 - 股市爆料同學會",
-        "en": "2317 Foxconn - Server Chain Claims No Shipment Worries; Foxconn, Quanta, Wistron Say They Strictly Execute KYC Process - Stock Market Leaks Club"
+        "original": "緯創營收／11月5,608億元創新高 累計3.85兆元、年增99.57%",
+        "en": null
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=3231"
@@ -523,29 +523,15 @@
       "market": "tw",
       "symbol": "2382",
       "name": "廣達",
-      "source": "BigGo 財經",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFAtbjNfek5SYm5RTEQtN1FEZXpIdTdseDQ2NXlkQWozclc4U1BGM0NjTTYyS3pnNVladFhGdmpsajdvdnZFWEJWeHN0QTR3OGZqN18yWHJnM0dGWS1QMENONDdldnhIRUxGZGdQZzNzRlpidFFuYVZaRWFR?oc=5",
-      "published_at_utc": "2026-12-07T03:25:00Z",
+      "source": "聚財網",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE42TWM5MnNPS1Y0NUtOcHlteFNXdGpxNEFZQURuN0RhaFE3REVMLUROS1I2S3JpQzFYOEZ5RnpVamNmOXNjcGRyc0hnTzQ?oc=5",
+      "published_at_utc": "2026-12-08T08:24:30Z",
       "title": {
-        "original": "輝達重查出貨掀AI股賣壓 廣達靠「唯一正現金流」成抗跌指標",
+        "original": "廣達11月營收創同期新高 第四季AI營收維持季增",
         "en": null
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=2382"
-    },
-    {
-      "market": "tw",
-      "symbol": "3036",
-      "name": "文曄",
-      "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5VTFJ4cjlldmh5bVQxT0JMQkJ6UXl6R2RKQ21Za0p4UXg1aUVBUUJDWWJmWkVRUS1mbC1kYW1FV1ViUDZYNXBWTTFFR1lBWG03bHhTS2I3TGU?oc=5",
-      "published_at_utc": "2026-12-06T14:31:35Z",
-      "title": {
-        "original": "3036 文曄- 股市最新爆料，掌握股友們對眾個股股價、技術分析、新聞的第一手... - 股市爆料同學會",
-        "en": null
-      },
-      "image": null,
-      "news_url": "https://news.dappgo.com/tw/?stock=3036"
     },
     {
       "market": "tw",
@@ -560,6 +546,20 @@
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=4938"
+    },
+    {
+      "market": "tw",
+      "symbol": "6669",
+      "name": "緯穎",
+      "source": "CMoney",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1iMWVMcVdjQjAxZE5LX1R6TFdLLU05V1VNOWx1cDRhUG9pRi1SWkE4UmduVW9oTnJmR0xrZEJMMHFaeExsLWQ0MFRNTVpRcGJZSVhJVGhPVEs?oc=5",
+      "published_at_utc": "2026-12-08T06:36:22Z",
+      "title": {
+        "original": "6669 緯穎 - 營收：緯穎(6669)11月營收1715億6568萬元，月增... - 股市爆料同學會",
+        "en": null
+      },
+      "image": null,
+      "news_url": "https://news.dappgo.com/tw/?stock=6669"
     }
   ]
 }
