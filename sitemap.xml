@@ -150,7 +150,7 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/reports/us/" />
         <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/reports/us/" />
         <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/reports/us/" />
-        <lastmod>2026-12-08</lastmod>
+        <lastmod>2026-12-09</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.7</priority>
     </url>
@@ -159,9 +159,27 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/reports/us/" />
         <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/reports/us/" />
         <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/reports/us/" />
-        <lastmod>2026-12-08</lastmod>
+        <lastmod>2026-12-09</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/reports/us/2026-12-09/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/reports/us/2026-12-09/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/reports/us/2026-12-09/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/reports/us/2026-12-09/" />
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>never</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/zh/reports/us/2026-12-09/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/reports/us/2026-12-09/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/reports/us/2026-12-09/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/reports/us/2026-12-09/" />
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>never</changefreq>
+        <priority>0.5</priority>
     </url>
     <url>
         <loc>https://dappgo.com/reports/us/2026-12-08/</loc>
@@ -1590,7 +1608,7 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/reports/options/" />
         <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/reports/options/" />
         <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/reports/options/" />
-        <lastmod>2026-12-08</lastmod>
+        <lastmod>2026-12-09</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1599,9 +1617,27 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/reports/options/" />
         <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/reports/options/" />
         <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/reports/options/" />
-        <lastmod>2026-12-08</lastmod>
+        <lastmod>2026-12-09</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/reports/options/2026-12-09/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/reports/options/2026-12-09/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/reports/options/2026-12-09/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/reports/options/2026-12-09/" />
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>never</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/zh/reports/options/2026-12-09/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/reports/options/2026-12-09/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/reports/options/2026-12-09/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/reports/options/2026-12-09/" />
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>never</changefreq>
+        <priority>0.5</priority>
     </url>
     <url>
         <loc>https://dappgo.com/reports/options/2026-12-08/</loc>
