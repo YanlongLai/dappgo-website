@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "built_at_utc": "2026-12-08T22:45:59Z",
+  "built_at_utc": "2026-12-09T09:21:06Z",
   "source": "https://dappgo.com/reports/",
   "markets": {
     "us": {
       "report_date": "2026-12-08",
-      "generated_at_utc": "2026-12-08T20:23:24Z",
+      "generated_at_utc": "2026-12-08T23:25:34Z",
       "schema_version": "1.2.0",
-      "data_hash": "8ce0f608bcda9e0c6116d40a18b8a80d389770d134afdffeebde1c9acff137d3",
+      "data_hash": "14715db086a5164e71e379981c661b498926874471e8a219f555c3075f137273",
       "coverage": {
         "covered": 44,
         "expected": 44,
@@ -15,8 +15,8 @@
       },
       "web_url": "https://dappgo.com/us-stocks/",
       "regime": "risk_off",
-      "breadth_score": 0.341,
-      "advance_decline_ratio": 1.44,
+      "breadth_score": 0.318,
+      "advance_decline_ratio": 1.75,
       "vol_regime": "high",
       "one_liner": {
         "en": "Today's report: 44 tickers, market regime: risk-off.",
@@ -26,52 +26,52 @@
         {
           "symbol": "NET",
           "name": "Cloudflare, Inc.",
-          "return_pct": 13.17,
-          "close": 376.3
+          "return_pct": 13.08,
+          "close": 376
         },
         {
           "symbol": "ANT",
           "name": "Anthropic",
-          "return_pct": 4.23,
-          "close": 115.45
+          "return_pct": 5.45,
+          "close": 116.8
         },
         {
           "symbol": "UNH",
           "name": "UnitedHealth Group Incorporated",
-          "return_pct": 3.27,
-          "close": 362.06
+          "return_pct": 3.13,
+          "close": 361.58
         },
         {
           "symbol": "PLTR",
           "name": "Palantir Technologies Inc.",
-          "return_pct": 2.34,
-          "close": 184.78
+          "return_pct": 2.14,
+          "close": 184.42
         }
       ],
       "losers": [
         {
           "symbol": "SOXL",
           "name": "Direxion Daily Semiconductor Bull 3X Shares",
-          "return_pct": -28.07,
-          "close": 32.85
+          "return_pct": -28.51,
+          "close": 32.65
         },
         {
           "symbol": "OKLO",
           "name": "Oklo Inc.",
-          "return_pct": -17.97,
-          "close": 18.91
+          "return_pct": -17.26,
+          "close": 19.08
         },
         {
           "symbol": "NVDA",
           "name": "NVIDIA Corporation",
-          "return_pct": -16.54,
-          "close": 130.75
+          "return_pct": -17.11,
+          "close": 129.86
         },
         {
           "symbol": "IREN",
           "name": "IREN Limited",
-          "return_pct": -15.87,
-          "close": 13.28
+          "return_pct": -15.4,
+          "close": 13.35
         }
       ],
       "picks": [
@@ -99,12 +99,12 @@
           "signals": {
             "en": [
               "Below MA20 1.2%",
-              "RSI 45 near oversold",
+              "RSI 44 near oversold",
               "MACD bullish turn"
             ],
             "zh": [
               "低於 MA20 -1.2%",
-              "RSI 45 接近超賣",
+              "RSI 44 接近超賣",
               "MACD 翻多"
             ]
           }
@@ -115,12 +115,12 @@
           "score": 45,
           "signals": {
             "en": [
-              "Below MA20 1.2%",
+              "Below MA20 1.3%",
               "RSI 43 near oversold",
               "MACD bullish turn"
             ],
             "zh": [
-              "低於 MA20 -1.2%",
+              "低於 MA20 -1.3%",
               "RSI 43 接近超賣",
               "MACD 翻多"
             ]
@@ -129,10 +129,10 @@
       ]
     },
     "tw": {
-      "report_date": "2026-12-08",
-      "generated_at_utc": "2026-12-08T08:42:15Z",
+      "report_date": "2026-12-09",
+      "generated_at_utc": "2026-12-09T08:39:28Z",
       "schema_version": "1.2.0",
-      "data_hash": "d21490b2292905a3a791a146acb47b8cb0fe424a765ebbf57aa0505b90ab0702",
+      "data_hash": "45e89f96289081f76f5aaba340883415b20499ec35e5d5890c761bb1a3345957",
       "coverage": {
         "covered": 105,
         "expected": 105,
@@ -141,113 +141,113 @@
       "web_url": "https://dappgo.com/tw-stocks/",
       "regime": "risk_off",
       "breadth_score": 0.171,
-      "advance_decline_ratio": 1.46,
+      "advance_decline_ratio": 0.29,
       "vol_regime": "high",
       "one_liner": {
-        "en": "Today's report: 3 bullish / 4 bearish signals, market regime: risk-off.",
-        "zh": "今日 3 檔偏多訊號 / 4 檔偏空訊號，市場環境風險規避（加權指數跌破 200MA + 追蹤標的站上 20 日均線的比）。"
+        "en": "Today's report: 6 bullish / 4 bearish signals, market regime: risk-off.",
+        "zh": "今日 6 檔偏多訊號 / 4 檔偏空訊號，市場環境風險規避（加權指數跌破 200MA + 追蹤標的站上 20 日均線的比）。"
       },
       "gainers": [
         {
-          "symbol": "6213",
-          "name": "聯茂",
-          "return_pct": 7.31,
-          "close": 514
-        },
-        {
           "symbol": "2395",
           "name": "研華",
-          "return_pct": 5.83,
-          "close": 654
-        },
-        {
-          "symbol": "6446",
-          "name": "藥華藥",
-          "return_pct": 4.37,
-          "close": 1315
+          "return_pct": 9.97,
+          "close": 673
         },
         {
           "symbol": "3443",
           "name": "創意",
-          "return_pct": 3.9,
-          "close": 6390
+          "return_pct": 4.94,
+          "close": 6695
+        },
+        {
+          "symbol": "2345",
+          "name": "智邦",
+          "return_pct": 4.08,
+          "close": 1660
+        },
+        {
+          "symbol": "3045",
+          "name": "台灣大",
+          "return_pct": 4.08,
+          "close": 127.5
         }
       ],
       "losers": [
         {
-          "symbol": "3665",
-          "name": "貿聯-KY",
-          "return_pct": -21.1,
-          "close": 1440
-        },
-        {
           "symbol": "2368",
           "name": "金像電",
-          "return_pct": -20.42,
-          "close": 787
+          "return_pct": -19.22,
+          "close": 744
+        },
+        {
+          "symbol": "3532",
+          "name": "台勝科",
+          "return_pct": -18.97,
+          "close": 181.5
         },
         {
           "symbol": "3189",
           "name": "景碩",
-          "return_pct": -17.63,
-          "close": 500
+          "return_pct": -16.72,
+          "close": 483
         },
         {
-          "symbol": "2059",
-          "name": "川湖",
-          "return_pct": -16.57,
-          "close": 6545
+          "symbol": "3665",
+          "name": "貿聯-KY",
+          "return_pct": -14.75,
+          "close": 1445
         }
       ],
       "picks": [
         {
-          "symbol": "2357",
-          "name": "華碩",
-          "score": 64,
+          "symbol": "6505",
+          "name": "台塑化",
+          "score": 66,
           "signals": {
             "en": [
-              "Below MA20 5.4%",
-              "RSI 39 near oversold",
+              "Below MA20 5.6%",
+              "RSI 40 near oversold",
               "MACD bullish turn"
             ],
             "zh": [
-              "低於 MA20 -5.4%",
-              "RSI 39 接近超賣",
+              "低於 MA20 -5.6%",
+              "RSI 40 接近超賣",
               "MACD 翻多"
+            ]
+          }
+        },
+        {
+          "symbol": "2886",
+          "name": "兆豐金",
+          "score": 65,
+          "signals": {
+            "en": [
+              "Below MA20 9.6%",
+              "RSI 35 near oversold",
+              "Golden KD cross"
+            ],
+            "zh": [
+              "低於 MA20 -9.6%",
+              "RSI 35 接近超賣",
+              "KD 黃金交叉"
             ]
           }
         },
         {
           "symbol": "3036",
           "name": "文曄",
-          "score": 64,
+          "score": 65,
           "signals": {
             "en": [
-              "Below MA20 5.6%",
-              "RSI 38 near oversold",
+              "Below MA20 6.4%",
+              "RSI 36 near oversold",
               "MACD bullish turn"
             ],
             "zh": [
-              "低於 MA20 -5.6%",
-              "RSI 38 接近超賣",
+              "低於 MA20 -6.4%",
+              "RSI 36 接近超賣",
               "MACD 翻多"
-            ]
-          }
-        },
-        {
-          "symbol": "2880",
-          "name": "華南金",
-          "score": 63,
-          "signals": {
-            "en": [
-              "Below MA20 7.8%",
-              "RSI 41 near oversold",
-              "Golden KD cross"
-            ],
-            "zh": [
-              "低於 MA20 -7.8%",
-              "RSI 41 接近超賣",
-              "KD 黃金交叉"
             ]
           }
         }
@@ -375,114 +375,110 @@
   "news": [
     {
       "market": "us",
+      "symbol": "META",
+      "name": "Meta Platforms, Inc.",
+      "source": "MarketBeat Instant Alerts",
+      "url": "https://www.marketbeat.com/instant-alerts/price-meta-platforms-nasdaq-meta-shares-up-15-heres-what-happened-2026-12-08/",
+      "published_at_utc": "2026-12-08T22:20:36Z",
+      "title": {
+        "original": "Meta Platforms (NASDAQ:META) Shares Up 1.5% - Here's What Happened",
+        "en": "Meta Platforms (NASDAQ:META) Shares Up 1.5% - Here's What Happened"
+      },
+      "image": null,
+      "news_url": "https://news.dappgo.com/us/?stock=META"
+    },
+    {
+      "market": "us",
+      "symbol": "SPCX",
+      "name": "Space Exploration Technologies Corp. (SpaceX)",
+      "source": "Investing.com",
+      "url": "https://www.investing.com/news/company-news/nasa-awards-rocket-lab-368m-contract-for-space-weather-mission-93CH-5074905",
+      "published_at_utc": "2026-12-08T22:20:33Z",
+      "title": {
+        "original": "NASA awards Rocket Lab $36.8M contract for space weather mission",
+        "en": null
+      },
+      "image": {
+        "url": "https://content-media.investing.com/news/LYNXMPEM5L113_1200_L.jpg",
+        "width": null,
+        "height": null
+      },
+      "news_url": "https://news.dappgo.com/us/?stock=SPCX"
+    },
+    {
+      "market": "us",
+      "symbol": "ANT",
+      "name": "Anthropic",
+      "source": "Bloomberg Technology",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-08/ai-shakes-the-technology-protecting-the-world-s-secrets-video",
+      "published_at_utc": "2026-12-08T21:54:30Z",
+      "title": {
+        "original": "AI Shakes the Technology Protecting the World’s Secrets",
+        "en": "AI Shakes the Technology Protecting the World’s Secrets"
+      },
+      "image": null,
+      "news_url": "https://news.dappgo.com/us/?stock=ANT"
+    },
+    {
+      "market": "us",
       "symbol": "AMZN",
       "name": "Amazon.com Inc.",
-      "source": "NVIDIA Developer",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZG90b2lGb25JZnhNcE1pTTVScXBQeW1zU05ERkdxVUkzT1RYUXFSNVpxeWdYNWFvN0ZJd3h5ZmlGd05VVEY2NDZmSzBvOXJEMnV3TGp2NmlTVGVTOFlUUGlpcFFSMV9JMkdqYjB1T2FpdjdYbzc2NjhwakVyMDJ1YUpHTmZHdmh5R1RQZGRBc1FrM1pBZU5GWml5ZWpldUV3bF8xdk9RbjN3TVlSMTlCZ2pwWQ?oc=5",
-      "published_at_utc": "2026-12-08T19:56:45Z",
+      "source": "Amazon Web Services (AWS)",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQd3BpcExfdHN4c2hDZ1dTN3RZVkZ3OWNINHItdFBxRVQyR20yejJIc2x5V0FMVUlxLTJSOGtGb3BFdVFEdkJuajZCZnZabS0zdDBqLWc2RlpzY3JydDZHNWlhRk53SUJ2VUxIZFNoRmFCd3JMVkIwRGtfZml0RE91OTVNOWpkS3lHRnVZaW9Ha29uMEpYT3cxbkxZOTc0Y3RZZUdTNWI4ei1ObkNUcW5PYjRYUzZrT25W?oc=5",
+      "published_at_utc": "2026-12-08T21:36:23Z",
       "title": {
-        "original": "Scale Coding Agents with Amazon Ergo on NVIDIA Vera Rubin and NVIDIA Blackwell",
-        "en": "Scale Coding Agents with Amazon Ergo on NVIDIA Vera Rubin and NVIDIA Blackwell"
+        "original": "Odyssey’s path to real-time world model inference on Amazon EC2 P6-B200",
+        "en": "Odyssey’s path to real-time world model inference on Amazon EC2 P6-B200"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/us/?stock=AMZN"
     },
     {
       "market": "us",
-      "symbol": "NVDA",
-      "name": "NVIDIA Corporation",
-      "source": "Investing.com",
-      "url": "https://www.investing.com/news/stock-market-news/three-people-charged-with-conspiring-to-divert-nvidia-technology-to-china-justice-department-says-5074274",
-      "published_at_utc": "2026-12-08T19:00:38Z",
+      "symbol": "MSFT",
+      "name": "Microsoft Corporation",
+      "source": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=b1dcf6177fd46eaa7198cb7b8082e6e5e41d7db2f768f3c6ada1783fc373243c",
+      "published_at_utc": "2026-12-08T21:07:02Z",
       "title": {
-        "original": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China",
-        "en": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China"
-      },
-      "image": {
-        "url": "https://content-media.investing.com/trkd-images/LYNXMPEMB71I4_L.jpg",
-        "width": null,
-        "height": null
-      },
-      "news_url": "https://news.dappgo.com/us/?stock=NVDA"
-    },
-    {
-      "market": "us",
-      "symbol": "ANT",
-      "name": "Anthropic",
-      "source": "Investing.com",
-      "url": "https://www.investing.com/news/stock-market-news/anthropic-bars-claude-use-for-new-methods-to-break-encryption-5074418",
-      "published_at_utc": "2026-12-08T18:42:51Z",
-      "title": {
-        "original": "Anthropic bars Claude use for new methods to break encryption",
+        "original": "Microsoft Pays Its Next Dividend on Dec. 10. Here's What $10,000 in the Stock Pays a Year.",
         "en": null
       },
       "image": {
-        "url": "https://content-media.investing.com/trkd-images/LYNXMPEMB71O0_L.jpg",
-        "width": null,
-        "height": null
+        "url": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2Fb04c28585ce8f714a467eb061c9a35f6a7fa2e22-1290x860.jpg&w=1200&op=resize",
+        "width": 1200,
+        "height": 630
       },
-      "news_url": "https://news.dappgo.com/us/?stock=ANT"
+      "news_url": "https://news.dappgo.com/us/?stock=MSFT"
     },
     {
       "market": "us",
       "symbol": "AAPL",
       "name": "Apple Inc.",
-      "source": "Barron's",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1tWlFuVzFmRTd0eGRoQ3RvbTVsLTA0UTVPZk5WY01rTjladTl4czRRS2ZnUVVkcUdaX0hOUEpYclR2a3oxSlJSdVR1UFIwTnNILV9iVEN5Z3paZTJ2OHFJckJQVDY4QlQ1OXhuUEZMTmlIc3kwZzhxWA?oc=5",
-      "published_at_utc": "2026-12-08T18:07:00Z",
+      "source": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=f7d096809b49ce94152fca5cc55865199631e97734fd30ab99ab16e3880f63dd",
+      "published_at_utc": "2026-12-08T21:05:37Z",
       "title": {
-        "original": "Micron Looks ‘Eerily’ Like Apple Before Its Stock Buybacks",
-        "en": "Micron Looks ‘Eerily’ Like Apple Before Its Stock Buybacks"
+        "original": "“Do You Really Need an iPhone Anymore?” Asks M.G. Siegler. Apple Is Weighing an App Store for AI Agents",
+        "en": null
       },
-      "image": null,
+      "image": {
+        "url": "https://res.cloudinary.com/tikr/images/w_600,h_400,c_scale/f_webp,q_auto/v1792064760/images/FEATURED-IMAGE-MAKER-1793/FEATURED-IMAGE-MAKER-1793.png?_i=AA",
+        "width": 1200,
+        "height": 630
+      },
       "news_url": "https://news.dappgo.com/us/?stock=AAPL"
-    },
-    {
-      "market": "us",
-      "symbol": "SPCX",
-      "name": "Space Exploration Technologies Corp. (SpaceX)",
-      "source": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=0f6c2d7ae77d7fd78315274b7cd2f9cf0842642246a70932029985882e600257",
-      "published_at_utc": "2026-12-08T17:49:39Z",
-      "title": {
-        "original": "SpaceX Faces Final Standard Lockup Expiry A Day After TSLA-SPCX Merger Talks Collapse – Here’s What Investors Are Watching",
-        "en": null
-      },
-      "image": {
-        "url": "https://news.stocktwits-cdn.com/large_spacex_53269b0228.jpg",
-        "width": 200,
-        "height": 200
-      },
-      "news_url": "https://news.dappgo.com/us/?stock=SPCX"
-    },
-    {
-      "market": "us",
-      "symbol": "META",
-      "name": "Meta Platforms, Inc.",
-      "source": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=dec68d35a8f200ee71731661fa8f9bafe52dd3420357c5e371d5e04bca2bf035",
-      "published_at_utc": "2026-12-08T17:30:57Z",
-      "title": {
-        "original": "Citi Sees 39% Upside In META Stock As Muse Reaches 36 Markets — Calls AI Agent Key Share Catalyst",
-        "en": null
-      },
-      "image": {
-        "url": "https://news.stocktwits-cdn.com/gettyimages_2296214136_594x594_1_ed9bb6d607.jpg",
-        "width": 200,
-        "height": 200
-      },
-      "news_url": "https://news.dappgo.com/us/?stock=META"
     },
     {
       "market": "tw",
       "symbol": "2317",
       "name": "鴻海",
       "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9RNXVNbkF2bGdlSFZaTUZFTERsOThfeHI3SmFpUGdTd3VGX1UycHFLSXNQZjlpMjVIbDJ3LUVYQmxhU2lDZG14b3lfLW55UU1tSXlqN0F0WTE?oc=5",
-      "published_at_utc": "2026-12-08T01:28:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE03UUhUTm9HMndVQTNwU09QZTlvNTdzS0xacG5sakxoYUFJTi1UYVl1dC12VkNuaXVzMzNnWWFUWHgxMGFYNTlVY1l2YXdkZjMyUkRuUldCUEo?oc=5",
+      "published_at_utc": "2026-12-09T07:04:05Z",
       "title": {
-        "original": "2317 鴻海 - 鴻家軍，高EPS、低本益比- 股市爆料同學會",
-        "en": "2317 Hon Hai - Hon Hai family, high EPS, low P/E - Stock Market Leaks Club"
+        "original": "2317 鴻海 - 用科技照護同仁健康鴻海獲「健康智慧創新獎」金獎肯定- 股市爆料同學會",
+        "en": "2317 Hon Hai - Using technology to care for colleagues' health, Hon Hai wins 'Health Smart Innovation Award' Gold Award affirmation - Stock Market Exposé Classmates Association"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=2317"
@@ -491,12 +487,12 @@
       "market": "tw",
       "symbol": "2330",
       "name": "台積電",
-      "source": "CMoney投資網誌",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUzZUb05iY3dJQzRZYVhQQlAzYWtUUVRWbndFbkl1cVpXQ2ZjMzdEVWt3aldlMlNkTllrRGl4NTNmNFhxSHYyaldTYnVPak9pbE9fd0FsNkpSOV8ycnFFblR6NG1QbEtOTFlOUlprejktWFpzQVpvWUpEeFJ6ZTNZUUE1QkRBU2JwcC1iSEF0Ry0?oc=5",
-      "published_at_utc": "2026-12-08T07:56:40Z",
+      "source": "CMoney",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE90WGladVRSRWprcFZMNk9WVHVYSERKZDVQY2xxM2dRUWZ5S0FSamVHS3RlZENxRW5ZOU1ZcGtRdGxNWW9yMms4NENWM2QyY3J1YWdhRk1JMEM?oc=5",
+      "published_at_utc": "2026-12-09T07:04:06Z",
       "title": {
-        "original": "【即時新聞】台積電(2330)零股交易熱度爆發，盤中成交量達186萬躋身前五大！",
-        "en": "【Breaking News】 TSMC(2330) odd-lot trading frenzy, intraday volume reaches 1860000 ranks among top five!"
+        "original": "2330 台積電 - 美擬加強ASML 等設備商出口大陸限制業界看台廠3利多1利空 - 股市爆料同學會",
+        "en": "2330 TSMC - US proposes to strengthen restrictions on exports to mainland China by equipment makers such as ASML; industry sees Taiwan fabs3bullish1bearish - Stock Market Leaks Alumni Association"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=2330"
@@ -505,11 +501,11 @@
       "market": "tw",
       "symbol": "3231",
       "name": "緯創",
-      "source": "優分析 UAnalyze",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9RWHQtU0E5QVV3SVVzclRGTVJMLWw1bU5IZHdIcEpWTVRZenNlazFIVkp0YWJ4UEdZV0dzVW9YR1FpWW9pYkRtSkhhSUpkZTdLTUd0elhR?oc=5",
-      "published_at_utc": "2026-12-08T08:08:00Z",
+      "source": "CMoney",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4yUVN2NEwxMkZyN3lSX2lQUTJoVFJsM1VDMGRSMTZTbkplT1ZRUURUNGxNN3FTZE4tcjg3Qk1NcTN4UlpqbXJ1Rm9ycGMzTVVNRXJiMTkxNno?oc=5",
+      "published_at_utc": "2026-12-09T00:49:10Z",
       "title": {
-        "original": "緯創營收／11月5,608億元創新高 累計3.85兆元、年增99.57%",
+        "original": "3231 緯創 - 緯創期貨烙賽 開高 殺 根本不可能漲停 - 股市爆料同學會",
         "en": null
       },
       "image": null,
@@ -519,11 +515,11 @@
       "market": "tw",
       "symbol": "2382",
       "name": "廣達",
-      "source": "聚財網",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE42TWM5MnNPS1Y0NUtOcHlteFNXdGpxNEFZQURuN0RhaFE3REVMLUROS1I2S3JpQzFYOEZ5RnpVamNmOXNjcGRyc0hnTzQ?oc=5",
-      "published_at_utc": "2026-12-08T08:24:30Z",
+      "source": "Newtalk新聞",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBxR092aURDLTNXeTNfdmZtaG1Obi1vN0NKOFpoUEl5VENzMGdJS2I3bTFlSGFrNTBaMml6d2JESWFUb1ExRVdHZmFoSXA5SmptMFRuVzZQVmJRaWM?oc=5",
+      "published_at_utc": "2026-12-09T04:42:11Z",
       "title": {
-        "original": "廣達11月營收創同期新高 第四季AI營收維持季增",
+        "original": "AI伺服器營收》緯創、廣達前11月年增近翻倍獲投信青睞外資最愛這檔| 財經",
         "en": null
       },
       "image": null,
@@ -531,31 +527,31 @@
     },
     {
       "market": "tw",
-      "symbol": "4938",
-      "name": "和碩",
-      "source": "TradingView",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5tTUt5UThJVl83OGh6b1Q5bXlYN0wxaVNjcHVQcnprWmx6TzVkZmRPMmdLcXhiejZkMFRwOHBZdFBmWC1GdG9La002cW1Eb0FwUjdadmhZS0w4emxDZUhieUtlaEE?oc=5",
-      "published_at_utc": "2026-12-05T22:57:13Z",
-      "title": {
-        "original": "〈電子五哥營收〉和碩伺服器業務增溫 6月營收912億元年增逾1成",
-        "en": null
-      },
-      "image": null,
-      "news_url": "https://news.dappgo.com/tw/?stock=4938"
-    },
-    {
-      "market": "tw",
       "symbol": "6669",
       "name": "緯穎",
-      "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1iMWVMcVdjQjAxZE5LX1R6TFdLLU05V1VNOWx1cDRhUG9pRi1SWkE4UmduVW9oTnJmR0xrZEJMMHFaeExsLWQ0MFRNTVpRcGJZSVhJVGhPVEs?oc=5",
-      "published_at_utc": "2026-12-08T06:36:22Z",
+      "source": "Yahoo新聞",
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPV0taVDZLY1BDRjVqdFVtSWpsaHdTaG9qOHpyenhpdjN4MWN3RlYyTm50RWdfWGxoRUd3V1VHMTdIaUJYaDhUY1hsVTY4bUNjUXpQeDgwdVduaTFNZmR3WGRWUmpqSE9XS0tZQ0RrMjZnOG1IOEFNUk8xbWtMZTdSLUVvRHM3Ym1ZLURyb3M0NE5VMTJaRVI3S2lPdjFkS0xIV0lCTlVhVFZyN2pSZl9BdXJabDN3dS16RlhNRldhRWF0YkJvM21MdnJYY29CZ3Iza3g2VjNSU3dKVHRBTTVlSllIS29kdUhJbnBTeUpIcndrQQ?oc=5",
+      "published_at_utc": "2026-12-09T08:06:06Z",
       "title": {
-        "original": "6669 緯穎 - 營收：緯穎(6669)11月營收1715億6568萬元，月增... - 股市爆料同學會",
+        "original": "GPU、ASIC需求爆發！京元電、鴻海、緯穎下一步怎麼布局？",
         "en": null
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=6669"
+    },
+    {
+      "market": "tw",
+      "symbol": "2357",
+      "name": "華碩",
+      "source": "TechNews 科技新報",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOZDNjQ3U4Tm5ockM0X3FoNEt2SWdCRTNqX19hWnFZMTVDa0tkQ09jQWZ3TkV1RUZsWTAwS1hlZ1g3NXJ3N2hRbGxPeTVCdDV2V1lKcWZORVA5czhLblhraVFGT0tRMzl4bzFCWmJhRzJIclpjRUViZWE3NVNmUlZkRXNn?oc=5",
+      "published_at_utc": "2026-12-09T08:15:36Z",
+      "title": {
+        "original": "華碩11月營收月減10.7%",
+        "en": null
+      },
+      "image": null,
+      "news_url": "https://news.dappgo.com/tw/?stock=2357"
     }
   ]
 }
