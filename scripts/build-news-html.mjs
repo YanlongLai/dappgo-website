@@ -43,13 +43,96 @@ export function marketNews(market, payload) {
         published_at_utc: String(item.published_at_utc), title: String(item.title || ""),
         title_en: item.title_en ? String(item.title_en) : null
       })));
-    return { symbol, name, stories };
+    return { symbol, name, stories, quote: quoteOf(ticker) };
   }).sort((a, b) => compare(a.symbol, b.symbol));
   return {
     market, companies,
     stories: newestUnique(companies.flatMap((company) => company.stories)),
     stockPages: companies.filter((company) => company.stories.length >= 3)
   };
+}
+
+// Last price and day move of one ticker, with the date of the bar they belong to. A stale feed, a missing date or a
+// nulled move gives null, and the page then shows no numbers.
+export function quoteOf(ticker) {
+  const finite = (value) => (typeof value === "number" && Number.isFinite(value) ? value : null);
+  const price = finite(ticker.indicators?.latest_close);
+  const day = finite(ticker.price_changes?.["1d_pct"]);
+  const history = Array.isArray(ticker.price_history) ? ticker.price_history : [];
+  const date = ticker.price_change_session || history.at(-1)?.date;
+  if (ticker.price_provenance?.stale === true || !/^\d{4}-\d{2}-\d{2}$/.test(date || "") || price === null || price <= 0 || day === null) return null;
+  return { price, day, week: finite(ticker.price_changes?.["5d_pct"]), date };
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const ymdParts = (ymd) => ymd.split("-").map(Number);
+const enDate = (ymd) => { const [, m, d] = ymdParts(ymd); return `${MONTHS[m - 1]} ${d}`; };
+const zhDate = (ymd) => { const [, m, d] = ymdParts(ymd); return `${m}/${d}`; };
+const pct = (value) => `${value > 0 ? "+" : ""}${value.toFixed(2)}%`;
+const money = (market, value) => market === "us"
+  ? `$${value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+  : `${value.toLocaleString("en-US", { maximumFractionDigits: 2 })} 元`;
+// "Tesla Inc." -> "Tesla", "Alphabet Inc. (Class C)" -> "Alphabet": the name people search for.
+export const shortName = (name) => {
+  const nickname = String(name).match(/\(([^()]+)\)\s*$/)?.[1];
+  if (nickname && !/^Class [A-Z]$/i.test(nickname)) return nickname.trim(); // "Space Exploration Technologies Corp. (SpaceX)"
+  let short = String(name).replace(/\s*\(Class [A-Z]\)$/i, "");
+  for (let i = 0; i < 3; i++) short = short.replace(/,?\s+(Inc\.?|Incorporated|Corp\.?|Corporation|Co\.?|Company|Ltd\.?|Limited|plc|PLC|Holdings?|N\.V\.|S\.A\.|SE|AG|Class [A-Z])$/, "");
+  return short.trim() || String(name);
+};
+const clip = (text, max) => (text.length > max ? `${text.slice(0, Math.max(0, max - 1)).trimEnd()}…` : text);
+// Fit a snippet to `max` characters by shortening only the quoted headline, so the date, move and count survive.
+// When even a 12-character headline does not fit, `fallback` (the snippet without a headline) is used.
+const fitHeadline = (build, headline, max, fallback) => {
+  const text = build(clip(headline, Math.max(12, headline.length - Math.max(0, build(headline).length - max))));
+  return text.length <= max ? text : fallback;
+};
+const TITLE_MAX = 70;
+
+/**
+ * Search title, meta description and the visible summary of one stock page.
+ * The news date is the report's date. A price carries its own bar date, shown separately when it differs
+ * (Taiwan morning reports list today's news next to the previous session's prices).
+ */
+export function stockSearchCopy(model, stock, pointer) {
+  const news = pointer.report_date;
+  const [year] = ymdParts(news);
+  const q = stock.quote;
+  const latest = stock.stories[0] ? stock.stories[0].title : "";
+  const count = stock.stories.length;
+  const sameDay = q && q.date === news;
+  if (model.market === "us") {
+    const name = shortName(stock.name);
+    const price = q ? `${money("us", q.price)}${sameDay ? "" : ` on ${enDate(q.date)}`}` : "";
+    const move = q ? `${price}, ${pct(q.day)} on the day${q.week !== null ? ` and ${pct(q.week)} over 5 days` : ""}` : null;
+    const tail = ` stock news today, ${enDate(news)}${q ? `: ${money("us", q.price)}, ${pct(q.day)}${sameDay ? "" : ` (${enDate(q.date)})`}` : ""} | DappGo`;
+    // Long fund names: the ticker alone keeps the date and move visible in search results.
+    const title = `${name} (${stock.symbol})${tail}`.length <= TITLE_MAX ? `${name} (${stock.symbol})${tail}` : `${stock.symbol}${tail}`;
+    const summary = `${enDate(news)}, ${year}: ${name} (${stock.symbol}) ${move ? `${move}. ` : ""}${count} news stories, newest first, each linked to its publisher.`;
+    const lead = `${name} (${stock.symbol}) news for ${enDate(news)}, ${year}${move ? `: ${move}` : ""}.`;
+    const description = fitHeadline((h) => `${lead} Latest: “${h}” ${count} stories with sources.`, latest, 160, clip(`${lead} ${count} stories with sources.`, 160));
+    return { title, description, summary };
+  }
+  const priceLabel = q ? `${sameDay ? "" : `${zhDate(q.date)} `}股價 ${money("tw", q.price)}` : "";
+  const move = q ? `${priceLabel}，單日 ${pct(q.day)}${q.week !== null ? `、5 日 ${pct(q.week)}` : ""}` : null;
+  const title = `${stock.name} (${stock.symbol}) 股票新聞：${zhDate(news)}${q ? `${sameDay ? " " : "｜"}${priceLabel}（${pct(q.day)}）` : ""}｜DappGo`;
+  const summary = `${year}/${zhDate(news)}：${stock.name}（${stock.symbol}）${move ? `${move}。` : ""}共 ${count} 則新聞，由新到舊排列，每則附原文連結。`;
+  const lead = `${stock.name}（${stock.symbol}）${zhDate(news)} ${move ? `${move}。` : "新聞整理。"}`;
+  const description = fitHeadline((h) => `${lead}最新：「${h}」共 ${count} 則新聞，皆附原文連結。`, latest, 110, clip(`${lead}共 ${count} 則新聞，皆附原文連結。`, 110));
+  return { title, description, summary };
+}
+
+/** Search title and description of a market landing page (news only, so the report date). */
+export function marketSearchCopy(model, pointer) {
+  const news = pointer.report_date;
+  const [year] = ymdParts(news);
+  const count = model.stories.length;
+  const companies = model.companies.filter((company) => company.stories.length).length;
+  return model.market === "us"
+    ? { title: `US stock news today, ${enDate(news)}: ${count} stories by company | DappGo News`,
+        description: `US stock news for ${enDate(news)}, ${year}: ${count} published stories across ${companies} companies, newest first, each linked to its publisher.` }
+    : { title: `台股新聞：${zhDate(news)} 共 ${count} 則，依公司整理｜DappGo News`,
+        description: `${year}/${zhDate(news)} 台股新聞：${companies} 家公司共 ${count} 則已發布新聞，由新到舊排列，每則附原文連結。` };
 }
 
 const stockHref = (model, symbol) => model.stockPages.some((company) => company.symbol === symbol)
@@ -90,11 +173,14 @@ export function renderNewsPage(template, model, pointer, stock = null) {
   const stories = stock ? stock.stories : model.stories.slice(0, 30);
   const count = stock ? stories.length : model.stories.length;
   const name = stock ? `${stock.name} (${stock.symbol}) news — DappGo News / ${stock.name} (${stock.symbol}) 新聞` : `DappGo ${marketName} news / ${zhMarket}新聞`;
-  const description = `${name}. ${pointer.report_date} report: ${count} published stories. / ${pointer.report_date} 報告：${count} 則已發布新聞。`;
+  // Search copy: the title and snippet answer "<company> stock news today" with the session date and the move.
+  const search = stock ? stockSearchCopy(model, stock, pointer) : marketSearchCopy(model, pointer);
+  const description = search.description;
   const url = `${origin}/${model.market}/${stock ? `${stock.symbol}/` : ""}`;
   let html = replaceRegion(template, "dappgo:prerender", renderStories(model, stories, pointer, stock));
   html = replaceOne(html, /<meta name="description" content="[^"]*">/g, () => `<meta name="description" content="${esc(description)}">`, "description");
   html = replaceOne(html, /\bdata-stock-pages="[^"]*"/g, () => `data-stock-pages="${esc(model.stockPages.map((company) => company.symbol).join(" "))}"`, "stock-page list");
+  html = replaceOne(html, /<title>[\s\S]*?<\/title>/g, () => `<title>${esc(search.title)}</title>`, "title");
   const listed = stories.slice(0, JSONLD_ITEMS);
   const structured = {
     "@context": "https://schema.org", "@type": "CollectionPage", url, name, description,
@@ -111,8 +197,7 @@ export function renderNewsPage(template, model, pointer, stock = null) {
   html = replaceRegion(html, "dappgo:news-jsonld", `  <script type="application/ld+json">${json}</script>`);
   if (stock) {
     html = replaceOne(html, /<link rel="canonical" href="[^"]*">/g, () => `<link rel="canonical" href="${esc(url)}">`, "canonical");
-    html = replaceOne(html, /<title>[\s\S]*?<\/title>/g, () => `<title>${esc(name)}</title>`, "title");
-    html = replaceOne(html, /(<h1\b[^>]*\bdata-company-name[^>]*>)[\s\S]*?(<\/h1>)/g, (_, start, end) => start + esc(stock.name) + end, "company heading");
+    html = replaceOne(html, /(<h1\b[^>]*\bdata-company-name[^>]*>)[\s\S]*?(<\/h1>)/g, (_, start, end) => `${start}${esc(stock.name)}${end}<p class="stock-summary" data-stock-summary>${esc(search.summary)}</p>`, "company heading");
     html = html.replace(/\b(href|src)="\.\.\/assets\//g, '$1="/assets/');
     html = html.replace("<!doctype html>", `<!doctype html>\n${GENERATED}`);
     // Per-stock pages are lists of publishers' headlines with no analysis of ours, so they carry no ad code.

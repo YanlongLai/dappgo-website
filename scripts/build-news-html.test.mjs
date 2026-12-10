@@ -214,7 +214,8 @@ test("landings render exactly the newest 30 stories and 10 most-covered companie
   const lists = [...block.matchAll(/<ul>([\s\S]*?)<\/ul>/g)];
   assert.equal((lists[0][1].match(/<li>/g) || []).length, 30);
   assert.equal((lists[1][1].match(/<li>/g) || []).length, 10);
-  assert.match(html, /2026-11-09 report: 36 published stories/);
+  assert.match(html, /<title>US stock news today, Nov 9: 36 stories by company \| DappGo News<\/title>/);
+  assert.match(html, /<meta name="description" content="US stock news for Nov 9, 2026: 36 published stories across 12 companies/);
   assert.equal(renderNewsPage(html, model, sources.pointer), html);
 });
 
@@ -290,4 +291,36 @@ globalThis.fetch = async (url) => {
   const again = run();
   assert.equal(again.status, 0, again.stderr);
   assert.match(again.stdout, /us 0 pages written \/ 0 removed.*tw 0 pages written \/ 0 removed.*0 files changed/);
+});
+
+test("stock search copy: news date from the report, price with its own bar date, no numbers without a fresh quote", async () => {
+  const { stockSearchCopy, shortName, quoteOf } = await import("./build-news-html.mjs");
+  assert.equal(shortName("Tesla Inc."), "Tesla");
+  assert.equal(shortName("Alphabet Inc. (Class C)"), "Alphabet");
+  assert.equal(shortName("Space Exploration Technologies Corp. (SpaceX)"), "SpaceX");
+  const stories = Array.from({ length: 4 }, (_, i) => ({ title: `Headline ${i}` }));
+  const us = stockSearchCopy({ market: "us" }, { symbol: "TSLA", name: "Tesla Inc.", stories, quote: { price: 349.02, day: -4.3, week: -17.8, date: "2026-12-09" } }, { report_date: "2026-12-09" });
+  assert.equal(us.title, "Tesla (TSLA) stock news today, Dec 9: $349.02, -4.30% | DappGo");
+  assert.match(us.description, /^Tesla \(TSLA\) news for Dec 9, 2026: \$349\.02, -4\.30% on the day and -17\.80% over 5 days\. Latest: “Headline 0” 4 stories/);
+  // Taiwan morning report: 12/10 news next to the 12/9 session's price, each with its own date.
+  const tw = stockSearchCopy({ market: "tw" }, { symbol: "2330", name: "台積電", stories, quote: { price: 2120, day: -0.47, week: null, date: "2026-12-09" } }, { report_date: "2026-12-10" });
+  assert.equal(tw.title, "台積電 (2330) 股票新聞：12/10｜12/9 股價 2,120 元（-0.47%）｜DappGo");
+  assert.match(tw.summary, /^2026\/12\/10：台積電（2330）12\/9 股價 2,120 元，單日 -0\.47%。共 4 則新聞/);
+  assert.doesNotMatch(tw.summary + tw.description + tw.title, /今天|截至|收盤/);
+  const usLate = stockSearchCopy({ market: "us" }, { symbol: "TSLA", name: "Tesla Inc.", stories, quote: { price: 349.02, day: -4.3, week: null, date: "2026-12-09" } }, { report_date: "2026-12-10" });
+  assert.equal(usLate.title, "TSLA stock news today, Dec 10: $349.02, -4.30% (Dec 9) | DappGo", "over 70 characters: ticker only");
+  assert.match(usLate.summary, /\$349\.02 on Dec 9, -4\.30% on the day/);
+  const bare = stockSearchCopy({ market: "tw" }, { symbol: "1234", name: "某公司", stories, quote: null }, { report_date: "2026-12-10" });
+  assert.equal(bare.title, "某公司 (1234) 股票新聞：12/10｜DappGo");
+  assert.doesNotMatch(bare.description + bare.summary, /元|%/);
+  const long = stockSearchCopy({ market: "us" }, { symbol: "SOXL", name: "Direxion Daily Semiconductor Bull 3X Shares", stories: [{ title: "x".repeat(300) }], quote: { price: 36.05, day: 10.41, week: 2, date: "2026-12-09" } }, { report_date: "2026-12-09" });
+  assert.equal(long.title, "SOXL stock news today, Dec 9: $36.05, +10.41% | DappGo");
+  assert.ok(long.description.length <= 160);
+
+  const ticker = { indicators: { latest_close: 24.2 }, price_changes: { "1d_pct": -0.82, "5d_pct": 1.5 }, price_change_pct: -0.82, price_change_session: "2026-12-09", price_history: [{ date: "2026-12-08" }, { date: "2026-12-09" }] };
+  assert.deepEqual(quoteOf(ticker), { price: 24.2, day: -0.82, week: 1.5, date: "2026-12-09" });
+  assert.equal(quoteOf({ ...ticker, price_change_session: undefined }).date, "2026-12-09", "falls back to the last bar");
+  assert.equal(quoteOf({ ...ticker, price_provenance: { stale: true } }), null, "stale feed");
+  assert.equal(quoteOf({ ...ticker, price_changes: { "1d_pct": null } }), null, "a nulled move is not revived from price_change_pct");
+  assert.equal(quoteOf({ ...ticker, price_change_session: undefined, price_history: [] }), null, "no date");
 });
