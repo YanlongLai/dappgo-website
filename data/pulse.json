@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "built_at_utc": "2026-12-10T02:24:05Z",
+  "built_at_utc": "2026-12-10T09:20:54Z",
   "source": "https://dappgo.com/reports/",
   "markets": {
     "us": {
@@ -130,9 +130,9 @@
     },
     "tw": {
       "report_date": "2026-12-10",
-      "generated_at_utc": "2026-12-10T01:19:50Z",
+      "generated_at_utc": "2026-12-10T08:39:44Z",
       "schema_version": "1.2.0",
-      "data_hash": "66fd89caec52ca9473178a614eaccae68d20d6a46d6c4f6aabd5970d77e58caa",
+      "data_hash": "c938012aa7208d22a9e952deddc8bd7b41e1fcd399e1bcf2a0915135f5b5d6cd",
       "coverage": {
         "covered": 105,
         "expected": 105,
@@ -140,114 +140,114 @@
       },
       "web_url": "https://dappgo.com/tw-stocks/",
       "regime": "risk_off",
-      "breadth_score": 0.171,
-      "advance_decline_ratio": 0.29,
+      "breadth_score": 0.295,
+      "advance_decline_ratio": 3.08,
       "vol_regime": "high",
       "one_liner": {
-        "en": "Today's report: 6 bullish / 4 bearish signals, market regime: risk-off.",
-        "zh": "今日 6 檔偏多訊號 / 4 檔偏空訊號，市場環境風險規避（加權指數跌破 200MA + 追蹤標的站上 20 日均線的比）。"
+        "en": "Today's report: 3 bullish / 2 bearish signals, market regime: risk-off.",
+        "zh": "今日 3 檔偏多訊號 / 2 檔偏空訊號，市場環境風險規避（加權指數跌破 200MA + 追蹤標的站上 20 日均線的比）。"
       },
       "gainers": [
         {
+          "symbol": "2412",
+          "name": "中華電",
+          "return_pct": 5.96,
+          "close": 169
+        },
+        {
           "symbol": "2395",
           "name": "研華",
-          "return_pct": 9.97,
-          "close": 673
-        },
-        {
-          "symbol": "3443",
-          "name": "創意",
-          "return_pct": 4.94,
-          "close": 6695
-        },
-        {
-          "symbol": "2345",
-          "name": "智邦",
-          "return_pct": 4.08,
-          "close": 1660
+          "return_pct": 5.64,
+          "close": 674
         },
         {
           "symbol": "3045",
           "name": "台灣大",
-          "return_pct": 4.08,
-          "close": 127.5
+          "return_pct": 4.55,
+          "close": 126.5
+        },
+        {
+          "symbol": "6446",
+          "name": "藥華藥",
+          "return_pct": 2.71,
+          "close": 1325
         }
       ],
       "losers": [
         {
           "symbol": "2368",
           "name": "金像電",
-          "return_pct": -19.22,
-          "close": 744
-        },
-        {
-          "symbol": "3532",
-          "name": "台勝科",
-          "return_pct": -18.97,
-          "close": 181.5
+          "return_pct": -24.95,
+          "close": 719
         },
         {
           "symbol": "3189",
           "name": "景碩",
-          "return_pct": -16.72,
-          "close": 483
+          "return_pct": -23.39,
+          "close": 475
         },
         {
-          "symbol": "3665",
-          "name": "貿聯-KY",
-          "return_pct": -14.75,
-          "close": 1445
+          "symbol": "8046",
+          "name": "南電",
+          "return_pct": -21.98,
+          "close": 614
+        },
+        {
+          "symbol": "6805",
+          "name": "富世達",
+          "return_pct": -20,
+          "close": 1560
         }
       ],
       "picks": [
         {
-          "symbol": "6505",
-          "name": "台塑化",
-          "score": 66,
+          "symbol": "2882",
+          "name": "國泰金",
+          "score": 67,
           "signals": {
             "en": [
-              "Below MA20 5.6%",
-              "RSI 40 near oversold",
-              "MACD bullish turn"
+              "Below MA20 6.2%",
+              "RSI 39 near oversold",
+              "Golden KD cross"
             ],
             "zh": [
-              "低於 MA20 -5.6%",
-              "RSI 40 接近超賣",
-              "MACD 翻多"
+              "低於 MA20 -6.2%",
+              "RSI 39 接近超賣",
+              "KD 黃金交叉"
             ]
           }
         },
         {
           "symbol": "2886",
           "name": "兆豐金",
-          "score": 65,
+          "score": 67,
           "signals": {
             "en": [
-              "Below MA20 9.6%",
-              "RSI 35 near oversold",
+              "Below MA20 7.0%",
+              "RSI 39 near oversold",
               "Golden KD cross"
             ],
             "zh": [
-              "低於 MA20 -9.6%",
-              "RSI 35 接近超賣",
+              "低於 MA20 -7.0%",
+              "RSI 39 接近超賣",
               "KD 黃金交叉"
             ]
           }
         },
         {
-          "symbol": "3036",
-          "name": "文曄",
+          "symbol": "2883",
+          "name": "凱基金",
           "score": 65,
           "signals": {
             "en": [
-              "Below MA20 6.4%",
-              "RSI 36 near oversold",
-              "MACD bullish turn"
+              "Below MA20 7.0%",
+              "RSI 34 near oversold",
+              "Golden KD cross"
             ],
             "zh": [
-              "低於 MA20 -6.4%",
-              "RSI 36 接近超賣",
-              "MACD 翻多"
+              "低於 MA20 -7.0%",
+              "RSI 34 接近超賣",
+              "KD 黃金交叉"
             ]
           }
         }
@@ -482,11 +482,11 @@
       "symbol": "2317",
       "name": "鴻海",
       "source": "UDN Money",
-      "url": "https://money.udn.com/money/story/5612/9930630",
-      "published_at_utc": "2026-12-09T13:43:00Z",
+      "url": "https://money.udn.com/money/story/5612/9932193",
+      "published_at_utc": "2026-12-10T06:44:33Z",
       "title": {
-        "original": "蘋果將推 HomeView 機器人版 台廠有望沾光",
-        "en": "Apple to launch HomeView robot version; Taiwan manufacturers poised to benefit"
+        "original": "台灣夏普 ePoster 電子紙海報進駐高雄流行音樂中心",
+        "en": "Sharp Taiwan ePoster Electronic Paper Poster Deploys at Kaohsiung Popular Music Center"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=2317"
@@ -495,12 +495,12 @@
       "market": "tw",
       "symbol": "2330",
       "name": "台積電",
-      "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE51bF9qc3A5NFk1MHFKYlh1MEtlQVdQenNPNkdzY2l3QXJkNmszWnRYeTJSaW5qV3JKZ2NxNjNDcEd5MHV2dE12VFBYTmQ3RVhlN2tWaUdlbFo?oc=5",
-      "published_at_utc": "2026-12-09T23:02:41Z",
+      "source": "Yahoo新聞",
+      "url": "https://news.google.com/rss/articles/CBMikgNBVV95cUxPX1F6YTRCLU9UTmFENHBKN1FWcWtEdGEzTk1DNDg4LVA0X3ZLLTFyYi05STFtZjNBb1A4ZGVTZUpObWMzT2JRLVM2NVdmMW10LTN0VWs1ZndWa0hTdjVpNmxlcUl6cVV3TGNkN3BuT2hSUHJrNnE5RVVxelNoNkZaWGsyeFR0czdnUHZldngyR2hTYzdvQXlveU1nc3hzS2d2eVd4YlBKcHBiOVowVDdTdjJOWTRmSzJINE5OQ1RLZms5YjBtUERrYjJST0l3aW1makhNTU00dTZkeXF5UVUtdEdwdVFUVXZhTEdyS0N0YUxzQVRFNTAyOW9ONXA5MEFIQWhnbGNHRXM2WlA0RzI0YTZmRWFjNV9jb2R0SmtHRkYxYVJUcjFzNDEzM0Rnby1BQ3Z2MGkzbmdzSlAxY3hNU3REMU1LSHNLbHRUVTlGMmQzTUthdlBoTGpYanBTNkRLMWdvQnpuZ0g1QU1CVXlQSkxxalJBYXl0eUhvRUgxUGxKMWhyYUVfVFYxeWREM0p6TkE?oc=5",
+      "published_at_utc": "2026-12-10T08:19:00Z",
       "title": {
-        "original": "2330 台積電 - 【美股盤勢】Fed升息25點潑冷水，費半逆勢暴衝3.3%（2026.12.10） - 股市爆料同學會",
-        "en": null
+        "original": "台積電11月營收5619億寫史上次高！前11月首破5兆大關 達人：Q4輕鬆達標",
+        "en": "TSMC 11 monthly revenue 561900000000 hits second highest in history! First 11 months break through 5000000000000 milestone Expert: Q4 easily meets target"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=2330"
@@ -510,10 +510,10 @@
       "symbol": "3231",
       "name": "緯創",
       "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBYZE5aeXhBVTlYcjM2VFQ1OFVWTjMxRm9QeGZFb3BKTlBZQkxvbF93Mkx2SnMwM2hvU01xaURBZzRYdTBnNWl5M3hrb05VX3M0Qk9INFhOREo?oc=5",
-      "published_at_utc": "2026-12-09T22:37:26Z",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1oX3JLZVVZWGRYN1ZTd0JaQk93U2RRUFU1UHRHMm81WHgybGctQUVJWWdZNDdjQlZkam4tbElfQlJST0JSTEtmTDBFbndneUtrYlV6ZDZkYVM?oc=5",
+      "published_at_utc": "2026-12-10T02:26:31Z",
       "title": {
-        "original": "3231 緯創- 10-Q交了，美股該殺的都殺了- 股市爆料同學會",
+        "original": "3231 緯創 - 其他股票還比緯創好 一堆人還在說噴 噴屎吧 - 股市爆料同學會",
         "en": null
       },
       "image": null,
@@ -523,12 +523,12 @@
       "market": "tw",
       "symbol": "2382",
       "name": "廣達",
-      "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5ZRllVNFpNWVFBazBhZFlkdVYxbjRtMENGMzQ1Q2ZBSWVnbUtvSm1wdkQ0MHZQaE0wdHVYSk0ya0hhQlN2eWpHeDl2WGxrbVU2MlliV3p3c2Y?oc=5",
-      "published_at_utc": "2026-12-09T09:22:30Z",
+      "source": "今周刊",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQa1ZZUEE0WU5TTGg0cEJUUzRFR1l0Ung3V0VBeWg2bnlTSjRuX3A0Sy1oM1NCNUl0LXA2S1QwNFE5Ulkzd3BnNGRrUTVJRm83NUI0U0c0REg1Tkd0bE5QUUx4UHhyZDlzLTNvWGtzS0Izb3d4SDFUSER3WmJ2LVk2eg?oc=5",
+      "published_at_utc": "2026-12-10T06:12:00Z",
       "title": {
-        "original": "2382 廣達- 12/9 自營商買賣超- 股市爆料同學會",
-        "en": null
+        "original": "技嘉微星、廣達鴻海…輝達恐因「某一台廠」被重罰，市場狂猜誰！它股價一度跌8%，老董最新談話怎麼說",
+        "en": "Gigabyte, MSI, Quanta, Hon Hai... Nvidia may be heavily fined due to \"a certain Taiwanese manufacturer\", market wildly guesses who! Its stock price once fell 8%, what does the chairman's latest remarks say?"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=2382"
@@ -537,11 +537,11 @@
       "market": "tw",
       "symbol": "3036",
       "name": "文曄",
-      "source": "富聯網",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVWxoRXlEZ2pDTlVNcThTWE9QSGY5VDlGNThuRVJKbkJaRGZRVzZsWjYyNmJFdVRkVC03VUVUMDN6S0ZYLXlrbW9IU015R3dteDVURkFXSHdRcnhES2N3bnQ4YTVWaVdzS2t5Rk9WRFdYMEZORWloaXBiMUcyUDhGVkQxMUprTmRK?oc=5",
-      "published_at_utc": "2026-12-09T23:11:00Z",
+      "source": "CMoney投資網誌",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVnhBUlhDNlEwbllpTmhBN214cjNBdFdxc3pXOEVfWlRXOWx4QTczRlVEcGdvci1NVU1TVWFhUTlOWFV2RkR0WEtydjZ1alhuekE0XzlocWV1Sms1dnlJejZpT2MzeW5HTlQ0N0h5OW5ab2FsdGV1QVEtUFVDMnE5MFRwZEY2VWJLRlY1TW1tcnc?oc=5",
+      "published_at_utc": "2026-12-10T07:56:58Z",
       "title": {
-        "original": "個股：資料中心、伺服器晶片出貨回溫，文曄11月營收2348.02億元、年增101.4%",
+        "original": "【即時新聞】文曄11月營收達2348億元創歷史次高，估第四季業績將續締新猷！",
         "en": null
       },
       "image": null,
@@ -551,11 +551,11 @@
       "market": "tw",
       "symbol": "4938",
       "name": "和碩",
-      "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5wcWNndC0wOWY3S3d1VEtWRXBKOU5DZ2xqVjBIS0EyVXBoSTdOTzVDQlFtSl9KQkw0ZU4xbENzVVJrNWlDdjI5RHYxeHFxVDFRb1A4?oc=5",
-      "published_at_utc": "2026-12-09T03:59:00Z",
+      "source": "TechNews 科技新報",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQWUZGS0tHVlhqQ2kyWFZPOU8xV0NscUtXRWp6RWtpaXRVbWYySzFLNnRVYkowVWNJSktTVUlXMkdteVNndWlMem9OR2ZZM0RaNXV2ZDFKZ3FvWlJpV1Y0U3k4S0xmWDRkSFR0THVyMFhTV292RjhRZDdPTFRmeXMtMjVDNA?oc=5",
+      "published_at_utc": "2026-12-10T08:18:35Z",
       "title": {
-        "original": "和碩(4938) 個股概覽 | 個股 - 股市",
+        "original": "和碩11月營收1,341.02 億元",
         "en": null
       },
       "image": null,
