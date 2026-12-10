@@ -214,7 +214,8 @@ test("landings render exactly the newest 30 stories and 10 most-covered companie
   const lists = [...block.matchAll(/<ul>([\s\S]*?)<\/ul>/g)];
   assert.equal((lists[0][1].match(/<li>/g) || []).length, 30);
   assert.equal((lists[1][1].match(/<li>/g) || []).length, 10);
-  assert.match(html, /2026-11-09 report: 36 published stories/);
+  assert.match(html, /<title>US stock news today, Nov 9: 36 stories by company \| DappGo News<\/title>/);
+  assert.match(html, /<meta name="description" content="US stock news for Nov 9, 2026: 36 published stories across 12 companies/);
   assert.equal(renderNewsPage(html, model, sources.pointer), html);
 });
 
@@ -290,4 +291,26 @@ globalThis.fetch = async (url) => {
   const again = run();
   assert.equal(again.status, 0, again.stderr);
   assert.match(again.stdout, /us 0 pages written \/ 0 removed.*tw 0 pages written \/ 0 removed.*0 files changed/);
+});
+
+test("stock search copy: session date, move and count; no numbers when the quote is missing", async () => {
+  const { stockSearchCopy, shortName } = await import("./build-news-html.mjs");
+  assert.equal(shortName("Tesla Inc."), "Tesla");
+  assert.equal(shortName("Alphabet Inc. (Class C)"), "Alphabet");
+  assert.equal(shortName("Space Exploration Technologies Corp. (SpaceX)"), "SpaceX");
+  const stories = Array.from({ length: 4 }, (_, i) => ({ title: `Headline ${i}` }));
+  const pointer = { report_date: "2026-12-10" };
+  const us = stockSearchCopy({ market: "us", sessionDate: "2026-12-09" }, { symbol: "TSLA", name: "Tesla Inc.", stories, quote: { price: 349.02, day: -4.3, week: -17.8 } }, pointer);
+  assert.equal(us.title, "Tesla (TSLA) stock news today, Dec 9: $349.02, -4.30% | DappGo");
+  assert.match(us.description, /^Tesla \(TSLA\) news for Dec 9, 2026: \$349\.02, -4\.30% on the day and -17\.80% over 5 days\. Latest: “Headline 0” 4 stories/);
+  // Taiwan morning reports carry the previous session's prices: the session date wins over the report date.
+  const tw = stockSearchCopy({ market: "tw", sessionDate: "2026-12-09" }, { symbol: "2330", name: "台積電", stories, quote: { price: 2120, day: -0.47, week: null } }, pointer);
+  assert.equal(tw.title, "台積電 (2330) 股票新聞：12/9 股價 2,120 元（-0.47%）｜DappGo");
+  assert.doesNotMatch(tw.summary + tw.description, /今天|截至|收盤/);
+  const bare = stockSearchCopy({ market: "us", sessionDate: null }, { symbol: "XYZ", name: "XYZ Corp.", stories, quote: null }, pointer);
+  assert.equal(bare.title, "XYZ (XYZ) stock news today, Dec 10 | DappGo");
+  assert.doesNotMatch(bare.description, /\$|%/);
+  const long = stockSearchCopy({ market: "us", sessionDate: "2026-12-09" }, { symbol: "SOXL", name: "Direxion Daily Semiconductor Bull 3X Shares", stories: [{ title: "x".repeat(300) }], quote: { price: 36.05, day: 10.41, week: 2 } }, pointer);
+  assert.equal(long.title, "SOXL stock news today, Dec 9: $36.05, +10.41% | DappGo");
+  assert.ok(long.description.length <= 160);
 });

@@ -43,6 +43,17 @@
     };
   }
   const initialView = readViewState();
+  // The prerendered page carries a search title written for its own stock and language (scripts/build-news-html.mjs).
+  // Keep it while the reader is still on that view; replace it only after they switch stock or language.
+  const serverView = { title: document.title, stock: initialView.stock, language: (document.documentElement.lang || "").startsWith("zh") ? "zh" : "en", left: false };
+  // True while the reader still sees the view the page was built for (same language; same stock, or on a market
+  // page no stock chosen by the reader yet).
+  const onServerView = () => !serverView.left && state.language === serverView.language && (!serverView.stock || state.stock === serverView.stock);
+  function syncServerCopy() {
+    document.title = onServerView() ? serverView.title : labels().documentTitle;
+    const summary = root.querySelector("[data-stock-summary]");
+    if (summary) summary.hidden = !onServerView();
+  }
   const proxyRoot = `/api/markets/${market}/dashboard/`;
   const pointerUrl = `${proxyRoot}latest.json`;
   const state = { pointer: null, payload: null, stock: initialView.stock, query: initialView.query, language: initialView.language, visibleCount: PAGE_SIZE, refreshTimer: null, loadMoreObserver: null, appending: false, errorMessage: null };
@@ -150,7 +161,7 @@
     cancelAppend();
     const copy = labels();
     document.documentElement.lang = state.language === "zh" ? "zh-Hant" : "en";
-    document.title = copy.documentTitle;
+    syncServerCopy();
     root.querySelectorAll("[data-i18n]").forEach((element) => {
       const value = copy[element.dataset.i18n];
       if (value != null) element.textContent = value;
@@ -214,6 +225,7 @@
   }
 
   function applyViewStateFromUrl() {
+    serverView.left = true;
     preferStockPath = Boolean(stockPath());
     const next = readViewState();
     state.stock = next.stock;
@@ -309,6 +321,7 @@
     els.stockList.querySelectorAll("[data-stock]").forEach((button) => button.addEventListener("click", (event) => {
       if (event && (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
       event?.preventDefault();
+      serverView.left = true;
       state.stock = button.dataset.stock;
       if (stockPages.has(state.stock)) preferStockPath = true;
       state.visibleCount = PAGE_SIZE;
@@ -352,10 +365,12 @@
     const stories = storyItems();
     const visible = stories.slice(0, state.visibleCount);
     els.company.textContent = state.stock === "all" ? copy.allMarket : company.name;
+    syncServerCopy();
     els.count.textContent = stories.length ? `${Math.min(state.visibleCount, stories.length)} ${copy.showing} / ${stories.length} ${copy.storyCount} · ${copy.newestToOldest}` : `0 ${copy.storyCount}`;
     if (!stories.length) {
       els.stories.innerHTML = `<div class="empty-state" role="status"><div class="empty-icon" aria-hidden="true">▧</div><h3>${escapeHtml(copy.emptyTitle)}</h3><p>${escapeHtml(copy.emptyBody)}</p><button type="button" class="empty-cta" data-empty-cta>${escapeHtml(copy.exploreAll)}</button></div>`;
       els.stories.querySelector("[data-empty-cta]")?.addEventListener("click", () => {
+        serverView.left = true;
         state.stock = "all";
         state.visibleCount = PAGE_SIZE;
         syncViewUrl(); renderStocks(); renderStories();
@@ -640,7 +655,7 @@
     updateQuery("");
     button.closest(".search").querySelector("input").focus();
   }));
-  els.mobileSelect.addEventListener("change", (event) => { state.stock = event.target.value; state.visibleCount = PAGE_SIZE; syncViewUrl(); renderStocks(); renderStories(); });
+  els.mobileSelect.addEventListener("change", (event) => { serverView.left = true; state.stock = event.target.value; state.visibleCount = PAGE_SIZE; syncViewUrl(); renderStocks(); renderStories(); });
   els.languageButtons.forEach((button) => button.addEventListener("click", () => {
     const next = button.dataset.language;
     if (!["zh", "en"].includes(next) || next === state.language) return;
