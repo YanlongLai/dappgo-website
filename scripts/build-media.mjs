@@ -130,6 +130,9 @@ export async function main(argv = process.argv.slice(2)) {
   const nextSitemap = applySitemap(sitemap, sitemapBlock);
   if (nextSitemap !== sitemap) check ? stale.push("sitemap.xml") : fs.writeFileSync(sitemapFile, nextSitemap);
   if (stale.length) throw new Error(`Out of date (run node scripts/build-media.mjs): ${stale.join(", ")}`);
+  // Daily report pages link this period's episode and Shorts, so they re-render from the same data
+  // (scripts/build-content.mjs --check covers them in check mode).
+  if (!check) execFileSync(process.execPath, [path.join(root, "scripts/build-content.mjs")], { cwd: root, stdio: "inherit" });
   // The homepages carry the Listen & Watch block; they re-render from the same data.
   const { renderHomeSnapshots } = await import("./render-pulse-html.mjs");
   renderHomeSnapshots({ check });

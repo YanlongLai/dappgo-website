@@ -2,6 +2,7 @@
 // Every sentence below is assembled from fields of the record; when a field is missing the sentence or
 // section is dropped. Nothing is forecast and no number is rounded beyond display precision.
 import { esc, localPath, ORIGIN, renderPage, UI } from "./content-shell.mjs";
+import { reportMediaSection } from "./media-render.mjs";
 
 const GENERATOR = "build-content.mjs";
 const L = (lang, en, zh) => (lang === "zh" ? zh : en);
@@ -259,7 +260,7 @@ function equityAnalysis(lang, record, prev) {
   return out;
 }
 
-export function renderEquityDay(lang, record, prev, next) {
+export function renderEquityDay(lang, record, prev, next, media = null) {
   const market = record.market;
   const m = MARKETS[market];
   const { regime: g, breadth: b } = record;
@@ -357,7 +358,7 @@ ${extra}
       <h2>${L(lang, `All ${b.n} tracked tickers`, `全部 ${b.n} 檔追蹤標的`)}</h2>
 ${paras([L(lang, "Sorted by one-day move. The 5-day and 30-day columns are the price changes carried in the report.", "依單日漲跌幅排序。5 日與 30 日欄位為報告所載的價格變動。")])}
 ${table(null, allHead, allRows, 3)}
-${aboutSection(lang, record)}
+${reportMediaSection(media, lang, market, record.session_date, record.tickers.map((r) => r.s))}${aboutSection(lang, record)}
 ${pager(lang, market, prev, next)}`;
 
   return renderPage({ lang, path: dayPath(market, record.session_date), title, description, section: "reports", crumbs: crumbsFor(lang, market, record.session_date), body, ads: true, jsonld: [article(lang, record, title.replace(/ \| DappGo$|｜DappGo$/, ""), description)], generator: GENERATOR });
@@ -488,7 +489,7 @@ ${pager(lang, "options", prev, next)}`;
   return renderPage({ lang, path: dayPath("options", record.session_date), title, description, section: "reports", crumbs: crumbsFor(lang, "options", record.session_date), body, ads: true, jsonld: [article(lang, record, title.replace(/ \| DappGo$|｜DappGo$/, ""), description)], generator: GENERATOR });
 }
 
-export const renderDay = (lang, record, prev, next) => (record.market === "options" ? renderOptionsDay(lang, record, prev, next) : renderEquityDay(lang, record, prev, next));
+export const renderDay = (lang, record, prev, next, media = null) => (record.market === "options" ? renderOptionsDay(lang, record, prev, next) : renderEquityDay(lang, record, prev, next, media));
 
 // ───────────────────────── indexes ─────────────────────────
 const MARKET_INTRO = {

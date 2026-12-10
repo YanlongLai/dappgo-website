@@ -12,6 +12,7 @@ import { PAGES } from "./lib/guides-content.mjs";
 import { faqJsonLd } from "./lib/faq-content.mjs";
 import { renderLlmsFull } from "./lib/llms-full.mjs";
 import { renderDay, renderHub, renderMarketIndex } from "./lib/report-render.mjs";
+import { loadMedia } from "./lib/media-data.mjs";
 import { extract } from "./lib/report-extract.mjs";
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -78,7 +79,7 @@ function sitemapEntry(enPath, lastmod, changefreq, priority) {
     </url>`).join("\n");
 }
 
-export function renderAll(byMarket = loadRecords()) {
+export function renderAll(byMarket = loadRecords(), media = loadMedia()) {
   const out = new Map();
   const sitemap = [];
   const newestDay = MARKETS.flatMap((m) => byMarket[m].map((r) => r.generated_at_utc.slice(0, 10))).sort().at(-1);
@@ -93,7 +94,7 @@ export function renderAll(byMarket = loadRecords()) {
     sitemap.push(sitemapEntry(`/reports/${market}/`, records.at(-1).generated_at_utc.slice(0, 10), "daily", "0.7"));
     records.forEach((record, i) => {
       const enPath = `/reports/${market}/${record.session_date}/`;
-      for (const lang of LANGS) out.set(fileFor(lang, enPath), renderDay(lang, record, records[i - 1] || null, records[i + 1] || null));
+      for (const lang of LANGS) out.set(fileFor(lang, enPath), renderDay(lang, record, records[i - 1] || null, records[i + 1] || null, media));
     });
     // Newest first, so crawlers meet fresh sessions early.
     for (const record of [...records].reverse()) sitemap.push(sitemapEntry(`/reports/${market}/${record.session_date}/`, record.generated_at_utc.slice(0, 10), "never", "0.5"));
