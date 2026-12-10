@@ -47,22 +47,27 @@ export function marketNews(market, payload) {
   }).sort((a, b) => compare(a.symbol, b.symbol));
   return {
     market, companies,
-    // Prices in a payload belong to its market session, which can precede the report date (Taiwan morning reports).
-    sessionDate: /^\d{4}-\d{2}-\d{2}$/.test(payload.market_session_date || "") ? payload.market_session_date : null,
     stories: newestUnique(companies.flatMap((company) => company.stories)),
     stockPages: companies.filter((company) => company.stories.length >= 3)
   };
 }
 
-// Last price and moves of the payload's session. Missing or odd values give null, and titles then carry no numbers.
-function quoteOf(ticker) {
+// Last price and day move of one ticker, with the date of the bar they belong to. A stale feed, a missing date or a
+// nulled move gives null, and the page then shows no numbers.
+export function quoteOf(ticker) {
   const finite = (value) => (typeof value === "number" && Number.isFinite(value) ? value : null);
   const price = finite(ticker.indicators?.latest_close);
-  const day = finite(ticker.price_changes?.["1d_pct"]) ?? finite(ticker.price_change_pct);
-  return price !== null && price > 0 && day !== null ? { price, day, week: finite(ticker.price_changes?.["5d_pct"]) } : null;
+  const day = finite(ticker.price_changes?.["1d_pct"]);
+  const history = Array.isArray(ticker.price_history) ? ticker.price_history : [];
+  const date = ticker.price_change_session || history.at(-1)?.date;
+  if (ticker.price_provenance?.stale === true || !/^\d{4}-\d{2}-\d{2}$/.test(date || "") || price === null || price <= 0 || day === null) return null;
+  return { price, day, week: finite(ticker.price_changes?.["5d_pct"]), date };
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const ymdParts = (ymd) => ymd.split("-").map(Number);
+const enDate = (ymd) => { const [, m, d] = ymdParts(ymd); return `${MONTHS[m - 1]} ${d}`; };
+const zhDate = (ymd) => { const [, m, d] = ymdParts(ymd); return `${m}/${d}`; };
 const pct = (value) => `${value > 0 ? "+" : ""}${value.toFixed(2)}%`;
 const money = (market, value) => market === "us"
   ? `$${value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
@@ -84,45 +89,50 @@ const fitHeadline = (build, headline, max, fallback) => {
 };
 const TITLE_MAX = 70;
 
-/** Search title, meta description and the visible dated summary of one stock page. */
+/**
+ * Search title, meta description and the visible summary of one stock page.
+ * The news date is the report's date. A price carries its own bar date, shown separately when it differs
+ * (Taiwan morning reports list today's news next to the previous session's prices).
+ */
 export function stockSearchCopy(model, stock, pointer) {
-  const ymd = model.sessionDate || pointer.report_date;
-  const [year, month, day] = ymd.split("-").map(Number);
+  const news = pointer.report_date;
+  const [year] = ymdParts(news);
   const q = stock.quote;
   const latest = stock.stories[0] ? stock.stories[0].title : "";
   const count = stock.stories.length;
+  const sameDay = q && q.date === news;
   if (model.market === "us") {
     const name = shortName(stock.name);
-    const date = `${MONTHS[month - 1]} ${day}`;
-    const move = q ? `${money("us", q.price)}, ${pct(q.day)} on the day${q.week !== null ? ` and ${pct(q.week)} over 5 days` : ""}` : null;
-    const tail = ` stock news today, ${date}${q ? `: ${money("us", q.price)}, ${pct(q.day)}` : ""} | DappGo`;
+    const price = q ? `${money("us", q.price)}${sameDay ? "" : ` on ${enDate(q.date)}`}` : "";
+    const move = q ? `${price}, ${pct(q.day)} on the day${q.week !== null ? ` and ${pct(q.week)} over 5 days` : ""}` : null;
+    const tail = ` stock news today, ${enDate(news)}${q ? `: ${money("us", q.price)}, ${pct(q.day)}${sameDay ? "" : ` (${enDate(q.date)})`}` : ""} | DappGo`;
     // Long fund names: the ticker alone keeps the date and move visible in search results.
     const title = `${name} (${stock.symbol})${tail}`.length <= TITLE_MAX ? `${name} (${stock.symbol})${tail}` : `${stock.symbol}${tail}`;
-    const summary = `${date}, ${year}: ${name} (${stock.symbol}) ${move ? `${move}. ` : ""}${count} news stories, newest first, each linked to its publisher.`;
-    const lead = `${name} (${stock.symbol}) news for ${date}, ${year}${move ? `: ${move}` : ""}.`;
+    const summary = `${enDate(news)}, ${year}: ${name} (${stock.symbol}) ${move ? `${move}. ` : ""}${count} news stories, newest first, each linked to its publisher.`;
+    const lead = `${name} (${stock.symbol}) news for ${enDate(news)}, ${year}${move ? `: ${move}` : ""}.`;
     const description = fitHeadline((h) => `${lead} Latest: “${h}” ${count} stories with sources.`, latest, 160, clip(`${lead} ${count} stories with sources.`, 160));
     return { title, description, summary };
   }
-  const date = `${month}/${day}`;
-  const move = q ? `股價 ${money("tw", q.price)}，單日 ${pct(q.day)}${q.week !== null ? `、5 日 ${pct(q.week)}` : ""}` : null;
-  const title = `${stock.name} (${stock.symbol}) 股票新聞：${date}${q ? ` 股價 ${money("tw", q.price)}（${pct(q.day)}）` : ""}｜DappGo`;
-  const summary = `${year}/${date}：${stock.name}（${stock.symbol}）${move ? `${move}。` : ""}共 ${count} 則新聞，由新到舊排列，每則附原文連結。`;
-  const lead = `${stock.name}（${stock.symbol}）${date} ${move ? `${move}。` : "新聞整理。"}`;
+  const priceLabel = q ? `${sameDay ? "" : `${zhDate(q.date)} `}股價 ${money("tw", q.price)}` : "";
+  const move = q ? `${priceLabel}，單日 ${pct(q.day)}${q.week !== null ? `、5 日 ${pct(q.week)}` : ""}` : null;
+  const title = `${stock.name} (${stock.symbol}) 股票新聞：${zhDate(news)}${q ? `${sameDay ? " " : "｜"}${priceLabel}（${pct(q.day)}）` : ""}｜DappGo`;
+  const summary = `${year}/${zhDate(news)}：${stock.name}（${stock.symbol}）${move ? `${move}。` : ""}共 ${count} 則新聞，由新到舊排列，每則附原文連結。`;
+  const lead = `${stock.name}（${stock.symbol}）${zhDate(news)} ${move ? `${move}。` : "新聞整理。"}`;
   const description = fitHeadline((h) => `${lead}最新：「${h}」共 ${count} 則新聞，皆附原文連結。`, latest, 110, clip(`${lead}共 ${count} 則新聞，皆附原文連結。`, 110));
   return { title, description, summary };
 }
 
-/** Search title and description of a market landing page. */
+/** Search title and description of a market landing page (news only, so the report date). */
 export function marketSearchCopy(model, pointer) {
-  const ymd = model.sessionDate || pointer.report_date;
-  const [year, month, day] = ymd.split("-").map(Number);
+  const news = pointer.report_date;
+  const [year] = ymdParts(news);
   const count = model.stories.length;
   const companies = model.companies.filter((company) => company.stories.length).length;
   return model.market === "us"
-    ? { title: `US stock news today, ${MONTHS[month - 1]} ${day}: ${count} stories by company | DappGo News`,
-        description: `US stock news for ${MONTHS[month - 1]} ${day}, ${year}: ${count} published stories across ${companies} companies, newest first, each linked to its publisher.` }
-    : { title: `台股新聞：${month}/${day} 共 ${count} 則，依公司整理｜DappGo News`,
-        description: `${year}/${month}/${day} 台股新聞：${companies} 家公司共 ${count} 則已發布新聞，由新到舊排列，每則附原文連結。` };
+    ? { title: `US stock news today, ${enDate(news)}: ${count} stories by company | DappGo News`,
+        description: `US stock news for ${enDate(news)}, ${year}: ${count} published stories across ${companies} companies, newest first, each linked to its publisher.` }
+    : { title: `台股新聞：${zhDate(news)} 共 ${count} 則，依公司整理｜DappGo News`,
+        description: `${year}/${zhDate(news)} 台股新聞：${companies} 家公司共 ${count} 則已發布新聞，由新到舊排列，每則附原文連結。` };
 }
 
 const stockHref = (model, symbol) => model.stockPages.some((company) => company.symbol === symbol)
