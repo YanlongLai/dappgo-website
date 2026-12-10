@@ -228,7 +228,7 @@
     preferStockPath = Boolean(stockPath());
     const next = readViewState();
     // A fragment link (the skip link) also fires popstate; only a different view leaves the built one.
-    if (next.stock !== serverView.stock || next.language !== serverView.language) serverView.left = true;
+    if (next.stock !== state.stock || next.language !== state.language) serverView.left = true;
     state.stock = next.stock;
     state.query = next.query;
     state.language = next.language;
