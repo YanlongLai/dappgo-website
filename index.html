@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google.com https://static.cloudflareinsights.com https://ep2.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://pagead2.googlesyndication.com https://cloudflareinsights.com https://*.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://fundingchoicesmessages.google.com https://ep2.adtrafficquality.google; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google.com https://static.cloudflareinsights.com https://ep2.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://pagead2.googlesyndication.com https://cloudflareinsights.com https://*.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://fundingchoicesmessages.google.com https://ep2.adtrafficquality.google; font-src 'self'; media-src 'self' https://rss.dappgo.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com"
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0F1B3D" />
@@ -692,6 +692,51 @@ html:not(.js) .wire-tabs { display: none; }
 .hero-app-name span[aria-hidden] { opacity: .6; transition: transform .2s var(--ease); }
 .hero-app-name:hover { border-color: currentColor; }
 .hero-app-name:hover span[aria-hidden] { transform: translate(2px, -2px); }
+
+/* Listen & Watch (scripts/lib/media-render.mjs). Fixed aspect ratios: no layout shift. Video cards are our own
+   text covers, never YouTube frames (frames can carry third-party news photos). */
+.listen-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+.pod { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 24px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); transition: border-color .3s ease, box-shadow .3s ease; }
+.pod:hover { border-color: var(--amber); box-shadow: var(--shadow-hover); }
+.pod-cover img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 12px; background: var(--surface-2); }
+.pod-body { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0; }
+.pod-kicker { font: 500 12px var(--label); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+html[lang="zh-Hant"] .pod-kicker { text-transform: none; letter-spacing: .02em; }
+.pod-title { font: 700 clamp(22px, 2.2vw, 28px)/1.2 var(--display); letter-spacing: -0.02em; }
+.pod-title a { color: inherit; text-decoration: none; }
+.pod-title a:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--amber); }
+.pod-audio { width: 100%; height: 40px; }
+.pod-label { font: 500 12px var(--label); color: var(--muted); margin-top: 4px; }
+.pod-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font: 600 13px var(--body); color: var(--ink); text-decoration: none; transition: border-color .2s ease, color .2s ease, transform .2s var(--ease); }
+.chip:hover { border-color: var(--brand); color: var(--brand); transform: translateY(-1px); }
+.listen .open-link { font: 600 14px var(--body); color: var(--brand); text-decoration: none; }
+.vids { display: flex; flex-direction: column; gap: 16px; }
+.vid-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.vid { display: block; color: var(--ink); text-decoration: none; }
+.vid-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; aspect-ratio: 4 / 5; padding: 16px; border-radius: 12px; background: var(--navy); color: #fff; border: 1px solid var(--line); overflow: hidden; transition: transform .3s var(--ease), box-shadow .3s ease; }
+.vid-card::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 60px; height: 3px; background: var(--amber); transform-origin: left; transform: scaleX(.35); transition: transform .5s var(--ease); }
+.vid:hover .vid-card { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.vid:hover .vid-card::after { transform: scaleX(1); }
+.vid-card small { font: 600 11px var(--label); letter-spacing: .08em; text-transform: uppercase; color: var(--amber); font-variant-numeric: tabular-nums; }
+.vid-card b { font: 800 clamp(16px, 1.6vw, 21px)/1.25 var(--display); letter-spacing: -0.01em; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.vid-card i { font-style: normal; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--amber); color: var(--navy); font-size: 12px; }
+.vids-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+@media (prefers-reduced-motion: reduce) { .vid-card, .vid-card::after, .chip { transition: none; } }
+@media (max-width: 900px) { .listen-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .pod { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 18px; }
+  .pod-body { display: contents; }
+  .pod-cover { grid-row: span 2; }
+  .pod-audio, .pod-label, .pod .pod-links, .pod .open-link { grid-column: 1 / -1; }
+  /* Phone: one row per video, so titles stay readable. */
+  .vid-row { grid-template-columns: 1fr; gap: 10px; }
+  .vid-card { aspect-ratio: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; padding: 14px 16px; }
+  .vid-card small { grid-column: 1; }
+  .vid-card b { grid-column: 1; font-size: 16px; -webkit-line-clamp: 2; }
+  .vid-card i { grid-column: 2; grid-row: 1 / span 2; }
+  .vid-card::after { display: none; }
+}
     </style>
     
 <!-- home:css:end -->
@@ -712,6 +757,7 @@ html:not(.js) .wire-tabs { display: none; }
           <a href="/guides/" data-site-link data-i18n="navGuides">Guides</a>
           <a href="#products" data-i18n="navProducts">Products</a>
           <a href="#news" data-i18n="navNews">News</a>
+          <a href="/podcast/" data-site-link data-i18n="navPodcast">Podcast</a>
           <a href="#business" data-i18n="navBusiness">For business</a>
         </nav>
         <div class="topbar-tools">
@@ -863,10 +909,52 @@ html:not(.js) .wire-tabs { display: none; }
         </div>
       </section>
 
-      <section class="section products" id="products" aria-labelledby="products-title">
+      <section class="section listen" id="listen" aria-labelledby="listen-title">
         <div class="wrap">
           <header class="section-head" data-reveal>
             <span class="index">03</span>
+            <h2 id="listen-title" data-i18n="listenTitle">Listen &amp; Watch</h2>
+            <p data-i18n="listenLede">A 7-minute podcast every Monday and Thursday, and short videos on the day’s movers. The same checked numbers as the reports.</p>
+          </header>
+          <!-- media:listen:start -->
+          <div class="listen-grid">
+            <article class="pod" data-reveal>
+              <a class="pod-cover" href="/podcast/2026-12-07/" tabindex="-1" aria-hidden="true"><img src="/media/podcast/en/2026-12-07.webp" width="480" height="480" loading="lazy" decoding="async" alt="" /></a>
+              <div class="pod-body">
+                <p class="pod-kicker">Latest episode · Episode 7 · 7:29</p>
+                <h3 class="pod-title"><a href="/podcast/2026-12-07/">Loud headlines: did prices agree?</a></h3>
+                <audio class="pod-audio" controls preload="none" src="https://rss.dappgo.com/en/episodes/2026-12-07.mp3"></audio>
+                <p class="pod-label">Listen on</p>
+                <div class="pod-links">
+            <a class="chip" href="https://podcasts.apple.com/us/podcast/dappgo-us-stocks-podcast/id6836149096" target="_blank" rel="noopener noreferrer">Apple Podcasts</a>
+            <a class="chip" href="https://open.spotify.com/show/2iYrfZJ93IDUMTUwZDUCsS" target="_blank" rel="noopener noreferrer">Spotify</a>
+            <a class="chip" href="https://tunein.com/radio/p4879003" target="_blank" rel="noopener noreferrer">TuneIn</a>
+            <a class="chip" href="https://rss.dappgo.com/en/feed.xml">RSS</a>
+          </div>
+                <a class="open-link" href="/podcast/">All episodes <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+            <div class="vids" data-reveal>
+              <p class="pod-kicker">Latest videos · DappGo</p>
+              <ul class="vid-row">
+                <li><a class="vid" href="https://www.youtube.com/shorts/8p3lj71YBEU" target="_blank" rel="noopener noreferrer"><span class="vid-card"><small>Shorts · 12/9</small><b>Merger collapse, AI test: who holds up?</b><i aria-hidden="true">▶</i></span></a></li>
+                <li><a class="vid" href="https://www.youtube.com/shorts/hfIoUKXKJvk" target="_blank" rel="noopener noreferrer"><span class="vid-card"><small>Shorts · 12/9</small><b>AAPL: Apple: app boom or cost squeeze?</b><i aria-hidden="true">▶</i></span></a></li>
+                <li><a class="vid" href="https://www.youtube.com/shorts/1tBf-T5wuTg" target="_blank" rel="noopener noreferrer"><span class="vid-card"><small>Shorts · 12/9</small><b>Fed's AI warning: who feels it?</b><i aria-hidden="true">▶</i></span></a></li>
+              </ul>
+              <div class="vids-actions">
+                <a class="btn btn-accent" href="https://www.youtube.com/@DappGo?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><span>Subscribe on YouTube</span><span aria-hidden="true">↗</span></a>
+                <a class="open-link" href="https://www.youtube.com/@DappGo/shorts" target="_blank" rel="noopener noreferrer">All videos <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+<!-- media:listen:end -->
+        </div>
+      </section>
+
+      <section class="section products" id="products" aria-labelledby="products-title">
+        <div class="wrap">
+          <header class="section-head" data-reveal>
+            <span class="index">04</span>
             <h2 id="products-title" data-i18n="productsTitle">Where the research lands</h2>
             <p data-i18n="productsLede">See what each app does, then take it with you.</p>
           </header>
@@ -987,7 +1075,7 @@ html:not(.js) .wire-tabs { display: none; }
       <section class="section engine" aria-labelledby="engine-title">
         <div class="wrap">
           <header class="section-head" data-reveal>
-            <span class="index">04</span>
+            <span class="index">05</span>
             <h2 id="engine-title" data-i18n="engineTitle">How a report gets made</h2>
           </header>
           <ol class="pipeline" data-pipeline>
@@ -1029,10 +1117,14 @@ html:not(.js) .wire-tabs { display: none; }
           <a href="https://www.instagram.com/dappgo/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
           <a href="https://www.threads.com/@dappgo" target="_blank" rel="noopener noreferrer">Threads ↗</a>
           <a href="https://www.linkedin.com/company/dappgo/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://www.youtube.com/@DappGo" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+          <a href="https://podcasts.apple.com/us/podcast/dappgo-us-stocks-podcast/id6836149096" target="_blank" rel="noopener noreferrer">Apple Podcasts ↗</a>
+          <a href="https://open.spotify.com/show/2iYrfZJ93IDUMTUwZDUCsS" target="_blank" rel="noopener noreferrer">Spotify ↗</a>
         </nav>
         <nav aria-label="Legal and support" data-i18n-aria-label="legalNav">
           <a href="/reports/" data-site-link data-i18n="footReports">Daily report archive</a>
           <a href="/guides/" data-site-link data-i18n="footGuides">Guides and methodology</a>
+          <a href="/podcast/" data-site-link data-i18n="footPodcast">Podcast</a>
           <a href="/about/" data-site-link data-i18n="footAbout">About DappGo</a>
           <a href="/editorial-policy/" data-site-link data-i18n="footEditorial">Editorial policy</a>
           <a href="/contact/" data-site-link data-i18n="footContact">Contact</a>
@@ -1051,6 +1143,6 @@ html:not(.js) .wire-tabs { display: none; }
     </footer>
 
     <script src="/assets/store-links.js?v=20261111-nrpg" defer></script>
-    <script src="/assets/home/home.js?v=20261203-apps" defer></script>
+    <script src="/assets/home/home.js?v=20261209-media" defer></script>
   </body>
 </html>

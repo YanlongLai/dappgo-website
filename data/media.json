@@ -1,0 +1,1246 @@
+{
+  "podcast": {
+    "en": {
+      "name": "DappGo US Stocks Podcast",
+      "feed": "https://rss.dappgo.com/en/feed.xml",
+      "apple": "https://podcasts.apple.com/us/podcast/dappgo-us-stocks-podcast/id6836149096",
+      "spotify": "https://open.spotify.com/show/2iYrfZJ93IDUMTUwZDUCsS",
+      "tunein": "https://tunein.com/radio/p4879003",
+      "title": "DappGo US Stocks Podcast",
+      "description": "Every Monday and Thursday, about 7 minutes on what US stock headlines said and what prices actually did. We tell the story, check it against the numbers, and leave price levels to check next time. The next episode opens by scoring them, hits and misses alike. Headlines are loud. Numbers are honest. Narrated with an AI voice; every number is checked against DappGo data. For information only, not investment advice.",
+      "cover": "https://rss.dappgo.com/en/cover.png",
+      "episodes": [
+        {
+          "slug": "2026-12-07",
+          "number": 7,
+          "title": "Ep 7 · Loud headlines: did prices agree?",
+          "short_title": "Loud headlines: did prices agree?",
+          "description": "Episode 7, covering Dec 3 (Thu) to Dec 6 (Sun). Loud headlines: did prices agree? 5 stories: “Why is Oracle sinking?”, “Tesla: where is the deal?”, “Apple and Meta: a real thaw?”, “Broadcom: can history help?”, “Netflix: cheap, or just down?”. Next time we check: To start, we'll check whether Broadcom's close right after its earnings on Dec 9 is higher than the close before them. Next, we'll see whether Oracle closes back above its 20-day average of $113.04. And finally, we'll check whether Netflix's next completed close is lower than $57.98. For information only, not investment advice. New episodes every Monday and Thursday: follow to hear how these levels turn out.",
+          "lede": "So, Nora, here's a contrast that stopped me this morning. Okay, what did you find?",
+          "covers": "Covers Thu Dec 3 to Sun Dec 6",
+          "published_utc": "2026-12-07T13:34:44Z",
+          "duration_s": 449,
+          "audio": "https://rss.dappgo.com/en/episodes/2026-12-07.mp3",
+          "audio_bytes": 7180582,
+          "cover": "https://rss.dappgo.com/en/episodes/2026-12-07.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "Opening"
+            },
+            {
+              "t": "01:10",
+              "s": 70,
+              "name": "How did our checks do?"
+            },
+            {
+              "t": "01:50",
+              "s": 110,
+              "name": "Why is Oracle sinking?"
+            },
+            {
+              "t": "02:39",
+              "s": 159,
+              "name": "Tesla: where is the deal?"
+            },
+            {
+              "t": "03:23",
+              "s": 203,
+              "name": "Apple and Meta: a real thaw?"
+            },
+            {
+              "t": "04:14",
+              "s": 254,
+              "name": "Broadcom: can history help?"
+            },
+            {
+              "t": "05:02",
+              "s": 302,
+              "name": "Netflix: cheap, or just down?"
+            },
+            {
+              "t": "05:49",
+              "s": 349,
+              "name": "What ties the period together"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "Last time's checks: 1 of 4 happened",
+              "items": [
+                {
+                  "result": "hit",
+                  "text": "Broadcom close below $326.66"
+                },
+                {
+                  "result": "miss",
+                  "text": "UNH close above $374"
+                },
+                {
+                  "result": "miss",
+                  "text": "Microsoft close above $509.73"
+                },
+                {
+                  "result": "miss",
+                  "text": "Netflix"
+                }
+              ]
+            },
+            "next": {
+              "head": "Next time we check (Thu Dec 10)",
+              "items": [
+                "To start, we'll check whether Broadcom's close right after its earnings on Dec 9 is higher than the close before them.",
+                "Next, we'll see whether Oracle closes back above its 20-day average of $113.04.",
+                "And finally, we'll check whether Netflix's next completed close is lower than $57.98."
+              ]
+            }
+          }
+        },
+        {
+          "slug": "2026-12-03",
+          "number": 6,
+          "title": "Ep 6 · Loud headlines, calmer prices?",
+          "short_title": "Loud headlines, calmer prices?",
+          "description": "Episode 6, covering Nov 30 (Mon) to Dec 2 (Wed). Loud headlines, calmer prices? 5 stories: “Is a rough year really over?”, “Who wins the robotaxi race?”, “Does a rival's new suite matter?”, “Can AI agents win customers?”, “Can faster payments mend trust?”. Next time we check: To start, we will watch whether Broadcom closes below its 20-day average of $326.66. Next, we will watch whether Microsoft closes above its 20-day average of $509.73. And finally, we will watch whether UnitedHealth Group closes above its 20-day average of $374. For information only, not investment advice. New episodes every Monday and Thursday: follow to hear how these levels turn out.",
+          "lede": "Nora, Broadcom rose +9.0% over the period, yet it's still below its 200-day average, so which is it? Both, Mia, because a bounce can be real while the longer climb back is still unfinished.",
+          "covers": "Covers Mon Nov 30 to Wed Dec 2",
+          "published_utc": "2026-12-03T13:10:57Z",
+          "duration_s": 434,
+          "audio": "https://rss.dappgo.com/en/episodes/2026-12-03.mp3",
+          "audio_bytes": 6940255,
+          "cover": "https://rss.dappgo.com/en/episodes/2026-12-03.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "Opening"
+            },
+            {
+              "t": "01:11",
+              "s": 71,
+              "name": "How did our calls do?"
+            },
+            {
+              "t": "01:49",
+              "s": 109,
+              "name": "Is a rough year really over?"
+            },
+            {
+              "t": "02:33",
+              "s": 153,
+              "name": "Who wins the robotaxi race?"
+            },
+            {
+              "t": "03:17",
+              "s": 197,
+              "name": "Does a rival's new suite matter?"
+            },
+            {
+              "t": "04:02",
+              "s": 242,
+              "name": "Can AI agents win customers?"
+            },
+            {
+              "t": "04:47",
+              "s": 287,
+              "name": "Can faster payments mend trust?"
+            },
+            {
+              "t": "05:32",
+              "s": 332,
+              "name": "Loud stories, smaller moves"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "Last time's checks: 2 of 3 happened",
+              "items": [
+                {
+                  "result": "hit",
+                  "text": "Qualcomm close below $167.15"
+                },
+                {
+                  "result": "hit",
+                  "text": "Ares Capital close below $19.07"
+                },
+                {
+                  "result": "miss",
+                  "text": "Sandisk close above $105.92"
+                }
+              ]
+            },
+            "next": {
+              "head": "Next time we check (Mon Dec 7)",
+              "items": [
+                "To start, we will watch whether Broadcom closes below its 20-day average of $326.66.",
+                "Next, we will watch whether Microsoft closes above its 20-day average of $509.73.",
+                "And finally, we will watch whether UnitedHealth Group closes above its 20-day average of $374."
+              ]
+            }
+          }
+        },
+        {
+          "slug": "2026-11-30",
+          "number": 5,
+          "title": "Ep 5 · Big bounce, small gap: what is real?",
+          "short_title": "Big bounce, small gap: what is real?",
+          "description": "Episode 5, covering Nov 26 (Thu) to Nov 29 (Sun). Big bounce, small gap: what is real? 3 stories: “Does a fund's pick move Qualcomm?”, “Can a quiet stock still matter?”, “Is Sandisk's bounce a real repair?”. Next time we check: To start, we will watch whether Qualcomm closes below its 20-day average of $167.15. Next, we will watch whether Ares Capital closes below its 20-day average of $19.07. And finally, we will watch whether Sandisk closes above its 20-day average of $105.92. For information only, not investment advice. New episodes every Monday and Thursday: follow to hear how these levels turn out.",
+          "lede": "Here is a strange case, Nora: Sandisk gained +16.0% over the period and still sits far below its recent levels. Wait, really?",
+          "covers": "Covers Thu Nov 26 to Sun Nov 29",
+          "published_utc": "2026-11-30T12:11:12Z",
+          "duration_s": 408,
+          "audio": "https://rss.dappgo.com/en/episodes/2026-11-30.mp3",
+          "audio_bytes": 6533163,
+          "cover": "https://rss.dappgo.com/en/episodes/2026-11-30.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "Opening"
+            },
+            {
+              "t": "01:23",
+              "s": 83,
+              "name": "How did last time's calls end?"
+            },
+            {
+              "t": "02:07",
+              "s": 127,
+              "name": "Does a fund's pick move Qualcomm?"
+            },
+            {
+              "t": "03:02",
+              "s": 182,
+              "name": "Can a quiet stock still matter?"
+            },
+            {
+              "t": "03:57",
+              "s": 237,
+              "name": "Is Sandisk's bounce a real repair?"
+            },
+            {
+              "t": "04:54",
+              "s": 294,
+              "name": "What tied the period together?"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "Last time's checks: 2 of 3 happened",
+              "items": [
+                {
+                  "result": "hit",
+                  "text": "Tesla close above $382.15"
+                },
+                {
+                  "result": "hit",
+                  "text": "Oracle"
+                },
+                {
+                  "result": "miss",
+                  "text": "Broadcom close above $326.99"
+                }
+              ]
+            },
+            "next": {
+              "head": "Next time we check (Thu Dec 3)",
+              "items": [
+                "To start, we will watch whether Qualcomm closes below its 20-day average of $167.15.",
+                "Next, we will watch whether Ares Capital closes below its 20-day average of $19.07.",
+                "And finally, we will watch whether Sandisk closes above its 20-day average of $105.92."
+              ]
+            }
+          }
+        },
+        {
+          "slug": "2026-11-26",
+          "number": 4,
+          "title": "Ep 4 · Gloomy mood, wide rally: who is right?",
+          "short_title": "Gloomy mood, wide rally: who is right?",
+          "description": "Episode 4, covering Nov 23 (Mon) to Nov 25 (Wed). Gloomy mood, wide rally: who is right? 5 stories: “Is a canceled truck still winning?”, “Who pays for the chips?”, “Does a studio lot change the story?”, “Is the AI trade really unraveling?”, “Whose valuation is running ahead?”. Next time we check: We will see whether Tesla closes above its 20-day average of $382.15. We will also see whether Oracle's next completed close is higher than $103.88. And we will see whether Broadcom closes above its 20-day average of $326.99. For information only, not investment advice. New episodes every Monday and Thursday: follow to hear how these levels turn out.",
+          "lede": "So what is the loudest contrast in this stretch? Nvidia was at +18.9% while Sandisk was at -7.1%.",
+          "covers": "Covers Mon Nov 23 to Wed Nov 25",
+          "published_utc": "2026-11-26T12:59:18Z",
+          "duration_s": 442,
+          "audio": "https://rss.dappgo.com/en/episodes/2026-11-26.mp3",
+          "audio_bytes": 7064807,
+          "cover": "https://rss.dappgo.com/en/episodes/2026-11-26.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "Opening"
+            },
+            {
+              "t": "01:15",
+              "s": 75,
+              "name": "How did our calls land?"
+            },
+            {
+              "t": "01:54",
+              "s": 114,
+              "name": "Is a canceled truck still winning?"
+            },
+            {
+              "t": "02:37",
+              "s": 157,
+              "name": "Who pays for the chips?"
+            },
+            {
+              "t": "03:17",
+              "s": 197,
+              "name": "Does a studio lot change the story?"
+            },
+            {
+              "t": "04:04",
+              "s": 244,
+              "name": "Is the AI trade really unraveling?"
+            },
+            {
+              "t": "04:50",
+              "s": 290,
+              "name": "Whose valuation is running ahead?"
+            },
+            {
+              "t": "05:35",
+              "s": 335,
+              "name": "Loud mood, wide rally"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "Last time's checks: 1 of 3 happened",
+              "items": [
+                {
+                  "result": "miss",
+                  "text": "Broadcom close above $332.38"
+                },
+                {
+                  "result": "hit",
+                  "text": "Netflix"
+                },
+                {
+                  "result": "miss",
+                  "text": "META close above $618.56"
+                }
+              ]
+            },
+            "next": {
+              "head": "Next time we check (Mon Nov 30)",
+              "items": [
+                "We will see whether Tesla closes above its 20-day average of $382.15.",
+                "We will also see whether Oracle's next completed close is higher than $103.88.",
+                "And we will see whether Broadcom closes above its 20-day average of $326.99."
+              ]
+            }
+          }
+        },
+        {
+          "slug": "2026-11-23",
+          "number": 3,
+          "title": "Ep 3 · Broad selloff or many small stories?",
+          "short_title": "Broad selloff or many small stories?",
+          "description": "Episode 3, covering Nov 19 (Thu) to Nov 22 (Sun). Broad selloff or many small stories? 5 stories: “Did the AI enthusiasm really fade?”, “Does politics still move the price?”, “Can a pocket gadget lift the business?”, “Would a grocery merger change the fight?”, “Can deals offset a falling price?”. Next time we check: For Broadcom we will see whether it closes above its 20-day average of $332.38. For Meta Platforms we will see whether it closes above its 20-day average of $618.56. For Netflix we will see whether its next completed close is higher than $56.73. For information only, not investment advice. New episodes every Monday and Thursday: follow to hear how these levels turn out.",
+          "lede": "Some weeks look quiet from far away and rough up close. Costco Wholesale gained +0.5% over the period.",
+          "covers": "Covers Thu Nov 19 to Sun Nov 22",
+          "published_utc": "2026-11-23T12:35:34Z",
+          "duration_s": 457,
+          "audio": "https://rss.dappgo.com/en/episodes/2026-11-23.mp3",
+          "audio_bytes": 7313910,
+          "cover": "https://rss.dappgo.com/en/episodes/2026-11-23.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "Opening"
+            },
+            {
+              "t": "01:14",
+              "s": 74,
+              "name": "How did our last levels score?"
+            },
+            {
+              "t": "01:53",
+              "s": 113,
+              "name": "Did the AI enthusiasm really fade?"
+            },
+            {
+              "t": "02:40",
+              "s": 160,
+              "name": "Does politics still move the price?"
+            },
+            {
+              "t": "03:28",
+              "s": 208,
+              "name": "Can a pocket gadget lift the business?"
+            },
+            {
+              "t": "04:18",
+              "s": 258,
+              "name": "Would a grocery merger change the fight?"
+            },
+            {
+              "t": "05:07",
+              "s": 307,
+              "name": "Can deals offset a falling price?"
+            },
+            {
+              "t": "05:55",
+              "s": 355,
+              "name": "A loud week with quiet causes"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "Last time's checks: 1 of 3 happened",
+              "items": [
+                {
+                  "result": "miss",
+                  "text": "Oracle close above $124.5"
+                },
+                {
+                  "result": "hit",
+                  "text": "Apple close below $347.69"
+                },
+                {
+                  "result": "miss",
+                  "text": "Amazon"
+                }
+              ]
+            },
+            "next": {
+              "head": "Next time we check (Thu Nov 26)",
+              "items": [
+                "For Broadcom we will see whether it closes above its 20-day average of $332.38.",
+                "For Meta Platforms we will see whether it closes above its 20-day average of $618.56.",
+                "For Netflix we will see whether its next completed close is higher than $56.73."
+              ]
+            }
+          }
+        },
+        {
+          "slug": "2026-11-19",
+          "number": 2,
+          "title": "Ep 2 · Cheap on paper, weak in price?",
+          "short_title": "Cheap on paper, weak in price?",
+          "description": "Episode 2, covering Nov 16 (Mon) to Nov 18 (Wed). Cheap on paper, weak in price? 5 stories: “Is a cheap stock still falling?”, “Can calm outlast a broad selloff?”, “Are the big discounts real?”, “How risky is a leveraged bet?”, “Is cheap on paper enough?”. Next time we check: For Oracle, we will see whether it closes above its 20-day average of $124.50. For Apple, we will see whether it closes below its 20-day average of $347.69. For Amazon, we will see whether its next completed close is higher than $267.74. For information only, not investment advice. New episodes every Monday and Thursday: follow to hear how these levels turn out.",
+          "lede": "31 of the 36 stocks we track fell over the period. Yet the best performer, Space Exploration Technologies, still managed a gain of +3.2%.",
+          "covers": "Covers Mon Nov 16 to Wed Nov 18",
+          "published_utc": "2026-11-19T11:56:05Z",
+          "duration_s": 434,
+          "audio": "https://rss.dappgo.com/en/episodes/2026-11-19.mp3",
+          "audio_bytes": 6946106,
+          "cover": "https://rss.dappgo.com/en/episodes/2026-11-19.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "Opening"
+            },
+            {
+              "t": "01:14",
+              "s": 74,
+              "name": "How did our last levels do?"
+            },
+            {
+              "t": "01:47",
+              "s": 107,
+              "name": "Is a cheap stock still falling?"
+            },
+            {
+              "t": "02:32",
+              "s": 152,
+              "name": "Can calm outlast a broad selloff?"
+            },
+            {
+              "t": "03:17",
+              "s": 197,
+              "name": "Are the big discounts real?"
+            },
+            {
+              "t": "04:01",
+              "s": 241,
+              "name": "How risky is a leveraged bet?"
+            },
+            {
+              "t": "04:51",
+              "s": 291,
+              "name": "Is cheap on paper enough?"
+            },
+            {
+              "t": "05:38",
+              "s": 338,
+              "name": "What the week really said"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "Last time's checks: 1 of 3 happened",
+              "items": [
+                {
+                  "result": "hit",
+                  "text": "Oracle close below $127.13"
+                },
+                {
+                  "result": "miss",
+                  "text": "Microsoft close above $530.42"
+                },
+                {
+                  "result": "miss",
+                  "text": "META close above $646.42"
+                }
+              ]
+            },
+            "next": {
+              "head": "Next time we check (Mon Nov 23)",
+              "items": [
+                "For Oracle, we will see whether it closes above its 20-day average of $124.50.",
+                "For Apple, we will see whether it closes below its 20-day average of $347.69.",
+                "For Amazon, we will see whether its next completed close is higher than $267.74."
+              ]
+            }
+          }
+        },
+        {
+          "slug": "2026-11-12",
+          "number": 1,
+          "title": "Ep 1 · Chips surge, giants slip: real signal?",
+          "short_title": "Chips surge, giants slip: real signal?",
+          "description": "Episode 1, covering Monday Nov 9 to Wednesday Nov 11, 2026. Chips surged while some of the biggest names slipped: is that a real signal? Five stories, each checked against prices and moving averages: Oracle, Tesla and the Cybertruck, a leadership exit, a rival's tools, and surgical robots. We close with three things to check next time: whether Oracle closes below its 20-day average, and whether Microsoft and Meta Platforms close back above theirs. Prices are as of each report's time. For information only; not investment advice. New episodes every Monday and Thursday: follow to hear how these levels turn out.",
+          "lede": "Chips surged while some of the biggest names slipped: is that a real signal?",
+          "covers": "Covers Mon Nov 9 to Wed Nov 11",
+          "published_utc": "2026-11-16T18:20:29Z",
+          "duration_s": 386,
+          "audio": "https://rss.dappgo.com/en/episodes/2026-11-12.mp3",
+          "audio_bytes": 6177061,
+          "cover": "https://rss.dappgo.com/en/episodes/2026-11-12.png",
+          "chapters": [],
+          "checks": {
+            "last": null,
+            "next": {
+              "head": "Next time we check",
+              "items": [
+                "Whether Oracle closes below its 20-day average",
+                "Whether Microsoft closes back above its 20-day average",
+                "Whether Meta Platforms closes back above its 20-day average"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "zh": {
+      "name": "DappGo 台股播客",
+      "feed": "https://rss.dappgo.com/zh/feed.xml",
+      "apple": "https://podcasts.apple.com/us/podcast/id6836148714",
+      "spotify": "https://open.spotify.com/show/5qoipAJSyD0PS6WMmXWiIU",
+      "tunein": "https://tunein.com/radio/p4879004",
+      "title": "DappGo 台股播客",
+      "description": "每週一、四，用約 7 分鐘把這幾天的台股新聞和數字對一遍：先講發生什麼事，再看股價怎麼走，最後留下下次要對答案的價位。下一集開頭公開打分數，說中、沒說中都照講。新聞很吵，數字很誠實。本節目使用 AI 合成語音朗讀，所有數字都經過 DappGo 資料核對。內容僅供參考，非投資建議。",
+      "cover": "https://rss.dappgo.com/zh/cover.png",
+      "episodes": [
+        {
+          "slug": "2026-12-07",
+          "number": 7,
+          "title": "第 7 集｜有消息的公司，股價跟上了嗎？",
+          "short_title": "有消息的公司，股價跟上了嗎？",
+          "description": "第 7 集，涵蓋 12 月 3 日（週四）到 12 月 6 日（週日）。有消息的公司，股價跟上了嗎？5 則新聞：「市值排名之爭，漲勢站穩了嗎？」、「法說之後，賣壓緩和了嗎？」、「股利期待，撐得住股價嗎？」、「醫材新故事，市場怎麼看？」、「擴廠熱潮，影響到哪裡？」。下次要對答案的事：首先看台達電收盤是否跌破 20 日均線 1,130.5 元。接著看富邦金收盤能否站回 20 日均線 144.68 元。最後看台積電收盤是否跌破 20 日均線 2,222.25 元。內容僅供參考，非投資建議。每週一、四更新，訂閱就能在下一集開頭一起對答案。",
+          "lede": "這段期間，台達電上漲 6.7%，富邦金下跌 5.4%。同樣站在新聞焦點上，股價走出的方向卻差得很遠。",
+          "covers": "涵蓋 12/3（四）到 12/6（日）",
+          "published_utc": "2026-12-07T12:52:29Z",
+          "duration_s": 431,
+          "audio": "https://rss.dappgo.com/zh/episodes/2026-12-07.mp3",
+          "audio_bytes": 6896370,
+          "cover": "https://rss.dappgo.com/zh/episodes/2026-12-07.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "開場"
+            },
+            {
+              "t": "01:06",
+              "s": 66,
+              "name": "上次的觀察對上了嗎？"
+            },
+            {
+              "t": "01:32",
+              "s": 92,
+              "name": "市值排名之爭，漲勢站穩了嗎？"
+            },
+            {
+              "t": "02:21",
+              "s": 141,
+              "name": "法說之後，賣壓緩和了嗎？"
+            },
+            {
+              "t": "03:06",
+              "s": 186,
+              "name": "股利期待，撐得住股價嗎？"
+            },
+            {
+              "t": "03:51",
+              "s": 231,
+              "name": "醫材新故事，市場怎麼看？"
+            },
+            {
+              "t": "04:39",
+              "s": 279,
+              "name": "擴廠熱潮，影響到哪裡？"
+            },
+            {
+              "t": "05:28",
+              "s": 328,
+              "name": "消息熱度與價格位置"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "上集對答案：4 題中 1 題成立",
+              "items": [
+                {
+                  "result": "miss",
+                  "text": "聯茂收盤跌破 467 元"
+                },
+                {
+                  "result": "hit",
+                  "text": "台玻收盤跌破 65.57 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "景碩收盤站上 596.88 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "中信金"
+                }
+              ]
+            },
+            "next": {
+              "head": "下一集要對答案（12/10 週四）",
+              "items": [
+                "首先看台達電收盤是否跌破 20 日均線 1,130.5 元。",
+                "接著看富邦金收盤能否站回 20 日均線 144.68 元。",
+                "最後看台積電收盤是否跌破 20 日均線 2,222.25 元。"
+              ]
+            }
+          }
+        },
+        {
+          "slug": "2026-12-03",
+          "number": 6,
+          "title": "第 6 集｜載板題材熱，漲勢誰有底氣？",
+          "short_title": "載板題材熱，漲勢誰有底氣？",
+          "description": "第 6 集，涵蓋 11 月 30 日（週一）到 12 月 2 日（週三）。載板題材熱，漲勢誰有底氣？5 則新聞：「聯茂漲停後，漲勢站得穩嗎？」、「華通沾光光模組，漲勢有後勁？」、「輝達載板需求，欣興接得住嗎？」、「台玻外資狂買，量價撐得住嗎？」、「載板供不應求，景碩補得上嗎？」。下次要對答案的事：聯茂接下來的收盤會不會跌破 20 日均線 467 元？台玻收盤會不會跌破 20 日均線 65.57 元？景碩收盤能不能站回 20 日均線 596.88 元？內容僅供參考，非投資建議。每週一、四更新，訂閱就能在下一集開頭一起對答案。",
+          "lede": "聯茂區間漲跌是 +24.0%。它距離 60 日均線卻仍為 -12.6%。",
+          "covers": "涵蓋 11/30（一）到 12/2（三）",
+          "published_utc": "2026-12-03T12:35:57Z",
+          "duration_s": 469,
+          "audio": "https://rss.dappgo.com/zh/episodes/2026-12-03.mp3",
+          "audio_bytes": 7509933,
+          "cover": "https://rss.dappgo.com/zh/episodes/2026-12-03.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "開場"
+            },
+            {
+              "t": "01:23",
+              "s": 83,
+              "name": "上次的觀察價位，結果如何？"
+            },
+            {
+              "t": "01:55",
+              "s": 115,
+              "name": "聯茂漲停後，漲勢站得穩嗎？"
+            },
+            {
+              "t": "02:39",
+              "s": 159,
+              "name": "華通沾光光模組，漲勢有後勁？"
+            },
+            {
+              "t": "03:26",
+              "s": 206,
+              "name": "輝達載板需求，欣興接得住嗎？"
+            },
+            {
+              "t": "04:09",
+              "s": 249,
+              "name": "台玻外資狂買，量價撐得住嗎？"
+            },
+            {
+              "t": "04:54",
+              "s": 294,
+              "name": "載板供不應求，景碩補得上嗎？"
+            },
+            {
+              "t": "05:37",
+              "s": 337,
+              "name": "題材很熱，價格位置卻分歧"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "上集對答案：4 題中 2 題成立",
+              "items": [
+                {
+                  "result": "miss",
+                  "text": "華通收盤跌破 178.25 元"
+                },
+                {
+                  "result": "hit",
+                  "text": "穎崴收盤站上 3,573 元"
+                },
+                {
+                  "result": "hit",
+                  "text": "欣興收盤站上 726.2 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "南電"
+                }
+              ]
+            },
+            "next": {
+              "head": "下一集要對答案（12/7 週一）",
+              "items": [
+                "聯茂接下來的收盤會不會跌破 20 日均線 467 元？",
+                "台玻收盤會不會跌破 20 日均線 65.57 元？",
+                "景碩收盤能不能站回 20 日均線 596.88 元？"
+              ]
+            }
+          }
+        },
+        {
+          "slug": "2026-11-30",
+          "number": 5,
+          "title": "第 5 集｜題材齊漲：誰的漲勢站得穩？",
+          "short_title": "題材齊漲：誰的漲勢站得穩？",
+          "description": "第 5 集，涵蓋 11 月 26 日（週四）到 11 月 29 日（週日）。題材齊漲：誰的漲勢站得穩？5 則新聞：「衛星題材帶動漲停，漲勢能延續嗎？」、「電路板族群領軍，漲幅守得住嗎？」、「庫藏股護盤下，漲勢站得穩嗎？」、「老化測試需求來了，股價跟上了嗎？」、「連接器需求升溫，股價怎麼看？」。下次要對答案的事：先看華通，下次收盤會不會跌破 20 日均線 178.25 元？再看欣興，收盤能不能站回 20 日均線 726.2 元？最後看穎崴，收盤能不能站回 20 日均線 3,573 元？內容僅供參考，非投資建議。每週一、四更新，訂閱就能在下一集開頭一起對答案。",
+          "lede": "這段期間台股追蹤的公司多數上漲，但上漲不等於回到高點。華通這段期間上漲 +20.6%，卻仍低於 200 日均線 -18.3%。",
+          "covers": "涵蓋 11/26（四）到 11/29（日）",
+          "published_utc": "2026-12-01T01:44:25Z",
+          "duration_s": 447,
+          "audio": "https://rss.dappgo.com/zh/episodes/2026-11-30.mp3",
+          "audio_bytes": 7158847,
+          "cover": "https://rss.dappgo.com/zh/episodes/2026-11-30.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "開場"
+            },
+            {
+              "t": "01:16",
+              "s": 76,
+              "name": "對答案：價位守住了嗎？"
+            },
+            {
+              "t": "01:50",
+              "s": 110,
+              "name": "衛星題材帶動漲停，漲勢能延續嗎？"
+            },
+            {
+              "t": "02:31",
+              "s": 151,
+              "name": "電路板族群領軍，漲幅守得住嗎？"
+            },
+            {
+              "t": "03:13",
+              "s": 193,
+              "name": "庫藏股護盤下，漲勢站得穩嗎？"
+            },
+            {
+              "t": "03:58",
+              "s": 238,
+              "name": "老化測試需求來了，股價跟上了嗎？"
+            },
+            {
+              "t": "04:42",
+              "s": 282,
+              "name": "連接器需求升溫，股價怎麼看？"
+            },
+            {
+              "t": "05:26",
+              "s": 326,
+              "name": "反彈很急，位置仍低"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "上集對答案：4 題中 3 題成立",
+              "items": [
+                {
+                  "result": "miss",
+                  "text": "健策收盤站上 5,230 元"
+                },
+                {
+                  "result": "hit",
+                  "text": "台積電"
+                },
+                {
+                  "result": "hit",
+                  "text": "聯發科收盤站上 3,785.5 元"
+                },
+                {
+                  "result": "hit",
+                  "text": "健策收盤站上 5,067.5 元"
+                }
+              ]
+            },
+            "next": {
+              "head": "下一集要對答案（12/3 週四）",
+              "items": [
+                "先看華通，下次收盤會不會跌破 20 日均線 178.25 元？",
+                "再看欣興，收盤能不能站回 20 日均線 726.2 元？",
+                "最後看穎崴，收盤能不能站回 20 日均線 3,573 元？"
+              ]
+            }
+          }
+        },
+        {
+          "slug": "2026-11-26",
+          "number": 4,
+          "title": "第 4 集｜大跌大漲之間：數字怎麼說？",
+          "short_title": "大跌大漲之間：數字怎麼說？",
+          "description": "第 4 集，涵蓋 11 月 23 日（週一）到 11 月 25 日（週三）。大跌大漲之間：數字怎麼說？5 則新聞：「處置名單之後，健策走勢如何？」、「漲停的熱度，撐得住嗎？」、「研發實力，換得到價格支撐嗎？」、「盤中重挫，收盤還剩多少？」、「市值型基金走弱，心態怎麼放？」。下次要對答案的事：先看健策，收盤能不能站回 20 日均線 5,230 元？再看聯發科，收盤能不能站回 20 日均線 3,785.5 元？最後看台積電，下個完整收盤是否高於 2,150 元？內容僅供參考，非投資建議。每週一、四更新，訂閱就能在下一集開頭一起對答案。",
+          "lede": "聯電週三單日漲跌是 -10.0%，區間卻是 +8.8%。聯發科單日同樣是 -10.0%，區間仍是 +8.8%。",
+          "covers": "涵蓋 11/23（一）到 11/25（三）",
+          "published_utc": "2026-11-26T12:22:12Z",
+          "duration_s": 422,
+          "audio": "https://rss.dappgo.com/zh/episodes/2026-11-26.mp3",
+          "audio_bytes": 6756353,
+          "cover": "https://rss.dappgo.com/zh/episodes/2026-11-26.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "開場"
+            },
+            {
+              "t": "01:17",
+              "s": 77,
+              "name": "對答案：上次的觀察價位"
+            },
+            {
+              "t": "01:48",
+              "s": 108,
+              "name": "處置名單之後，健策走勢如何？"
+            },
+            {
+              "t": "02:30",
+              "s": 150,
+              "name": "漲停的熱度，撐得住嗎？"
+            },
+            {
+              "t": "03:12",
+              "s": 192,
+              "name": "研發實力，換得到價格支撐嗎？"
+            },
+            {
+              "t": "03:55",
+              "s": 235,
+              "name": "盤中重挫，收盤還剩多少？"
+            },
+            {
+              "t": "04:37",
+              "s": 277,
+              "name": "市值型基金走弱，心態怎麼放？"
+            },
+            {
+              "t": "05:20",
+              "s": 320,
+              "name": "重點整理：區間與單日"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "上集對答案：4 題中 1 題成立",
+              "items": [
+                {
+                  "result": "miss",
+                  "text": "台化收盤站上 69.85 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "台積電收盤站上 2,276 元"
+                },
+                {
+                  "result": "hit",
+                  "text": "台達電"
+                },
+                {
+                  "result": "miss",
+                  "text": "兆豐金收盤站上 49.7 元"
+                }
+              ]
+            },
+            "next": {
+              "head": "下一集要對答案（11/30 週一）",
+              "items": [
+                "先看健策，收盤能不能站回 20 日均線 5,230 元？",
+                "再看聯發科，收盤能不能站回 20 日均線 3,785.5 元？",
+                "最後看台積電，下個完整收盤是否高於 2,150 元？"
+              ]
+            }
+          }
+        },
+        {
+          "slug": "2026-11-23",
+          "number": 3,
+          "title": "第 3 集｜全面下殺：數字說了什麼？",
+          "short_title": "全面下殺：數字說了什麼？",
+          "description": "第 3 集，涵蓋 11 月 19 日（週四）到 11 月 22 日（週日）。全面下殺：數字說了什麼？5 則新聞：「違約交割風暴，股價還能撐嗎？」、「跌停之後，賣壓退了嗎？」、「接單成長，股價為何先跌？」、「開盤急殺，大型股躲得過嗎？」、「合作新聞，擋得住跌勢嗎？」。下次要對答案的事：先看台化，收盤能不能站回 20 日均線 69.85 元？再看台達電，下個完整收盤是否高於 900 元？最後看台積電，收盤能不能站回 20 日均線 2,276 元？內容僅供參考，非投資建議。每週一、四更新，訂閱就能在下一集開頭一起對答案。",
+          "lede": "新聞有壞有好，股價卻整排往下掉，這是怎麼回事？華碩的新聞談的是出貨成長，區間漲跌卻是 -10.1%。",
+          "covers": "涵蓋 11/19（四）到 11/22（日）",
+          "published_utc": "2026-11-23T12:01:28Z",
+          "duration_s": 421,
+          "audio": "https://rss.dappgo.com/zh/episodes/2026-11-23.mp3",
+          "audio_bytes": 6728767,
+          "cover": "https://rss.dappgo.com/zh/episodes/2026-11-23.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "開場"
+            },
+            {
+              "t": "01:15",
+              "s": 75,
+              "name": "上次的觀察價位對答案"
+            },
+            {
+              "t": "01:48",
+              "s": 108,
+              "name": "違約交割風暴，股價還能撐嗎？"
+            },
+            {
+              "t": "02:29",
+              "s": 149,
+              "name": "跌停之後，賣壓退了嗎？"
+            },
+            {
+              "t": "03:09",
+              "s": 189,
+              "name": "接單成長，股價為何先跌？"
+            },
+            {
+              "t": "03:49",
+              "s": 229,
+              "name": "開盤急殺，大型股躲得過嗎？"
+            },
+            {
+              "t": "04:28",
+              "s": 268,
+              "name": "合作新聞，擋得住跌勢嗎？"
+            },
+            {
+              "t": "05:08",
+              "s": 308,
+              "name": "整片下跌裡，新聞擋不住賣壓"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "上集對答案：3 題中 0 題成立",
+              "items": [
+                {
+                  "result": "miss",
+                  "text": "欣興收盤站上 888.75 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "台達電收盤站上 1,307 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "景碩"
+                }
+              ]
+            },
+            "next": {
+              "head": "下一集要對答案（11/26 週四）",
+              "items": [
+                "先看台化，收盤能不能站回 20 日均線 69.85 元？",
+                "再看台達電，下個完整收盤是否高於 900 元？",
+                "最後看台積電，收盤能不能站回 20 日均線 2,276 元？"
+              ]
+            }
+          }
+        },
+        {
+          "slug": "2026-11-19",
+          "number": 2,
+          "title": "第 2 集｜消息很熱，走勢為何很冷？",
+          "short_title": "消息很熱，走勢為何很冷？",
+          "description": "第 2 集，涵蓋 11 月 16 日（週一）到 11 月 18 日（週三）。消息很熱，走勢為何很冷？5 則新聞：「供應鏈震盪，欣興跌得多深？」、「央行說亂流，台達電走到哪？」、「利多漲停，景碩反彈夠力嗎？」、「獲利超越去年，玉山金為何下跌？」、「長期目標，短期股價有感嗎？」。下次要對答案的事：先看欣興，收盤能不能站回 20 日均線 888.75 元？再看台達電，收盤能不能站回 20 日均線 1,307 元？最後看景碩，下個完整收盤是否高於 579 元？內容僅供參考，非投資建議。每週一、四更新，訂閱就能在下一集開頭一起對答案。",
+          "lede": "新聞很熱，走勢卻很冷，這是本期最大的落差。利多消息出現的那天，景碩單日漲了 +6.8%。",
+          "covers": "涵蓋 11/16（一）到 11/18（三）",
+          "published_utc": "2026-11-19T23:03:07Z",
+          "duration_s": 441,
+          "audio": "https://rss.dappgo.com/zh/episodes/2026-11-19.mp3",
+          "audio_bytes": 7051850,
+          "cover": "https://rss.dappgo.com/zh/episodes/2026-11-19.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "開場"
+            },
+            {
+              "t": "01:16",
+              "s": 76,
+              "name": "對答案：上次的價位結果"
+            },
+            {
+              "t": "01:52",
+              "s": 112,
+              "name": "供應鏈震盪，欣興跌得多深？"
+            },
+            {
+              "t": "02:36",
+              "s": 156,
+              "name": "央行說亂流，台達電走到哪？"
+            },
+            {
+              "t": "03:17",
+              "s": 197,
+              "name": "利多漲停，景碩反彈夠力嗎？"
+            },
+            {
+              "t": "03:56",
+              "s": 236,
+              "name": "獲利超越去年，玉山金為何下跌？"
+            },
+            {
+              "t": "04:36",
+              "s": 276,
+              "name": "長期目標，短期股價有感嗎？"
+            },
+            {
+              "t": "05:14",
+              "s": 314,
+              "name": "消息與走勢的距離"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "上集對答案：3 題中 1 題成立",
+              "items": [
+                {
+                  "result": "hit",
+                  "text": "奇鋐收盤跌破 3,031.25 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "台達電收盤站上 1,444.5 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "國巨收盤站上 500.8 元"
+                }
+              ]
+            },
+            "next": {
+              "head": "下一集要對答案（11/23 週一）",
+              "items": [
+                "先看欣興，收盤能不能站回 20 日均線 888.75 元？",
+                "再看台達電，收盤能不能站回 20 日均線 1,307 元？",
+                "最後看景碩，下個完整收盤是否高於 579 元？"
+              ]
+            }
+          }
+        },
+        {
+          "slug": "2026-11-12",
+          "number": 1,
+          "title": "第 1 集｜漲勢與均線：誰的上漲有底氣？",
+          "short_title": "漲勢與均線：誰的上漲有底氣？",
+          "description": "第一集，涵蓋 2026 年 11 月 9 日（週一）到 11 日（週三）。漲勢和均線位置，誰的上漲有底氣？五則新聞，每則都用價格和均線對照：奇鋐獲利創高、台達電、國巨營收創新高、華邦電與記憶體話題、台積電的供應鏈優勢。最後留下下次要對答案的三件事：奇鋐會不會跌破 20 日均線，台達電和國巨能不能站回 20 日均線。內容僅供參考，非投資建議。每週一、四更新，訂閱就能在下一集開頭一起對答案。",
+          "lede": "漲勢和均線位置，誰的上漲有底氣？",
+          "covers": "涵蓋 11/9（一）到 11/11（三）",
+          "published_utc": "2026-11-16T18:20:29Z",
+          "duration_s": 410,
+          "audio": "https://rss.dappgo.com/zh/episodes/2026-11-12.mp3",
+          "audio_bytes": 6557404,
+          "cover": "https://rss.dappgo.com/zh/episodes/2026-11-12.png",
+          "chapters": [],
+          "checks": {
+            "last": null,
+            "next": {
+              "head": "下一集要對答案",
+              "items": [
+                "奇鋐會不會跌破 20 日均線",
+                "台達電能不能站回 20 日均線",
+                "國巨能不能站回 20 日均線"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "videos": {
+    "en": {
+      "name": "DappGo",
+      "id": "UCLSE1kJwvUFS7bqdhUWb_Vw",
+      "url": "https://www.youtube.com/@DappGo",
+      "items": [
+        {
+          "id": "8p3lj71YBEU",
+          "title": "Merger collapse, AI test: who holds up?",
+          "published_utc": "2026-12-09T23:30:39Z",
+          "kind": "short"
+        },
+        {
+          "id": "hfIoUKXKJvk",
+          "title": "AAPL: Apple: app boom or cost squeeze?",
+          "published_utc": "2026-12-09T20:30:35Z",
+          "kind": "short"
+        },
+        {
+          "id": "1tBf-T5wuTg",
+          "title": "Fed's AI warning: who feels it?",
+          "published_utc": "2026-12-09T17:00:25Z",
+          "kind": "short"
+        },
+        {
+          "id": "qNHaq_ztWU4",
+          "title": "Insider sales, ad miss and a crash?",
+          "published_utc": "2026-12-09T02:30:39Z",
+          "kind": "short"
+        },
+        {
+          "id": "RnfXkayuYh4",
+          "title": "Texas and ratings: will prices react?",
+          "published_utc": "2026-12-08T17:00:26Z",
+          "kind": "short"
+        },
+        {
+          "id": "L-jq2CiTIIc",
+          "title": "TSLA: Tesla: what now after merger talks end?",
+          "published_utc": "2026-12-08T14:30:30Z",
+          "kind": "short"
+        },
+        {
+          "id": "j0ANoxSbgQY",
+          "title": "Chips and cloud: why the slide?",
+          "published_utc": "2026-12-08T02:30:28Z",
+          "kind": "short"
+        },
+        {
+          "id": "s09F9ohdybA",
+          "title": "Merger collapse and funding questions?",
+          "published_utc": "2026-12-07T23:30:38Z",
+          "kind": "short"
+        },
+        {
+          "id": "QJE5-HljN1g",
+          "title": "MSFT: Microsoft: can AI news halt the slide?",
+          "published_utc": "2026-12-07T20:30:33Z",
+          "kind": "short"
+        },
+        {
+          "id": "xvhnjDW4z98",
+          "title": "Chips and AI: how deep is the pressure?",
+          "published_utc": "2026-12-07T17:00:31Z",
+          "kind": "short"
+        },
+        {
+          "id": "mcALH7-wR7Y",
+          "title": "MU: Micron Technology: peak or longer boom?",
+          "published_utc": "2026-12-07T14:30:25Z",
+          "kind": "short"
+        },
+        {
+          "id": "rzdX4ZshOPI",
+          "title": "Ep 7 · Loud headlines: did prices agree?",
+          "published_utc": "2026-12-07T13:43:01Z",
+          "kind": "video"
+        }
+      ]
+    },
+    "zh": {
+      "name": "DappGo 繁中",
+      "id": "UC9efehdNhqM4P3LJEw_v-pA",
+      "url": "https://www.youtube.com/@DappGoTW",
+      "items": [
+        {
+          "id": "C44YBr4Lie0",
+          "title": "富世達 (6805)：蘋果題材救得了股價？",
+          "published_utc": "2026-12-10T01:45:34Z",
+          "kind": "short"
+        },
+        {
+          "id": "FXryMFlFGLA",
+          "title": "特斯拉 (TSLA)：持股出場後能止跌？",
+          "published_utc": "2026-12-10T00:30:38Z",
+          "kind": "short"
+        },
+        {
+          "id": "xgJXxpgcpMc",
+          "title": "獎項、說明會、充電：誰撐得住？",
+          "published_utc": "2026-12-09T13:45:27Z",
+          "kind": "short"
+        },
+        {
+          "id": "uOS_MugRb40",
+          "title": "台塑化 (6505)：下跌後撐得住嗎？",
+          "published_utc": "2026-12-09T10:45:31Z",
+          "kind": "short"
+        },
+        {
+          "id": "UiqNlFbxjvo",
+          "title": "廣達 (2382)：營收亮眼，股價跟得上？",
+          "published_utc": "2026-12-09T02:15:26Z",
+          "kind": "short"
+        },
+        {
+          "id": "h58hOq-KZZA",
+          "title": "光聖 (6442)：和聖募資降價，信心撐得住？",
+          "published_utc": "2026-12-09T01:45:39Z",
+          "kind": "short"
+        },
+        {
+          "id": "-REWu1Zfq-s",
+          "title": "節電、展覽與併購，漲勢能延續？",
+          "published_utc": "2026-12-08T13:45:28Z",
+          "kind": "short"
+        },
+        {
+          "id": "-WYqIk_vf00",
+          "title": "技嘉 (2376)：AI展出能撐起反彈？",
+          "published_utc": "2026-12-08T10:45:21Z",
+          "kind": "short"
+        },
+        {
+          "id": "gyTlg90GFcA",
+          "title": "藥華藥 (6446)：營收創高，股價撐得住？",
+          "published_utc": "2026-12-08T02:15:37Z",
+          "kind": "short"
+        },
+        {
+          "id": "-0BFLQX7TnQ",
+          "title": "光聖 (6442)：急跌之後壓力還在嗎？",
+          "published_utc": "2026-12-08T01:45:28Z",
+          "kind": "short"
+        },
+        {
+          "id": "EH6oeOwhZDw",
+          "title": "微軟 (MSFT)：AI代理聯盟能撐起反彈？",
+          "published_utc": "2026-12-08T00:30:32Z",
+          "kind": "short"
+        },
+        {
+          "id": "CQM8dtgKmyA",
+          "title": "電力、報價、醫材，撐得住股價？",
+          "published_utc": "2026-12-07T13:45:53Z",
+          "kind": "short"
+        }
+      ]
+    }
+  }
+}
