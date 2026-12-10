@@ -129,11 +129,16 @@ ${show.episodes.map((e) => `        <li><a href="${podPath(lang, e.slug)}"><span
   });
 }
 
+/** First day an episode covers: the previous episode's day, or four days back for the first episode. */
+export function periodStart(show, index) {
+  const prev = show.episodes[index + 1];
+  return prev ? prev.slug : new Date(Date.parse(show.episodes[index].slug) - 4 * 864e5).toISOString().slice(0, 10);
+}
+
 /** Report pages (same market) whose session falls in [previous episode, this episode). */
 export function relatedReports(lang, show, index, reportDates) {
   const ep = show.episodes[index];
-  const prev = show.episodes[index + 1];
-  const from = prev ? prev.slug : new Date(Date.parse(ep.slug) - 4 * 864e5).toISOString().slice(0, 10);
+  const from = periodStart(show, index);
   return (reportDates[MARKET[lang]] || []).filter((d) => d >= from && d < ep.slug).sort();
 }
 
@@ -204,8 +209,7 @@ export function shortTicker(title) {
 export function episodeForSession(show, session) {
   const eps = show.episodes;
   for (let i = 0; i < eps.length; i++) {
-    const from = eps[i + 1] ? eps[i + 1].slug : "0000-00-00";
-    if (session >= from && session < eps[i].slug) return eps[i];
+    if (session >= periodStart(show, i) && session < eps[i].slug) return eps[i];
   }
   return null;
 }
@@ -220,8 +224,14 @@ export function reportMediaSection(media, lang, market, session, symbols) {
   const ep = covering || (session >= show.episodes[0].slug ? show.episodes[0] : null);
   const wanted = new Set(symbols.map((s) => String(s).replace(/\.TWO?$/, "")));
   const until = new Date(Date.parse(`${session}T00:00:00Z`) + 3 * 864e5).toISOString().slice(0, 10);
-  const shorts = (media.videos[showLang]?.items || []).filter((v) => v.kind === "short" && v.published_utc.slice(0, 10) >= session
-    && v.published_utc.slice(0, 10) <= until && wanted.has(shortTicker(v.title))).slice(0, 3);
+  // The archive keeps every Short ever seen, so a report page keeps its links after the channel feed rolls over.
+  // Nearest to the session first, one Short per ticker.
+  const seen = new Set();
+  const shorts = (media.shorts_archive?.[showLang] || media.videos[showLang]?.items || [])
+    .filter((v) => v.kind === "short" && v.published_utc.slice(0, 10) >= session && v.published_utc.slice(0, 10) <= until && wanted.has(shortTicker(v.title)))
+    .sort((a, b) => a.published_utc.localeCompare(b.published_utc) || a.id.localeCompare(b.id))
+    .filter((v) => !seen.has(shortTicker(v.title)) && seen.add(shortTicker(v.title)))
+    .slice(0, 3);
   if (!ep && !shorts.length) return "";
   const inOther = showLang !== lang ? (lang === "zh" ? "（英文節目）" : " (in Chinese)") : "";
   const label = covering ? (lang === "zh" ? "這段期間的播客" : "This period's podcast episode") : t.latest;

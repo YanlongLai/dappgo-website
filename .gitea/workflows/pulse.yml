@@ -77,6 +77,8 @@ jobs:
               echo "::warning::media refresh failed; publishing the pulse without it" >&2
               git checkout --quiet HEAD -- data/media.json media podcast zh/podcast || true
               git clean -fdq -- media podcast zh/podcast || true
+              # Report pages link episodes and Shorts: re-render them from the restored data first.
+              node scripts/build-content.mjs || echo "::warning::report re-render failed" >&2
               node scripts/build-media.mjs || echo "::warning::media re-render failed" >&2
             fi
             git add -- news/ data/reports reports zh/reports sitemap.xml us-stocks tw-stocks options zh/us-stocks zh/tw-stocks zh/options data/media.json media podcast zh/podcast
