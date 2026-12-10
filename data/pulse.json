@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "built_at_utc": "2026-12-09T22:45:20Z",
+  "built_at_utc": "2026-12-10T02:24:05Z",
   "source": "https://dappgo.com/reports/",
   "markets": {
     "us": {
@@ -129,10 +129,10 @@
       ]
     },
     "tw": {
-      "report_date": "2026-12-09",
-      "generated_at_utc": "2026-12-09T08:39:28Z",
+      "report_date": "2026-12-10",
+      "generated_at_utc": "2026-12-10T01:19:50Z",
       "schema_version": "1.2.0",
-      "data_hash": "45e89f96289081f76f5aaba340883415b20499ec35e5d5890c761bb1a3345957",
+      "data_hash": "66fd89caec52ca9473178a614eaccae68d20d6a46d6c4f6aabd5970d77e58caa",
       "coverage": {
         "covered": 105,
         "expected": 105,
@@ -481,12 +481,12 @@
       "market": "tw",
       "symbol": "2317",
       "name": "鴻海",
-      "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE03UUhUTm9HMndVQTNwU09QZTlvNTdzS0xacG5sakxoYUFJTi1UYVl1dC12VkNuaXVzMzNnWWFUWHgxMGFYNTlVY1l2YXdkZjMyUkRuUldCUEo?oc=5",
-      "published_at_utc": "2026-12-09T07:04:05Z",
+      "source": "UDN Money",
+      "url": "https://money.udn.com/money/story/5612/9930630",
+      "published_at_utc": "2026-12-09T13:43:00Z",
       "title": {
-        "original": "2317 鴻海 - 用科技照護同仁健康鴻海獲「健康智慧創新獎」金獎肯定- 股市爆料同學會",
-        "en": "2317 Hon Hai - Using technology to care for colleagues' health, Hon Hai wins 'Health Smart Innovation Award' Gold Award affirmation - Stock Market Exposé Classmates Association"
+        "original": "蘋果將推 HomeView 機器人版 台廠有望沾光",
+        "en": "Apple to launch HomeView robot version; Taiwan manufacturers poised to benefit"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=2317"
@@ -496,11 +496,11 @@
       "symbol": "2330",
       "name": "台積電",
       "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE90WGladVRSRWprcFZMNk9WVHVYSERKZDVQY2xxM2dRUWZ5S0FSamVHS3RlZENxRW5ZOU1ZcGtRdGxNWW9yMms4NENWM2QyY3J1YWdhRk1JMEM?oc=5",
-      "published_at_utc": "2026-12-09T07:04:06Z",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE51bF9qc3A5NFk1MHFKYlh1MEtlQVdQenNPNkdzY2l3QXJkNmszWnRYeTJSaW5qV3JKZ2NxNjNDcEd5MHV2dE12VFBYTmQ3RVhlN2tWaUdlbFo?oc=5",
+      "published_at_utc": "2026-12-09T23:02:41Z",
       "title": {
-        "original": "2330 台積電 - 美擬加強ASML 等設備商出口大陸限制業界看台廠3利多1利空 - 股市爆料同學會",
-        "en": "2330 TSMC - US proposes to strengthen restrictions on exports to mainland China by equipment makers such as ASML; industry sees Taiwan fabs3bullish1bearish - Stock Market Leaks Alumni Association"
+        "original": "2330 台積電 - 【美股盤勢】Fed升息25點潑冷水，費半逆勢暴衝3.3%（2026.12.10） - 股市爆料同學會",
+        "en": null
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=2330"
@@ -510,10 +510,10 @@
       "symbol": "3231",
       "name": "緯創",
       "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4yUVN2NEwxMkZyN3lSX2lQUTJoVFJsM1VDMGRSMTZTbkplT1ZRUURUNGxNN3FTZE4tcjg3Qk1NcTN4UlpqbXJ1Rm9ycGMzTVVNRXJiMTkxNno?oc=5",
-      "published_at_utc": "2026-12-09T00:49:10Z",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBYZE5aeXhBVTlYcjM2VFQ1OFVWTjMxRm9QeGZFb3BKTlBZQkxvbF93Mkx2SnMwM2hvU01xaURBZzRYdTBnNWl5M3hrb05VX3M0Qk9INFhOREo?oc=5",
+      "published_at_utc": "2026-12-09T22:37:26Z",
       "title": {
-        "original": "3231 緯創 - 緯創期貨烙賽 開高 殺 根本不可能漲停 - 股市爆料同學會",
+        "original": "3231 緯創- 10-Q交了，美股該殺的都殺了- 股市爆料同學會",
         "en": null
       },
       "image": null,
@@ -523,11 +523,11 @@
       "market": "tw",
       "symbol": "2382",
       "name": "廣達",
-      "source": "Newtalk新聞",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBxR092aURDLTNXeTNfdmZtaG1Obi1vN0NKOFpoUEl5VENzMGdJS2I3bTFlSGFrNTBaMml6d2JESWFUb1ExRVdHZmFoSXA5SmptMFRuVzZQVmJRaWM?oc=5",
-      "published_at_utc": "2026-12-09T04:42:11Z",
+      "source": "CMoney",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5ZRllVNFpNWVFBazBhZFlkdVYxbjRtMENGMzQ1Q2ZBSWVnbUtvSm1wdkQ0MHZQaE0wdHVYSk0ya0hhQlN2eWpHeDl2WGxrbVU2MlliV3p3c2Y?oc=5",
+      "published_at_utc": "2026-12-09T09:22:30Z",
       "title": {
-        "original": "AI伺服器營收》緯創、廣達前11月年增近翻倍獲投信青睞外資最愛這檔| 財經",
+        "original": "2382 廣達- 12/9 自營商買賣超- 股市爆料同學會",
         "en": null
       },
       "image": null,
@@ -535,31 +535,31 @@
     },
     {
       "market": "tw",
-      "symbol": "6669",
-      "name": "緯穎",
-      "source": "Yahoo新聞",
-      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPV0taVDZLY1BDRjVqdFVtSWpsaHdTaG9qOHpyenhpdjN4MWN3RlYyTm50RWdfWGxoRUd3V1VHMTdIaUJYaDhUY1hsVTY4bUNjUXpQeDgwdVduaTFNZmR3WGRWUmpqSE9XS0tZQ0RrMjZnOG1IOEFNUk8xbWtMZTdSLUVvRHM3Ym1ZLURyb3M0NE5VMTJaRVI3S2lPdjFkS0xIV0lCTlVhVFZyN2pSZl9BdXJabDN3dS16RlhNRldhRWF0YkJvM21MdnJYY29CZ3Iza3g2VjNSU3dKVHRBTTVlSllIS29kdUhJbnBTeUpIcndrQQ?oc=5",
-      "published_at_utc": "2026-12-09T08:06:06Z",
+      "symbol": "3036",
+      "name": "文曄",
+      "source": "富聯網",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVWxoRXlEZ2pDTlVNcThTWE9QSGY5VDlGNThuRVJKbkJaRGZRVzZsWjYyNmJFdVRkVC03VUVUMDN6S0ZYLXlrbW9IU015R3dteDVURkFXSHdRcnhES2N3bnQ4YTVWaVdzS2t5Rk9WRFdYMEZORWloaXBiMUcyUDhGVkQxMUprTmRK?oc=5",
+      "published_at_utc": "2026-12-09T23:11:00Z",
       "title": {
-        "original": "GPU、ASIC需求爆發！京元電、鴻海、緯穎下一步怎麼布局？",
+        "original": "個股：資料中心、伺服器晶片出貨回溫，文曄11月營收2348.02億元、年增101.4%",
         "en": null
       },
       "image": null,
-      "news_url": "https://news.dappgo.com/tw/?stock=6669"
+      "news_url": "https://news.dappgo.com/tw/?stock=3036"
     },
     {
       "market": "tw",
-      "symbol": "2357",
-      "name": "華碩",
-      "source": "TechNews 科技新報",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOZDNjQ3U4Tm5ockM0X3FoNEt2SWdCRTNqX19hWnFZMTVDa0tkQ09jQWZ3TkV1RUZsWTAwS1hlZ1g3NXJ3N2hRbGxPeTVCdDV2V1lKcWZORVA5czhLblhraVFGT0tRMzl4bzFCWmJhRzJIclpjRUViZWE3NVNmUlZkRXNn?oc=5",
-      "published_at_utc": "2026-12-09T08:15:36Z",
+      "symbol": "4938",
+      "name": "和碩",
+      "source": "CMoney",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5wcWNndC0wOWY3S3d1VEtWRXBKOU5DZ2xqVjBIS0EyVXBoSTdOTzVDQlFtSl9KQkw0ZU4xbENzVVJrNWlDdjI5RHYxeHFxVDFRb1A4?oc=5",
+      "published_at_utc": "2026-12-09T03:59:00Z",
       "title": {
-        "original": "華碩11月營收月減10.7%",
+        "original": "和碩(4938) 個股概覽 | 個股 - 股市",
         "en": null
       },
       "image": null,
-      "news_url": "https://news.dappgo.com/tw/?stock=2357"
+      "news_url": "https://news.dappgo.com/tw/?stock=4938"
     }
   ]
 }
