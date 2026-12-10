@@ -91,3 +91,29 @@ html[lang="zh-Hant"] .doc h2, html[lang="zh-Hant"] .doc h3 { letter-spacing: 0; 
   .doc-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .doc-footer nav a { min-height: 44px; }
 }
+
+/* Podcast pages (scripts/build-media.mjs). Media boxes carry width/height so nothing shifts. */
+.ep-head { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; align-items: end; }
+.ep-cover { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 14px; background: var(--surface-2); }
+.ep-audio { display: block; width: 100%; height: 44px; margin-top: 8px; }
+.ep-latest a { font: 700 20px/1.3 var(--display); text-decoration: none; }
+.ep-latest a:hover { text-decoration: underline; }
+.pod-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.doc .chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; font: 600 14px var(--body); color: var(--ink); text-decoration: none; transition: border-color .2s ease, color .2s ease; }
+.doc .chip:hover { border-color: var(--brand); color: var(--brand); }
+.ep-list, .chapters, .checks, .related { list-style: none; padding: 0 !important; }
+.ep-list { border-top: 1px solid var(--line); }
+.ep-list li, .chapters li { margin: 0 !important; border-bottom: 1px solid var(--line); }
+.ep-list a { display: flex; flex-direction: column; gap: 4px; padding: 14px 0; text-decoration: none; color: var(--ink); }
+.ep-list a:hover b { color: var(--brand); text-decoration: underline; }
+.ep-list b { font: 700 18px/1.35 var(--display); }
+.ep-meta { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chapters { border-top: 1px solid var(--line); }
+.chapters a { display: flex; gap: 16px; padding: 10px 0; color: var(--ink); text-decoration: none; min-height: 44px; align-items: baseline; }
+.chapters a:hover { color: var(--brand); }
+.chapters time { font: 600 14px var(--mono); color: var(--muted); min-width: 48px; font-variant-numeric: tabular-nums; }
+.checks li { display: flex; gap: 12px; align-items: baseline; }
+.check { flex: none; min-width: 84px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.check.hit { color: var(--up); }
+.related li { padding: 4px 0; }
+@media (max-width: 640px) { .ep-head { grid-template-columns: 1fr; } .ep-cover { width: 160px; } .check { min-width: 64px; } }

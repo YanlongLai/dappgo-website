@@ -1,0 +1,97 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { parseCheck, parsePodcastFeed, parseYouTubeFeed } from "./lib/media-feeds.mjs";
+import { renderEpisode, renderListen, renderPodcastHub, relatedReports } from "./lib/media-render.mjs";
+import { loadMedia } from "./lib/media-data.mjs";
+import { renderAll, root } from "./build-media.mjs";
+
+const notes = (body) => body.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const item = (date, n, extra = "") => `<item>
+  <title>Ep ${n} · Title ${n} &amp; more</title>
+  <description>Episode ${n}. Summary. Next time we check: levels.</description>
+  <content:encoded>${notes(`<p><strong>Opening.</strong></p><p>Covers Thu Dec 3 to Sun Dec 6.</p><p><strong>Chapters</strong></p><ul><li>00:00 Opening</li><li>01:10 Story</li></ul><p><strong>Last time&#x27;s checks: 1 of 2 happened</strong></p><ul><li>✅ Yes: A close below $1</li><li>❌ No: B close above $2</li></ul><p><strong>Next time we check (Thu Dec 10)</strong></p><ul><li>Whether C closes above $3.</li></ul>`)}</content:encoded>
+  <enclosure url="https://rss.dappgo.com/en/episodes/${date}.mp3" length="100" type="audio/mpeg" />
+  <pubDate>Mon, 07 Dec 2026 12:52:29 GMT</pubDate><itunes:duration>431</itunes:duration><itunes:episode>${n}</itunes:episode>${extra}
+</item>`;
+const feed = (items) => `<rss><channel><title>DappGo US Stocks Podcast</title><description>Show</description><itunes:image href="https://rss.dappgo.com/en/cover.png" />${items}</channel></rss>`;
+
+test("podcast feed parses chapters, both check lists and only rss.dappgo.com media", () => {
+  const show = parsePodcastFeed(feed(item("2026-12-03", 6) + item("2026-12-07", 7)), "en");
+  assert.deepEqual(show.episodes.map((e) => e.slug), ["2026-12-07", "2026-12-03"], "newest first");
+  const ep = show.episodes[0];
+  assert.equal(ep.short_title, "Title 7 & more");
+  assert.deepEqual(ep.chapters, [{ t: "00:00", s: 0, name: "Opening" }, { t: "01:10", s: 70, name: "Story" }]);
+  assert.equal(ep.checks.last.head, "Last time's checks: 1 of 2 happened");
+  assert.deepEqual(ep.checks.last.items, [{ result: "hit", text: "A close below $1" }, { result: "miss", text: "B close above $2" }]);
+  assert.deepEqual(ep.checks.next.items, ["Whether C closes above $3."]);
+  assert.equal(ep.cover, "https://rss.dappgo.com/en/cover.png", "falls back to the show cover");
+  assert.throws(() => parsePodcastFeed(feed(item("2026-12-07", 7).replace("https://rss.dappgo.com/en/episodes", "https://evil.example/x")), "en"), /not a rss\.dappgo\.com URL/);
+  assert.throws(() => parsePodcastFeed(feed(""), "en"), /no episodes/);
+});
+
+test("check lines lose their emoji and yes/no word in both languages", () => {
+  assert.deepEqual(parseCheck("❌ 未成立｜聯茂收盤跌破 467 元"), { result: "miss", text: "聯茂收盤跌破 467 元" });
+  assert.deepEqual(parseCheck("✅ 成立｜台玻收盤跌破 65.57 元"), { result: "hit", text: "台玻收盤跌破 65.57 元" });
+  assert.deepEqual(parseCheck("plain"), { result: null, text: "plain" });
+});
+
+test("YouTube feed: ids validated, newest first, Shorts told apart", () => {
+  const entry = (id, date, kind) => `<entry><yt:videoId>${id}</yt:videoId><title>T &amp; ${id}</title><link rel="alternate" href="https://www.youtube.com/${kind}${id}"/><published>${date}+00:00</published></entry>`;
+  const channel = parseYouTubeFeed(`<feed><title>DappGo</title>${entry("aaaaaaaaaaa", "2026-12-01T00:00:00", "shorts/")}${entry("bbbbbbbbbbb", "2026-12-09T00:00:00", "watch?v=")}</feed>`, "en");
+  assert.deepEqual(channel.items.map((v) => [v.id, v.kind]), [["bbbbbbbbbbb", "video"], ["aaaaaaaaaaa", "short"]]);
+  assert.equal(channel.items[0].title, "T & bbbbbbbbbbb");
+  assert.throws(() => parseYouTubeFeed(`<entry><yt:videoId>bad"id</yt:videoId></entry>`, "en"), /bad id/);
+});
+
+const media = loadMedia();
+
+test("homepage block: own covers only, lazy media, no third-party thumbnails, safe external links", () => {
+  for (const lang of ["en", "zh"]) {
+    const html = renderListen(media, lang);
+    assert.doesNotMatch(html, /ytimg\.com|youtube\.com\/embed|<iframe/, "no YouTube frames or embeds");
+    assert.match(html, /<audio[^>]+preload="none"/);
+    for (const img of html.match(/<img[^>]+>/g)) assert.match(img, /width="\d+" height="\d+" loading="lazy"/);
+    for (const a of html.match(/<a[^>]+target="_blank"[^>]*>/g)) assert.match(a, /rel="noopener noreferrer"/);
+    assert.equal((html.match(/class="vid"/g) || []).length, 3);
+    assert.doesNotMatch(html, /本週重點|digest/i, "no placeholder slot");
+  }
+  assert.match(renderListen(media, "zh"), /@DappGoTW/);
+  assert.match(renderListen(media, "en"), /href="\/podcast\//);
+  assert.match(renderListen(media, "zh"), /href="\/zh\/podcast\//);
+});
+
+test("hubs are an hreflang pair; episode pages are self-canonical with no alternate", () => {
+  const hub = renderPodcastHub(media, "zh");
+  assert.match(hub, /<link rel="canonical" href="https:\/\/dappgo\.com\/zh\/podcast\/" \/>/);
+  assert.match(hub, /hreflang="en" href="https:\/\/dappgo\.com\/podcast\/"/);
+  assert.match(hub, /"@type":"PodcastSeries"/);
+  for (const lang of ["en", "zh"]) {
+    const ep = media.podcast[lang].episodes[0];
+    const html = renderEpisode(media, lang, 0, {});
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://dappgo\\.com${lang === "zh" ? "/zh" : ""}/podcast/${ep.slug}/" />`));
+    assert.doesNotMatch(html, /rel="alternate" hreflang/);
+    assert.doesNotMatch(html, /og:locale:alternate/);
+    assert.match(html, new RegExp(`class="lang" href="${lang === "zh" ? "/podcast/" : "/zh/podcast/"}"`), "language switch goes to the other hub");
+    assert.match(html, /"@type":"PodcastEpisode"/);
+    assert.doesNotMatch(html, /[✅❌]/u, "check results are text labels");
+    const title = html.match(/<title>([^<]+)<\/title>/)[1];
+    assert.ok(title.length <= 70, title);
+    const description = html.match(/<meta name="description" content="([^"]+)"/)[1];
+    assert.ok(description.length <= 170, description);
+  }
+});
+
+test("related reports are the same market's sessions between the previous episode and this one", () => {
+  const show = { episodes: [{ slug: "2026-12-07" }, { slug: "2026-12-03" }] };
+  assert.deepEqual(relatedReports("zh", show, 0, { tw: ["2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07"] }), ["2026-12-03", "2026-12-04"]);
+  assert.deepEqual(relatedReports("en", show, 1, { us: ["2026-11-28", "2026-11-30", "2026-12-02"] }), ["2026-11-30", "2026-12-02"]);
+});
+
+test("every episode page, both hubs and the sitemap block are committed and current", () => {
+  const { pages, sitemapBlock } = renderAll();
+  assert.equal(pages.size, 2 + media.podcast.en.episodes.length + media.podcast.zh.episodes.length);
+  for (const [file, html] of pages) assert.equal(fs.readFileSync(file, "utf8"), html, path.relative(root, file));
+  assert.ok(fs.readFileSync(path.join(root, "sitemap.xml"), "utf8").includes(sitemapBlock));
+});

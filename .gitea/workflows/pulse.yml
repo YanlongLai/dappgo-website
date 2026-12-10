@@ -1,7 +1,8 @@
 name: homepage-pulse
 
 # Rebuilds data/pulse.json from the hash-verified data.dappgo.com pointers and
-# commits it, the EN/zh homepage snapshots, the report archive (data/reports, reports/, zh/reports/, sitemap.xml)
+# commits it, the EN/zh homepage snapshots, the report archive (data/reports, reports/, zh/reports/, sitemap.xml),
+# the podcast pages and their data (data/media.json, media/, podcast/, zh/podcast/)
 # and news/ to GitHub master (canonical; GitHub Pages serves dappgo.com).
 # Gitea is a one-way mirror, so the commit is pushed to GitHub, never to Gitea.
 # Holidays and repeat runs are no-ops when both pulse and news are unchanged,
@@ -54,6 +55,13 @@ jobs:
           fi
           published=false
           for attempt in 1 2 3; do
+            # Podcast pages and the homepage Listen & Watch block (feeds read here, never in the browser).
+            # A failure must not block the pulse, so the media paths are restored.
+            if ! node scripts/build-media.mjs --fetch; then
+              echo "::warning::media refresh failed; publishing the pulse without it" >&2
+              git checkout --quiet HEAD -- data/media.json media podcast zh/podcast sitemap.xml index.html zh/index.html || true
+              git clean -fdq -- media podcast zh/podcast || true
+            fi
             node scripts/build-pulse.mjs
             node scripts/verify-pulse.mjs
             node scripts/build-news-html.mjs --generated-at-file "$work/news-generated-at-utc"
@@ -68,14 +76,14 @@ jobs:
               echo "::warning::landing page refresh failed; publishing the pulse without it" >&2
               git checkout --quiet HEAD -- us-stocks tw-stocks options zh/us-stocks zh/tw-stocks zh/options || true
             fi
-            git add -- news/ data/reports reports zh/reports sitemap.xml us-stocks tw-stocks options zh/us-stocks zh/tw-stocks zh/options
-            if git diff --quiet HEAD -- data/pulse.json index.html zh/index.html news/ data/reports reports zh/reports sitemap.xml us-stocks tw-stocks options zh/us-stocks zh/tw-stocks zh/options; then
+            git add -- news/ data/reports reports zh/reports sitemap.xml us-stocks tw-stocks options zh/us-stocks zh/tw-stocks zh/options data/media.json media podcast zh/podcast
+            if git diff --quiet HEAD -- data/pulse.json index.html zh/index.html news/ data/reports reports zh/reports sitemap.xml us-stocks tw-stocks options zh/us-stocks zh/tw-stocks zh/options data/media.json media podcast zh/podcast; then
               echo "pulse and news unchanged; nothing to publish"
               published=true
               break
             fi
             dates="$(node -e 'const m=require("./data/pulse.json").markets;console.log(["us","tw","options"].map(k=>`${k} ${m[k].report_date}`).join(", "))')"
-            git commit --quiet -m "chore(pulse): refresh homepage pulse (${dates})" -- data/pulse.json index.html zh/index.html news/ data/reports reports zh/reports sitemap.xml us-stocks tw-stocks options zh/us-stocks zh/tw-stocks zh/options
+            git commit --quiet -m "chore(pulse): refresh homepage pulse (${dates})" -- data/pulse.json index.html zh/index.html news/ data/reports reports zh/reports sitemap.xml us-stocks tw-stocks options zh/us-stocks zh/tw-stocks zh/options data/media.json media podcast zh/podcast
             if git -c http.extraheader="$auth" push --quiet origin HEAD:master; then
               pushed_commit="$(git rev-parse HEAD)"
               echo "published $pushed_commit"

@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import { applyStoreLinks } from "./store-links.mjs";
+import { renderListen } from "./media-render.mjs";
+import { loadMedia } from "./media-data.mjs";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
@@ -40,7 +42,8 @@ export function inlineHomeCss() {
   return `\n    <style>\n${css}\n    </style>\n    `;
 }
 
-export function renderPulseHtml(html, pulse, lang, catalog) {
+// media = data/media.json (Listen & Watch block, scripts/lib/media-render.mjs).
+export function renderPulseHtml(html, pulse, lang, catalog, media = loadMedia()) {
   const t = I18N[lang];
   const markets = Object.values(pulse.markets);
   const stores = Object.fromEntries(catalog.products.map((p) => [p.id, Object.entries(p.stores)
@@ -66,6 +69,7 @@ export function renderPulseHtml(html, pulse, lang, catalog) {
     html = html.replace(new RegExp(`(data-count="${key}">)[^<]*(</small>)`), (_, a, b) => a + pulse.news.filter((n) => n.market === key).length + b);
   }
   html = replaceRegion(html, "pulse:source", `<span data-pulse-source>${esc(fill(t.sourceLine, { built: pulse.built_at_utc.replace("T", " ").replace("Z", "") }))}</span>`);
+  html = replaceRegion(html, "media:listen", renderListen(media, lang));
   html = replaceRegion(html, "home:css", inlineHomeCss());
   const json = JSON.stringify(appStructuredData(catalog), null, 2).replace(/</g, "\\u003c");
   html = replaceRegion(html, "apps:jsonld", `    <script type="application/ld+json">\n${json}\n    </script>`);

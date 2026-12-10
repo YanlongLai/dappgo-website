@@ -6,21 +6,21 @@ import { BRAND_HTML, displayFontPreload, themeColorMeta } from "./brand.mjs";
 export const ORIGIN = "https://dappgo.com";
 const GA_ID = "G-C9K7KCERPP";
 const ADS_CLIENT = "ca-pub-7851819017318644";
-export const ASSET_VERSION = "20261126-brand";
+export const ASSET_VERSION = "20261209-media";
 
 export const esc = (value) => String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const localPath = (lang, enPath) => (lang === "zh" ? `/zh${enPath}` : enPath);
 
 const CSP_BASE =
-  "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com";
+  "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://rss.dappgo.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://cloudflareinsights.com; font-src 'self'; media-src 'self' https://rss.dappgo.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com";
 // Same policy as the homepage, which already carries the AdSense loader.
 const CSP_ADS =
-  "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google.com https://static.cloudflareinsights.com https://ep2.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://pagead2.googlesyndication.com https://cloudflareinsights.com https://*.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://fundingchoicesmessages.google.com https://ep2.adtrafficquality.google; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com";
+  "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google.com https://static.cloudflareinsights.com https://ep2.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://pagead2.googlesyndication.com https://cloudflareinsights.com https://*.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://fundingchoicesmessages.google.com https://ep2.adtrafficquality.google; font-src 'self'; media-src 'self' https://rss.dappgo.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com";
 
 export const UI = {
   en: {
     htmlLang: "en", ogLocale: "en_US", ogLocaleAlt: "zh_TW", skip: "Skip to content", homeLabel: "DappGo home", home: "Home",
-    reports: "Reports", guides: "Guides", apps: "Apps", about: "About", langName: "中文", langLabel: "切換至繁體中文",
+    reports: "Reports", guides: "Guides", podcast: "Podcast", apps: "Apps", about: "About", langName: "中文", langLabel: "切換至繁體中文",
     footReports: "Daily reports", footGuides: "Guides", footCompany: "DappGo", footLegal: "Support and legal",
     us: "US stocks", tw: "Taiwan stocks", options: "US options", allReports: "All reports", allGuides: "All guides",
     editorial: "Editorial policy and methodology", ai: "How we use AI", contact: "Contact", support: "Support", privacy: "Privacy", terms: "Terms",
@@ -29,7 +29,7 @@ export const UI = {
   },
   zh: {
     htmlLang: "zh-Hant", ogLocale: "zh_TW", ogLocaleAlt: "en_US", skip: "跳至主要內容", homeLabel: "DappGo 首頁", home: "首頁",
-    reports: "每日報告", guides: "閱讀指南", apps: "App", about: "關於", langName: "EN", langLabel: "Switch to English",
+    reports: "每日報告", guides: "閱讀指南", podcast: "播客", apps: "App", about: "關於", langName: "EN", langLabel: "Switch to English",
     footReports: "每日報告", footGuides: "閱讀指南", footCompany: "DappGo", footLegal: "支援與法律",
     us: "美股", tw: "台股", options: "美股選擇權", allReports: "全部報告", allGuides: "全部指南",
     editorial: "編輯政策與方法", ai: "AI 使用說明", contact: "聯絡我們", support: "客服支援", privacy: "隱私權政策", terms: "服務條款",
@@ -52,10 +52,12 @@ function breadcrumbs(lang, crumbs) {
 
 /**
  * @param {object} page  lang, path (English path, e.g. "/guides/glossary/"), title, description, section ("reports"|"guides"|"about"|null),
- *                       crumbs [{name, href}], body (HTML), ads (boolean), jsonld (array of objects), ogType, generator (script name)
+ *                       crumbs [{name, href}], body (HTML), ads (boolean), jsonld (array of objects), ogType, generator (script name),
+ *                       alternates (default true: hreflang pair with the other language; false for a page with no translation),
+ *                       langHref (where the language switch goes; default this path in the other language), ogImage (absolute URL)
  */
 export function renderPage(page) {
-  const { lang, path: enPath, title, description, crumbs, body, ads = false, jsonld = [], ogType = "article", section = null, generator } = page;
+  const { lang, path: enPath, title, description, crumbs, body, ads = false, jsonld = [], ogType = "article", section = null, generator, alternates = true, langHref = null, ogImage = null } = page;
   const ui = UI[lang];
   const other = lang === "zh" ? "en" : "zh";
   const p = (target) => localPath(lang, target);
@@ -83,19 +85,19 @@ export function renderPage(page) {
     ${themeColorMeta(lang)}
     <meta name="description" content="${esc(description)}" />
     <meta name="author" content="DappGo" />
-    <link rel="canonical" href="${url}" />
+    <link rel="canonical" href="${url}" />${alternates ? `
     <link rel="alternate" hreflang="en" href="${enUrl}" />
     <link rel="alternate" hreflang="zh-Hant" href="${zhUrl}" />
-    <link rel="alternate" hreflang="x-default" href="${enUrl}" />
+    <link rel="alternate" hreflang="x-default" href="${enUrl}" />` : ""}
     <meta property="og:type" content="${ogType}" />
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
-    <meta property="og:image" content="${ORIGIN}/og-brand-${lang === "zh" ? "zh" : "en"}.png" />
+    <meta property="og:image" content="${ogImage || `${ORIGIN}/og-brand-${lang === "zh" ? "zh" : "en"}.png`}" />
     <meta property="og:site_name" content="DappGo" />
     <meta property="og:locale" content="${ui.ogLocale}" />
-    <meta property="og:locale:alternate" content="${ui.ogLocaleAlt}" />
-    <meta name="twitter:card" content="summary_large_image" />
+${alternates ? `    <meta property="og:locale:alternate" content="${ui.ogLocaleAlt}" />
+` : ""}    <meta name="twitter:card" content="summary_large_image" />
     <title>${esc(title)}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32" />
@@ -131,11 +133,12 @@ ${ld}
         <nav class="nav" aria-label="Main">
           ${nav("reports", p("/reports/"), ui.reports)}
           ${nav("guides", p("/guides/"), ui.guides)}
+          ${nav("podcast", p("/podcast/"), ui.podcast)}
           <a href="${p("/")}#products">${esc(ui.apps)}</a>
           ${nav("about", p("/about/"), ui.about)}
         </nav>
         <div class="topbar-tools">
-          <a class="lang" href="${localPath(other, enPath)}" hreflang="${UI[other].htmlLang}" lang="${UI[other].htmlLang}" aria-label="${esc(ui.langLabel)}">${esc(ui.langName)}</a>
+          <a class="lang" href="${langHref || localPath(other, enPath)}" hreflang="${UI[other].htmlLang}" lang="${UI[other].htmlLang}" aria-label="${esc(ui.langLabel)}">${esc(ui.langName)}</a>
         </div>
       </div>
     </header>
@@ -167,6 +170,7 @@ ${body}
           <h2>${esc(ui.footCompany)}</h2>
           <nav aria-label="${esc(ui.footCompany)}">
             <a href="${p("/about/")}">${esc(ui.about)}</a>
+            <a href="${p("/podcast/")}">${esc(ui.podcast)}</a>
             <a href="${p("/editorial-policy/")}">${esc(ui.editorial)}</a>
             <a href="${p("/ai-disclosure/")}">${esc(ui.ai)}</a>
             <a href="${p("/contact/")}">${esc(ui.contact)}</a>
