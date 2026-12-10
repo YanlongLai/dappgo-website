@@ -307,6 +307,7 @@ test("stock search copy: news date from the report, price with its own bar date,
   assert.equal(tw.title, "台積電 (2330) 股票新聞：12/10｜12/9 股價 2,120 元（-0.47%）｜DappGo");
   assert.match(tw.summary, /^2026\/12\/10：台積電（2330）12\/9 股價 2,120 元，單日 -0\.47%。共 4 則新聞/);
   assert.doesNotMatch(tw.summary + tw.description + tw.title, /今天|截至|收盤/);
+  assert.match(tw.description, /^台積電（2330）12\/10 新聞，12\/9 股價 2,120 元，單日 -0\.47%。/);
   const usLate = stockSearchCopy({ market: "us" }, { symbol: "TSLA", name: "Tesla Inc.", stories, quote: { price: 349.02, day: -4.3, week: null, date: "2026-12-09" } }, { report_date: "2026-12-10" });
   assert.equal(usLate.title, "TSLA stock news today, Dec 10: $349.02, -4.30% (Dec 9) | DappGo", "over 70 characters: ticker only");
   assert.match(usLate.summary, /\$349\.02 on Dec 9, -4\.30% on the day/);

@@ -117,7 +117,7 @@ export function stockSearchCopy(model, stock, pointer) {
   const move = q ? `${priceLabel}，單日 ${pct(q.day)}${q.week !== null ? `、5 日 ${pct(q.week)}` : ""}` : null;
   const title = `${stock.name} (${stock.symbol}) 股票新聞：${zhDate(news)}${q ? `${sameDay ? " " : "｜"}${priceLabel}（${pct(q.day)}）` : ""}｜DappGo`;
   const summary = `${year}/${zhDate(news)}：${stock.name}（${stock.symbol}）${move ? `${move}。` : ""}共 ${count} 則新聞，由新到舊排列，每則附原文連結。`;
-  const lead = `${stock.name}（${stock.symbol}）${zhDate(news)} ${move ? `${move}。` : "新聞整理。"}`;
+  const lead = `${stock.name}（${stock.symbol}）${zhDate(news)} 新聞${move ? `，${move}` : "整理"}。`;
   const description = fitHeadline((h) => `${lead}最新：「${h}」共 ${count} 則新聞，皆附原文連結。`, latest, 110, clip(`${lead}共 ${count} 則新聞，皆附原文連結。`, 110));
   return { title, description, summary };
 }
