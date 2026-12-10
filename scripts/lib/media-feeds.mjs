@@ -37,6 +37,15 @@ export function decodeXml(text) {
 }
 const stripTags = (html) => decodeXml(html.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
 const one = (xml, re) => (xml.match(re) || [])[1];
+// itunes:duration is seconds, MM:SS or H:MM:SS.
+function durationSeconds(value, label) {
+  if (!/^\d+(?::\d{1,2}){0,2}$/.test(value || "")) throw new Error(`${label}: missing or bad itunes:duration ${value}`);
+  return value.split(":").reduce((total, part) => total * 60 + Number(part), 0);
+}
+function requiredInt(value, label) {
+  if (!/^\d+$/.test(value || "")) throw new Error(`${label}: missing ${value === undefined ? "value" : value}`);
+  return Number(value);
+}
 const cdata = (s) => (s || "").replace(/^<!\[CDATA\[([\s\S]*)\]\]>$/, "$1");
 
 function ownUrl(url, label) {
@@ -99,14 +108,14 @@ export function parsePodcastFeed(xml, lang) {
     const title = decodeXml(one(item, /<title>([\s\S]*?)<\/title>/)).trim();
     show.episodes.push({
       slug,
-      number: Number(one(item, /<itunes:episode>(\d+)<\/itunes:episode>/)),
+      number: requiredInt(one(item, /<itunes:episode>([^<]*)<\/itunes:episode>/), `${label} ${slug} itunes:episode`),
       title,
       short_title: title.replace(/^Ep \d+ · |^第 \d+ 集｜/, ""),
       description: decodeXml(one(item, /<description>([\s\S]*?)<\/description>/)).trim(),
       lede: stripTags(one(html, /^\s*<p>([\s\S]*?)<\/p>/) || ""),
       covers: stripTags((html.match(/<p>(Covers [^<]+|涵蓋 [^<]+)<\/p>/) || [])[1] || "").replace(/[.。]$/, ""),
       published_utc: pubDate.toISOString().replace(".000Z", "Z"),
-      duration_s: Number(one(item, /<itunes:duration>(\d+)<\/itunes:duration>/)),
+      duration_s: durationSeconds(one(item, /<itunes:duration>([^<]*)<\/itunes:duration>/), `${label} ${slug}`),
       audio,
       audio_bytes: Number(one(item, /<enclosure [^>]*length="(\d+)"/)) || null,
       cover: ownUrl(one(item, /<itunes:image href="([^"]+)"/) || show.cover, `${label} cover`),

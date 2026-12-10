@@ -95,3 +95,27 @@ test("every episode page, both hubs and the sitemap block are committed and curr
   for (const [file, html] of pages) assert.equal(fs.readFileSync(file, "utf8"), html, path.relative(root, file));
   assert.ok(fs.readFileSync(path.join(root, "sitemap.xml"), "utf8").includes(sitemapBlock));
 });
+
+test("homepage CSP lets the player load audio from rss.dappgo.com (both languages)", () => {
+  for (const file of ["index.html", "zh/index.html"]) {
+    const csp = fs.readFileSync(path.join(root, file), "utf8").match(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/)[1];
+    assert.match(csp, /media-src 'self' https:\/\/rss\.dappgo\.com;/, file);
+  }
+});
+
+test("homepage shows Shorts only, even when a full-length upload is newer", () => {
+  const copy = structuredClone(media);
+  const short = (n) => ({ id: `short${n}`.padEnd(11, "x"), title: `Short ${n}`, published_utc: `2026-12-0${n}T00:00:00Z`, kind: "short" });
+  copy.videos.en.items = [{ id: "videoaaaaaa", title: "Ep 7 · Long", published_utc: "2026-12-09T00:00:00Z", kind: "video" }, short(8), short(7), short(6), short(5)];
+  const html = renderListen(copy, "en");
+  assert.doesNotMatch(html, /videoaaaaaa|Ep 7 · Long/);
+  assert.deepEqual([...html.matchAll(/shorts\/(\w+)"/g)].map((m) => m[1]), ["short8xxxxx", "short7xxxxx", "short6xxxxx"]);
+});
+
+test("durations accept seconds, MM:SS and H:MM:SS; a missing number or duration rejects the feed", () => {
+  const withDuration = (d) => feed(item("2026-12-07", 7).replace("<itunes:duration>431</itunes:duration>", d));
+  assert.equal(parsePodcastFeed(withDuration("<itunes:duration>07:11</itunes:duration>"), "en").episodes[0].duration_s, 431);
+  assert.equal(parsePodcastFeed(withDuration("<itunes:duration>1:00:05</itunes:duration>"), "en").episodes[0].duration_s, 3605);
+  assert.throws(() => parsePodcastFeed(withDuration(""), "en"), /itunes:duration/);
+  assert.throws(() => parsePodcastFeed(feed(item("2026-12-07", 7).replace(/<itunes:episode>7<\/itunes:episode>/, "")), "en"), /itunes:episode/);
+});

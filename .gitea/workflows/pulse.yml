@@ -13,6 +13,7 @@ on:
     - cron: '20 9 * * 1-5'   # after the Taiwan final publish (~08:40 UTC)
     - cron: '15 20 * * 1-5'  # after the US / options intraday publish (~19:45 UTC)
     - cron: '45 22 * * 1-5'  # after the US close
+    - cron: '30 13 * * 1,4'  # after the Mon/Thu podcast upload (~12:50 UTC): builds the new episode page
   workflow_dispatch:
     inputs:
       deploy_news:
@@ -55,13 +56,6 @@ jobs:
           fi
           published=false
           for attempt in 1 2 3; do
-            # Podcast pages and the homepage Listen & Watch block (feeds read here, never in the browser).
-            # A failure must not block the pulse, so the media paths are restored.
-            if ! node scripts/build-media.mjs --fetch; then
-              echo "::warning::media refresh failed; publishing the pulse without it" >&2
-              git checkout --quiet HEAD -- data/media.json media podcast zh/podcast sitemap.xml index.html zh/index.html || true
-              git clean -fdq -- media podcast zh/podcast || true
-            fi
             node scripts/build-pulse.mjs
             node scripts/verify-pulse.mjs
             node scripts/build-news-html.mjs --generated-at-file "$work/news-generated-at-utc"
@@ -75,6 +69,15 @@ jobs:
             if ! node scripts/build-landing-pages.mjs; then
               echo "::warning::landing page refresh failed; publishing the pulse without it" >&2
               git checkout --quiet HEAD -- us-stocks tw-stocks options zh/us-stocks zh/tw-stocks zh/options || true
+            fi
+            # Podcast pages and the homepage Listen & Watch block (feeds read here, never in the browser). It runs after
+            # the archive so episode pages list this run's reports. A failure must not block the pulse: the media data
+            # is restored and the pages, sitemap block and homepages are re-rendered from it.
+            if ! node scripts/build-media.mjs --fetch; then
+              echo "::warning::media refresh failed; publishing the pulse without it" >&2
+              git checkout --quiet HEAD -- data/media.json media podcast zh/podcast || true
+              git clean -fdq -- media podcast zh/podcast || true
+              node scripts/build-media.mjs || echo "::warning::media re-render failed" >&2
             fi
             git add -- news/ data/reports reports zh/reports sitemap.xml us-stocks tw-stocks options zh/us-stocks zh/tw-stocks zh/options data/media.json media podcast zh/podcast
             if git diff --quiet HEAD -- data/pulse.json index.html zh/index.html news/ data/reports reports zh/reports sitemap.xml us-stocks tw-stocks options zh/us-stocks zh/tw-stocks zh/options data/media.json media podcast zh/podcast; then

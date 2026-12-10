@@ -61,7 +61,7 @@ export function renderListen(media, lang) {
   const show = media.podcast[lang];
   const ep = show.episodes[0];
   const channel = media.videos[lang];
-  const shorts = channel.items.slice(0, 3);
+  const shorts = channel.items.filter((v) => v.kind === "short").slice(0, 3);
   const pod = podPath(lang);
   return `          <div class="listen-grid">
             <article class="pod" data-reveal>

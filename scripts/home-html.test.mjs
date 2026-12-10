@@ -108,8 +108,9 @@ test("pulse workflow includes both generated pages in no-op and commit paths", (
   assert.match(workflow, /if ! node scripts\/build-content\.mjs --latest; then[\s\S]+?git checkout --quiet HEAD -- data\/reports reports zh\/reports sitemap\.xml \|\| true[\s\S]+?fi[\s\S]+?node scripts\/build-landing-pages\.mjs[\s\S]+?git add -- news\/ data\/reports reports zh\/reports sitemap\.xml us-stocks tw-stocks options /);
   assert.match(workflow, /git diff --quiet HEAD -- [^\n]*news\/ data\/reports reports zh\/reports sitemap\.xml [^\n]*zh\/options data\/media\.json media podcast zh\/podcast; then/);
   assert.match(workflow, /git commit[^\n]+news\/ data\/reports reports zh\/reports sitemap\.xml [^\n]*zh\/options data\/media\.json media podcast zh\/podcast\n/);
-  // Podcast pages refresh before the pulse build; a feed failure restores the media paths and never blocks the pulse.
-  assert.match(workflow, /if ! node scripts\/build-media\.mjs --fetch; then[\s\S]+?git checkout --quiet HEAD -- data\/media\.json media podcast zh\/podcast sitemap\.xml index\.html zh\/index\.html \|\| true[\s\S]+?fi\s+node scripts\/build-pulse\.mjs/);
+  // Podcast pages: a feed failure restores the media data, re-renders from it and never blocks the pulse; they build
+  // after the archive and landing pages, so episode pages list this run's reports.
+  assert.match(workflow, /node scripts\/build-landing-pages\.mjs[\s\S]+?if ! node scripts\/build-media\.mjs --fetch; then[\s\S]+?git checkout --quiet HEAD -- data\/media\.json media podcast zh\/podcast \|\| true[\s\S]+?node scripts\/build-media\.mjs \|\| [^\n]+\n\s+fi\s+git add -- /);
   assert.match(workflow, /for attempt in 1 2 3/);
   assert.match(workflow, /if \[ -z "\$\{PUSH_TOKEN:-\}" \]/);
 });
