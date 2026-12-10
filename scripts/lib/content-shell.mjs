@@ -6,7 +6,7 @@ import { BRAND_HTML, displayFontPreload, themeColorMeta } from "./brand.mjs";
 export const ORIGIN = "https://dappgo.com";
 const GA_ID = "G-C9K7KCERPP";
 const ADS_CLIENT = "ca-pub-7851819017318644";
-export const ASSET_VERSION = "20261209-media";
+export const ASSET_VERSION = "20261210-links";
 
 export const esc = (value) => String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const localPath = (lang, enPath) => (lang === "zh" ? `/zh${enPath}` : enPath);

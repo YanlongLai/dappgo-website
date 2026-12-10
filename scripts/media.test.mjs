@@ -119,3 +119,38 @@ test("durations accept seconds, MM:SS and H:MM:SS; a missing number or duration 
   assert.throws(() => parsePodcastFeed(withDuration(""), "en"), /itunes:duration/);
   assert.throws(() => parsePodcastFeed(feed(item("2026-12-07", 7).replace(/<itunes:episode>7<\/itunes:episode>/, "")), "en"), /itunes:episode/);
 });
+
+test("report pages: the episode whose period holds the session, else the latest; Shorts about the report's tickers", async () => {
+  const { episodeForSession, shortTicker, reportMediaSection } = await import("./lib/media-render.mjs");
+  assert.equal(shortTicker("台積電 (2330)：漲勢撐得住？"), "2330");
+  assert.equal(shortTicker("AAPL: Apple: app boom or cost squeeze?"), "AAPL");
+  assert.equal(shortTicker("Tesla (TSLA): who holds up?"), "TSLA");
+  assert.equal(shortTicker("Merger collapse, AI test: who holds up?"), null);
+  const show = { episodes: [{ slug: "2026-12-07" }, { slug: "2026-12-03" }, { slug: "2026-11-30" }] };
+  assert.equal(episodeForSession(show, "2026-12-04").slug, "2026-12-07");
+  assert.equal(episodeForSession(show, "2026-12-03").slug, "2026-12-07", "an episode covers from the previous episode's day");
+  assert.equal(episodeForSession(show, "2026-12-08"), null, "after the newest episode");
+  const copy = structuredClone(media);
+  copy.shorts_archive.zh = [{ id: "aaaaaaaaaaa", title: "台積電 (2330)：測試？", published_utc: "2026-12-05T01:00:00Z", kind: "short" },
+    { id: "bbbbbbbbbbb", title: "聯發科 (2454)：測試？", published_utc: "2026-12-05T01:00:00Z", kind: "short" }];
+  const html = reportMediaSection(copy, "zh", "tw", "2026-12-04", ["2330", "2317"]);
+  assert.match(html, /這段期間的播客/);
+  assert.match(html, /shorts\/aaaaaaaaaaa/);
+  assert.doesNotMatch(html, /bbbbbbbbbbb/, "only the report's tickers");
+  assert.match(reportMediaSection(copy, "en", "tw", "2026-12-04", ["2330"]), /\(in Chinese\)/);
+  assert.equal(reportMediaSection(copy, "en", "options", "2026-12-04", ["SPY"]), "");
+});
+
+test("report links: nothing before the first episode's period; Shorts nearest the session, one per ticker, from the archive", async () => {
+  const { episodeForSession, reportMediaSection } = await import("./lib/media-render.mjs");
+  const show = { episodes: [{ slug: "2026-11-19" }, { slug: "2026-11-12" }] };
+  assert.equal(episodeForSession(show, "2026-11-08").slug, "2026-11-12", "four days before the first episode");
+  assert.equal(episodeForSession(show, "2026-10-15"), null, "long before the first episode");
+  const copy = structuredClone(media);
+  const s = (id, title, at) => ({ id: id.padEnd(11, "x"), title, published_utc: at, kind: "short" });
+  copy.videos.zh.items = [];
+  copy.shorts_archive = { ...copy.shorts_archive, zh: [s("late", "台達電 (2308)：晚？", "2026-12-07T01:00:00Z"), s("dup", "台積電 (2330)：第二則？", "2026-12-06T01:00:00Z"),
+    s("near", "台積電 (2330)：最近？", "2026-12-05T01:00:00Z")] };
+  const html = reportMediaSection(copy, "zh", "tw", "2026-12-04", ["2330", "2308"]);
+  assert.deepEqual([...html.matchAll(/shorts\/(\w+)"/g)].map((m) => m[1]), ["nearxxxxxxx", "latexxxxxxx"]);
+});

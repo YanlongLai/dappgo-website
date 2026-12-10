@@ -129,11 +129,16 @@ ${show.episodes.map((e) => `        <li><a href="${podPath(lang, e.slug)}"><span
   });
 }
 
+/** First day an episode covers: the previous episode's day, or four days back for the first episode. */
+export function periodStart(show, index) {
+  const prev = show.episodes[index + 1];
+  return prev ? prev.slug : new Date(Date.parse(show.episodes[index].slug) - 4 * 864e5).toISOString().slice(0, 10);
+}
+
 /** Report pages (same market) whose session falls in [previous episode, this episode). */
 export function relatedReports(lang, show, index, reportDates) {
   const ep = show.episodes[index];
-  const prev = show.episodes[index + 1];
-  const from = prev ? prev.slug : new Date(Date.parse(ep.slug) - 4 * 864e5).toISOString().slice(0, 10);
+  const from = periodStart(show, index);
   return (reportDates[MARKET[lang]] || []).filter((d) => d >= from && d < ep.slug).sort();
 }
 
@@ -190,4 +195,50 @@ ${reports.length ? `      <h2>${esc(t.related)}</h2>
     description: summary(ep).length > 160 ? `${summary(ep).slice(0, 157).trimEnd()}…` : summary(ep), jsonld: [ld]
   });
   return applyStoreLinks(html, lang === "zh" ? "zh-podcast" : "podcast");
+}
+
+// ---- Daily report pages: this period's podcast episode and the Shorts about the report's tickers ----
+
+const REPORT_SHOW = { us: "en", tw: "zh" }; // US stocks -> English show, Taiwan stocks -> Chinese show
+// "Tesla (TSLA): …", "AAPL: Apple: …", "台積電 (2330)：…" -> the ticker the Short is about.
+export function shortTicker(title) {
+  return (String(title).match(/\(([A-Z]{1,5}(?:\.[A-Z])?|\d{4,6})\)/) || String(title).match(/^([A-Z]{1,5}):/) || [])[1] || null;
+}
+
+/** The episode whose period holds `session` ([previous episode, this episode)), else null. */
+export function episodeForSession(show, session) {
+  const eps = show.episodes;
+  for (let i = 0; i < eps.length; i++) {
+    if (session >= periodStart(show, i) && session < eps[i].slug) return eps[i];
+  }
+  return null;
+}
+
+/** Section for a US or Taiwan daily report page; "" when there is nothing to link. */
+export function reportMediaSection(media, lang, market, session, symbols) {
+  const showLang = REPORT_SHOW[market];
+  if (!media || !showLang) return "";
+  const t = L[lang];
+  const show = media.podcast[showLang];
+  const covering = episodeForSession(show, session);
+  const ep = covering || (session >= show.episodes[0].slug ? show.episodes[0] : null);
+  const wanted = new Set(symbols.map((s) => String(s).replace(/\.TWO?$/, "")));
+  const until = new Date(Date.parse(`${session}T00:00:00Z`) + 3 * 864e5).toISOString().slice(0, 10);
+  // The archive keeps every Short ever seen, so a report page keeps its links after the channel feed rolls over.
+  // Nearest to the session first, one Short per ticker.
+  const seen = new Set();
+  const shorts = (media.shorts_archive?.[showLang] || media.videos[showLang]?.items || [])
+    .filter((v) => v.kind === "short" && v.published_utc.slice(0, 10) >= session && v.published_utc.slice(0, 10) <= until && wanted.has(shortTicker(v.title)))
+    .sort((a, b) => a.published_utc.localeCompare(b.published_utc) || a.id.localeCompare(b.id))
+    .filter((v) => !seen.has(shortTicker(v.title)) && seen.add(shortTicker(v.title)))
+    .slice(0, 3);
+  if (!ep && !shorts.length) return "";
+  const inOther = showLang !== lang ? (lang === "zh" ? "（英文節目）" : " (in Chinese)") : "";
+  const label = covering ? (lang === "zh" ? "這段期間的播客" : "This period's podcast episode") : t.latest;
+  const parts = [];
+  if (ep) parts.push(`      <p class="report-pod"><span>${esc(label)}${esc(inOther)}</span> <a href="${podPath(showLang, ep.slug)}">${esc(t.ep(ep.number))} · ${esc(ep.short_title)}</a> · ${mmss(ep.duration_s)}</p>`);
+  if (shorts.length) parts.push(`      <ul class="related">${shorts.map((v) => `<li><a href="https://www.youtube.com/shorts/${v.id}" target="_blank" rel="noopener noreferrer">${esc(t.shorts)} · ${esc(v.title)}</a></li>`).join("")}</ul>`);
+  return `      <h2>${esc(lang === "zh" ? "收聽與觀看" : "Listen & watch")}</h2>
+${parts.join("\n")}
+`;
 }

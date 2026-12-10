@@ -1090,6 +1090,12 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "akYyVeY5qxo",
+          "title": "Chip stocks rally: can the gains hold?",
+          "published_utc": "2026-12-10T02:30:35Z",
+          "kind": "short"
+        },
+        {
           "id": "8p3lj71YBEU",
           "title": "Merger collapse, AI test: who holds up?",
           "published_utc": "2026-12-09T23:30:39Z",
@@ -1171,12 +1177,6 @@
           "id": "4u00O3jd5nE",
           "title": "AI stocks: how deep is the OpenAI jolt?",
           "published_utc": "2026-12-04T23:30:32Z",
-          "kind": "short"
-        },
-        {
-          "id": "bN1cQpM4C2k",
-          "title": "SKHY: SK hynix: tested by the factory news?",
-          "published_utc": "2026-12-04T20:30:29Z",
           "kind": "short"
         }
       ]
@@ -1278,5 +1278,185 @@
         }
       ]
     }
+  },
+  "shorts_archive": {
+    "en": [
+      {
+        "id": "akYyVeY5qxo",
+        "title": "Chip stocks rally: can the gains hold?",
+        "published_utc": "2026-12-10T02:30:35Z",
+        "kind": "short"
+      },
+      {
+        "id": "8p3lj71YBEU",
+        "title": "Merger collapse, AI test: who holds up?",
+        "published_utc": "2026-12-09T23:30:39Z",
+        "kind": "short"
+      },
+      {
+        "id": "hfIoUKXKJvk",
+        "title": "AAPL: Apple: app boom or cost squeeze?",
+        "published_utc": "2026-12-09T20:30:35Z",
+        "kind": "short"
+      },
+      {
+        "id": "1tBf-T5wuTg",
+        "title": "Fed's AI warning: who feels it?",
+        "published_utc": "2026-12-09T17:00:25Z",
+        "kind": "short"
+      },
+      {
+        "id": "qNHaq_ztWU4",
+        "title": "Insider sales, ad miss and a crash?",
+        "published_utc": "2026-12-09T02:30:39Z",
+        "kind": "short"
+      },
+      {
+        "id": "RnfXkayuYh4",
+        "title": "Texas and ratings: will prices react?",
+        "published_utc": "2026-12-08T17:00:26Z",
+        "kind": "short"
+      },
+      {
+        "id": "L-jq2CiTIIc",
+        "title": "TSLA: Tesla: what now after merger talks end?",
+        "published_utc": "2026-12-08T14:30:30Z",
+        "kind": "short"
+      },
+      {
+        "id": "j0ANoxSbgQY",
+        "title": "Chips and cloud: why the slide?",
+        "published_utc": "2026-12-08T02:30:28Z",
+        "kind": "short"
+      },
+      {
+        "id": "s09F9ohdybA",
+        "title": "Merger collapse and funding questions?",
+        "published_utc": "2026-12-07T23:30:38Z",
+        "kind": "short"
+      },
+      {
+        "id": "QJE5-HljN1g",
+        "title": "MSFT: Microsoft: can AI news halt the slide?",
+        "published_utc": "2026-12-07T20:30:33Z",
+        "kind": "short"
+      },
+      {
+        "id": "xvhnjDW4z98",
+        "title": "Chips and AI: how deep is the pressure?",
+        "published_utc": "2026-12-07T17:00:31Z",
+        "kind": "short"
+      },
+      {
+        "id": "mcALH7-wR7Y",
+        "title": "MU: Micron Technology: peak or longer boom?",
+        "published_utc": "2026-12-07T14:30:25Z",
+        "kind": "short"
+      },
+      {
+        "id": "exRBetdSX0Y",
+        "title": "Chip stocks: is OpenAI worry spreading?",
+        "published_utc": "2026-12-05T02:30:34Z",
+        "kind": "short"
+      },
+      {
+        "id": "4u00O3jd5nE",
+        "title": "AI stocks: how deep is the OpenAI jolt?",
+        "published_utc": "2026-12-04T23:30:32Z",
+        "kind": "short"
+      },
+      {
+        "id": "bN1cQpM4C2k",
+        "title": "SKHY: SK hynix: tested by the factory news?",
+        "published_utc": "2026-12-04T20:30:29Z",
+        "kind": "short"
+      }
+    ],
+    "zh": [
+      {
+        "id": "3fpX6ryBNVA",
+        "title": "台達電 (2308)：營收強股價弱？",
+        "published_utc": "2026-12-10T02:15:36Z",
+        "kind": "short"
+      },
+      {
+        "id": "C44YBr4Lie0",
+        "title": "富世達 (6805)：蘋果題材救得了股價？",
+        "published_utc": "2026-12-10T01:45:34Z",
+        "kind": "short"
+      },
+      {
+        "id": "FXryMFlFGLA",
+        "title": "特斯拉 (TSLA)：持股出場後能止跌？",
+        "published_utc": "2026-12-10T00:30:38Z",
+        "kind": "short"
+      },
+      {
+        "id": "xgJXxpgcpMc",
+        "title": "獎項、說明會、充電：誰撐得住？",
+        "published_utc": "2026-12-09T13:45:27Z",
+        "kind": "short"
+      },
+      {
+        "id": "uOS_MugRb40",
+        "title": "台塑化 (6505)：下跌後撐得住嗎？",
+        "published_utc": "2026-12-09T10:45:31Z",
+        "kind": "short"
+      },
+      {
+        "id": "UiqNlFbxjvo",
+        "title": "廣達 (2382)：營收亮眼，股價跟得上？",
+        "published_utc": "2026-12-09T02:15:26Z",
+        "kind": "short"
+      },
+      {
+        "id": "h58hOq-KZZA",
+        "title": "光聖 (6442)：和聖募資降價，信心撐得住？",
+        "published_utc": "2026-12-09T01:45:39Z",
+        "kind": "short"
+      },
+      {
+        "id": "-REWu1Zfq-s",
+        "title": "節電、展覽與併購，漲勢能延續？",
+        "published_utc": "2026-12-08T13:45:28Z",
+        "kind": "short"
+      },
+      {
+        "id": "-WYqIk_vf00",
+        "title": "技嘉 (2376)：AI展出能撐起反彈？",
+        "published_utc": "2026-12-08T10:45:21Z",
+        "kind": "short"
+      },
+      {
+        "id": "gyTlg90GFcA",
+        "title": "藥華藥 (6446)：營收創高，股價撐得住？",
+        "published_utc": "2026-12-08T02:15:37Z",
+        "kind": "short"
+      },
+      {
+        "id": "-0BFLQX7TnQ",
+        "title": "光聖 (6442)：急跌之後壓力還在嗎？",
+        "published_utc": "2026-12-08T01:45:28Z",
+        "kind": "short"
+      },
+      {
+        "id": "EH6oeOwhZDw",
+        "title": "微軟 (MSFT)：AI代理聯盟能撐起反彈？",
+        "published_utc": "2026-12-08T00:30:32Z",
+        "kind": "short"
+      },
+      {
+        "id": "CQM8dtgKmyA",
+        "title": "電力、報價、醫材，撐得住股價？",
+        "published_utc": "2026-12-07T13:45:53Z",
+        "kind": "short"
+      },
+      {
+        "id": "QBw2X2MvDbs",
+        "title": "緯穎 (6669)：獲獎消息撐得住跌勢？",
+        "published_utc": "2026-12-07T10:45:27Z",
+        "kind": "short"
+      }
+    ]
   }
 }

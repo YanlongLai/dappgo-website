@@ -117,3 +117,5 @@ html[lang="zh-Hant"] .doc h2, html[lang="zh-Hant"] .doc h3 { letter-spacing: 0; 
 .check.hit { color: var(--up); }
 .related li { padding: 4px 0; }
 @media (max-width: 640px) { .ep-head { grid-template-columns: 1fr; } .ep-cover { width: 160px; } .check { min-width: 64px; } }
+.report-pod span { color: var(--muted); }
+.report-pod a { font-weight: 600; }
