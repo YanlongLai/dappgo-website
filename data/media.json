@@ -1357,6 +1357,12 @@
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
         {
+          "id": "mml7vHeykzA",
+          "title": "中信金 (2891)與鴻海 (2317)：利多為何沒反映在股價？",
+          "published_utc": "2026-12-10T13:45:37Z",
+          "kind": "short"
+        },
+        {
           "id": "sEBUe4vK0mI",
           "title": "第 8 集｜好消息不少，股價為何還在跌？",
           "published_utc": "2026-12-10T12:59:22Z",
@@ -1438,12 +1444,6 @@
           "id": "EH6oeOwhZDw",
           "title": "微軟 (MSFT)：AI代理聯盟能撐起反彈？",
           "published_utc": "2026-12-08T00:30:32Z",
-          "kind": "short"
-        },
-        {
-          "id": "CQM8dtgKmyA",
-          "title": "電力、報價、醫材，撐得住股價？",
-          "published_utc": "2026-12-07T13:45:53Z",
           "kind": "short"
         }
       ]
@@ -1543,6 +1543,12 @@
       }
     ],
     "zh": [
+      {
+        "id": "mml7vHeykzA",
+        "title": "中信金 (2891)與鴻海 (2317)：利多為何沒反映在股價？",
+        "published_utc": "2026-12-10T13:45:37Z",
+        "kind": "short"
+      },
       {
         "id": "EF7nZ4UAjy0",
         "title": "智邦 (2345)：營收創高能帶股價走多遠？",
