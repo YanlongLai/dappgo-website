@@ -1357,6 +1357,12 @@
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
         {
+          "id": "pE0yQXcDawo",
+          "title": "富世達 (6805)：機器人題材能否翻身？",
+          "published_utc": "2026-12-11T01:45:38Z",
+          "kind": "short"
+        },
+        {
           "id": "mml7vHeykzA",
           "title": "中信金 (2891)與鴻海 (2317)：利多為何沒反映在股價？",
           "published_utc": "2026-12-10T13:45:37Z",
@@ -1438,12 +1444,6 @@
           "id": "-0BFLQX7TnQ",
           "title": "光聖 (6442)：急跌之後壓力還在嗎？",
           "published_utc": "2026-12-08T01:45:28Z",
-          "kind": "short"
-        },
-        {
-          "id": "EH6oeOwhZDw",
-          "title": "微軟 (MSFT)：AI代理聯盟能撐起反彈？",
-          "published_utc": "2026-12-08T00:30:32Z",
           "kind": "short"
         }
       ]
@@ -1543,6 +1543,12 @@
       }
     ],
     "zh": [
+      {
+        "id": "pE0yQXcDawo",
+        "title": "富世達 (6805)：機器人題材能否翻身？",
+        "published_utc": "2026-12-11T01:45:38Z",
+        "kind": "short"
+      },
       {
         "id": "mml7vHeykzA",
         "title": "中信金 (2891)與鴻海 (2317)：利多為何沒反映在股價？",
