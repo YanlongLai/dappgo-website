@@ -39,6 +39,13 @@ test("stocks needs a ticker; other topics keep tickers as related only", () => {
   assert.equal(cleanItem({ ...base, category: "world", sources: ["not a site"] }), null);
   assert.equal(cleanItem({ ...base, category: "world", sources: ["x.com"] }), null);
   assert.deepEqual(cleanItem({ ...base, category: "world", sources: ["x.com", "fightful.com"] }).sources, ["fightful.com"]);
+  // X embed only with a numeric post id; a views bucket only with an embed and from the known list.
+  assert.deepEqual(Object.keys(cleanItem({ ...base, category: "world" })).filter((k) => k.startsWith("embed") || k.startsWith("views")), []);
+  const big = cleanItem({ ...base, category: "world", embed_post_id: "1866000000000000001", views_bucket: "1m" });
+  assert.deepEqual([big.embed_post_id, big.views_bucket], ["1866000000000000001", "1m"]);
+  assert.ok(!("views_bucket" in cleanItem({ ...base, category: "world", embed_post_id: "1866000000000000001", views_bucket: "huge" })));
+  assert.ok(!("embed_post_id" in cleanItem({ ...base, category: "world", embed_post_id: "javascript:alert(1)", views_bucket: "1m" })));
+  assert.ok(!("views_bucket" in cleanItem({ ...base, category: "world", views_bucket: "1m" })));
   assert.equal(appFor("2330.TW"), "tw-stocks");
   assert.equal(appFor("NVDA"), "us-stocks");
 });
@@ -55,4 +62,19 @@ test("hub and day pages in both languages, with filters, source label and app li
   assert.ok(!/adsbygoogle/.test(zh));
   assert.ok(byUrl.get("/factcheck/2026-12-13/").includes('href="/factcheck/2026-12-12/"'));
   assert.ok(sitemapBlock.includes("<loc>https://dappgo.com/zh/factcheck/</loc>"));
+});
+
+test("X embed loads on click only, and only pages with an embed open the CSP to X", () => {
+  const withPost = byUrl.get("/zh/factcheck/2026-12-13/");
+  assert.ok(withPost.includes('data-post="1866000000000000001"'));
+  assert.ok(withPost.includes("查證時這則貼文已超過 100 萬次瀏覽"));
+  assert.ok(withPost.includes('href="https://x.com/i/status/1866000000000000001"'));
+  assert.ok(withPost.includes("frame-src https://platform.twitter.com https://syndication.twitter.com;"));
+  assert.ok(/script-src [^;]*https:\/\/platform\.twitter\.com/.test(withPost));
+  // widgets.js is never in the markup; the click handler adds it.
+  assert.ok(!/<script[^>]+src="https:\/\/platform\.twitter\.com/.test(withPost));
+  assert.equal((withPost.match(/class="fc-post"/g) || []).length, 1);
+  const noPost = byUrl.get("/factcheck/2026-12-12/");
+  assert.ok(!noPost.includes("fc-post") && !noPost.includes("twitter.com") && !noPost.includes("frame-src"));
+  assert.ok(byUrl.get("/factcheck/").includes("Over 1M views when this was checked"));
 });

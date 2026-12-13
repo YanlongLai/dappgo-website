@@ -55,10 +55,27 @@ function breadcrumbs(lang, crumbs) {
  *                       crumbs [{name, href}], body (HTML), ads (boolean), jsonld (array of objects), ogType, generator (script name),
  *                       alternates (default true: hreflang pair with the other language; false for a page with no translation),
  *                       langHref (where the language switch goes; default this path in the other language), ogImage (absolute URL),
- *                       extraCss (paths of more stylesheets for this page only, each loaded after content.css)
+ *                       extraCss (paths of more stylesheets for this page only, each loaded after content.css),
+ *                       cspExtra ({script: [origins], frame: [origins]} added to this page's CSP only; not with ads)
  */
+/** Adds script and frame origins to a CSP string; returns it unchanged when there is nothing to add. */
+export function withCsp(csp, extra) {
+  if (!extra) return csp;
+  const ok = (list) => (list || []).filter((o) => /^https:\/\/[a-z0-9.-]+$/.test(o));
+  let out = csp;
+  const script = ok(extra.script);
+  if (script.length) out = out.replace(/script-src ([^;]*);/, (m, v) => `script-src ${v} ${script.join(" ")};`);
+  const frame = ok(extra.frame);
+  if (frame.length) {
+    out = /frame-src /.test(out)
+      ? out.replace(/frame-src ([^;]*);/, (m, v) => `frame-src ${v} ${frame.join(" ")};`)
+      : out.replace("font-src ", `frame-src ${frame.join(" ")}; font-src `);
+  }
+  return out;
+}
+
 export function renderPage(page) {
-  const { lang, path: enPath, title, description, crumbs, body, ads = false, jsonld = [], ogType = "article", section = null, generator, alternates = true, langHref = null, ogImage = null, extraCss = [] } = page;
+  const { lang, path: enPath, title, description, crumbs, body, ads = false, jsonld = [], ogType = "article", section = null, generator, alternates = true, langHref = null, ogImage = null, extraCss = [], cspExtra = null } = page;
   const ui = UI[lang];
   const other = lang === "zh" ? "en" : "zh";
   const p = (target) => localPath(lang, target);
@@ -81,7 +98,7 @@ export function renderPage(page) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="${ads ? CSP_ADS : CSP_BASE}" />
+    <meta http-equiv="Content-Security-Policy" content="${ads ? CSP_ADS : withCsp(CSP_BASE, cspExtra)}" />
     <meta name="robots" content="index, follow" />
     ${themeColorMeta(lang)}
     <meta name="description" content="${esc(description)}" />

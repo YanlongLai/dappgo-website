@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { localPath, ORIGIN } from "./lib/content-shell.mjs";
-import { CATEGORIES, CLAIM_TYPES, PLATFORMS, dayPath, renderDay, renderHub } from "./lib/factcheck-render.mjs";
+import { CATEGORIES, CLAIM_TYPES, PLATFORMS, VIEW_BUCKETS, dayPath, renderDay, renderHub } from "./lib/factcheck-render.mjs";
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LANGS = ["en", "zh"];
@@ -25,6 +25,13 @@ const TEXT_FIELDS = ["title_zh", "title_en", "claim_zh", "claim_en", "fact_zh", 
 const fileFor = (lang, enPath) => path.join(root, localPath(lang, enPath).slice(1), "index.html");
 
 /** One public item from an export item, or null when it is not fit to publish. Unknown fields are dropped. */
+// X's embedded post and a rounded view count, only for big accounts (the writer decides who counts).
+function embedFields(raw) {
+  const id = String(raw.embed_post_id ?? "");
+  if (!/^\d{5,25}$/.test(id)) return {};
+  return Object.hasOwn(VIEW_BUCKETS, raw.views_bucket) ? { embed_post_id: id, views_bucket: raw.views_bucket } : { embed_post_id: id };
+}
+
 export function cleanItem(raw) {
   if (!raw || typeof raw !== "object") return null;
   if (!/^[a-f0-9]{12}$/.test(raw.id || "")) return null;
@@ -56,7 +63,8 @@ export function cleanItem(raw) {
     related_tickers: related,
     ...text,
     sources,
-    checked_by: raw.checked_by === "self" ? "self" : "support"
+    checked_by: raw.checked_by === "self" ? "self" : "support",
+    ...embedFields(raw)
   };
 }
 

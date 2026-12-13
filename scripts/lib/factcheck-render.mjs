@@ -33,6 +33,19 @@ export const CLAIM_TYPES = {
 
 export const PLATFORMS = { x: { en: "X", zh: "X" } };
 
+// A rounded view count at writing time, only for posts from big accounts (writer's views_bucket).
+export const VIEW_BUCKETS = {
+  "10k": { en: "10K", zh: "1 萬" },
+  "100k": { en: "100K", zh: "10 萬" },
+  "1m": { en: "1M", zh: "100 萬" },
+  "10m": { en: "10M", zh: "1,000 萬" }
+};
+
+// X's embedded post loads only after a reader clicks, so a page shows nothing from X by itself.
+export const EMBED_CSP = { script: ["https://platform.twitter.com"], frame: ["https://platform.twitter.com", "https://syndication.twitter.com"] };
+
+const hasEmbeds = (items) => items.some((i) => i.embed_post_id);
+
 // The hub shows the newest days; older days stay on their own pages.
 export const HUB_DAYS = 7;
 
@@ -62,8 +75,57 @@ function itemHtml(lang, item) {
           <h3>${t("title")}</h3>
           <p class="fc-claim"><b>${esc(L(lang, "Claim", "說法"))}</b>${t("claim")}</p>
           <p class="fc-fact"><b>${esc(L(lang, "What the sources show", "查證結果"))}</b>${t("fact")}</p>
-          <p class="fc-sources">${esc(L(lang, "Sources", "資料來源"))}：${item.sources.map(esc).join(", ")}</p>${tickers}
+          <p class="fc-sources">${esc(L(lang, "Sources", "資料來源"))}：${item.sources.map(esc).join(", ")}</p>${postBlock(lang, item)}${tickers}
         </li>`;
+}
+
+function postBlock(lang, item) {
+  if (!item.embed_post_id) return "";
+  const bucket = VIEW_BUCKETS[item.views_bucket];
+  const views = bucket
+    ? `\n            <p class="fc-views">${esc(L(lang, `Over ${bucket.en} views when this was checked`, `查證時這則貼文已超過 ${bucket.zh}次瀏覽`))}</p>`
+    : "";
+  return `
+          <div class="fc-post" data-post="${item.embed_post_id}">${views}
+            <p class="fc-post-actions"><button type="button" class="chip fc-load" hidden>${esc(L(lang, "Show the original post here", "在這裡顯示原貼文"))}</button> <a href="https://x.com/i/status/${item.embed_post_id}" target="_blank" rel="noopener nofollow">${esc(L(lang, "See the original post on X", "在 X 上查看原貼文"))}</a></p>
+            <p class="fc-post-note">${esc(L(lang, "The post, its pictures and videos load from X only when you ask; X may then record your visit.", "原貼文和圖片影片要點了才會從 X 載入；載入後 X 可能會記錄你的瀏覽。"))}</p>
+            <div class="fc-embed"></div>
+          </div>`;
+}
+
+function embedScript(lang, items) {
+  if (!hasEmbeds(items)) return "";
+  return `
+      <script>
+        (function () {
+          var loading = null;
+          function widgets() {
+            if (window.twttr && window.twttr.widgets) return Promise.resolve(window.twttr);
+            if (!loading) loading = new Promise(function (ok, fail) {
+              var s = document.createElement("script");
+              s.src = "https://platform.twitter.com/widgets.js";
+              s.async = true;
+              s.onload = function () { window.twttr && window.twttr.widgets ? ok(window.twttr) : fail(); };
+              s.onerror = fail;
+              document.head.appendChild(s);
+            });
+            return loading;
+          }
+          document.querySelectorAll(".fc-post").forEach(function (box) {
+            var button = box.querySelector(".fc-load");
+            button.hidden = false;
+            button.addEventListener("click", function () {
+              button.disabled = true;
+              widgets().then(function (twttr) {
+                return twttr.widgets.createTweet(box.dataset.post, box.querySelector(".fc-embed"), { dnt: true, lang: "${lang === "zh" ? "zh-tw" : "en"}" });
+              }).then(function (el) {
+                button.hidden = true;
+                if (!el) box.querySelector(".fc-embed").textContent = "${lang === "zh" ? "X 上已看不到這則貼文。" : "This post is no longer available on X."}";
+              }).catch(function () { button.disabled = false; });
+            });
+          });
+        })();
+      </script>`;
 }
 
 function filterBar(lang, items) {
@@ -101,8 +163,8 @@ function about(lang) {
   const p = (target) => localPath(lang, target);
   return `      <p class="note">${L(
     lang,
-    `Each item comes from a Community Note that DappGo's AI note writer submitted on X after an AI review of its cited sources. A note is not shown on X until raters from different viewpoints find it helpful, so an item here may not appear on X. The summaries are written by AI from the note and name the source sites; they never quote the post or name the account that posted it. See <a href="${p("/ai-disclosure/")}">how we use AI</a> and the <a href="${p("/editorial-policy/")}">editorial policy</a> for corrections.`,
-    `每則查證都來自 DappGo 的 AI 註記寫手在 X 上提交的社群註記，提交前都經過 AI 複查引用的來源。註記要由不同立場的評分者都認為有幫助，才會在 X 上顯示，所以這裡的項目不一定出現在 X 上。摘要由 AI 根據註記改寫並列出來源網站，不引用原貼文，也不點名發文帳號。詳見 <a href="${p("/ai-disclosure/")}">AI 使用說明</a>，更正方式見<a href="${p("/editorial-policy/")}">編輯政策</a>。`
+    `Each item comes from a Community Note that DappGo's AI note writer submitted on X after an AI review of its cited sources. A note is not shown on X until raters from different viewpoints find it helpful, so an item here may not appear on X. The summaries are written by AI from the note and name the source sites; they never quote the post or name the account that posted it. For posts from large accounts, a button can load the original post from X, with its pictures and videos, and the item shows its rounded view count when it was checked; posts from smaller accounts, most likely ordinary people, stay text only. See <a href="${p("/ai-disclosure/")}">how we use AI</a> and the <a href="${p("/editorial-policy/")}">editorial policy</a> for corrections.`,
+    `每則查證都來自 DappGo 的 AI 註記寫手在 X 上提交的社群註記，提交前都經過 AI 複查引用的來源。註記要由不同立場的評分者都認為有幫助，才會在 X 上顯示，所以這裡的項目不一定出現在 X 上。摘要由 AI 根據註記改寫並列出來源網站，不引用原貼文，也不點名發文帳號。大帳號的貼文可以按按鈕從 X 載入原貼文和圖片影片，並標出查證時的瀏覽量級；一般帳號（多半是一般民眾）的貼文只放文字查證。詳見 <a href="${p("/ai-disclosure/")}">AI 使用說明</a>，更正方式見<a href="${p("/editorial-policy/")}">編輯政策</a>。`
   )}</p>`;
 }
 
@@ -144,10 +206,10 @@ ${[...days].reverse().map((d) => `        <li><a href="${p(dayPath(d.date))}">${
         <p class="doc-lede">${esc(L(lang, "Claims spreading on X, set against what the sources show, sorted by topic.", "X 上正在流傳的說法，對照資料來源查證，依主題分類。"))}</p>
       </header>
 ${filterBar(lang, items)}
-${recent.map((d) => dayBlock(lang, d, `<a href="${p(dayPath(d.date))}">${d.date}</a>`)).join("\n")}
+${recent.map((d) => dayBlock(lang, d, `<a href="${p(dayPath(d.date))}">${d.date}</a>`)).join("\n")}${embedScript(lang, items)}
 ${about(lang)}
 ${archive}`;
-  return renderPage({ lang, path: "/factcheck/", title, description, section: null, ogType: "website", crumbs: crumbsFor(lang), body, generator: GENERATOR, extraCss: ["/assets/content/factcheck.css"] });
+  return renderPage({ lang, path: "/factcheck/", title, description, section: null, ogType: "website", crumbs: crumbsFor(lang), body, generator: GENERATOR, extraCss: ["/assets/content/factcheck.css"], cspExtra: hasEmbeds(items) ? EMBED_CSP : null });
 }
 
 export function renderDay(lang, day, prev, next) {
@@ -162,8 +224,8 @@ export function renderDay(lang, day, prev, next) {
         <p class="doc-lede">${esc(L(lang, `${day.items.length} claims posted on X, set against what the sources show.`, `X 上 ${day.items.length} 則說法，對照資料來源的查證結果。`))}</p>
       </header>
 ${filterBar(lang, day.items)}
-${dayBlock(lang, day, esc(L(lang, "Claims", "說法")))}
+${dayBlock(lang, day, esc(L(lang, "Claims", "說法")))}${embedScript(lang, day.items)}
 ${about(lang)}
       <nav class="pager" aria-label="${esc(L(lang, "Other days", "其他日期"))}">${older}<a href="${p("/factcheck/")}">${esc(L(lang, "All fact checks", "全部查證"))}</a>${newer}</nav>`;
-  return renderPage({ lang, path: dayPath(day.date), title, description, section: null, ogType: "article", crumbs: crumbsFor(lang, day.date), body, generator: GENERATOR, extraCss: ["/assets/content/factcheck.css"] });
+  return renderPage({ lang, path: dayPath(day.date), title, description, section: null, ogType: "article", crumbs: crumbsFor(lang, day.date), body, generator: GENERATOR, extraCss: ["/assets/content/factcheck.css"], cspExtra: hasEmbeds(day.items) ? EMBED_CSP : null });
 }

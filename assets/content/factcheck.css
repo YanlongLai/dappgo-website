@@ -20,3 +20,11 @@
 .doc .fc-tickers .chip b { font-weight: 700; }
 .doc .fc-archive li { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; font-variant-numeric: tabular-nums; }
 .doc .fc-archive li span { color: var(--muted); }
+.doc .fc-post { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; }
+.doc .fc-views { margin: 0; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.doc .fc-post-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 8px 0 0; font-size: 14px; }
+.doc .fc-post-actions .fc-load { background: transparent; cursor: pointer; }
+.doc .fc-post-actions .fc-load[hidden] { display: none; }
+.doc .fc-post-note { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+.doc .fc-embed:empty { display: none; }
+.doc .fc-embed { margin-top: 10px; max-width: 550px; }
