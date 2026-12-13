@@ -37,6 +37,8 @@ test("stocks needs a ticker; other topics keep tickers as related only", () => {
   assert.deepEqual([world.tickers, world.related_tickers], [[], ["XOM"]]);
   assert.equal(cleanItem({ ...base, category: "nope" }), null);
   assert.equal(cleanItem({ ...base, category: "world", sources: ["not a site"] }), null);
+  assert.equal(cleanItem({ ...base, category: "world", sources: ["x.com"] }), null);
+  assert.deepEqual(cleanItem({ ...base, category: "world", sources: ["x.com", "fightful.com"] }).sources, ["fightful.com"]);
   assert.equal(appFor("2330.TW"), "tw-stocks");
   assert.equal(appFor("NVDA"), "us-stocks");
 });
