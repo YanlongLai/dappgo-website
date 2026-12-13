@@ -1,0 +1,56 @@
+// Contract for the fact-check pages. Run: node --test scripts/factcheck-pages.test.mjs
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { root, loadDays, renderAll, importExport, cleanItem, applySitemap } from "./build-factchecks.mjs";
+import { appFor } from "./lib/factcheck-render.mjs";
+
+const fixtures = path.join(root, "scripts/fixtures/factchecks");
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "fc-"));
+importExport(fixtures, tmp);
+const days = loadDays(tmp);
+const { pages, sitemapBlock } = renderAll(days);
+const byUrl = new Map([...pages].map(([file, html]) => ["/" + path.relative(root, file).split(path.sep).join("/").replace(/index\.html$/, ""), html]));
+
+test("committed pages and the sitemap block match the generator", () => {
+  const live = renderAll();
+  for (const [file, html] of live.pages) assert.equal(fs.readFileSync(file, "utf8"), html, `${path.relative(root, file)} is stale; run node scripts/build-factchecks.mjs`);
+  const xml = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
+  assert.equal(applySitemap(xml, live.sitemapBlock), xml);
+});
+
+test("import keeps only public fields and drops bad items", () => {
+  const stored = JSON.parse(fs.readFileSync(path.join(tmp, "data/factchecks/2026-12-13.json"), "utf8"));
+  assert.equal(stored.items.length, 2);
+  for (const item of stored.items) {
+    for (const key of ["note_id", "lang", "rating_status", "regions", "section"]) assert.ok(!(key in item), key);
+    assert.ok(!/https?:\/\//.test(JSON.stringify(item)));
+  }
+});
+
+test("stocks needs a ticker; other topics keep tickers as related only", () => {
+  const base = { id: "abcdefabcdef", title_zh: "a", title_en: "a", claim_zh: "a", claim_en: "a", fact_zh: "a", fact_en: "a", sources: ["reuters.com"] };
+  assert.equal(cleanItem({ ...base, category: "stocks", tickers: [] }).category, "economy");
+  const world = cleanItem({ ...base, category: "world", tickers: ["$xom"] });
+  assert.deepEqual([world.tickers, world.related_tickers], [[], ["XOM"]]);
+  assert.equal(cleanItem({ ...base, category: "nope" }), null);
+  assert.equal(cleanItem({ ...base, category: "world", sources: ["not a site"] }), null);
+  assert.equal(appFor("2330.TW"), "tw-stocks");
+  assert.equal(appFor("NVDA"), "us-stocks");
+});
+
+test("hub and day pages in both languages, with filters, source label and app links", () => {
+  for (const url of ["/factcheck/", "/zh/factcheck/", "/factcheck/2026-12-13/", "/zh/factcheck/2026-12-12/"]) assert.ok(byUrl.has(url), url);
+  const zh = byUrl.get("/zh/factcheck/");
+  assert.equal((zh.match(/<h1\b/g) || []).length, 1);
+  assert.ok(zh.includes("來源：X"));
+  assert.ok(zh.includes('data-filter="stocks"') && zh.includes('data-filter="health"'));
+  assert.ok(zh.includes('href="/go/us-stocks/?c=web-factcheck"'));
+  // The world item's XOM is related only: no app link for it.
+  assert.ok(!byUrl.get("/factcheck/").includes("<b>XOM</b>"));
+  assert.ok(!/adsbygoogle/.test(zh));
+  assert.ok(byUrl.get("/factcheck/2026-12-13/").includes('href="/factcheck/2026-12-12/"'));
+  assert.ok(sitemapBlock.includes("<loc>https://dappgo.com/zh/factcheck/</loc>"));
+});

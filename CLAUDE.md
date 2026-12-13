@@ -46,6 +46,7 @@ options/report/    legacy options daily report page
 assets/store-links.js  the one place store ids + campaign params live
 reports/ zh/reports/   daily report archive, generated: node scripts/build-content.mjs (data in data/reports/<market>/<session>.json)
 guides/ about/ editorial-policy/ ai-disclosure/ contact/ (+ zh/…)   generated from scripts/lib/guides-content.mjs
+factcheck/ zh/factcheck/   daily fact checks, generated: node scripts/build-factchecks.mjs --import <writingAgent>/data/factchecks (data in data/factchecks/<day>.json)
 privacy.html       privacy policy
 support.html       support FAQs and app-specific troubleshooting
 terms.html         terms of service

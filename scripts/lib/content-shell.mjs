@@ -54,10 +54,11 @@ function breadcrumbs(lang, crumbs) {
  * @param {object} page  lang, path (English path, e.g. "/guides/glossary/"), title, description, section ("reports"|"guides"|"about"|null),
  *                       crumbs [{name, href}], body (HTML), ads (boolean), jsonld (array of objects), ogType, generator (script name),
  *                       alternates (default true: hreflang pair with the other language; false for a page with no translation),
- *                       langHref (where the language switch goes; default this path in the other language), ogImage (absolute URL)
+ *                       langHref (where the language switch goes; default this path in the other language), ogImage (absolute URL),
+ *                       extraCss (paths of more stylesheets for this page only, each loaded after content.css)
  */
 export function renderPage(page) {
-  const { lang, path: enPath, title, description, crumbs, body, ads = false, jsonld = [], ogType = "article", section = null, generator, alternates = true, langHref = null, ogImage = null } = page;
+  const { lang, path: enPath, title, description, crumbs, body, ads = false, jsonld = [], ogType = "article", section = null, generator, alternates = true, langHref = null, ogImage = null, extraCss = [] } = page;
   const ui = UI[lang];
   const other = lang === "zh" ? "en" : "zh";
   const p = (target) => localPath(lang, target);
@@ -122,7 +123,7 @@ ${alternates ? `    <meta property="og:locale:alternate" content="${ui.ogLocaleA
 ${ld}
     <link rel="stylesheet" href="/assets/home/home.css?v=${ASSET_VERSION}" />
     <link rel="stylesheet" href="/assets/content/content.css?v=${ASSET_VERSION}" />
-  </head>
+${extraCss.map((href) => `    <link rel="stylesheet" href="${href}?v=${ASSET_VERSION}" />\n`).join("")}  </head>
   <body class="doc-page">
     <a class="skip" href="#main">${esc(ui.skip)}</a>
     <header class="topbar">
