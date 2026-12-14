@@ -1357,6 +1357,30 @@
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
         {
+          "id": "-oVVY7ES1ag",
+          "title": "台積電 (2330)：成熟製程漲價能否抗跌？",
+          "published_utc": "2026-12-14T02:15:24Z",
+          "kind": "short"
+        },
+        {
+          "id": "NTDoQN7a_GU",
+          "title": "大立光 (3008)：三星新機效應能否帶動拉貨？",
+          "published_utc": "2026-12-14T01:45:26Z",
+          "kind": "short"
+        },
+        {
+          "id": "4rqmEhtqM0Y",
+          "title": "大立光 (3008)：蘋果新機備貨能救股價？",
+          "published_utc": "2026-12-13T10:45:27Z",
+          "kind": "short"
+        },
+        {
+          "id": "g0cUvVH2uSY",
+          "title": "富邦金 (2881)：AI基建題材為何未救股價？",
+          "published_utc": "2026-12-12T10:45:31Z",
+          "kind": "short"
+        },
+        {
           "id": "pE0yQXcDawo",
           "title": "富世達 (6805)：機器人題材能否翻身？",
           "published_utc": "2026-12-11T01:45:38Z",
@@ -1420,30 +1444,6 @@
           "id": "h58hOq-KZZA",
           "title": "光聖 (6442)：和聖募資降價，信心撐得住？",
           "published_utc": "2026-12-09T01:45:39Z",
-          "kind": "short"
-        },
-        {
-          "id": "-REWu1Zfq-s",
-          "title": "節電、展覽與併購，漲勢能延續？",
-          "published_utc": "2026-12-08T13:45:28Z",
-          "kind": "short"
-        },
-        {
-          "id": "-WYqIk_vf00",
-          "title": "技嘉 (2376)：AI展出能撐起反彈？",
-          "published_utc": "2026-12-08T10:45:21Z",
-          "kind": "short"
-        },
-        {
-          "id": "gyTlg90GFcA",
-          "title": "藥華藥 (6446)：營收創高，股價撐得住？",
-          "published_utc": "2026-12-08T02:15:37Z",
-          "kind": "short"
-        },
-        {
-          "id": "-0BFLQX7TnQ",
-          "title": "光聖 (6442)：急跌之後壓力還在嗎？",
-          "published_utc": "2026-12-08T01:45:28Z",
           "kind": "short"
         }
       ]
@@ -1543,6 +1543,30 @@
       }
     ],
     "zh": [
+      {
+        "id": "-oVVY7ES1ag",
+        "title": "台積電 (2330)：成熟製程漲價能否抗跌？",
+        "published_utc": "2026-12-14T02:15:24Z",
+        "kind": "short"
+      },
+      {
+        "id": "NTDoQN7a_GU",
+        "title": "大立光 (3008)：三星新機效應能否帶動拉貨？",
+        "published_utc": "2026-12-14T01:45:26Z",
+        "kind": "short"
+      },
+      {
+        "id": "4rqmEhtqM0Y",
+        "title": "大立光 (3008)：蘋果新機備貨能救股價？",
+        "published_utc": "2026-12-13T10:45:27Z",
+        "kind": "short"
+      },
+      {
+        "id": "g0cUvVH2uSY",
+        "title": "富邦金 (2881)：AI基建題材為何未救股價？",
+        "published_utc": "2026-12-12T10:45:31Z",
+        "kind": "short"
+      },
       {
         "id": "pE0yQXcDawo",
         "title": "富世達 (6805)：機器人題材能否翻身？",
