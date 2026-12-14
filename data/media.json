@@ -11,6 +11,93 @@
       "cover": "https://rss.dappgo.com/en/cover.png",
       "episodes": [
         {
+          "slug": "2026-12-14",
+          "number": 9,
+          "title": "Ep 9 · News is loud: did prices listen?",
+          "short_title": "News is loud: did prices listen?",
+          "description": "Episode 9, covering Dec 10 (Thu) to Dec 13 (Sun). News is loud: did prices listen? 5 stories: “Does a Windows scare move a stock?”, “Does iMessage news move Apple?”, “Can a safety debate lift a stock?”, “Can Alexa leave the house?”, “Is the bear case still alive?”. Next time we check: Microsoft, whether it closes above its 20-day average of about $482. Apple, whether it closes above its 20-day average of about $350. Broadcom, whether its next completed close is higher than $351. For information only, not investment advice. New episodes every Monday and Thursday: follow to hear how these levels turn out.",
+          "lede": "The odd part of the week is that Broadcom rose 10.9%. Wow, really?",
+          "covers": "Covers Thu Dec 10 to Sun Dec 13",
+          "published_utc": "2026-12-14T12:47:54Z",
+          "duration_s": 448,
+          "audio": "https://rss.dappgo.com/en/episodes/2026-12-14.mp3",
+          "audio_bytes": 7168044,
+          "cover": "https://rss.dappgo.com/en/episodes/2026-12-14.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "Opening"
+            },
+            {
+              "t": "01:19",
+              "s": 79,
+              "name": "Did our checks hold up?"
+            },
+            {
+              "t": "02:00",
+              "s": 120,
+              "name": "Does a Windows scare move a stock?"
+            },
+            {
+              "t": "02:46",
+              "s": 166,
+              "name": "Does iMessage news move Apple?"
+            },
+            {
+              "t": "03:31",
+              "s": 211,
+              "name": "Can a safety debate lift a stock?"
+            },
+            {
+              "t": "04:14",
+              "s": 254,
+              "name": "Can Alexa leave the house?"
+            },
+            {
+              "t": "05:01",
+              "s": 301,
+              "name": "Is the bear case still alive?"
+            },
+            {
+              "t": "05:44",
+              "s": 344,
+              "name": "The week in short"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "Last time's checks: 3 of 4 happened",
+              "items": [
+                {
+                  "result": "hit",
+                  "text": "Broadcom"
+                },
+                {
+                  "result": "hit",
+                  "text": "Anthropic"
+                },
+                {
+                  "result": "miss",
+                  "text": "Sandisk close above $94.87"
+                },
+                {
+                  "result": "hit",
+                  "text": "Broadcom close above $328.55"
+                }
+              ]
+            },
+            "next": {
+              "head": "Next time we check (Thu Dec 17)",
+              "items": [
+                "Microsoft, whether it closes above its 20-day average of about $482.",
+                "Apple, whether it closes above its 20-day average of about $350.",
+                "Broadcom, whether its next completed close is higher than $351."
+              ]
+            }
+          }
+        },
+        {
           "slug": "2026-12-10",
           "number": 8,
           "title": "Ep 8 · Loud pops, quiet weeks: what was real?",
@@ -623,6 +710,93 @@
       "description": "每週一、四，用約 7 分鐘把這幾天的台股新聞和數字對一遍：先講發生什麼事，再看股價怎麼走，最後留下下次要對答案的價位。下一集開頭公開打分數，說中、沒說中都照講。新聞很吵，數字很誠實。本節目使用 AI 合成語音朗讀，所有數字都經過 DappGo 資料核對。內容僅供參考，非投資建議。",
       "cover": "https://rss.dappgo.com/zh/cover.png",
       "episodes": [
+        {
+          "slug": "2026-12-14",
+          "number": 9,
+          "title": "第 9 集｜好消息滿天，股價為何下跌？",
+          "short_title": "好消息滿天，股價為何下跌？",
+          "description": "第 9 集，涵蓋 12 月 10 日（週四）到 12 月 13 日（週日）。好消息滿天，股價為何下跌？5 則新聞：「智邦走高，股價跟上了嗎？」、「台化攜手合作，股價買帳嗎？」、「台塑添購設備，股價撐得住嗎？」、「鴻海獲頒榮譽，股價有感嗎？」、「AI 沒泡沫，緯創股價怎麼說？」。下次要對答案的事：智邦，下次看收盤會不會跌破 20 日均線 1,509.5 元。台化，下次看收盤能不能站回 20 日均線 63.4 元。鴻海，下次看收盤能不能站回 20 日均線 217.9 元。內容僅供參考，非投資建議。每週一、四更新，訂閱就能在下一集開頭一起對答案。",
+          "lede": "小語，智邦的新聞寫震盪走高，聽起來很強，對吧？對，可是它這段期間的區間漲跌為 -7.5%。",
+          "covers": "涵蓋 12/10（四）到 12/13（日）",
+          "published_utc": "2026-12-14T12:05:28Z",
+          "duration_s": 437,
+          "audio": "https://rss.dappgo.com/zh/episodes/2026-12-14.mp3",
+          "audio_bytes": 6987903,
+          "cover": "https://rss.dappgo.com/zh/episodes/2026-12-14.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "開場"
+            },
+            {
+              "t": "01:13",
+              "s": 73,
+              "name": "上次的觀察，結果如何？"
+            },
+            {
+              "t": "01:49",
+              "s": 109,
+              "name": "智邦走高，股價跟上了嗎？"
+            },
+            {
+              "t": "02:33",
+              "s": 153,
+              "name": "台化攜手合作，股價買帳嗎？"
+            },
+            {
+              "t": "03:17",
+              "s": 197,
+              "name": "台塑添購設備，股價撐得住嗎？"
+            },
+            {
+              "t": "03:59",
+              "s": 239,
+              "name": "鴻海獲頒榮譽，股價有感嗎？"
+            },
+            {
+              "t": "04:47",
+              "s": 287,
+              "name": "AI 沒泡沫，緯創股價怎麼說？"
+            },
+            {
+              "t": "05:30",
+              "s": 330,
+              "name": "這幾天的重點整理"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "上集對答案：4 題中 1 題成立",
+              "items": [
+                {
+                  "result": "hit",
+                  "text": "華城收盤跌破 491.28 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "國巨收盤站上 357.95 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "光聖收盤站上 1,022.85 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "Tsla"
+                }
+              ]
+            },
+            "next": {
+              "head": "下一集要對答案（12/17 週四）",
+              "items": [
+                "智邦，下次看收盤會不會跌破 20 日均線 1,509.5 元。",
+                "台化，下次看收盤能不能站回 20 日均線 63.4 元。",
+                "鴻海，下次看收盤能不能站回 20 日均線 217.9 元。"
+              ]
+            }
+          }
+        },
         {
           "slug": "2026-12-10",
           "number": 8,
@@ -1260,6 +1434,12 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "c1HgZEkFWlc",
+          "title": "Ep 9 · News is loud: did prices listen?",
+          "published_utc": "2026-12-14T12:55:37Z",
+          "kind": "video"
+        },
+        {
           "id": "t2pZUhK8TCM",
           "title": "Ep 8 · Loud pops, quiet weeks: what was real?",
           "published_utc": "2026-12-10T13:00:19Z",
@@ -1342,12 +1522,6 @@
           "title": "Ep 7 · Loud headlines: did prices agree?",
           "published_utc": "2026-12-07T13:43:01Z",
           "kind": "video"
-        },
-        {
-          "id": "exRBetdSX0Y",
-          "title": "Chip stocks: is OpenAI worry spreading?",
-          "published_utc": "2026-12-05T02:30:34Z",
-          "kind": "short"
         }
       ]
     },
@@ -1356,6 +1530,18 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "uiX_wCtaD9I",
+          "title": "第 9 集｜好消息滿天，股價為何下跌？",
+          "published_utc": "2026-12-14T12:56:53Z",
+          "kind": "video"
+        },
+        {
+          "id": "441_MsdcjBc",
+          "title": "華通：太空利多為何沒救股價？",
+          "published_utc": "2026-12-14T10:45:34Z",
+          "kind": "short"
+        },
         {
           "id": "-oVVY7ES1ag",
           "title": "台積電 (2330)：成熟製程漲價能否抗跌？",
@@ -1432,18 +1618,6 @@
           "id": "uOS_MugRb40",
           "title": "台塑化 (6505)：下跌後撐得住嗎？",
           "published_utc": "2026-12-09T10:45:31Z",
-          "kind": "short"
-        },
-        {
-          "id": "UiqNlFbxjvo",
-          "title": "廣達 (2382)：營收亮眼，股價跟得上？",
-          "published_utc": "2026-12-09T02:15:26Z",
-          "kind": "short"
-        },
-        {
-          "id": "h58hOq-KZZA",
-          "title": "光聖 (6442)：和聖募資降價，信心撐得住？",
-          "published_utc": "2026-12-09T01:45:39Z",
           "kind": "short"
         }
       ]
@@ -1543,6 +1717,12 @@
       }
     ],
     "zh": [
+      {
+        "id": "441_MsdcjBc",
+        "title": "華通：太空利多為何沒救股價？",
+        "published_utc": "2026-12-14T10:45:34Z",
+        "kind": "short"
+      },
       {
         "id": "-oVVY7ES1ag",
         "title": "台積電 (2330)：成熟製程漲價能否抗跌？",

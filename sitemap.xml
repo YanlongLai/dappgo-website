@@ -2762,7 +2762,7 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/podcast/" />
         <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/podcast/" />
         <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/podcast/" />
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-14</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -2771,9 +2771,15 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/podcast/" />
         <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/podcast/" />
         <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/podcast/" />
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-14</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/podcast/2026-12-14/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>never</changefreq>
+        <priority>0.5</priority>
     </url>
     <url>
         <loc>https://dappgo.com/podcast/2026-12-10/</loc>
@@ -2820,6 +2826,12 @@
     <url>
         <loc>https://dappgo.com/podcast/2026-11-12/</loc>
         <lastmod>2026-11-16</lastmod>
+        <changefreq>never</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/zh/podcast/2026-12-14/</loc>
+        <lastmod>2026-12-14</lastmod>
         <changefreq>never</changefreq>
         <priority>0.5</priority>
     </url>
