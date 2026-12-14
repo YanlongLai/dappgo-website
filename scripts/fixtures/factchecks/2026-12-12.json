@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-12",
+  "items": [
+    {
+      "id": "111111111111",
+      "note_id": "2000",
+      "section": "factcheck",
+      "platform": "x",
+      "written_at": "2026-12-12T20:00:00+00:00",
+      "category": "health",
+      "claim_type": "old_or_out_of_context_media",
+      "regions": [
+        "middle_east"
+      ],
+      "tickers": [],
+      "related_tickers": [],
+      "title_zh": "範例：健康說法",
+      "title_en": "Sample: a health claim",
+      "claim_zh": "網傳一段影片拍攝於本週。",
+      "claim_en": "Posts claimed a video was filmed this week.",
+      "fact_zh": "同一段影片多年前已由通訊社發布。",
+      "fact_en": "A news agency published the same footage years earlier.",
+      "sources": [
+        "apnews.com"
+      ],
+      "lang": "ar",
+      "checked_by": "support",
+      "rating_status": null
+    }
+  ]
+}
