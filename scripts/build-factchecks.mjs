@@ -88,10 +88,29 @@ export function loadDays(base = root) {
       const day = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
       const date = f.slice(0, 10);
       const clean = cleanDay(day, date);
-      if (JSON.stringify(day) !== JSON.stringify(clean)) throw new Error(`data/factchecks/${f} is not in the public format; import it with --import`);
+      if (JSON.stringify(day) !== JSON.stringify(clean)) throw new Error(`data/factchecks/${f} is not in the public format; run node scripts/build-factchecks.mjs (without --check) to rewrite it`);
       return clean;
     })
     .filter((d) => d.items.length);
+}
+
+/**
+ * Rewrites data files left in an older public format (for example from before a field was
+ * dropped or added) so they pass loadDays. Returns the dates rewritten. Not used by --check.
+ */
+export function upgradeData(base = root) {
+  const dir = path.join(base, "data/factchecks");
+  if (!fs.existsSync(dir)) return [];
+  const rewritten = [];
+  for (const f of fs.readdirSync(dir).filter((f) => DAY_FILE.test(f)).sort()) {
+    const file = path.join(dir, f);
+    const day = JSON.parse(fs.readFileSync(file, "utf8"));
+    const clean = cleanDay(day, f.slice(0, 10));
+    if (JSON.stringify(day) === JSON.stringify(clean)) continue;
+    fs.writeFileSync(file, JSON.stringify(clean, null, 2) + "\n");
+    rewritten.push(clean.date);
+  }
+  return rewritten;
 }
 
 /** Copy the writer's day files into data/factchecks/, keeping only public fields. Returns the dates written. */
@@ -99,8 +118,9 @@ export function importExport(srcDir, base = root) {
   const written = [];
   for (const f of fs.readdirSync(srcDir).filter((f) => DAY_FILE.test(f)).sort()) {
     const day = cleanDay(JSON.parse(fs.readFileSync(path.join(srcDir, f), "utf8")), f.slice(0, 10));
-    if (!day.items.length) continue;
     const file = path.join(base, "data/factchecks", f);
+    // A day the writer now has no items for still replaces an older copy, so its page goes away.
+    if (!day.items.length && !fs.existsSync(file)) continue;
     const next = JSON.stringify(day, null, 2) + "\n";
     if (fs.existsSync(file) && fs.readFileSync(file, "utf8") === next) continue;
     fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -156,6 +176,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (!src || !fs.existsSync(src)) throw new Error("--import needs the writer's export folder, e.g. ~/writingAgent/data/factchecks");
     const dates = importExport(path.resolve(src));
     console.log(dates.length ? `Imported ${dates.join(", ")}.` : "Nothing new to import.");
+  }
+  if (!check) {
+    const upgraded = upgradeData();
+    if (upgraded.length) console.log(`Rewrote ${upgraded.join(", ")} in the current public format.`);
   }
   const { pages, sitemapBlock } = renderAll();
   let changed = 0;

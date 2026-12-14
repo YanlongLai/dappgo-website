@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { root, loadDays, renderAll, importExport, cleanItem, applySitemap } from "./build-factchecks.mjs";
+import { root, loadDays, renderAll, importExport, cleanItem, applySitemap, upgradeData } from "./build-factchecks.mjs";
 import { appFor } from "./lib/factcheck-render.mjs";
 
 const fixtures = path.join(root, "scripts/fixtures/factchecks");
@@ -77,4 +77,23 @@ test("X embed loads on click only, and only pages with an embed open the CSP to 
   const noPost = byUrl.get("/factcheck/2026-12-12/");
   assert.ok(!noPost.includes("fc-post") && !noPost.includes("twitter.com") && !noPost.includes("frame-src"));
   assert.ok(byUrl.get("/factcheck/").includes("Over 1M views when this was checked"));
+});
+
+test("an older data file is rewritten, not a build error; an emptied day replaces its old copy", () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "fc-old-"));
+  const dir = path.join(base, "data/factchecks");
+  fs.mkdirSync(dir, { recursive: true });
+  const stored = JSON.parse(fs.readFileSync(path.join(tmp, "data/factchecks/2026-12-13.json"), "utf8"));
+  // An import made before x.com was dropped as a source.
+  stored.items[0].sources = ["x.com", ...stored.items[0].sources];
+  fs.writeFileSync(path.join(dir, "2026-12-13.json"), JSON.stringify(stored, null, 2) + "\n");
+  assert.throws(() => loadDays(base), /not in the public format/);
+  assert.deepEqual(upgradeData(base), ["2026-12-13"]);
+  assert.ok(!loadDays(base)[0].items[0].sources.includes("x.com"));
+  assert.deepEqual(upgradeData(base), []);
+  // The writer's day is now empty: the import overwrites the old copy and the day drops out.
+  const src = fs.mkdtempSync(path.join(os.tmpdir(), "fc-src-"));
+  fs.writeFileSync(path.join(src, "2026-12-13.json"), JSON.stringify({ date: "2026-12-13", items: [] }));
+  assert.deepEqual(importExport(src, base), ["2026-12-13"]);
+  assert.equal(loadDays(base).length, 0);
 });
