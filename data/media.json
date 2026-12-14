@@ -1434,6 +1434,12 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "rEQfR5ZpkQQ",
+          "title": "Oracle up, yet nerves over OpenAI bet",
+          "published_utc": "2026-12-14T17:00:41Z",
+          "kind": "short"
+        },
+        {
           "id": "c1HgZEkFWlc",
           "title": "Ep 9 · News is loud: did prices listen?",
           "published_utc": "2026-12-14T12:55:37Z",
@@ -1516,12 +1522,6 @@
           "title": "MU: Micron Technology: peak or longer boom?",
           "published_utc": "2026-12-07T14:30:25Z",
           "kind": "short"
-        },
-        {
-          "id": "rzdX4ZshOPI",
-          "title": "Ep 7 · Loud headlines: did prices agree?",
-          "published_utc": "2026-12-07T13:43:01Z",
-          "kind": "video"
         }
       ]
     },
@@ -1530,6 +1530,12 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "ulj22Y3d0p8",
+          "title": "投信大逃殺，南電股價為何破底？",
+          "published_utc": "2026-12-14T13:45:32Z",
+          "kind": "short"
+        },
         {
           "id": "uiX_wCtaD9I",
           "title": "第 9 集｜好消息滿天，股價為何下跌？",
@@ -1613,18 +1619,18 @@
           "title": "獎項、說明會、充電：誰撐得住？",
           "published_utc": "2026-12-09T13:45:27Z",
           "kind": "short"
-        },
-        {
-          "id": "uOS_MugRb40",
-          "title": "台塑化 (6505)：下跌後撐得住嗎？",
-          "published_utc": "2026-12-09T10:45:31Z",
-          "kind": "short"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "rEQfR5ZpkQQ",
+        "title": "Oracle up, yet nerves over OpenAI bet",
+        "published_utc": "2026-12-14T17:00:41Z",
+        "kind": "short"
+      },
       {
         "id": "akYyVeY5qxo",
         "title": "Chip stocks rally: can the gains hold?",
@@ -1717,6 +1723,12 @@
       }
     ],
     "zh": [
+      {
+        "id": "ulj22Y3d0p8",
+        "title": "投信大逃殺，南電股價為何破底？",
+        "published_utc": "2026-12-14T13:45:32Z",
+        "kind": "short"
+      },
       {
         "id": "441_MsdcjBc",
         "title": "華通：太空利多為何沒救股價？",
