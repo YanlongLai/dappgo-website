@@ -44,7 +44,7 @@
       });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dappgo.com/"},{"@type":"ListItem","position":2,"name":"Delete your data","item":"https://dappgo.com/delete-data/"}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Delete your data","description":"How to delete the data that Options Explorer, US Stocks and TW Stocks by DappGo keep on our servers, what is deleted, and what is kept.","inLanguage":"en","dateModified":"2026-11-21","datePublished":"2026-11-21","mainEntityOfPage":"https://dappgo.com/delete-data/","author":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com/about/"},"publisher":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Delete your data","description":"How to delete the data that Options Explorer, US Stocks and TW Stocks by DappGo keep on our servers, what is deleted, and what is kept.","inLanguage":"en","dateModified":"2026-12-15","datePublished":"2026-12-15","mainEntityOfPage":"https://dappgo.com/delete-data/","author":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com/about/"},"publisher":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com"}}</script>
     <link rel="stylesheet" href="/assets/home/home.css?v=20261210-links" />
     <link rel="stylesheet" href="/assets/content/content.css?v=20261210-links" />
   </head>
@@ -76,33 +76,40 @@
         <p class="doc-lede">For Options Explorer, US Stocks and TW Stocks by DappGo. None of these apps has an account, so there is nothing to close: deletion removes the records linked to the anonymous ID on your device.</p>
       </header>
       <h2>What we keep on our servers</h2>
-      <p>Only when you turn on push notifications does the app create an anonymous Firebase ID and store, under that ID, your push token (Apple APNs or Google FCM), platform, app, subscribed markets, language, time zone and notification settings. Options Explorer also keeps any feedback you send from the app. Older app versions may have left anonymous event records. We also keep a log of push delivery attempts (ID, market, result, time). None of these contain your name, email or Apple / Google account.</p>
+      <p>Once your phone allows notifications for the app, it creates an anonymous ID and stores under that ID your push token (Apple APNs or Google FCM), platform, app, market, language, time zone and notification settings. Android 12 and earlier allow notifications by default, so this can happen the first time you open the app. We also keep a log of push delivery attempts (ID, market, result, time). Older versions may have left feedback you sent from Options Explorer, or anonymous event records. None of these contain your name, email or Apple / Google account.</p>
 
-      <h2>Options Explorer: delete in the app</h2>
+      <h2>Delete in the app</h2>
+      <p>All three apps have this button. If you do not see it, update the app first.</p>
       <ol>
-        <li>Open Options Explorer and go to <b>Settings</b>.</li>
-        <li>Tap <b>Delete my data</b> and confirm with <b>Delete</b>.</li>
-        <li>Restart the app when it asks you to.</li>
+        <li>Open the app and go to <b>Settings</b>.</li>
+        <li>Under <b>Privacy</b>, tap <b>Delete my data</b> and confirm with <b>Delete</b>.</li>
+        <li>In Options Explorer, restart the app when it asks you to.</li>
       </ol>
-      <p>This immediately deletes your <code>users</code> record (push token and notification settings), your feedback, and any legacy event records on our servers, signs out the anonymous ID so a new one is created next time, and clears the app's data on the device.</p>
+      <p>You need an internet connection. If the app says the deletion failed, try again later.</p>
 
-      <h2>US Stocks and TW Stocks</h2>
-      <p>These apps do not have the in-app button yet. Until they do:</p>
-      <ol>
-        <li>Turn off notifications for the app in your phone's settings (or with the signal-change switch in the app's notification settings). We stop sending immediately.</li>
-        <li>Uninstall the app if you want the push token gone. The next time we try to send, Apple or Google reports the token as invalid and our server deletes it automatically. What remains is the anonymous ID and your notification settings, which can no longer be linked to your device.</li>
-        <li>Questions or other requests: email <a href="mailto:admin@dappgo.com?subject=Delete%20my%20data">admin@dappgo.com</a> with the app name and platform. Because there are no accounts, we cannot look up your records by your email address.</li>
-      </ol>
+      <h2>What is deleted</h2>
+      <ul>
+        <li><b>On our servers, in all three apps:</b> your push registration (push token and notification settings), any feedback sent from the app, and records left by older versions. Push notifications stay off until you turn them on again. The anonymous ID is removed too, and a new one is created only if you turn push on again.</li>
+        <li><b>On your phone, in US Stocks and TW Stocks:</b> search and viewing history, saved filters and daily progress. Your watchlist, alerts and display settings stay. Remove the app to clear them.</li>
+        <li><b>On your phone, in Options Explorer:</b> the app's stored data, including your watchlist, alerts and settings.</li>
+      </ul>
+
+      <h2>If you want to remove the app</h2>
+      <p>Delete your data in the app first. Removing the app stops notifications, but it does not delete the record on our servers. If you have already removed it, email <a href="mailto:admin@dappgo.com?subject=Delete%20my%20data">admin@dappgo.com</a> with the app name and platform. Because there are no accounts, we cannot look up your records by your name or email address, so we may not be able to find them.</p>
 
       <h2>What is kept</h2>
       <ul>
-        <li><b>Push delivery logs</b> (anonymous ID, market, result, time) are not removed by the button; they are kept for debugging as described in the <a href="/privacy">privacy policy</a>. Email us to have them removed.</li>
-        <li><b>Purchases and subscriptions</b> stay with Apple or Google and with RevenueCat, linked only to an anonymous purchase ID, because the stores need them for restores, refunds and tax records. Manage or cancel them in your App Store or Google Play account.</li>
-        <li><b>Analytics and crash reports</b> sent to Google Firebase are kept under Google's retention settings (up to 14 months for Analytics) and are not linked to the anonymous Firebase ID above. Turn off <b>Optional detailed usage analytics</b> in Settings to stop sending them.</li>
+        <li><b>Push delivery logs</b> (anonymous ID, market, result, time) are not removed by the button. They are deleted automatically after about 7 days.</li>
+        <li><b>The deletion request</b>: we keep the anonymous ID and the time of the request, so that the deletion can be completed.</li>
+        <li><b>Backups</b>: copies in our backups remain until those backups are replaced.</li>
+        <li><b>Purchases and subscriptions</b> stay with Apple or Google and with RevenueCat, linked only to an anonymous purchase ID, because the stores need them for restores, refunds and tax records. Deleting your data does not cancel a subscription. Manage or cancel it in your App Store or Google Play account.</li>
+        <li><b>The valuation trial pass</b> stays on your phone, so the 7-day trial does not start again. It contains no device or personal identifier.</li>
+        <li><b>Usage analytics and crash reports</b> already sent to Google are kept under Google's retention settings (up to 14 months for analytics) and are not linked to the anonymous ID above. To stop detailed usage analytics, turn off <b>Optional detailed usage analytics</b> in Settings.</li>
+        <li><b>The Google installation ID</b> of the app is not removed by the button.</li>
         <li><b>Advertising data</b> is handled by Google AdMob under its own policies; use the ad privacy choices in Settings and your device's ad settings.</li>
       </ul>
       <p class="note">Developer: DappGo (Yenlung Lai, sole proprietor), California, USA. Full details are in the <a href="/privacy">privacy policy</a>. Number RPG has its own <a href="/number-rpg/delete-account/">account deletion page</a>.</p>
-      <p class="note">Last updated 2026-11-21.</p>
+      <p class="note">Last updated 2026-12-15.</p>
       <p class="disclaimer">DappGo publishes research and educational material only. Nothing on this page is investment advice, a recommendation, or an offer to buy or sell any security. Prices can be delayed and may contain errors; check them against your broker or the exchange before acting. Past results do not predict future results.</p>
     </main>
 
