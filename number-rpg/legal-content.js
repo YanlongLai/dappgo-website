@@ -233,7 +233,7 @@ const pages = {
         section("Delete in the app", ["Open Number RPG and go to Settings → Account → Delete account. Read the confirmation, confirm the deletion, and keep the app online until it reports success. In-app deletion takes effect immediately. If an Apple identity is linked, the app may require Apple re-authorization before deletion can finish."]),
         section("Delete on the web", ["If the account is linked to Google, use the Google self-service control below. Sign in with Google, confirm the displayed account, type DELETE, and submit. A successful web deletion takes effect immediately."]),
         section("Request deletion by web form or email", ["For Apple, Facebook, or guest accounts, use the form below or email admin@dappgo.com. Include the account ID from Settings → Account and the contact email linked to the account when available. We will verify the request and complete it within 30 days. Do not send a password, provider access token, or Apple private key."]),
-        section("What we remove and what may remain", ["A successful deletion removes the Number RPG account and player data, including provider identities, display name, country, leader pet, device and session records, cloud saves, scores, invites, friendships, gifts, rewards, events, activity, fraud records, and push tokens. The app resets local game progress after in-app deletion.", "Apple and Google may keep purchase records in their store accounts, and eligible purchases may remain restorable through those stores. DappGo may keep a limited record when necessary for tax, accounting, fraud prevention, security, disputes, or another legal obligation. We delete or anonymize that limited information when the reason for keeping it ends."]),
+        section("What we remove and what may remain", ["A successful deletion removes the Number RPG account and player data, including provider identities, display name, country, leader pet, device and session records, cloud saves, scores, invites, friendships, gifts, rewards, events, activity, fraud records, push tokens, support tickets, and player reports you sent or received. The app resets local game progress after in-app deletion.", "Apple and Google may keep purchase records in their store accounts, and eligible purchases may remain restorable through those stores. DappGo may keep a limited record when necessary for tax, accounting, fraud prevention, security, disputes, or another legal obligation. We delete or anonymize that limited information when the reason for keeping it ends."]),
         section("Timing and help", ["In-app and Google web self-service deletion take effect immediately. Web-form and email requests are completed within 30 days after verification. Contact admin@dappgo.com if the in-app flow fails, you cannot access the account, or you need help with a request."])
       ],
       tools: deletionTools.en
@@ -351,7 +351,7 @@ const pages = {
       section("在 App 內刪除", ["開啟 Number RPG，前往設定 → 帳戶 → 刪除帳戶，確認並保持 App 在線直到成功。App 內刪除立即生效；Apple 身分可能需要重新授權。"]),
       section("在網頁上刪除", ["Google 帳戶可使用下方自助服務登入、確認帳戶、輸入 DELETE 並送出，成功後立即生效。"]),
       section("透過表單或電子郵件要求刪除", ["Apple、Facebook 或訪客帳戶請使用表單或寄信至 admin@dappgo.com，提供設定 → 帳戶的帳戶 ID 和聯絡電子郵件（如有）。驗證後 30 天內完成，請勿寄送密碼、權杖或 Apple 私密金鑰。"]),
-      section("我們會移除及保留的資料", ["我們會移除帳戶、提供者身分、名稱、國家、領隊寵物、裝置、工作階段、存檔、分數、邀請、好友、禮物、獎勵、事件、活動、詐欺記錄及推播權杖；App 內刪除也會重設本機進度。Apple 和 Google 可能保留購買記錄，DappGo 可能因法律、會計、安全、防詐欺或爭議需要保留有限記錄，理由結束後刪除或匿名化。"]),
+      section("我們會移除及保留的資料", ["我們會移除帳戶、提供者身分、名稱、國家、領隊寵物、裝置、工作階段、存檔、分數、邀請、好友、禮物、獎勵、事件、活動、詐欺記錄、推播權杖、客服案件，以及您送出或收到的玩家檢舉；App 內刪除也會重設本機進度。Apple 和 Google 可能保留購買記錄，DappGo 可能因法律、會計、安全、防詐欺或爭議需要保留有限記錄，理由結束後刪除或匿名化。"]),
       section("時間與協助", ["App 內及 Google 網頁自助刪除立即生效；表單及電子郵件請求在驗證後 30 天內完成。流程失敗或需要協助請聯絡 admin@dappgo.com。"])
     ] }
   },
@@ -458,7 +458,7 @@ const pages = {
       section("在 App 内删除", ["打开 Number RPG，前往设置 → 账户 → 删除账户，确认并保持 App 在线直到成功。App 内删除立即生效；Apple 身份可能需要重新授权。"]),
       section("在网页上删除", ["Google 账户可使用下方自助服务登录、确认账户、输入 DELETE 并提交，成功后立即生效。"]),
       section("通过表单或电子邮件请求删除", ["Apple、Facebook 或游客账户请使用表单或发送邮件至 admin@dappgo.com，提供设置 → 账户中的账户 ID 和联系邮箱（如有）。验证后 30 天内完成，请勿发送密码、令牌或 Apple 私钥。"]),
-      section("我们会移除和保留的数据", ["我们会移除账户、提供商身份、名称、国家、领队宠物、设备、会话、存档、分数、邀请、好友、礼物、奖励、事件、活动、欺诈记录和推送令牌；App 内删除也会重置本地进度。Apple 和 Google 可能保留购买记录；DappGo 可能因法律、会计、安全、防欺诈或争议需要保留有限记录，理由结束后删除或匿名化。"]),
+      section("我们会移除和保留的数据", ["我们会移除账户、提供商身份、名称、国家、领队宠物、设备、会话、存档、分数、邀请、好友、礼物、奖励、事件、活动、欺诈记录、推送令牌、客服工单，以及您提交或收到的玩家举报；App 内删除也会重置本地进度。Apple 和 Google 可能保留购买记录；DappGo 可能因法律、会计、安全、防欺诈或争议需要保留有限记录，理由结束后删除或匿名化。"]),
       section("时间和帮助", ["App 内和 Google 网页自助删除立即生效；表单和电子邮件请求在验证后 30 天内完成。流程失败或需要帮助请联系 admin@dappgo.com。"])
     ] }
   },
@@ -551,7 +551,7 @@ const pages = {
       section("アプリ内で削除", ["設定 → アカウント → アカウント削除で確認し、成功までオンラインにします。直ちに反映され、Apple ID は再認証が必要な場合があります。"]),
       section("ウェブで削除", ["Google 連携アカウントは、下の Google でログインし、表示を確認して DELETE を送信します。成功すれば直ちに反映されます。"]),
       section("フォームまたはメールで依頼", ["Apple、Facebook、ゲストはフォームまたは admin@dappgo.com を使い、設定 → アカウントの ID とメール（あれば）を提示します。確認後 30 日以内に完了します。秘密情報を送らないでください。"]),
-      section("削除・保留データ", ["アカウント、提供者 ID、プロフィール、装置、セッション、保存、スコア、招待、友達、報酬、ギフト、イベント、活動、不正記録、プッシュトークンを削除し、ローカル進行をリセットします。Apple/Google の購入記録や、法律・会計・安全・不正・紛争に必要な限定記録は残る場合があります。理由が終われば削除または匿名化します。"]),
+      section("削除・保留データ", ["アカウント、提供者 ID、プロフィール、装置、セッション、保存、スコア、招待、友達、報酬、ギフト、イベント、活動、不正記録、プッシュトークン、サポートへの問い合わせ、あなたが送った、または受けたプレイヤー報告を削除し、ローカル進行をリセットします。Apple/Google の購入記録や、法律・会計・安全・不正・紛争に必要な限定記録は残る場合があります。理由が終われば削除または匿名化します。"]),
       section("時間と支援", ["アプリと Google ウェブ削除は直ちに、フォーム・メールは確認後 30 日以内です。問題は admin@dappgo.com へ。"])
     ] }
   },
@@ -644,7 +644,7 @@ const pages = {
       section("앱에서 삭제", ["설정 → 계정 → 계정 삭제에서 확인하고 성공할 때까지 온라인으로 유지하세요. 즉시 적용되며 Apple은 재인증이 필요할 수 있습니다."]),
       section("웹에서 삭제", ["Google 계정은 아래에서 로그인하고 표시를 확인한 뒤 DELETE를 제출하세요. 성공하면 즉시 적용됩니다."]),
       section("양식 또는 이메일 요청", ["Apple·Facebook·게스트 계정은 양식 또는 admin@dappgo.com을 사용하고 계정 ID와 이메일을 제출하세요. 확인 후 30일 내 완료하며 비밀번호·토큰·Apple 키를 보내지 마세요."]),
-      section("삭제 및 보관 데이터", ["계정·제공자 ID·프로필·기기·세션·저장·점수·초대·친구·보상·선물·이벤트·활동·사기 기록·푸시 토큰을 삭제하고 로컬 진행을 초기화합니다. Apple/Google 구매 기록과 법률·회계·보안·사기·분쟁에 필요한 제한 기록은 남을 수 있으며 이유가 끝나면 삭제·익명화합니다."]),
+      section("삭제 및 보관 데이터", ["계정·제공자 ID·프로필·기기·세션·저장·점수·초대·친구·보상·선물·이벤트·활동·사기 기록·푸시 토큰·고객 지원 문의 및 본인이 보냈거나 받은 플레이어 신고를 삭제하고 로컬 진행을 초기화합니다. Apple/Google 구매 기록과 법률·회계·보안·사기·분쟁에 필요한 제한 기록은 남을 수 있으며 이유가 끝나면 삭제·익명화합니다."]),
       section("시간과 도움", ["앱 및 Google 웹 삭제는 즉시, 양식·이메일은 확인 후 30일 내입니다. 문제가 있으면 admin@dappgo.com으로 연락하세요."])
     ] }
   },
@@ -737,7 +737,7 @@ const pages = {
       section("Eliminar desde la app", ["Vaya a Ajustes → Cuenta → Eliminar cuenta, confirme y mantenga la app conectada hasta terminar. Es inmediato; Apple puede pedir reautorización."]),
       section("Eliminar en la web", ["Con una cuenta Google vinculada, inicie sesión abajo, confirme, escriba DELETE y envíe. Es inmediato."]),
       section("Solicitar por formulario o correo", ["Para Apple, Facebook o invitado, use el formulario o admin@dappgo.com con ID de cuenta y correo vinculado. Verificaremos y completaremos en 30 días. No envíe contraseñas ni claves."]),
-      section("Datos que eliminamos y conservamos", ["Eliminamos cuenta, identidades, perfil, dispositivos, sesiones, guardados, puntuaciones, invitaciones, amigos, regalos, recompensas, eventos, actividad, fraude y tokens push; la app reinicia el progreso local. Apple/Google pueden conservar compras y DappGo puede conservar registros limitados por ley, contabilidad, seguridad, fraude o disputas; después se eliminan o anonimizan."]),
+      section("Datos que eliminamos y conservamos", ["Eliminamos cuenta, identidades, perfil, dispositivos, sesiones, guardados, puntuaciones, invitaciones, amigos, regalos, recompensas, eventos, actividad, fraude, tokens push, solicitudes de soporte y reportes de jugadores que haya enviado o recibido; la app reinicia el progreso local. Apple/Google pueden conservar compras y DappGo puede conservar registros limitados por ley, contabilidad, seguridad, fraude o disputas; después se eliminan o anonimizan."]),
       section("Plazos y ayuda", ["App y Google web son inmediatos; formularios y correos se completan en 30 días tras verificar. Contacte admin@dappgo.com si necesita ayuda."])
     ] }
   },
@@ -830,7 +830,7 @@ const pages = {
       section("Supprimer dans l’app", ["Réglages → Compte → Supprimer le compte, confirmez et restez en ligne jusqu’à la réussite. Effet immédiat ; Apple peut demander une nouvelle autorisation."]),
       section("Supprimer sur le web", ["Pour un compte Google, connectez-vous ci-dessous, confirmez, saisissez DELETE et envoyez. Effet immédiat."]),
       section("Demander par formulaire ou e-mail", ["Pour Apple, Facebook ou invité, utilisez le formulaire ou admin@dappgo.com avec l’ID du compte et l’e-mail lié. Après vérification, sous 30 jours. N’envoyez pas de secrets."]),
-      section("Données supprimées et conservées", ["Nous retirons compte, identités, profil, appareils, sessions, sauvegardes, scores, invitations, amis, cadeaux, récompenses, événements, activité, fraude et jetons push ; l’app réinitialise le progrès local. Apple/Google peuvent garder les achats et DappGo des dossiers limités nécessaires à la loi, comptabilité, sécurité, fraude ou litiges ; suppression ou anonymisation ensuite."]),
+      section("Données supprimées et conservées", ["Nous retirons compte, identités, profil, appareils, sessions, sauvegardes, scores, invitations, amis, cadeaux, récompenses, événements, activité, fraude, jetons push, demandes d’assistance et signalements de joueurs que vous avez envoyés ou reçus ; l’app réinitialise le progrès local. Apple/Google peuvent garder les achats et DappGo des dossiers limités nécessaires à la loi, comptabilité, sécurité, fraude ou litiges ; suppression ou anonymisation ensuite."]),
       section("Délai et aide", ["App et Google web : immédiat ; formulaire et e-mail : sous 30 jours après vérification. Contactez admin@dappgo.com en cas de problème."])
     ] }
   },
@@ -923,7 +923,7 @@ const pages = {
       section("In der App löschen", ["Einstellungen → Konto → Konto löschen, bestätigen und bis zum Erfolg online bleiben. Sofort; Apple kann eine erneute Autorisierung verlangen."]),
       section("Im Web löschen", ["Mit Google verknüpftes Konto unten anmelden, bestätigen, DELETE eingeben und senden. Sofort wirksam."]),
       section("Per Formular oder E-Mail anfordern", ["Für Apple, Facebook oder Gast Formular oder admin@dappgo.com mit Konto-ID und E-Mail nutzen. Nach Prüfung binnen 30 Tagen; keine Passwörter oder Schlüssel senden."]),
-      section("Gelöschte und verbleibende Daten", ["Konto, Identitäten, Profil, Geräte, Sitzungen, Speicherstände, Punkte, Einladungen, Freunde, Geschenke, Belohnungen, Ereignisse, Aktivitäten, Betrugsdaten und Push-Token werden entfernt; lokaler Fortschritt wird zurückgesetzt. Apple/Google können Käufe, DappGo begrenzte gesetzliche, buchhalterische, Sicherheits-, Betrugs- oder Streitdaten behalten; danach löschen/anonymisieren wir."]),
+      section("Gelöschte und verbleibende Daten", ["Konto, Identitäten, Profil, Geräte, Sitzungen, Speicherstände, Punkte, Einladungen, Freunde, Geschenke, Belohnungen, Ereignisse, Aktivitäten, Betrugsdaten, Push-Token, Support-Anfragen und von Ihnen gesendete oder über Sie eingegangene Spielermeldungen werden entfernt; lokaler Fortschritt wird zurückgesetzt. Apple/Google können Käufe, DappGo begrenzte gesetzliche, buchhalterische, Sicherheits-, Betrugs- oder Streitdaten behalten; danach löschen/anonymisieren wir."]),
       section("Dauer und Hilfe", ["App und Google Web sofort; Formular und E-Mail binnen 30 Tagen nach Prüfung. Hilfe: admin@dappgo.com."])
     ] }
   },
@@ -1016,7 +1016,7 @@ const pages = {
       section("Excluir no app", ["Vá a Configurações → Conta → Excluir conta, confirme e fique online até concluir. É imediato; Apple pode exigir nova autorização."]),
       section("Excluir na web", ["Com conta Google vinculada, faça login abaixo, confirme, digite DELETE e envie. É imediato."]),
       section("Pedir por formulário ou e-mail", ["Para Apple, Facebook ou convidado, use formulário ou admin@dappgo.com com ID e e-mail. Após verificar, concluiremos em 30 dias. Não envie segredos."]),
-      section("Dados removidos e mantidos", ["Removemos conta, identidades, perfil, dispositivos, sessões, salvamentos, pontos, convites, amigos, presentes, recompensas, eventos, atividades, fraude e tokens push; o app reinicia o progresso local. Apple/Google podem manter compras e a DappGo registros limitados necessários à lei, contabilidade, segurança, fraude ou disputas; depois excluímos ou anonimizamos."]),
+      section("Dados removidos e mantidos", ["Removemos conta, identidades, perfil, dispositivos, sessões, salvamentos, pontos, convites, amigos, presentes, recompensas, eventos, atividades, fraude, tokens push, solicitações de suporte e denúncias de jogadores que você enviou ou recebeu; o app reinicia o progresso local. Apple/Google podem manter compras e a DappGo registros limitados necessários à lei, contabilidade, segurança, fraude ou disputas; depois excluímos ou anonimizamos."]),
       section("Prazo e ajuda", ["App e Google web: imediato; formulário e e-mail: até 30 dias após verificar. Ajuda: admin@dappgo.com."])
     ] }
   },
@@ -1109,7 +1109,7 @@ const pages = {
       section("ลบในแอป", ["ไปที่การตั้งค่า → บัญชี → ลบบัญชี ยืนยันและออนไลน์จนสำเร็จ มีผลทันที และ Apple อาจขออนุญาตใหม่"]),
       section("ลบบนเว็บ", ["บัญชี Google ใช้บริการด้านล่าง เข้าสู่ระบบ ยืนยัน พิมพ์ DELETE และส่ง มีผลทันที"]),
       section("ขอผ่านแบบฟอร์มหรืออีเมล", ["บัญชี Apple, Facebook หรือผู้เยี่ยมชมใช้แบบฟอร์มหรือ admin@dappgo.com พร้อม ID และอีเมล ยืนยันแล้วเสร็จภายใน 30 วัน อย่าส่งความลับ"]),
-      section("ข้อมูลที่ลบและอาจคงอยู่", ["ลบบัญชี ตัวตน โปรไฟล์ อุปกรณ์ เซสชัน การบันทึก คะแนน คำเชิญ เพื่อน ของขวัญ รางวัล เหตุการณ์ กิจกรรม การฉ้อโกง และโทเค็นพุช พร้อมรีเซ็ตความคืบหน้าในเครื่อง Apple/Google อาจเก็บการซื้อ และ DappGo อาจเก็บบันทึกจำกัดตามกฎหมาย บัญชี ความปลอดภัย ฉ้อโกง หรือข้อพิพาท แล้วลบ/ทำให้ไม่ระบุตัวตน"]),
+      section("ข้อมูลที่ลบและอาจคงอยู่", ["ลบบัญชี ตัวตน โปรไฟล์ อุปกรณ์ เซสชัน การบันทึก คะแนน คำเชิญ เพื่อน ของขวัญ รางวัล เหตุการณ์ กิจกรรม การฉ้อโกง โทเค็นพุช คำขอความช่วยเหลือ และรายงานผู้เล่นที่คุณส่งหรือที่มีผู้ส่งเกี่ยวกับคุณ พร้อมรีเซ็ตความคืบหน้าในเครื่อง Apple/Google อาจเก็บการซื้อ และ DappGo อาจเก็บบันทึกจำกัดตามกฎหมาย บัญชี ความปลอดภัย ฉ้อโกง หรือข้อพิพาท แล้วลบ/ทำให้ไม่ระบุตัวตน"]),
       section("เวลาและช่วยเหลือ", ["แอปและเว็บ Google ทันที แบบฟอร์มและอีเมลภายใน 30 วันหลังยืนยัน ติดต่อ admin@dappgo.com"])
     ] }
   },
@@ -1202,7 +1202,7 @@ const pages = {
       section("Xóa trong ứng dụng", ["Vào Cài đặt → Tài khoản → Xóa tài khoản, xác nhận và giữ trực tuyến đến khi xong. Có hiệu lực ngay; Apple có thể yêu cầu xác thực lại."]),
       section("Xóa trên web", ["Tài khoản Google đăng nhập, xác nhận, nhập DELETE và gửi ở dưới. Có hiệu lực ngay."]),
       section("Yêu cầu qua biểu mẫu hoặc email", ["Tài khoản Apple, Facebook hoặc khách dùng biểu mẫu hoặc admin@dappgo.com với ID và email. Sau xác minh hoàn thành trong 30 ngày; không gửi bí mật."]),
-      section("Dữ liệu xóa và còn lại", ["Xóa tài khoản, danh tính, hồ sơ, thiết bị, phiên, lưu, điểm, lời mời, bạn bè, quà, thưởng, sự kiện, hoạt động, gian lận và token đẩy; đặt lại tiến trình cục bộ. Apple/Google có thể giữ mua hàng và DappGo hồ sơ giới hạn cần cho luật, kế toán, an ninh, gian lận hoặc tranh chấp; sau đó xóa/ẩn danh."]),
+      section("Dữ liệu xóa và còn lại", ["Xóa tài khoản, danh tính, hồ sơ, thiết bị, phiên, lưu, điểm, lời mời, bạn bè, quà, thưởng, sự kiện, hoạt động, gian lận, token đẩy, yêu cầu hỗ trợ và các báo cáo người chơi mà bạn đã gửi hoặc bị gửi về bạn; đặt lại tiến trình cục bộ. Apple/Google có thể giữ mua hàng và DappGo hồ sơ giới hạn cần cho luật, kế toán, an ninh, gian lận hoặc tranh chấp; sau đó xóa/ẩn danh."]),
       section("Thời gian và hỗ trợ", ["App và web Google ngay; form/email trong 30 ngày sau xác minh. Liên hệ admin@dappgo.com nếu cần."])
     ] }
   },
@@ -1295,7 +1295,7 @@ const pages = {
       section("Hapus di aplikasi", ["Buka Pengaturan → Akun → Hapus akun, konfirmasi, dan tetap online sampai selesai. Berlaku segera; Apple mungkin meminta autentikasi ulang."]),
       section("Hapus di web", ["Akun Google login, konfirmasi, ketik DELETE, dan kirim di bawah. Berlaku segera."]),
       section("Minta melalui formulir atau email", ["Akun Apple, Facebook, atau tamu gunakan formulir atau admin@dappgo.com dengan ID dan email. Setelah verifikasi selesai dalam 30 hari; jangan kirim rahasia."]),
-      section("Data yang dihapus dan tersisa", ["Kami menghapus akun, identitas, profil, perangkat, sesi, penyimpanan, skor, undangan, teman, hadiah, imbalan, acara, aktivitas, penipuan, dan token push; kemajuan lokal direset. Apple/Google dapat menyimpan pembelian dan DappGo catatan terbatas untuk hukum, akuntansi, keamanan, penipuan, atau sengketa; setelah itu dihapus atau dianonimkan."]),
+      section("Data yang dihapus dan tersisa", ["Kami menghapus akun, identitas, profil, perangkat, sesi, penyimpanan, skor, undangan, teman, hadiah, imbalan, acara, aktivitas, penipuan, token push, permintaan dukungan, serta laporan pemain yang Anda kirim atau yang dikirim tentang Anda; kemajuan lokal direset. Apple/Google dapat menyimpan pembelian dan DappGo catatan terbatas untuk hukum, akuntansi, keamanan, penipuan, atau sengketa; setelah itu dihapus atau dianonimkan."]),
       section("Waktu dan bantuan", ["Aplikasi dan Google web segera; formulir/email dalam 30 hari setelah verifikasi. Hubungi admin@dappgo.com bila perlu."])
     ] }
   }
