@@ -1434,6 +1434,12 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "_wu03Xdr4ec",
+          "title": "Claude widgets: why is Anthropic rising?",
+          "published_utc": "2026-12-15T17:00:23Z",
+          "kind": "short"
+        },
+        {
           "id": "7HppCSMlTqo",
           "title": "What dragged the Nasdaq fund lower?",
           "published_utc": "2026-12-15T02:30:52Z",
@@ -1516,12 +1522,6 @@
           "title": "Merger collapse and funding questions?",
           "published_utc": "2026-12-07T23:30:38Z",
           "kind": "short"
-        },
-        {
-          "id": "QJE5-HljN1g",
-          "title": "MSFT: Microsoft: can AI news halt the slide?",
-          "published_utc": "2026-12-07T20:30:33Z",
-          "kind": "short"
         }
       ]
     },
@@ -1530,6 +1530,18 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "FLj1BijFu6A",
+          "title": "鴻海評等利多，股價為何仍跌？",
+          "published_utc": "2026-12-15T13:45:31Z",
+          "kind": "short"
+        },
+        {
+          "id": "MU-PJzynuOI",
+          "title": "友達賣地有利益，法人為何仍賣？",
+          "published_utc": "2026-12-15T10:45:24Z",
+          "kind": "short"
+        },
         {
           "id": "0lXssIeESHE",
           "title": "群益台灣精選高息：配息新高誰接？",
@@ -1607,24 +1619,18 @@
           "title": "智邦 (2345)：營收創高能帶股價走多遠？",
           "published_utc": "2026-12-10T10:45:37Z",
           "kind": "short"
-        },
-        {
-          "id": "3fpX6ryBNVA",
-          "title": "台達電 (2308)：營收強股價弱？",
-          "published_utc": "2026-12-10T02:15:36Z",
-          "kind": "short"
-        },
-        {
-          "id": "C44YBr4Lie0",
-          "title": "富世達 (6805)：蘋果題材救得了股價？",
-          "published_utc": "2026-12-10T01:45:34Z",
-          "kind": "short"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "_wu03Xdr4ec",
+        "title": "Claude widgets: why is Anthropic rising?",
+        "published_utc": "2026-12-15T17:00:23Z",
+        "kind": "short"
+      },
       {
         "id": "7HppCSMlTqo",
         "title": "What dragged the Nasdaq fund lower?",
@@ -1735,6 +1741,18 @@
       }
     ],
     "zh": [
+      {
+        "id": "FLj1BijFu6A",
+        "title": "鴻海評等利多，股價為何仍跌？",
+        "published_utc": "2026-12-15T13:45:31Z",
+        "kind": "short"
+      },
+      {
+        "id": "MU-PJzynuOI",
+        "title": "友達賣地有利益，法人為何仍賣？",
+        "published_utc": "2026-12-15T10:45:24Z",
+        "kind": "short"
+      },
       {
         "id": "0lXssIeESHE",
         "title": "群益台灣精選高息：配息新高誰接？",
