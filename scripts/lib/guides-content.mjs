@@ -829,7 +829,7 @@ export const PAGES = [
       lede: "For Options Explorer, US Stocks and TW Stocks by DappGo. None of these apps has an account, so there is nothing to close: deletion removes the records linked to the anonymous ID on your device.",
       body: (p) => `
       <h2>What we keep on our servers</h2>
-      <p>Once your phone allows notifications for the app, it creates an anonymous ID and stores under that ID your push token (Apple APNs or Google FCM), platform, app, market, language, time zone and notification settings. Android 12 and earlier allow notifications by default, so this can happen the first time you open the app. We also keep a log of push delivery attempts (ID, market, result, time). Older versions may have left feedback you sent from Options Explorer, or anonymous event records. None of these contain your name, email or Apple / Google account.</p>
+      <p>After you turn notifications on in the app, whether or not you have answered the privacy form, it creates an anonymous ID and stores under that ID your push token (Apple APNs or Google FCM), platform, app, market, language, time zone and notification settings. Turning on an alert counts too. Versions before 2.1.0 did this as soon as the phone allowed notifications. Android 12 and earlier allow them by default, so it may have happened the first time you opened the app; that record stays, and is kept current, until you delete it. We also keep a log of push delivery attempts (ID, market, result, time). Older versions may have left feedback you sent from Options Explorer, or anonymous event records. None of these contain your name, email or Apple / Google account.</p>
 
       <h2>Delete in the app</h2>
       <p>All three apps have this button. If you do not see it, update the app first.</p>
@@ -844,7 +844,7 @@ export const PAGES = [
       <ul>
         <li><b>On our servers, in all three apps:</b> your push registration (push token and notification settings), any feedback sent from the app, and records left by older versions. Push notifications stay off until you turn them on again. The anonymous ID is removed too, and a new one is created only if you turn push on again.</li>
         <li><b>On your phone, in US Stocks and TW Stocks:</b> search and viewing history, saved filters and daily progress. Your watchlist, alerts and display settings stay. Remove the app to clear them.</li>
-        <li><b>On your phone, in Options Explorer:</b> the app's stored data, including your watchlist, alerts and settings.</li>
+        <li><b>On your phone, in Options Explorer:</b> the app's stored data, including your watchlist, alerts and settings. From version 2.1.0, your choices for usage analytics and crash reports are kept, so that a refusal stays a refusal.</li>
       </ul>
 
       <h2>If you want to remove the app</h2>
@@ -857,7 +857,7 @@ export const PAGES = [
         <li><b>Backups</b>: copies in our backups remain until those backups are replaced.</li>
         <li><b>Purchases and subscriptions</b> stay with Apple or Google and with RevenueCat, linked only to an anonymous purchase ID, because the stores need them for restores, refunds and tax records. Deleting your data does not cancel a subscription. Manage or cancel it in your App Store or Google Play account.</li>
         <li><b>The valuation trial pass</b> stays on your phone, so the 7-day trial does not start again. It contains no device or personal identifier.</li>
-        <li><b>Usage analytics and crash reports</b> already sent to Google are kept under Google's retention settings (up to 14 months for analytics) and are not linked to the anonymous ID above. To stop detailed usage analytics, turn off <b>Optional detailed usage analytics</b> in Settings.</li>
+        <li><b>Usage analytics and crash reports</b> already sent to Google are kept under Google's retention settings (up to 14 months for analytics) and are not linked to the anonymous ID above. To stop sending them, turn off <b>Usage analytics</b> and <b>Send crash reports</b> in Settings. Versions before 2.1.0 have one switch for both, <b>Optional detailed usage analytics</b>.</li>
         <li><b>The Google installation ID</b> of the app is not removed by the button.</li>
         <li><b>Advertising data</b> is handled by Google AdMob under its own policies; use the ad privacy choices in Settings and your device's ad settings.</li>
       </ul>
@@ -871,7 +871,7 @@ export const PAGES = [
       lede: "適用 DappGo 的 Options Explorer、US Stocks 與 TW Stocks。這些 App 沒有帳號，因此不需要關閉帳號：刪除會移除與你裝置上匿名 ID 相關的紀錄。",
       body: (p) => `
       <h2>我們在伺服器上保存什麼</h2>
-      <p>手機允許這個 App 發送通知後，App 會建立一組匿名 ID，並在這個 ID 下保存推播 token（Apple APNs 或 Google FCM）、平台、App、市場、語言、時區與通知設定。Android 12 及更早版本預設允許通知，因此可能在首次開啟 App 時發生。我們另有推播發送紀錄（ID、市場、結果、時間）。舊版 App 可能留下你從 Options Explorer 送出的意見回饋，或匿名事件紀錄。以上都不含你的姓名、email 或 Apple／Google 帳號。</p>
+      <p>你在 App 內打開通知後（不論是否回答隱私表單），App 會建立一組匿名 ID，並在這個 ID 下保存推播 token（Apple APNs 或 Google FCM）、平台、App、市場、語言、時區與通知設定；打開任一警示也算。2.1.0 以前的版本在手機允許通知時就會登記。Android 12 及更早版本預設允許通知，因此可能在首次開啟 App 時就已登記，紀錄會保留並保持更新，直到你刪除為止。我們另有推播發送紀錄（ID、市場、結果、時間）。舊版 App 可能留下你從 Options Explorer 送出的意見回饋，或匿名事件紀錄。以上都不含你的姓名、email 或 Apple／Google 帳號。</p>
 
       <h2>在 App 內刪除</h2>
       <p>三款 App 都有這個按鈕。如果沒看到，請先更新 App。</p>
@@ -886,7 +886,7 @@ export const PAGES = [
       <ul>
         <li><b>伺服器上（三款 App 相同）：</b>推播登記（推播 token 與通知設定）、從 App 送出的意見回饋，以及舊版留下的紀錄。推播會保持關閉，直到你再次開啟。匿名 ID 也會移除，只有再次開啟推播時才會產生新的。</li>
         <li><b>手機上（US Stocks 與 TW Stocks）：</b>搜尋與瀏覽紀錄、儲存的篩選條件與每日進度。自選清單、警示與顯示設定會保留；移除 App 即可清除。</li>
-        <li><b>手機上（Options Explorer）：</b>App 儲存的資料，包括自選清單、警示與設定。</li>
+        <li><b>手機上（Options Explorer）：</b>App 儲存的資料，包括自選清單、警示與設定。2.1.0 版起，使用分析與當機報告的選擇會保留，讓你的拒絕繼續有效。</li>
       </ul>
 
       <h2>如果你想移除 App</h2>
@@ -899,7 +899,7 @@ export const PAGES = [
         <li><b>備份</b>：備份中的副本會保留到該備份被取代為止。</li>
         <li><b>購買與訂閱</b>由 Apple 或 Google 及 RevenueCat 保存，只連結匿名的購買 ID，商店需要它處理恢復購買、退款與稅務紀錄。刪除資料不會取消訂閱，請在 App Store 或 Google Play 帳號中管理或取消。</li>
         <li><b>估值試用憑證</b>會留在手機上，因此 7 天試用不會重新開始。憑證不含裝置或個人識別碼。</li>
-        <li><b>使用分析與當機報告</b>已送到 Google 的部分，依 Google 的保留設定保存（使用分析最長 14 個月），且不與上述匿名 ID 連結。若要停止傳送詳細使用分析，請在設定中關閉<b>選擇性詳細使用分析</b>。</li>
+        <li><b>使用分析與當機報告</b>已送到 Google 的部分，依 Google 的保留設定保存（使用分析最長 14 個月），且不與上述匿名 ID 連結。若要停止傳送，請在設定中關閉<b>使用分析</b>與<b>傳送當機報告</b>。2.1.0 以前的版本只有一個開關控制兩者：<b>選擇性詳細使用分析</b>。</li>
         <li><b>Google 安裝編號</b>不會被按鈕移除。</li>
         <li><b>廣告資料</b>由 Google AdMob 依其政策處理；請使用設定中的廣告隱私選項與裝置的廣告設定。</li>
       </ul>
