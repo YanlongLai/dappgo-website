@@ -41,6 +41,12 @@ class MobileAdvancedPrivacyTests(unittest.TestCase):
             '同意前完全不送出',
             '同意前什麼都不送',
             'users/{uid}',
+            # Old promises nothing in the apps or on the server keeps (Owner 2026-12-15).
+            'Gemini',
+            '3 years',
+            '3 年',
+            'one-time prompt',
+            '一次性提示',
             'push_log',
         ):
             self.assertNotIn(wrong, page)
