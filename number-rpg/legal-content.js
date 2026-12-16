@@ -100,7 +100,7 @@ const pages = {
       "kicker": "Number RPG · privacy",
       "title": "Privacy policy",
       "product": "Number RPG by DappGo",
-      "effective": "Last updated: 2026-10-30",
+      "effective": "Last updated: 2026-12-15",
       "summary": "Number RPG lets you play as a guest. Sign-in is optional and adds cloud saves, social features, and recovery across devices. This policy explains what data the game uses, why it uses it, and your choices.",
       "sections": [
         {
@@ -227,7 +227,7 @@ const pages = {
       ]
     },
     deleteAccount: {
-      kicker: "Number RPG · account deletion", title: "Delete your account", product: "Number RPG by DappGo", effective: "Instructions effective: 2026-10-27",
+      kicker: "Number RPG · account deletion", title: "Delete your account", product: "Number RPG by DappGo", effective: "Instructions effective: 2026-12-15",
       summary: "You can delete a Number RPG account in the app, use Google self-service on this page, or request help by web form or email. Number RPG is operated by Yenlung Lai, a sole proprietor doing business as DappGo, San Gabriel, California, USA.",
       sections: [
         section("Delete in the app", ["Open Number RPG and go to Settings → Account → Delete account. Read the confirmation, confirm the deletion, and keep the app online until it reports success. In-app deletion takes effect immediately. If an Apple identity is linked, the app may require Apple re-authorization before deletion can finish."]),
@@ -244,7 +244,7 @@ const pages = {
       "kicker": "Number RPG · 隱私",
       "title": "隱私權政策",
       "product": "DappGo 的 Number RPG",
-      "effective": "最後更新：2026-10-30",
+      "effective": "最後更新：2026-12-15",
       "summary": "Number RPG 可讓您以訪客身分遊玩。登入是選擇性的，可啟用雲端存檔、社交功能及跨裝置恢復。本政策說明遊戲使用哪些資料、使用原因，以及您的選擇。",
       "sections": [
         {
@@ -347,7 +347,7 @@ const pages = {
       section("9. 準據法與管轄", ["本條款適用加州法律。除消費者強制權利外，爭議專屬於加州 Los Angeles County 的州或聯邦法院；不限制您居住地的強制性消費者權利。"]),
       section("10. 變更與聯絡", ["我們可能因遊戲、提供者或法律變更更新條款；重大變更會在法律要求時通知。生效日期代表目前版本，問題請寄至 admin@dappgo.com。"])
     ] },
-    deleteAccount: { kicker: "Number RPG · 刪除帳戶", title: "刪除您的帳戶", product: "DappGo 的 Number RPG", effective: "說明生效日期：2026-10-27", summary: "您可以在 App 內刪除帳戶，使用本頁的 Google 自助服務，或透過網頁表單或電子郵件請求協助。", sections: [
+    deleteAccount: { kicker: "Number RPG · 刪除帳戶", title: "刪除您的帳戶", product: "DappGo 的 Number RPG", effective: "說明生效日期：2026-12-15", summary: "您可以在 App 內刪除帳戶，使用本頁的 Google 自助服務，或透過網頁表單或電子郵件請求協助。", sections: [
       section("在 App 內刪除", ["開啟 Number RPG，前往設定 → 帳戶 → 刪除帳戶，確認並保持 App 在線直到成功。App 內刪除立即生效；Apple 身分可能需要重新授權。"]),
       section("在網頁上刪除", ["Google 帳戶可使用下方自助服務登入、確認帳戶、輸入 DELETE 並送出，成功後立即生效。"]),
       section("透過表單或電子郵件要求刪除", ["Apple、Facebook 或訪客帳戶請使用表單或寄信至 admin@dappgo.com，提供設定 → 帳戶的帳戶 ID 和聯絡電子郵件（如有）。驗證後 30 天內完成，請勿寄送密碼、權杖或 Apple 私密金鑰。"]),
@@ -360,7 +360,7 @@ const pages = {
       "kicker": "Number RPG · 隐私",
       "title": "隐私政策",
       "product": "DappGo 的 Number RPG",
-      "effective": "最后更新：2026-10-30",
+      "effective": "最后更新：2026-12-15",
       "summary": "Number RPG 支持以游客身份游玩。登录是可选的，可启用云端存档、社交功能和跨设备恢复。本政策说明游戏使用哪些数据、使用原因以及您的选择。",
       "sections": [
         {
@@ -454,7 +454,7 @@ const pages = {
       section("9. 适用法律和管辖", ["本条款适用加利福尼亚州法律。除强制性消费者权利外，争议专属位于加州 Los Angeles County 的州或联邦法院；不限制您居住地的强制性消费者权利。"]),
       section("10. 变更和联系", ["我们可能随游戏、提供商或法律变化更新条款；重大变化会在法律要求时通知。生效日期代表当前版本，问题请发送至 admin@dappgo.com。"])
     ] },
-    deleteAccount: { kicker: "Number RPG · 删除账户", title: "删除您的账户", product: "DappGo 的 Number RPG", effective: "说明生效日期：2026-10-27", summary: "您可以在 App 内删除账户，使用本页的 Google 自助服务，或通过网页表单或电子邮件请求帮助。", sections: [
+    deleteAccount: { kicker: "Number RPG · 删除账户", title: "删除您的账户", product: "DappGo 的 Number RPG", effective: "说明生效日期：2026-12-15", summary: "您可以在 App 内删除账户，使用本页的 Google 自助服务，或通过网页表单或电子邮件请求帮助。", sections: [
       section("在 App 内删除", ["打开 Number RPG，前往设置 → 账户 → 删除账户，确认并保持 App 在线直到成功。App 内删除立即生效；Apple 身份可能需要重新授权。"]),
       section("在网页上删除", ["Google 账户可使用下方自助服务登录、确认账户、输入 DELETE 并提交，成功后立即生效。"]),
       section("通过表单或电子邮件请求删除", ["Apple、Facebook 或游客账户请使用表单或发送邮件至 admin@dappgo.com，提供设置 → 账户中的账户 ID 和联系邮箱（如有）。验证后 30 天内完成，请勿发送密码、令牌或 Apple 私钥。"]),
@@ -467,7 +467,7 @@ const pages = {
       "kicker": "Number RPG · プライバシー",
       "title": "プライバシーポリシー",
       "product": "DappGo の Number RPG",
-      "effective": "最終更新日：2026-10-30",
+      "effective": "最終更新日：2026-12-15",
       "summary": "Number RPG はゲストとして遊べます。サインインは任意で、クラウドセーブ、ソーシャル機能、端末間の復元が利用できます。本ポリシーでは、ゲームが使うデータ、利用目的、選択肢を説明します。",
       "sections": [
         {
@@ -547,7 +547,7 @@ const pages = {
       section("9. 準拠法と裁判地", ["カリフォルニア州法に準拠し、消費者の強制権利を除き、カリフォルニア州ロサンゼルス郡の州または連邦裁判所を裁判地とします。居住国の強制権利を制限しません。"]),
       section("10. 変更と連絡先", ["ゲーム、提供者、法律の変更時に更新し、重要な変更は必要に応じ通知します。発効日が現行版を示します。質問は admin@dappgo.com へ。"])
     ] },
-    deleteAccount: { kicker: "Number RPG · アカウント削除", title: "アカウントを削除する", product: "DappGo の Number RPG", effective: "手順の発効日：2026-10-27", summary: "アカウントはアプリ内、Google セルフサービス、ウェブフォームまたはメールで削除できます。", sections: [
+    deleteAccount: { kicker: "Number RPG · アカウント削除", title: "アカウントを削除する", product: "DappGo の Number RPG", effective: "手順の発効日：2026-12-15", summary: "アカウントはアプリ内、Google セルフサービス、ウェブフォームまたはメールで削除できます。", sections: [
       section("アプリ内で削除", ["設定 → アカウント → アカウント削除で確認し、成功までオンラインにします。直ちに反映され、Apple ID は再認証が必要な場合があります。"]),
       section("ウェブで削除", ["Google 連携アカウントは、下の Google でログインし、表示を確認して DELETE を送信します。成功すれば直ちに反映されます。"]),
       section("フォームまたはメールで依頼", ["Apple、Facebook、ゲストはフォームまたは admin@dappgo.com を使い、設定 → アカウントの ID とメール（あれば）を提示します。確認後 30 日以内に完了します。秘密情報を送らないでください。"]),
@@ -560,7 +560,7 @@ const pages = {
       "kicker": "Number RPG · 개인정보 보호",
       "title": "개인정보 처리방침",
       "product": "DappGo의 Number RPG",
-      "effective": "최종 업데이트: 2026-10-30",
+      "effective": "최종 업데이트: 2026-12-15",
       "summary": "Number RPG는 게스트로 플레이할 수 있습니다. 로그인은 선택 사항이며 클라우드 저장, 소셜 기능, 기기 간 복구를 제공합니다. 이 방침은 사용 데이터와 목적, 선택을 설명합니다.",
       "sections": [
         {
@@ -640,7 +640,7 @@ const pages = {
       section("9. 준거법과 관할", ["캘리포니아주 법률을 적용하고, 강행 소비자 권리를 제외한 분쟁은 캘리포니아 Los Angeles County의 주 또는 연방 법원을 관할로 합니다."]),
       section("10. 변경과 연락처", ["게임·제공자·법률이 바뀌면 약관을 업데이트하고 중요한 변경은 필요한 경우 알립니다. 현재 버전은 상단 날짜로 확인하며 질문은 admin@dappgo.com으로 보내세요."])
     ] },
-    deleteAccount: { kicker: "Number RPG · 계정 삭제", title: "계정 삭제", product: "DappGo의 Number RPG", effective: "안내 시행일: 2026-10-27", summary: "앱, 이 페이지의 Google 셀프서비스, 웹 양식 또는 이메일로 계정을 삭제할 수 있습니다.", sections: [
+    deleteAccount: { kicker: "Number RPG · 계정 삭제", title: "계정 삭제", product: "DappGo의 Number RPG", effective: "안내 시행일: 2026-12-15", summary: "앱, 이 페이지의 Google 셀프서비스, 웹 양식 또는 이메일로 계정을 삭제할 수 있습니다.", sections: [
       section("앱에서 삭제", ["설정 → 계정 → 계정 삭제에서 확인하고 성공할 때까지 온라인으로 유지하세요. 즉시 적용되며 Apple은 재인증이 필요할 수 있습니다."]),
       section("웹에서 삭제", ["Google 계정은 아래에서 로그인하고 표시를 확인한 뒤 DELETE를 제출하세요. 성공하면 즉시 적용됩니다."]),
       section("양식 또는 이메일 요청", ["Apple·Facebook·게스트 계정은 양식 또는 admin@dappgo.com을 사용하고 계정 ID와 이메일을 제출하세요. 확인 후 30일 내 완료하며 비밀번호·토큰·Apple 키를 보내지 마세요."]),
@@ -653,7 +653,7 @@ const pages = {
       "kicker": "Number RPG · privacidad",
       "title": "Política de privacidad",
       "product": "Number RPG de DappGo",
-      "effective": "Última actualización: 2026-10-30",
+      "effective": "Última actualización: 2026-12-15",
       "summary": "Number RPG permite jugar como invitado. Iniciar sesión es opcional y añade partidas guardadas en la nube, funciones sociales y recuperación entre dispositivos. Esta política explica los datos, finalidades y opciones.",
       "sections": [
         {
@@ -733,7 +733,7 @@ const pages = {
       section("9. Ley aplicable y jurisdicción", ["Rige la ley de California. Salvo derechos obligatorios del consumidor, el foro exclusivo es el tribunal estatal o federal de Los Ángeles, California, sin limitar los derechos imperativos de su país."]),
       section("10. Cambios y contacto", ["Podemos actualizar los términos cuando cambien el juego, proveedores o ley y avisar cambios importantes cuando se exija. La fecha superior es la versión vigente. Contacto: admin@dappgo.com."])
     ] },
-    deleteAccount: { kicker: "Number RPG · eliminación de cuenta", title: "Eliminar su cuenta", product: "Number RPG de DappGo", effective: "Instrucciones vigentes: 2026-10-27", summary: "Puede eliminar la cuenta en la app, con el autoservicio de Google, o por formulario web o correo.", sections: [
+    deleteAccount: { kicker: "Number RPG · eliminación de cuenta", title: "Eliminar su cuenta", product: "Number RPG de DappGo", effective: "Instrucciones vigentes: 2026-12-15", summary: "Puede eliminar la cuenta en la app, con el autoservicio de Google, o por formulario web o correo.", sections: [
       section("Eliminar desde la app", ["Vaya a Ajustes → Cuenta → Eliminar cuenta, confirme y mantenga la app conectada hasta terminar. Es inmediato; Apple puede pedir reautorización."]),
       section("Eliminar en la web", ["Con una cuenta Google vinculada, inicie sesión abajo, confirme, escriba DELETE y envíe. Es inmediato."]),
       section("Solicitar por formulario o correo", ["Para Apple, Facebook o invitado, use el formulario o admin@dappgo.com con ID de cuenta y correo vinculado. Verificaremos y completaremos en 30 días. No envíe contraseñas ni claves."]),
@@ -746,7 +746,7 @@ const pages = {
       "kicker": "Number RPG · confidentialité",
       "title": "Politique de confidentialité",
       "product": "Number RPG de DappGo",
-      "effective": "Dernière mise à jour : 2026-10-30",
+      "effective": "Dernière mise à jour : 2026-12-15",
       "summary": "Number RPG permet de jouer comme invité. La connexion est facultative et ajoute la sauvegarde cloud, les fonctions sociales et la récupération entre appareils. Cette politique explique les données, les finalités et vos choix.",
       "sections": [
         {
@@ -826,7 +826,7 @@ const pages = {
       section("9. Droit et juridiction", ["Droit de Californie. Sous réserve des droits impératifs du consommateur, tribunaux d’État ou fédéraux du comté de Los Angeles comme for exclusif, sans limiter les droits de votre pays."]),
       section("10. Modifications et contact", ["Nous pouvons mettre à jour selon le jeu, les prestataires ou la loi et notifier les changements importants si nécessaire. La date en tête est la version actuelle. Contact : admin@dappgo.com."])
     ] },
-    deleteAccount: { kicker: "Number RPG · suppression du compte", title: "Supprimer votre compte", product: "Number RPG de DappGo", effective: "Instructions en vigueur : 2026-10-27", summary: "Supprimez dans l’app, avec l’autoservice Google, ou par formulaire web et e-mail.", sections: [
+    deleteAccount: { kicker: "Number RPG · suppression du compte", title: "Supprimer votre compte", product: "Number RPG de DappGo", effective: "Instructions en vigueur : 2026-12-15", summary: "Supprimez dans l’app, avec l’autoservice Google, ou par formulaire web et e-mail.", sections: [
       section("Supprimer dans l’app", ["Réglages → Compte → Supprimer le compte, confirmez et restez en ligne jusqu’à la réussite. Effet immédiat ; Apple peut demander une nouvelle autorisation."]),
       section("Supprimer sur le web", ["Pour un compte Google, connectez-vous ci-dessous, confirmez, saisissez DELETE et envoyez. Effet immédiat."]),
       section("Demander par formulaire ou e-mail", ["Pour Apple, Facebook ou invité, utilisez le formulaire ou admin@dappgo.com avec l’ID du compte et l’e-mail lié. Après vérification, sous 30 jours. N’envoyez pas de secrets."]),
@@ -839,7 +839,7 @@ const pages = {
       "kicker": "Number RPG · Datenschutz",
       "title": "Datenschutzerklärung",
       "product": "Number RPG von DappGo",
-      "effective": "Zuletzt aktualisiert: 2026-10-30",
+      "effective": "Zuletzt aktualisiert: 2026-12-15",
       "summary": "Number RPG kann als Gast gespielt werden. Die Anmeldung ist freiwillig und ermöglicht Cloud-Spielstände, soziale Funktionen und Wiederherstellung auf mehreren Geräten. Diese Erklärung beschreibt Daten, Zwecke und Wahlmöglichkeiten.",
       "sections": [
         {
@@ -919,7 +919,7 @@ const pages = {
       section("9. Recht und Gerichtsstand", ["Kalifornisches Recht; vorbehaltlich zwingender Verbraucherrechte sind staatliche oder Bundesgerichte in Los Angeles County, Kalifornien, ausschließlicher Gerichtsstand."]),
       section("10. Änderungen und Kontakt", ["Wir können bei Änderungen von Spiel, Anbieter oder Recht aktualisieren und wichtige Änderungen erforderlichenfalls mitteilen. Das Datum oben ist aktuell. Kontakt: admin@dappgo.com."])
     ] },
-    deleteAccount: { kicker: "Number RPG · Kontolöschung", title: "Konto löschen", product: "Number RPG von DappGo", effective: "Anleitung gültig ab: 2026-10-27", summary: "Löschen Sie in der App, mit Google-Selbstservice oder über Webformular und E-Mail.", sections: [
+    deleteAccount: { kicker: "Number RPG · Kontolöschung", title: "Konto löschen", product: "Number RPG von DappGo", effective: "Anleitung gültig ab: 2026-12-15", summary: "Löschen Sie in der App, mit Google-Selbstservice oder über Webformular und E-Mail.", sections: [
       section("In der App löschen", ["Einstellungen → Konto → Konto löschen, bestätigen und bis zum Erfolg online bleiben. Sofort; Apple kann eine erneute Autorisierung verlangen."]),
       section("Im Web löschen", ["Mit Google verknüpftes Konto unten anmelden, bestätigen, DELETE eingeben und senden. Sofort wirksam."]),
       section("Per Formular oder E-Mail anfordern", ["Für Apple, Facebook oder Gast Formular oder admin@dappgo.com mit Konto-ID und E-Mail nutzen. Nach Prüfung binnen 30 Tagen; keine Passwörter oder Schlüssel senden."]),
@@ -932,7 +932,7 @@ const pages = {
       "kicker": "Number RPG · privacidade",
       "title": "Política de privacidade",
       "product": "Number RPG da DappGo",
-      "effective": "Última atualização: 2026-10-30",
+      "effective": "Última atualização: 2026-12-15",
       "summary": "Number RPG permite jogar como convidado. O login é opcional e adiciona salvamento na nuvem, recursos sociais e recuperação entre dispositivos. Esta política explica dados, finalidades e escolhas.",
       "sections": [
         {
@@ -1012,7 +1012,7 @@ const pages = {
       section("9. Lei e foro", ["Aplica-se a lei da Califórnia; salvo direitos obrigatórios, o foro exclusivo é o tribunal estadual ou federal de Los Angeles County. Não limitamos direitos obrigatórios do seu país."]),
       section("10. Alterações e contato", ["Podemos atualizar por mudanças no jogo, prestadores ou lei e avisar mudanças importantes quando necessário. A data acima é a versão atual. Contato: admin@dappgo.com."])
     ] },
-    deleteAccount: { kicker: "Number RPG · exclusão da conta", title: "Excluir sua conta", product: "Number RPG da DappGo", effective: "Instruções vigentes: 2026-10-27", summary: "Exclua no app, com o autosserviço Google, por formulário web ou e-mail.", sections: [
+    deleteAccount: { kicker: "Number RPG · exclusão da conta", title: "Excluir sua conta", product: "Number RPG da DappGo", effective: "Instruções vigentes: 2026-12-15", summary: "Exclua no app, com o autosserviço Google, por formulário web ou e-mail.", sections: [
       section("Excluir no app", ["Vá a Configurações → Conta → Excluir conta, confirme e fique online até concluir. É imediato; Apple pode exigir nova autorização."]),
       section("Excluir na web", ["Com conta Google vinculada, faça login abaixo, confirme, digite DELETE e envie. É imediato."]),
       section("Pedir por formulário ou e-mail", ["Para Apple, Facebook ou convidado, use formulário ou admin@dappgo.com com ID e e-mail. Após verificar, concluiremos em 30 dias. Não envie segredos."]),
@@ -1025,7 +1025,7 @@ const pages = {
       "kicker": "Number RPG · ความเป็นส่วนตัว",
       "title": "นโยบายความเป็นส่วนตัว",
       "product": "Number RPG โดย DappGo",
-      "effective": "อัปเดตล่าสุด: 2026-10-30",
+      "effective": "อัปเดตล่าสุด: 2026-12-15",
       "summary": "Number RPG ให้คุณเล่นเป็นผู้เยี่ยมชมได้ การเข้าสู่ระบบเป็นทางเลือกและช่วยบันทึกบนคลาวด์ ฟีเจอร์โซเชียล และการกู้คืนข้ามอุปกรณ์ นโยบายนี้อธิบายข้อมูล วัตถุประสงค์ และตัวเลือกของคุณ",
       "sections": [
         {
@@ -1105,7 +1105,7 @@ const pages = {
       section("9. กฎหมายและเขตอำนาจ", ["ใช้กฎหมายแคลิฟอร์เนีย และศาลรัฐหรือรัฐบาลกลางใน Los Angeles County เป็นศาลเฉพาะภายใต้สิทธิผู้บริโภคที่บังคับใช้"]),
       section("10. การเปลี่ยนแปลงและติดต่อ", ["อาจปรับปรุงเมื่อเกม ผู้ให้บริการ หรือกฎหมายเปลี่ยน และแจ้งการเปลี่ยนแปลงสำคัญเมื่อจำเป็น วันที่ด้านบนคือฉบับปัจจุบัน ติดต่อ admin@dappgo.com"])
     ] },
-    deleteAccount: { kicker: "Number RPG · การลบบัญชี", title: "ลบบัญชีของคุณ", product: "Number RPG โดย DappGo", effective: "คำแนะนำมีผล: 2026-10-27", summary: "ลบบัญชีในแอป ใช้ Google ด้วยตนเอง หรือขอผ่านแบบฟอร์มและอีเมล", sections: [
+    deleteAccount: { kicker: "Number RPG · การลบบัญชี", title: "ลบบัญชีของคุณ", product: "Number RPG โดย DappGo", effective: "คำแนะนำมีผล: 2026-12-15", summary: "ลบบัญชีในแอป ใช้ Google ด้วยตนเอง หรือขอผ่านแบบฟอร์มและอีเมล", sections: [
       section("ลบในแอป", ["ไปที่การตั้งค่า → บัญชี → ลบบัญชี ยืนยันและออนไลน์จนสำเร็จ มีผลทันที และ Apple อาจขออนุญาตใหม่"]),
       section("ลบบนเว็บ", ["บัญชี Google ใช้บริการด้านล่าง เข้าสู่ระบบ ยืนยัน พิมพ์ DELETE และส่ง มีผลทันที"]),
       section("ขอผ่านแบบฟอร์มหรืออีเมล", ["บัญชี Apple, Facebook หรือผู้เยี่ยมชมใช้แบบฟอร์มหรือ admin@dappgo.com พร้อม ID และอีเมล ยืนยันแล้วเสร็จภายใน 30 วัน อย่าส่งความลับ"]),
@@ -1118,7 +1118,7 @@ const pages = {
       "kicker": "Number RPG · quyền riêng tư",
       "title": "Chính sách quyền riêng tư",
       "product": "Number RPG của DappGo",
-      "effective": "Cập nhật lần cuối: 2026-10-30",
+      "effective": "Cập nhật lần cuối: 2026-12-15",
       "summary": "Number RPG cho phép chơi với tư cách khách. Đăng nhập là tùy chọn và thêm lưu đám mây, tính năng xã hội và khôi phục giữa thiết bị. Chính sách này giải thích dữ liệu, mục đích và lựa chọn.",
       "sections": [
         {
@@ -1198,7 +1198,7 @@ const pages = {
       section("9. Luật và nơi xét xử", ["Áp dụng luật California; trừ quyền người tiêu dùng bắt buộc, tòa bang hoặc liên bang ở Los Angeles County là nơi xét xử độc quyền."]),
       section("10. Thay đổi và liên hệ", ["Có thể cập nhật theo thay đổi của game, nhà cung cấp hoặc luật và báo thay đổi quan trọng khi cần. Ngày đầu trang là bản hiện tại. Liên hệ admin@dappgo.com."])
     ] },
-    deleteAccount: { kicker: "Number RPG · xóa tài khoản", title: "Xóa tài khoản của bạn", product: "Number RPG của DappGo", effective: "Hướng dẫn có hiệu lực: 2026-10-27", summary: "Xóa trong ứng dụng, tự phục vụ Google, biểu mẫu web hoặc email.", sections: [
+    deleteAccount: { kicker: "Number RPG · xóa tài khoản", title: "Xóa tài khoản của bạn", product: "Number RPG của DappGo", effective: "Hướng dẫn có hiệu lực: 2026-12-15", summary: "Xóa trong ứng dụng, tự phục vụ Google, biểu mẫu web hoặc email.", sections: [
       section("Xóa trong ứng dụng", ["Vào Cài đặt → Tài khoản → Xóa tài khoản, xác nhận và giữ trực tuyến đến khi xong. Có hiệu lực ngay; Apple có thể yêu cầu xác thực lại."]),
       section("Xóa trên web", ["Tài khoản Google đăng nhập, xác nhận, nhập DELETE và gửi ở dưới. Có hiệu lực ngay."]),
       section("Yêu cầu qua biểu mẫu hoặc email", ["Tài khoản Apple, Facebook hoặc khách dùng biểu mẫu hoặc admin@dappgo.com với ID và email. Sau xác minh hoàn thành trong 30 ngày; không gửi bí mật."]),
@@ -1211,7 +1211,7 @@ const pages = {
       "kicker": "Number RPG · privasi",
       "title": "Kebijakan privasi",
       "product": "Number RPG oleh DappGo",
-      "effective": "Terakhir diperbarui: 2026-10-30",
+      "effective": "Terakhir diperbarui: 2026-12-15",
       "summary": "Number RPG dapat dimainkan sebagai tamu. Login opsional menambahkan penyimpanan cloud, fitur sosial, dan pemulihan antarperangkat. Kebijakan ini menjelaskan data, tujuan, dan pilihan Anda.",
       "sections": [
         {
@@ -1291,7 +1291,7 @@ const pages = {
       section("9. Hukum dan forum", ["Hukum California berlaku; kecuali hak konsumen wajib, pengadilan negara bagian atau federal di Los Angeles County menjadi forum eksklusif."]),
       section("10. Perubahan dan kontak", ["Kami dapat memperbarui saat game, penyedia, atau hukum berubah dan memberi tahu perubahan penting bila perlu. Tanggal di atas adalah versi kini. Hubungi admin@dappgo.com."])
     ] },
-    deleteAccount: { kicker: "Number RPG · penghapusan akun", title: "Hapus akun Anda", product: "Number RPG oleh DappGo", effective: "Petunjuk berlaku: 2026-10-27", summary: "Hapus di aplikasi, dengan layanan mandiri Google, melalui formulir web, atau email.", sections: [
+    deleteAccount: { kicker: "Number RPG · penghapusan akun", title: "Hapus akun Anda", product: "Number RPG oleh DappGo", effective: "Petunjuk berlaku: 2026-12-15", summary: "Hapus di aplikasi, dengan layanan mandiri Google, melalui formulir web, atau email.", sections: [
       section("Hapus di aplikasi", ["Buka Pengaturan → Akun → Hapus akun, konfirmasi, dan tetap online sampai selesai. Berlaku segera; Apple mungkin meminta autentikasi ulang."]),
       section("Hapus di web", ["Akun Google login, konfirmasi, ketik DELETE, dan kirim di bawah. Berlaku segera."]),
       section("Minta melalui formulir atau email", ["Akun Apple, Facebook, atau tamu gunakan formulir atau admin@dappgo.com dengan ID dan email. Setelah verifikasi selesai dalam 30 hari; jangan kirim rahasia."]),
