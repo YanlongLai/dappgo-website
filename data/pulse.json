@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "built_at_utc": "2026-12-15T22:45:33Z",
+  "built_at_utc": "2026-12-16T09:20:38Z",
   "source": "https://dappgo.com/reports/",
   "markets": {
     "us": {
@@ -129,10 +129,10 @@
       ]
     },
     "tw": {
-      "report_date": "2026-12-15",
-      "generated_at_utc": "2026-12-15T08:37:58Z",
+      "report_date": "2026-12-16",
+      "generated_at_utc": "2026-12-16T08:38:41Z",
       "schema_version": "1.2.0",
-      "data_hash": "8a650efe2b3b00c0403734237b5796405db2fa5e0b27f6b81557fd744098b192",
+      "data_hash": "33d9080f38a150b4ba4dd6f911347467a4f31115827b6c0d32df628eabc64305",
       "coverage": {
         "covered": 105,
         "expected": 105,
@@ -140,113 +140,113 @@
       },
       "web_url": "https://dappgo.com/tw-stocks/",
       "regime": "risk_off",
-      "breadth_score": 0.105,
-      "advance_decline_ratio": 0.12,
+      "breadth_score": 0.181,
+      "advance_decline_ratio": 4.1,
       "vol_regime": "high",
       "one_liner": {
-        "en": "Today's report: 1 bullish / 3 bearish signals, market regime: risk-off.",
-        "zh": "今日 1 檔偏多訊號 / 3 檔偏空訊號，市場環境風險規避（加權指數跌破 200MA + 追蹤標的站上 20 日均線的比）。"
+        "en": "Today's report: 1 bullish / 2 bearish signals, market regime: risk-off.",
+        "zh": "今日 1 檔偏多訊號 / 2 檔偏空訊號，市場環境風險規避（加權指數跌破 200MA + 追蹤標的站上 20 日均線的比）。"
       },
       "gainers": [
         {
           "symbol": "7750",
           "name": "新代",
-          "return_pct": 8.98,
-          "close": 1335
+          "return_pct": 19.41,
+          "close": 1415
         },
         {
-          "symbol": "3045",
-          "name": "台灣大",
-          "return_pct": 6.07,
-          "close": 131
+          "symbol": "3661",
+          "name": "世芯-KY",
+          "return_pct": 10.99,
+          "close": 4495
         },
         {
-          "symbol": "2345",
-          "name": "智邦",
-          "return_pct": 4.97,
-          "close": 1585
+          "symbol": "3036",
+          "name": "文曄",
+          "return_pct": 10.94,
+          "close": 177.5
         },
         {
-          "symbol": "2412",
-          "name": "中華電",
-          "return_pct": 4.86,
-          "close": 172.5
+          "symbol": "3653",
+          "name": "健策",
+          "return_pct": 7.87,
+          "close": 5005
         }
       ],
       "losers": [
         {
           "symbol": "8046",
           "name": "南電",
-          "return_pct": -27.07,
-          "close": 483.5
+          "return_pct": -22.5,
+          "close": 503
         },
         {
           "symbol": "4958",
           "name": "臻鼎-KY",
-          "return_pct": -26.37,
-          "close": 269.5
+          "return_pct": -19.75,
+          "close": 284.5
         },
         {
           "symbol": "2313",
           "name": "華通",
-          "return_pct": -25.45,
-          "close": 167
+          "return_pct": -18.88,
+          "close": 174
         },
         {
-          "symbol": "3189",
-          "name": "景碩",
-          "return_pct": -22.2,
-          "close": 389
+          "symbol": "1303",
+          "name": "南亞",
+          "return_pct": -17.99,
+          "close": 196
         }
       ],
       "picks": [
         {
-          "symbol": "2330",
-          "name": "台積電",
-          "score": 65,
+          "symbol": "2303",
+          "name": "聯電",
+          "score": 67,
           "signals": {
             "en": [
-              "Below MA20 7.0%",
-              "RSI 36 near oversold",
-              "Golden KD cross"
-            ],
-            "zh": [
-              "低於 MA20 -7.0%",
-              "RSI 36 接近超賣",
-              "KD 黃金交叉"
-            ]
-          }
-        },
-        {
-          "symbol": "1590",
-          "name": "亞德客-KY",
-          "score": 65,
-          "signals": {
-            "en": [
-              "Below MA20 5.7%",
+              "Below MA20 6.2%",
               "RSI 38 near oversold",
               "MACD bullish turn"
             ],
             "zh": [
-              "低於 MA20 -5.7%",
+              "低於 MA20 -6.2%",
               "RSI 38 接近超賣",
               "MACD 翻多"
             ]
           }
         },
         {
-          "symbol": "2880",
-          "name": "華南金",
-          "score": 62,
+          "symbol": "2330",
+          "name": "台積電",
+          "score": 65,
           "signals": {
             "en": [
-              "Below MA20 7.0%",
+              "Below MA20 5.7%",
               "RSI 38 near oversold",
               "Golden KD cross"
             ],
             "zh": [
-              "低於 MA20 -7.0%",
+              "低於 MA20 -5.7%",
               "RSI 38 接近超賣",
+              "KD 黃金交叉"
+            ]
+          }
+        },
+        {
+          "symbol": "2882",
+          "name": "國泰金",
+          "score": 65,
+          "signals": {
+            "en": [
+              "Below MA20 7.4%",
+              "RSI 35 near oversold",
+              "Golden KD cross"
+            ],
+            "zh": [
+              "低於 MA20 -7.4%",
+              "RSI 35 接近超賣",
               "KD 黃金交叉"
             ]
           }
@@ -473,12 +473,12 @@
       "market": "tw",
       "symbol": "2317",
       "name": "鴻海",
-      "source": "Yahoo 財經",
-      "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQVkxib3hESGtGelkyTUNHTE9oc2ZZTG0ydEJSUlBsOUFrRmVrYTZVMHQ4SEFMNUxrM2h2ZEJBb29BQWtOSEY2NS1iYXF3ZFFyaHZWa1NINTFRYmlHeHROSmdaT1d2OUNYVDNURFMxOEdsOGJ3dnJ0Ynk2ZU5JN0RuZzJxS1J2bTlmVzZfX293RXJ2cmZNTkNrU3FQeXM5dDFCMGNaWmhjcm1XSGh1V21CWkJWZENRVjZ2V3ctZ1dnRGdoaHhSVzI4Y0NHVm5vSEdLa3VWUUNaUTZ0aURGLXQ0dDlaY1FOdzU4UWJqY0dmcXRfaW9rdDNjOFc1M3NuVS1RU2hKcnJFQVB0MjQ?oc=5",
-      "published_at_utc": "2026-12-15T07:58:08Z",
+      "source": "ETtoday Finance",
+      "url": "https://finance.ettoday.net/news/3289648",
+      "published_at_utc": "2026-12-16T04:03:00Z",
       "title": {
-        "original": "鴻海首獲穆迪A2信用評等 展望「穩定」",
-        "en": "Foxconn first obtains Moody's A2 credit rating outlook 'stable'"
+        "original": "台股大V轉2047點史上第8！ 台積電帶頭衝權值4雄翻紅",
+        "en": "Taiwan stocks big V-turn 2047 points historically the 8! TSMC led charge in heavyweight 4 strongly turned positive"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=2317"
@@ -487,12 +487,12 @@
       "market": "tw",
       "symbol": "2330",
       "name": "台積電",
-      "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1lRjRXSGFrbnllZnRJbC1mYkdXSjZ5Q0ZlakM4eEVSLWRuMk9pSzZDQy1lYjU2cVowMVNpZ1Byb1BIT2FSRHhZaXhLVXBvM1dmMk1qY1RuYjY?oc=5",
-      "published_at_utc": "2026-12-15T08:12:18Z",
+      "source": "CMoney投資網誌",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPM2tuZHd0STBrckRWSTlMRmRCUVNaUEtVa2VTS1draHRMVUxvQnZKWmZHVGVRZUM4RDY0bTdMMmFqMFRzMjVXdHhGN0Y5VzhIWVJrNnhwWjB2cFJBZmI4WTJZYmI2dzlnTl9vTFZwVTVLZ1JhS2RvWEhxaFVXNmtBMmlR?oc=5",
+      "published_at_utc": "2026-12-16T08:20:24Z",
       "title": {
-        "original": "2330 台積電 - 12/15(二) 外資 - 股市爆料同學會",
-        "en": "2330 TSMC - 12/15 (Tue) Foreign Investors - Stock Market Exposé Classmates Association"
+        "original": "台股盤中反彈超過2000點，台積電領軍終場上漲764點-財經焦點情報站",
+        "en": "Taiwan stocks intraday rebound over 2000 points, TSMC led close up 764 points - Financial Focus Intelligence Station"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=2330"
@@ -501,12 +501,12 @@
       "market": "tw",
       "symbol": "3231",
       "name": "緯創",
-      "source": "UDN Money",
-      "url": "https://money.udn.com/money/story/5612/9941126",
-      "published_at_utc": "2026-12-15T05:03:26Z",
+      "source": "富聯網",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNRkFvNll3SzQ1aUxiOEFYSXBtOGJKZ0dzaC0yMWV2V2YyNFB5d2dzY2tpYWh1MWFuTHNTZmpGeExWb0RkWWxZN2syZk5ac0pZZ2hUWEdGMFVBeGdfRW5NN3dOQ2tvZklfSmRZNzV6N0VtWGp0Uzl3NzhteW5CZUkxemZkMFJjZGdt?oc=5",
+      "published_at_utc": "2026-12-16T03:53:00Z",
       "title": {
-        "original": "甲骨文財報超預期 在手訂單卻縮水 台廠供應鏈受影響",
-        "en": "Oracle earnings beat expectations but backlog shrinks, Taiwan supply chain affected"
+        "original": "《電週邊》美系外資看AI基建延宕 點名緯創VR200出貨美國恐下修",
+        "en": null
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=3231"
@@ -515,11 +515,11 @@
       "market": "tw",
       "symbol": "2382",
       "name": "廣達",
-      "source": "富聯網",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNc1FscEZ5OGVuRmREeGltandWS1hpWVBTSF9PWW5la01ka05hblZIeWVrLVBncFBodjRjX1htdkpOd0wwLTMwYmpBY0V6UVdCT0Zyclh6YTJBd1JWelJTQTNGYU9kc1JQbHpZcDVNSXdvSnFUWXFrT2wyUks0TnEwWHMxd05lWFYw?oc=5",
-      "published_at_utc": "2026-12-15T07:58:00Z",
+      "source": "FTNN 新聞網",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9WbUd2eVFkQWFrV29xY3RRY09PRzlFUWxDYmlrdTN3QkMwdEJUa2IwUGxMdkhBdGxkMlpNYjdsSDZucjBTdkZUaXU5WQ?oc=5",
+      "published_at_utc": "2026-12-15T23:50:00Z",
       "title": {
-        "original": "《電週邊》廣達投資美國子公司QML及QCMH 約新台幣13.7億元",
+        "original": "鴻海、廣達、緯穎目標價誰最猛？5大AI伺服器股法人「只買這2檔」 冠軍明年EPS估飆224元",
         "en": null
       },
       "image": null,
@@ -529,11 +529,11 @@
       "market": "tw",
       "symbol": "3036",
       "name": "文曄",
-      "source": "三立新聞",
-      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5zZ2JXLXVlR1dPZ2xjQ0gtRU9hanc3NFBqZjBBcUhBcExSR3BSYk56SENWbFg3ZTJNcEtLaTEtNmI5bGxvS3Yw0gFLQVVfeXFMTlIwM2tRblpPUXRVRjNtYlZwdUdUbWQtc2d4WVNxQnBVZVNDVERQNldpWVdJSVJfYldrc2l5VXBtMHdlZ2F3TzE4c2N3?oc=5",
-      "published_at_utc": "2026-12-13T10:02:44Z",
+      "source": "CMoney",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9CSlA4WS1RVUxCUnotWjJXVG8wZF9WMXd0dWkyQVpkTnZwRG1pdFJqUTdXb1MxY0JWbkhwakhCSGhUaldjZHNwclBGOElxM21WWi1ndEdGaDc?oc=5",
+      "published_at_utc": "2026-12-16T04:37:18Z",
       "title": {
-        "original": "IC通路商文曄併購宣昶爆內線交易 北檢搜索傳喚16人",
+        "original": "3036 文曄- 嗚嗚，想打死自己- 股市爆料同學會",
         "en": null
       },
       "image": null,
@@ -543,11 +543,11 @@
       "market": "tw",
       "symbol": "6669",
       "name": "緯穎",
-      "source": "CMoney投資網誌",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQcFJfNHJpa241S0wzZjBNc2NUX3E2cW1JN25UTTNrcUJULW9HMnhaQ29rSmsyVjFCeGdCcVdZRHNSeHBQbWhfbUpmTlNfeFRpS0pVLW02eWRmejJJZ2NWVFdZVk1KVVcyZ1dva19yZ3k3dTExbW5fMUdrUnJfRXp6QmpXNmVYbm5UNlhPcG9NQi0?oc=5",
-      "published_at_utc": "2026-12-15T03:16:16Z",
+      "source": "CMoney",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE00Q2hyVldvQWZqck12cERSajdEMHRvcGRJcFA1aTkwbFlMZk1Ed2RHTlJhdVNzZW02NU1GUTFlRXpseHFfS1RfWTJkSFIxYlhLczBTYzAtclI?oc=5",
+      "published_at_utc": "2026-12-16T04:48:34Z",
       "title": {
-        "original": "【即時新聞】緯穎(6669)營收飆歷史次高！這「3檔代工股」同步遭調節還能追？",
+        "original": "6669 緯穎- 〈焦點股〉買盤湧進緯穎亮紅燈站回1500元關卡拚收復月線- 股市爆料同學會",
         "en": null
       },
       "image": null,

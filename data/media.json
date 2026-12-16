@@ -1434,6 +1434,18 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "3n92kRgmC14",
+          "title": "Cloudflare up 10% on a large contract",
+          "published_utc": "2026-12-16T02:30:25Z",
+          "kind": "short"
+        },
+        {
+          "id": "3W4337JnT3Y",
+          "title": "Europe approves Tesla driving software",
+          "published_utc": "2026-12-15T23:30:33Z",
+          "kind": "short"
+        },
+        {
           "id": "_wu03Xdr4ec",
           "title": "Claude widgets: why is Anthropic rising?",
           "published_utc": "2026-12-15T17:00:23Z",
@@ -1510,18 +1522,6 @@
           "title": "TSLA: Tesla: what now after merger talks end?",
           "published_utc": "2026-12-08T14:30:30Z",
           "kind": "short"
-        },
-        {
-          "id": "j0ANoxSbgQY",
-          "title": "Chips and cloud: why the slide?",
-          "published_utc": "2026-12-08T02:30:28Z",
-          "kind": "short"
-        },
-        {
-          "id": "s09F9ohdybA",
-          "title": "Merger collapse and funding questions?",
-          "published_utc": "2026-12-07T23:30:38Z",
-          "kind": "short"
         }
       ]
     },
@@ -1530,6 +1530,24 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "1OvyyCOjNHc",
+          "title": "群創技術獲獎，法人為何偏賣？",
+          "published_utc": "2026-12-16T02:15:36Z",
+          "kind": "short"
+        },
+        {
+          "id": "Ogzd4s-h194",
+          "title": "巴逆逆曬單，台灣50跌勢為何升溫？",
+          "published_utc": "2026-12-16T01:45:31Z",
+          "kind": "short"
+        },
+        {
+          "id": "vOiVrPT_HzU",
+          "title": "甲骨文：雲端爆發股價為何急漲？",
+          "published_utc": "2026-12-16T00:30:42Z",
+          "kind": "short"
+        },
         {
           "id": "FLj1BijFu6A",
           "title": "鴻海評等利多，股價為何仍跌？",
@@ -1601,30 +1619,24 @@
           "title": "富世達 (6805)：機器人題材能否翻身？",
           "published_utc": "2026-12-11T01:45:38Z",
           "kind": "short"
-        },
-        {
-          "id": "mml7vHeykzA",
-          "title": "中信金 (2891)與鴻海 (2317)：利多為何沒反映在股價？",
-          "published_utc": "2026-12-10T13:45:37Z",
-          "kind": "short"
-        },
-        {
-          "id": "sEBUe4vK0mI",
-          "title": "第 8 集｜好消息不少，股價為何還在跌？",
-          "published_utc": "2026-12-10T12:59:22Z",
-          "kind": "video"
-        },
-        {
-          "id": "EF7nZ4UAjy0",
-          "title": "智邦 (2345)：營收創高能帶股價走多遠？",
-          "published_utc": "2026-12-10T10:45:37Z",
-          "kind": "short"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "3n92kRgmC14",
+        "title": "Cloudflare up 10% on a large contract",
+        "published_utc": "2026-12-16T02:30:25Z",
+        "kind": "short"
+      },
+      {
+        "id": "3W4337JnT3Y",
+        "title": "Europe approves Tesla driving software",
+        "published_utc": "2026-12-15T23:30:33Z",
+        "kind": "short"
+      },
       {
         "id": "_wu03Xdr4ec",
         "title": "Claude widgets: why is Anthropic rising?",
@@ -1741,6 +1753,24 @@
       }
     ],
     "zh": [
+      {
+        "id": "1OvyyCOjNHc",
+        "title": "群創技術獲獎，法人為何偏賣？",
+        "published_utc": "2026-12-16T02:15:36Z",
+        "kind": "short"
+      },
+      {
+        "id": "Ogzd4s-h194",
+        "title": "巴逆逆曬單，台灣50跌勢為何升溫？",
+        "published_utc": "2026-12-16T01:45:31Z",
+        "kind": "short"
+      },
+      {
+        "id": "vOiVrPT_HzU",
+        "title": "甲骨文：雲端爆發股價為何急漲？",
+        "published_utc": "2026-12-16T00:30:42Z",
+        "kind": "short"
+      },
       {
         "id": "FLj1BijFu6A",
         "title": "鴻海評等利多，股價為何仍跌？",
