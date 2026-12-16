@@ -1434,6 +1434,18 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "e_UVXToEqsA",
+          "title": "Big Tech dividends: time for a rewrite?",
+          "published_utc": "2026-12-16T17:00:25Z",
+          "kind": "short"
+        },
+        {
+          "id": "ly7_EhV_3_8",
+          "title": "Oracle jumps, yet Nvidia stays jittery",
+          "published_utc": "2026-12-16T14:31:06Z",
+          "kind": "short"
+        },
+        {
           "id": "3n92kRgmC14",
           "title": "Cloudflare up 10% on a large contract",
           "published_utc": "2026-12-16T02:30:25Z",
@@ -1510,18 +1522,6 @@
           "title": "Insider sales, ad miss and a crash?",
           "published_utc": "2026-12-09T02:30:39Z",
           "kind": "short"
-        },
-        {
-          "id": "RnfXkayuYh4",
-          "title": "Texas and ratings: will prices react?",
-          "published_utc": "2026-12-08T17:00:26Z",
-          "kind": "short"
-        },
-        {
-          "id": "L-jq2CiTIIc",
-          "title": "TSLA: Tesla: what now after merger talks end?",
-          "published_utc": "2026-12-08T14:30:30Z",
-          "kind": "short"
         }
       ]
     },
@@ -1530,6 +1530,18 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "F8G1UiVu7CE",
+          "title": "緯穎大漲，逆轉秀誰帶動？",
+          "published_utc": "2026-12-16T13:45:40Z",
+          "kind": "short"
+        },
+        {
+          "id": "BbLQY20Bebk",
+          "title": "華邦電：記憶體題材為何點火？",
+          "published_utc": "2026-12-16T10:45:36Z",
+          "kind": "short"
+        },
         {
           "id": "1OvyyCOjNHc",
           "title": "群創技術獲獎，法人為何偏賣？",
@@ -1607,24 +1619,24 @@
           "title": "大立光 (3008)：蘋果新機備貨能救股價？",
           "published_utc": "2026-12-13T10:45:27Z",
           "kind": "short"
-        },
-        {
-          "id": "g0cUvVH2uSY",
-          "title": "富邦金 (2881)：AI基建題材為何未救股價？",
-          "published_utc": "2026-12-12T10:45:31Z",
-          "kind": "short"
-        },
-        {
-          "id": "pE0yQXcDawo",
-          "title": "富世達 (6805)：機器人題材能否翻身？",
-          "published_utc": "2026-12-11T01:45:38Z",
-          "kind": "short"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "e_UVXToEqsA",
+        "title": "Big Tech dividends: time for a rewrite?",
+        "published_utc": "2026-12-16T17:00:25Z",
+        "kind": "short"
+      },
+      {
+        "id": "ly7_EhV_3_8",
+        "title": "Oracle jumps, yet Nvidia stays jittery",
+        "published_utc": "2026-12-16T14:31:06Z",
+        "kind": "short"
+      },
       {
         "id": "3n92kRgmC14",
         "title": "Cloudflare up 10% on a large contract",
@@ -1753,6 +1765,18 @@
       }
     ],
     "zh": [
+      {
+        "id": "F8G1UiVu7CE",
+        "title": "緯穎大漲，逆轉秀誰帶動？",
+        "published_utc": "2026-12-16T13:45:40Z",
+        "kind": "short"
+      },
+      {
+        "id": "BbLQY20Bebk",
+        "title": "華邦電：記憶體題材為何點火？",
+        "published_utc": "2026-12-16T10:45:36Z",
+        "kind": "short"
+      },
       {
         "id": "1OvyyCOjNHc",
         "title": "群創技術獲獎，法人為何偏賣？",

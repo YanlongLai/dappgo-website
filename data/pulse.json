@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "built_at_utc": "2026-12-16T09:20:38Z",
+  "built_at_utc": "2026-12-16T20:15:42Z",
   "source": "https://dappgo.com/reports/",
   "markets": {
     "us": {
-      "report_date": "2026-12-15",
-      "generated_at_utc": "2026-12-15T21:47:37Z",
+      "report_date": "2026-12-16",
+      "generated_at_utc": "2026-12-16T19:22:35Z",
       "schema_version": "1.2.0",
-      "data_hash": "78bda3f21608395c8b3c722ca95918143530e20f7d20f0a9f0a35900961bcc87",
+      "data_hash": "da3d5e53aa4c534c5cc50208513c8abd2a98f7d615043e8e76e0827af9132b47",
       "coverage": {
         "covered": 44,
         "expected": 44,
@@ -15,114 +15,114 @@
       },
       "web_url": "https://dappgo.com/us-stocks/",
       "regime": "risk_off",
-      "breadth_score": 0.227,
-      "advance_decline_ratio": 0.42,
+      "breadth_score": 0.364,
+      "advance_decline_ratio": 5.29,
       "vol_regime": "high",
       "one_liner": {
         "en": "Today's report: 44 tickers, market regime: risk-off.",
-        "zh": "今日 44 檔個股，市場環境風險規避（SPY 跌破 200MA + 漲家數佔比僅 23% + 波動）。"
+        "zh": "今日 44 檔個股，市場環境風險規避（SPY 跌破 200MA + 波動偏高 = 風險規避）。"
       },
       "gainers": [
         {
           "symbol": "AVGO",
           "name": "Broadcom Inc.",
-          "return_pct": 12.15,
-          "close": 349.95
-        },
-        {
-          "symbol": "MU",
-          "name": "Micron Technology, Inc.",
-          "return_pct": 11.74,
-          "close": 743.26
-        },
-        {
-          "symbol": "ORCL",
-          "name": "Oracle Corporation",
-          "return_pct": 11.46,
-          "close": 108.32
+          "return_pct": 14.81,
+          "close": 363.24
         },
         {
           "symbol": "ANT",
           "name": "Anthropic",
-          "return_pct": 10.63,
-          "close": 129.22
+          "return_pct": 13.08,
+          "close": 133.97
+        },
+        {
+          "symbol": "ORCL",
+          "name": "Oracle Corporation",
+          "return_pct": 11.39,
+          "close": 110.67
+        },
+        {
+          "symbol": "MU",
+          "name": "Micron Technology, Inc.",
+          "return_pct": 8.59,
+          "close": 802.54
         }
       ],
       "losers": [
         {
-          "symbol": "EWT",
-          "name": "iShares MSCI Taiwan ETF",
-          "return_pct": -17.57,
-          "close": 70.92
-        },
-        {
-          "symbol": "MSFT",
-          "name": "Microsoft Corporation",
-          "return_pct": -11.45,
-          "close": 422.28
-        },
-        {
           "symbol": "IREN",
           "name": "IREN Limited",
-          "return_pct": -11.31,
-          "close": 11.84
+          "return_pct": -14.21,
+          "close": 12.26
         },
         {
           "symbol": "XOM",
           "name": "Exxon Mobil Corporation",
-          "return_pct": -9.9,
-          "close": 146.63
+          "return_pct": -10.03,
+          "close": 146.93
+        },
+        {
+          "symbol": "SHEL",
+          "name": "Shell plc",
+          "return_pct": -10.01,
+          "close": 89.73
+        },
+        {
+          "symbol": "CVX",
+          "name": "Chevron Corporation",
+          "return_pct": -9.28,
+          "close": 192.67
         }
       ],
       "picks": [
         {
-          "symbol": "ISRG",
-          "name": "Intuitive Surgical, Inc.",
-          "score": 56,
+          "symbol": "COST",
+          "name": "Costco Wholesale Corporation",
+          "score": 63,
           "signals": {
             "en": [
-              "Below MA20 3.6%",
-              "RSI 41 near oversold",
+              "Below MA20 5.6%",
+              "RSI 35 near oversold",
               "Golden KD cross"
             ],
             "zh": [
-              "低於 MA20 -3.6%",
-              "RSI 41 接近超賣",
+              "低於 MA20 -5.6%",
+              "RSI 35 接近超賣",
               "KD 黃金交叉"
             ]
           }
         },
         {
-          "symbol": "BABA",
-          "name": "Alibaba Group Holding Limited",
-          "score": 54,
+          "symbol": "AAPL",
+          "name": "Apple Inc.",
+          "score": 62,
           "signals": {
             "en": [
-              "Below MA20 3.7%",
-              "RSI 35 near oversold",
-              "MACD bullish turn"
+              "Below MA20 5.6%",
+              "RSI 33 near oversold",
+              "Golden KD cross"
             ],
             "zh": [
-              "低於 MA20 -3.7%",
-              "RSI 35 接近超賣",
-              "MACD 翻多"
+              "低於 MA20 -5.6%",
+              "RSI 33 接近超賣",
+              "KD 黃金交叉"
             ]
           }
         },
         {
-          "symbol": "NFLX",
-          "name": "Netflix Inc.",
-          "score": 46,
+          "symbol": "GOOG",
+          "name": "Alphabet Inc. (Class C)",
+          "score": 60,
           "signals": {
             "en": [
-              "Below MA20 1.6%",
-              "RSI 42 near oversold",
-              "MACD bullish turn"
+              "Below MA20 4.8%",
+              "RSI 37 near oversold",
+              "Golden KD cross"
             ],
             "zh": [
-              "低於 MA20 -1.6%",
-              "RSI 42 接近超賣",
-              "MACD 翻多"
+              "低於 MA20 -4.8%",
+              "RSI 37 接近超賣",
+              "KD 黃金交叉"
             ]
           }
         }
@@ -254,116 +254,116 @@
       ]
     },
     "options": {
-      "report_date": "2026-12-15",
-      "generated_at_utc": "2026-12-15T20:46:10Z",
+      "report_date": "2026-12-16",
+      "generated_at_utc": "2026-12-16T19:45:50Z",
       "schema_version": "1.4.0",
-      "data_hash": "9fb52853747d95b6f79ad61df88afd18c6e681ea3dc934ab7cadb2ef87892f24",
+      "data_hash": "71c3433acbab3b1b31876991b39e5c936762850e4c60b0dad099b04f36bceaa0",
       "coverage": {
-        "covered": 36,
+        "covered": 35,
         "expected": 36,
-        "status": "complete"
+        "status": "partial"
       },
       "web_url": "https://dappgo.com/options/",
       "ideas": [
         {
           "symbol": "SOXL",
           "strategy": "sell_put",
-          "strike": 28,
-          "premium": 2.86,
+          "strike": 32,
+          "premium": 3.2,
           "expiry": "2026-12-31",
-          "dte": 16,
-          "iv": 185.3,
-          "pop": 54.8,
-          "annualized": 233,
+          "dte": 15,
+          "iv": 175.5,
+          "pop": 55,
+          "annualized": 243.3,
           "score": 68.8
         },
         {
           "symbol": "AVGO",
           "strategy": "sell_put",
-          "strike": 320,
-          "premium": 1.32,
+          "strike": 325,
+          "premium": 1.02,
           "expiry": "2026-12-21",
-          "dte": 6,
-          "iv": 66,
-          "pop": 89.1,
-          "annualized": 25.1,
-          "score": 55.6
-        },
-        {
-          "symbol": "SNDK",
-          "strategy": "sell_put",
-          "strike": 75,
-          "premium": 2.45,
-          "expiry": "2026-12-24",
-          "dte": 9,
-          "iv": 113.5,
-          "pop": 68.3,
-          "annualized": 132.5,
-          "score": 55.3
+          "dte": 5,
+          "iv": 65.3,
+          "pop": 91,
+          "annualized": 22.9,
+          "score": 57
         },
         {
           "symbol": "AMD",
           "strategy": "sell_put",
-          "strike": 382.5,
-          "premium": 4.15,
+          "strike": 405,
+          "premium": 2.76,
           "expiry": "2026-12-21",
-          "dte": 6,
-          "iv": 88.3,
-          "pop": 80.6,
-          "annualized": 66,
-          "score": 54.5
+          "dte": 5,
+          "iv": 87.8,
+          "pop": 84.2,
+          "annualized": 49.7,
+          "score": 56.9
+        },
+        {
+          "symbol": "SNDK",
+          "strategy": "sell_put",
+          "strike": 82,
+          "premium": 2.15,
+          "expiry": "2026-12-24",
+          "dte": 8,
+          "iv": 113.3,
+          "pop": 70.2,
+          "annualized": 119.6,
+          "score": 55.2
         }
       ],
       "gainers": [
         {
-          "symbol": "ORCL",
-          "name": "Oracle Corporation",
-          "return_pct": 10.93,
-          "close": 109.38
-        },
-        {
-          "symbol": "NET",
-          "name": "Cloudflare, Inc.",
-          "return_pct": 10.14,
-          "close": 343.13
-        },
-        {
-          "symbol": "AMD",
-          "name": "Advanced Micro Devices, Inc.",
-          "return_pct": 3.81,
-          "close": 424.08
-        },
-        {
-          "symbol": "MRVL",
-          "name": "Marvell Technology, Inc.",
-          "return_pct": 2.86,
-          "close": 151.74
-        }
-      ],
-      "losers": [
-        {
-          "symbol": "EWT",
-          "name": "iShares MSCI Taiwan ETF",
-          "return_pct": -11.22,
-          "close": 71.53
-        },
-        {
-          "symbol": "ARCC",
-          "name": "Ares Capital Corporation",
-          "return_pct": -4.94,
-          "close": 17.62
-        },
-        {
-          "symbol": "SKHY",
-          "name": "SK hynix Inc.",
-          "return_pct": -4.15,
-          "close": 118.99
+          "symbol": "SOXL",
+          "name": "Direxion Daily Semiconductor Bull 3X Shares",
+          "return_pct": 17.98,
+          "close": 35.56
         },
         {
           "symbol": "SNDK",
           "name": "Sandisk Corporation",
-          "return_pct": -3.91,
-          "close": 82.83
+          "return_pct": 10.37,
+          "close": 90.78
+        },
+        {
+          "symbol": "SKHY",
+          "name": "SK hynix Inc.",
+          "return_pct": 8.53,
+          "close": 127.48
+        },
+        {
+          "symbol": "AMD",
+          "name": "Advanced Micro Devices, Inc.",
+          "return_pct": 8.46,
+          "close": 450.97
+        }
+      ],
+      "losers": [
+        {
+          "symbol": "SBUX",
+          "name": "Starbucks Corporation",
+          "return_pct": -0.99,
+          "close": 101.88
+        },
+        {
+          "symbol": "SPCX",
+          "name": "Space Exploration Technologies Corp. (SpaceX)",
+          "return_pct": -0.86,
+          "close": 147.96
+        },
+        {
+          "symbol": "TLT",
+          "name": "iShares 20+ Year Treasury Bond ETF",
+          "return_pct": -0.84,
+          "close": 81.64
+        },
+        {
+          "symbol": "AMZN",
+          "name": "Amazon.com Inc.",
+          "return_pct": -0.48,
+          "close": 249.66
         }
       ],
       "backtest": {
@@ -377,11 +377,11 @@
       "market": "us",
       "symbol": "ANT",
       "name": "Anthropic",
-      "source": "Motley Fool",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-survived-first-big-lockup-212401509.html",
-      "published_at_utc": "2026-12-15T21:24:01Z",
+      "source": "TipRanks",
+      "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-stock-ant-rises-piper-185237098.html",
+      "published_at_utc": "2026-12-16T18:52:37Z",
       "title": {
-        "original": "Anthropic Survived Its First Big Lockup Expiration. Is the Stock a Buy Before the End of the Year?",
+        "original": "Anthropic Stock (ANT) Rises; Piper Sandler Assigns Buy Rating, Cites “Rapid Innovation”",
         "en": null
       },
       "image": null,
@@ -389,85 +389,85 @@
     },
     {
       "market": "us",
+      "symbol": "NVDA",
+      "name": "NVIDIA Corporation",
+      "source": "Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/nvidia-ceo-huang-disclosed-more-sexual-encounters-with-foreign-nationals-nyt-reports-5088665",
+      "published_at_utc": "2026-12-16T18:37:12Z",
+      "title": {
+        "original": "Nvidia CEO Huang acknowledged more affairs with foreigners, sources say",
+        "en": null
+      },
+      "image": {
+        "url": "https://content-media.investing.com/trkd-images/LYNXNPEMBF01T_L.jpg",
+        "width": null,
+        "height": null
+      },
+      "news_url": "https://news.dappgo.com/us/?stock=NVDA"
+    },
+    {
+      "market": "us",
       "symbol": "AAPL",
       "name": "Apple Inc.",
-      "source": "CNBC",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOOVNFRC1TZmZlcXZqTE13eUFySXp2Zm1fVV9rYUllc0FlcGRrcmx5OGQ1VDRkRjJtcjIzcVd3bjlOZ0puX2FicnlKM2pTaGJHcmp0RWE4b2hCYk11LXFNdmNiRHYzc2pUaWdzUC1oNVlxM21Pd2t1dUJlcFNGckhiOEZiYTdXS1Y0VFlnRFp3OTZqU0lmcHUwbHE3SXJ1RTdNYVBGdHJ3M3Rya3R3OWoxSGl5MUU1dm5OeFFoQ0RrYzhDd3RxU2fSAcsBQVVfeXFMTVVEdVpLckExalJWVGdmU0FfTWpFQTh0eXVhZjlmbGpsbXEwTUZnS1FvZDd3MXdzd1ZmS1BFc0c1bkdJbzF2TnBSVHJaeXBlQ1lhb0NnU1FKTzlXMUgzZU5BaDFYRldTYUdDcjVfQTRnX0NWdnczVDlWUHN5cnU0M2tFUVBRQkt1S1BXVkJUbUZpdTQ5RVgtS3N5a1d3LWhCSWw4OEE1QUEtZ3JIN1RFYkw4WUVIMV94TGNjSldtRm9ETG9YY1dEYXJIYlk?oc=5",
-      "published_at_utc": "2026-12-15T20:10:10Z",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZ0NJQ3BRUU5aaFI1T1cxZlVCMXFZZFpJOEkzYkJfUTAtMXRMZVE3MEg4UUZqSE5vd29PU2NQMUdIUE1FR1RpWDJGMGxOYjVkQXpCekdIb0w4Q0NoS2hfVUdnQ2hQcVZEaEgycHBhZzFCUnFFRzZ5LXhFbENOLUFLQkVjMDZXai1VYXppajZ5Z0o?oc=5",
+      "published_at_utc": "2026-12-16T18:14:10Z",
       "title": {
-        "original": "As the AI trade cracks, Apple's options are doing something unusual. Here's one way to play it",
-        "en": "As the AI trade cracks, Apple's options are doing something unusual. Here's one way to play it"
+        "original": "Why Apple's $8.5 Billion Deal Matters for Micron",
+        "en": "Why Apple's $8.5 Billion Deal Matters for Micron"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/us/?stock=AAPL"
     },
     {
       "market": "us",
-      "symbol": "NVDA",
-      "name": "NVIDIA Corporation",
-      "source": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=ceda02678952f90716bc5eae79e2e237d2d966977c72185d14c36320fc6fa465",
-      "published_at_utc": "2026-12-15T19:20:02Z",
-      "title": {
-        "original": "Is Broadcom a Smarter AI Chip Bet Than Nvidia Right Now?",
-        "en": null
-      },
-      "image": {
-        "url": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2Fb7ae7bbf922b3f3e44b89cb8ef934574d1b01998-1290x860.jpg&w=1200&op=resize",
-        "width": 1200,
-        "height": 630
-      },
-      "news_url": "https://news.dappgo.com/us/?stock=NVDA"
-    },
-    {
-      "market": "us",
-      "symbol": "AVGO",
-      "name": "Broadcom Inc.",
-      "source": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=ceda02678952f90716bc5eae79e2e237d2d966977c72185d14c36320fc6fa465",
-      "published_at_utc": "2026-12-15T19:20:02Z",
-      "title": {
-        "original": "Is Broadcom a Smarter AI Chip Bet Than Nvidia Right Now?",
-        "en": "Is Broadcom a Smarter AI Chip Bet Than Nvidia Right Now?"
-      },
-      "image": {
-        "url": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2Fb7ae7bbf922b3f3e44b89cb8ef934574d1b01998-1290x860.jpg&w=1200&op=resize",
-        "width": 1200,
-        "height": 630
-      },
-      "news_url": "https://news.dappgo.com/us/?stock=AVGO"
-    },
-    {
-      "market": "us",
       "symbol": "MSFT",
       "name": "Microsoft Corporation",
-      "source": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=b5c7aa032361c4763043ab284a8ac49af022eeb4721eb0f5b7c26945613cdbc7",
-      "published_at_utc": "2026-12-15T19:13:29Z",
+      "source": "Cybersecurity Dive",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNVGVyVjdlaTFWdGhtX3JVZjRpOVBWYS1SdnNUMDlMOUYwYmp0YWU5SVJEUHk4SUQ1dTZ5Nk9GMzVoSlFPTHhhMnBxVF9wZ0J1NEtXNWwzYWdINU5iRmFoaTFFVDFIN2FHaUNvb1Nha0RtUE5yTWtCUDBQR3JGeENtckVnUjk0d3liZWk2VTRmRnJ0Mk1vYzBVeTJEYlE0b2NhY3p2cQ?oc=5",
+      "published_at_utc": "2026-12-16T17:54:29Z",
       "title": {
-        "original": "JPMorgan Sets Wall Street’s Lowest 2027 S&P 500 Target, Adds Microsoft To Top Stock List",
-        "en": "JPMorgan Sets Wall Street’s Lowest 2027 S&P 500 Target, Adds Microsoft To Top Stock List"
+        "original": "‘The scale here is really unreal’: Microsoft flaw opens floodgate of AI-fueled cyberattacks on federal agencies",
+        "en": "‘The scale here is really unreal’: Microsoft flaw opens floodgate of AI-fueled cyberattacks on federal agencies"
       },
-      "image": {
-        "url": "https://news.stocktwits-cdn.com/large_JPM_da38c7ee7e.webp",
-        "width": 200,
-        "height": 200
-      },
+      "image": null,
       "news_url": "https://news.dappgo.com/us/?stock=MSFT"
     },
     {
       "market": "us",
-      "symbol": "META",
-      "name": "Meta Platforms, Inc.",
-      "source": "MarketBeat Instant Alerts",
-      "url": "https://www.marketbeat.com/instant-alerts/list-virtual-reality-stocks-to-watch-today-december-15th-2026-12-15/",
-      "published_at_utc": "2026-12-15T19:12:33Z",
+      "symbol": "SPCX",
+      "name": "Space Exploration Technologies Corp. (SpaceX)",
+      "source": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=14a5ecfd04aa905f7aec1077babe1b666d3d7e1f4eda0abc792cb41748b01dc9",
+      "published_at_utc": "2026-12-16T17:52:02Z",
       "title": {
-        "original": "Virtual Reality Stocks To Watch Today - December 15th",
-        "en": "Virtual Reality Stocks To Watch Today - December 15th"
+        "original": "Should Investors Buy SpaceX Stock Before 2027? The Bull and Bear Case",
+        "en": null
       },
-      "image": null,
-      "news_url": "https://news.dappgo.com/us/?stock=META"
+      "image": {
+        "url": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2Fb20f5f629d5f4760fe3728b9d34b4f5e79deb513-2675x1783.jpg&w=1200&op=resize",
+        "width": 1200,
+        "height": 630
+      },
+      "news_url": "https://news.dappgo.com/us/?stock=SPCX"
+    },
+    {
+      "market": "us",
+      "symbol": "GOOG",
+      "name": "Alphabet Inc. (Class C)",
+      "source": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=fc815f866177ed5b09feaa49ab9d21319995b789fc983028d752c0256aaca636",
+      "published_at_utc": "2026-12-16T16:58:30Z",
+      "title": {
+        "original": "Piper Sandler Sees Google’s Hardware Business Growing “From $8 Billion” to $100 Billion-Plus. Watch Out, Nvidia",
+        "en": null
+      },
+      "image": {
+        "url": "https://res.cloudinary.com/tikr/images/w_600,h_400,c_scale/f_webp,q_auto/v1791890270/images/Cipher-Digital/Cipher-Digital.png?_i=AA",
+        "width": 1200,
+        "height": 630
+      },
+      "news_url": "https://news.dappgo.com/us/?stock=GOOG"
     },
     {
       "market": "tw",
