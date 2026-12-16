@@ -362,7 +362,7 @@
         <span class="lang-en">Privacy Policy</span>
         <span class="lang-zh">隱私政策</span>
             </h1>
-            <p class="updated"><span class="lang-en">Last updated: 2026-12-03</span><span class="lang-zh">最後更新：2026-12-03</span></p>
+            <p class="updated"><span class="lang-en">Last updated: 2026-12-15</span><span class="lang-zh">最後更新：2026-12-15</span></p>
         </div>
 
         <div class="legal-content">
@@ -370,58 +370,106 @@
     <div class="summary">
         <div class="lang-zh">
             <strong>重點摘要：</strong>
-            TW Stocks、US Stocks、Options Explorer、DappGo News 與 Number Merge 的資料流程不同。三款研究 App 的「選擇性詳細使用分析」在您未曾選擇時預設開啟（歐洲經濟區、英國與瑞士除外：在您於隱私提示中同意前維持關閉），可隨時在設定關閉；Firebase Crashlytics 當機報告依同一開關，在歐洲經濟區、英國與瑞士也須同樣先取得您的同意。開啟推播時，App 會在後端保存推播 token（Apple APNs／Google FCM）與一組匿名 Firebase uid。去除廣告與訂閱透過 Apple／Google 結帳並由 RevenueCat 驗證；US Stocks 估值頁會把 RevenueCat 匿名 App User ID 送到 DappGo 資料服務以確認訂閱。廣告同意由 Google UMP、Apple ATT 與裝置設定各自管理。AI 分析只使用公開市場數據。
+            TW Stocks、US Stocks、Options Explorer、DappGo News 與 Number Merge 的資料流程不同。三款研究 App 不需要註冊帳號，自選清單與警示存在手機上。2.1.0 版起，「使用分析」與「傳送當機報告」是設定中的兩個開關：在歐洲經濟區、英國與瑞士，您同意前不會傳送；其他地區預設開啟，可隨時關閉。App 啟動時仍會傳送少量運作所需的資料，例如 Google 的安裝編號，詳見下方說明。推播需要在我們的伺服器保存推播 token 與一組匿名 ID。購買由 Apple 或 Google 結帳，並由 RevenueCat 驗證。廣告選擇由 Google 隱私表單、Apple 追蹤授權與裝置設定各自管理。AI 分析只使用公開市場數據。
         </div>
         <div class="lang-en">
             <strong>TL;DR:</strong>
-            TW Stocks, US Stocks, Options Explorer, DappGo News, and Number Merge have different data flows. In the three research apps, “Optional detailed usage analytics” is on by default when you have not made a choice (except in the EEA, the UK and Switzerland, where it stays off until you consent in the privacy message), and you can turn it off in Settings anytime; Firebase Crashlytics crash reports follow the same switch and, in the EEA, the UK and Switzerland, the same consent. When you turn on push notifications, the app stores a push token (Apple APNs / Google FCM) and an anonymous Firebase uid on our backend. Ad removal and subscriptions are paid through Apple or Google and verified by RevenueCat; the US Stocks valuation page sends the anonymous RevenueCat App User ID to the DappGo data service to confirm a subscription. Advertising choices are handled separately by Google UMP, Apple ATT, and device settings. AI research uses public market data only.
+            TW Stocks, US Stocks, Options Explorer, DappGo News, and Number Merge have different data flows. The three research apps need no sign-up, and your watchlist and alerts are stored on your phone. From version 2.1.0, “Usage analytics” and “Send crash reports” are two separate switches in Settings. In the EEA, the UK and Switzerland neither is sent before you consent; elsewhere both are on by default and you can turn them off anytime. The app still sends a small amount of data it needs to run when it starts, such as a Google installation ID; see below. Push notifications need a push token and an anonymous ID on our servers. Purchases are paid through Apple or Google and verified by RevenueCat. Advertising choices are handled separately by Google's privacy form, Apple's tracking permission, and device settings. AI research uses public market data only.
         </div>
     </div>
 
     <section id="mobile-advanced-consent">
         <div class="lang-zh">
             <h2>研究 App：使用分析、當機報告與您的選擇</h2>
-            <p>此說明適用於 Options Explorer、US Stocks 與 TW Stocks 的 iOS／Android 版本（設定中顯示「選擇性詳細使用分析」）。Firebase Analytics（Google）採用 Advanced Consent Mode：SDK 啟動時四項同意目的預設拒絕，再依您的選擇更新；既有明確選擇沿用，沒有另外的遷移流程。在歐洲經濟區、英國與瑞士以外的地區，您尚未做出選擇時，此開關<strong>預設開啟</strong>，App 會授予分析儲存並傳送 App 使用與廣告成效的詳細自訂事件，用於產品分析與改善。</p>
-            <p>在歐洲經濟區、英國與瑞士，分析在您於 Google 隱私提示（UMP）中同意前一律維持關閉：尚未回答或選擇「不同意」時，App 不授予分析儲存，也不傳送詳細自訂事件；您同意（含「在裝置上儲存或存取資訊」目的）後才開啟，且每次啟動都會依您儲存的選擇重新套用。無論身處何地，在設定關閉此開關一律優先生效。Firebase Crashlytics 當機報告也適用相同規則：須開啟開關，且在這些地區須先取得您的同意，才會收集。</p>
-            <p>您可隨時在設定關閉，以停止後續詳細自訂事件與 Firebase Crashlytics 當機報告；關閉後 SDK 仍可能傳送有限的衡量訊號（App／裝置環境、時間、同意狀態及自動事件），這不是「完全不收集資料」模式，也不會自動刪除已處理資料。Firebase 依同意狀態與 SDK 設定處理分析識別碼；當機報告包含當機堆疊、裝置與系統資訊及畫面名稱，不包含使用者 ID、email 或自選清單。我們不傳送姓名、email 或使用者輸入的持倉內容。</p>
-            <p>分析開關不授予廣告儲存、廣告使用者資料、個人化廣告或 Apple 跨 App 追蹤權限。廣告選擇請使用設定中的廣告隱私選項與系統控制。Google 為衡量服務處理資料，詳見 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隱私政策</a>。如需查詢或請求刪除可識別的資料，請聯絡 <a href="mailto:admin@dappgo.com">admin@dappgo.com</a>；已彙總且無法識別的統計無法依個人定位刪除。</p>
+            <p>本節適用於 Options Explorer、US Stocks 與 TW Stocks 的 iOS／Android 2.1.0 及以後版本。較早的版本請見本節最後。</p>
+            <p><strong>兩個開關</strong>：「設定 → 隱私」中有「使用分析」與「傳送當機報告」，可以分開開關。</p>
+            <ul>
+                <li><strong>使用分析</strong>（Google Firebase Analytics）：您使用的畫面與功能、開啟或加入／移出自選的股票代號、在 Options Explorer 查看、比較或收藏的選擇權合約（股票、履約價、買權或賣權）、開啟的警示種類、廣告是否正常顯示、購買流程的步驟，以及 App 與裝置的基本資訊。我們用它改善 App。</li>
+                <li><strong>當機報告</strong>（Google Firebase Crashlytics）：錯誤種類與位置、畫面名稱、手機型號、系統與 App 版本，以及一組安裝識別碼。我們不會在報告中加入您的自選清單、email 或使用者 ID。</li>
+            </ul>
+            <p><strong>歐洲經濟區、英國與瑞士</strong>：您在 Google 隱私表單中同意前，不會傳送使用分析事件或當機報告；當機報告只留在手機上。您不同意時，兩者都不傳送，尚未送出的當機報告會刪除。在這些地區，只打開開關並不夠，還需要您在表單中同意。</p>
+            <p><strong>其他地區</strong>：兩者預設開啟，歡迎畫面會說明，您可隨時在設定中關閉。若您以前已關閉使用分析，當機報告也會維持關閉。</p>
+            <p><strong>關閉之後</strong>：不再傳送新的使用分析事件。關閉開關那一次使用期間產生的當機報告，仍可能在下次啟動時送出。關閉不會自動刪除已經送出的資料。</p>
+            <h3>回答表單前也會傳送的資料</h3>
+            <p>無論您在哪裡、是否已回答隱私表單，App 都會連線到以下服務：</p>
+            <ul>
+                <li><strong>Google 安裝編號</strong>：首次開啟時，Google Firebase 會為這次安裝登記一組編號（iOS 與 Android）。它識別的是 App 的這次安裝，不含您的姓名或 email。</li>
+                <li><strong>隱私表單</strong>：App 會向 Google 查詢是否需要顯示表單，並載入表單。</li>
+                <li><strong>購買狀態</strong>：RevenueCat 會建立一組匿名購買 ID，以確認您是否已購買去除廣告或訂閱。</li>
+                <li><strong>市場資料</strong>：下載公開市場資料時，提供資料的伺服器會收到您的 IP 位址、App 版本與系統版本。</li>
+            </ul>
+            <p>推播登記不在其中。2.1.0 版起，App 不會自行登記推播，只有在您打開通知後才會登記。詳見下方「推播通知」。</p>
+            <h3>存在手機上的資料</h3>
+            <p>自選清單、警示設定、目標價、最近搜尋與看過的股票、每日進度存在您的手機上，我們不會上傳整份清單。開啟使用分析時，您開啟、加入或移出某檔股票的動作會連同代號一起傳送，如上所述。</p>
+            <p><strong>智慧警示與到價提醒</strong>在手機上檢查。開啟警示後，App 會不時在背景下載公開市場資料，並在手機上與您的設定比對；我們不會收到您的警示內容。打開警示也表示您選擇接收通知，因此 App 會同時登記推播（見下方）。執行時間由系統決定，因此通知可能延後。</p>
+            <p>這些開關不會授予個人化廣告或 Apple 跨 App 追蹤的權限，廣告選擇請見下一節。Google 如何處理資料，詳見 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隱私政策</a>。如需查詢或請求刪除可識別的資料，請聯絡 <a href="mailto:admin@dappgo.com">admin@dappgo.com</a>；已彙總且無法識別的統計無法依個人定位刪除。</p>
+            <h3>2.1.0 以前的版本</h3>
+            <p>較早的版本只有一個開關「選擇性詳細使用分析」，同時控制使用分析與當機報告。未曾選擇時<strong>預設開啟</strong>；在歐洲經濟區、英國與瑞士，您在 Google 隱私提示（UMP）中同意前，不會傳送詳細事件與當機報告。關閉後，這些版本仍可能傳送有限的衡量訊號（App／裝置環境、時間、同意狀態及自動事件）。更新到 2.1.0 後，這些有限訊號也不再傳送。在系統已允許通知的手機上，這些版本會在啟動時登記推播，也可能早於您回答隱私表單。</p>
         </div>
         <div class="lang-en">
             <h2>Research apps: analytics, crash reports and your choices</h2>
-            <p>This section applies to the iOS and Android versions of Options Explorer, US Stocks, and TW Stocks that show “Optional detailed usage analytics” in Settings. Google Firebase Analytics uses Advanced Consent Mode: the SDK starts with all four consent purposes denied by default and is then updated from your choice. Existing explicit choices are used directly, without a separate migration flow. Outside the EEA, the UK and Switzerland, when you have not made a choice, the switch is <strong>on by default</strong>: the app grants analytics storage and sends detailed custom app-usage and ad-performance events for product analytics and improvement.</p>
-            <p>In the EEA, the UK and Switzerland, analytics stays off until you consent in Google's privacy message (UMP). If you have not answered, or chose “Do not consent”, the app does not grant analytics storage or send detailed custom events. It turns on only after you consent (including the “store and/or access information on a device” purpose), and your saved answer is re-applied at every launch. Wherever you are, turning the switch off in Settings always takes priority. Firebase Crashlytics crash reports follow the same rule: the switch must be on and, in these regions, you must have consented before any crash report is collected.</p>
-            <p>Turn it off in Settings anytime to stop future detailed custom events and Firebase Crashlytics crash reports. While it is off, the SDK may still send limited measurement signals (app/device context, time, consent state, and automatic events). This is not a no-data-collection mode, and turning it off does not automatically delete previously processed data. Firebase handles analytics identifiers according to consent and SDK configuration. Crash reports contain the stack trace, device and OS details, and the screen name, but no user ID, email, or watchlist. We do not send your name, email, or user-entered holdings.</p>
-            <p>The analytics switch does not grant ad storage, ad user data, personalized advertising, or Apple cross-app tracking permission. Use the separate advertising privacy options and system controls for advertising choices. Google processes measurement data as described in its <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>. Contact <a href="mailto:admin@dappgo.com">admin@dappgo.com</a> to ask about or request deletion of identifiable data; aggregated statistics that cannot identify you cannot be individually located for deletion.</p>
+            <p>This section applies to version 2.1.0 and later of Options Explorer, US Stocks, and TW Stocks on iOS and Android. Earlier versions are covered at the end of this section.</p>
+            <p><strong>Two switches</strong>: Settings → Privacy has “Usage analytics” and “Send crash reports”. You can turn each one on or off separately.</p>
+            <ul>
+                <li><strong>Usage analytics</strong> (Google Firebase Analytics): the screens and features you use, the symbols of stocks you open, follow or unfollow, the option contracts you look at in Options Explorer, compare or save (stock, strike price, put or call), the kinds of alerts you turn on, whether ads displayed correctly, steps in the purchase flow, and basic app and device information. We use it to improve the apps.</li>
+                <li><strong>Crash reports</strong> (Google Firebase Crashlytics): the type and place of the error, the screen name, the phone model, the system and app versions, and an installation identifier. We do not add your watchlist, email or a user ID to these reports.</li>
+            </ul>
+            <p><strong>In the EEA, the UK and Switzerland</strong>, no usage analytics events or crash reports are sent before you consent in Google's privacy form; crash reports stay on your phone. If you refuse, neither is sent, and unsent crash reports are deleted. In these regions turning on a switch is not enough: you also need to consent in the form.</p>
+            <p><strong>Elsewhere</strong>, both are on by default. The welcome screen says so, and you can turn them off in Settings anytime. If you had turned analytics off before, crash reports stay off too.</p>
+            <p><strong>After you turn a switch off</strong>, no new usage analytics events are sent. A crash report from the session in which you turned crash reports off may still be sent at the next start. Turning a switch off does not automatically delete data that was already sent.</p>
+            <h3>What is sent even before you answer the form</h3>
+            <p>Wherever you are, and whether or not you have answered the privacy form, the app contacts these services:</p>
+            <ul>
+                <li><strong>Google installation ID</strong>: on first open, Google Firebase registers an ID for this installation (iOS and Android). It identifies this copy of the app and contains no name or email.</li>
+                <li><strong>Privacy form</strong>: the app asks Google whether a form is needed, and loads it.</li>
+                <li><strong>Purchase status</strong>: RevenueCat creates an anonymous purchase ID to check whether you bought ad removal or a subscription.</li>
+                <li><strong>Market data</strong>: when the app downloads public market data, the servers that provide it receive your IP address, app version and system version.</li>
+            </ul>
+            <p>Push registration is not on this list. From version 2.1.0 the app never registers a new installation for push by itself, only after you turn notifications on. See “Push notifications” below.</p>
+            <h3>What stays on your phone</h3>
+            <p>Your watchlist, alert settings, target prices, recent searches, viewed stocks and daily progress are stored on your phone. We do not upload the list itself. When usage analytics is on, opening, following or unfollowing a stock is sent together with its symbol, as described above.</p>
+            <p><strong>Smart alerts and price alerts</strong> are checked on your phone. After you turn one on, the app downloads public market data in the background from time to time and compares it with your settings on the phone. We do not receive your alerts. Turning one on also counts as choosing notifications, so the app registers for push as well (see below). The system decides when this runs, so a notification can be late.</p>
+            <p>These switches do not grant personalized advertising or Apple cross-app tracking permission; see the next section for advertising choices. Google processes data as described in its <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>. Contact <a href="mailto:admin@dappgo.com">admin@dappgo.com</a> to ask about or request deletion of identifiable data; aggregated statistics that cannot identify you cannot be individually located for deletion.</p>
+            <h3>Versions before 2.1.0</h3>
+            <p>Earlier versions have one switch, “Optional detailed usage analytics”, for both usage analytics and crash reports. It is <strong>on by default</strong> when you have not made a choice. In the EEA, the UK and Switzerland, detailed events and crash reports are not sent before you consent in Google's privacy message (UMP). While the switch is off, these versions may still send limited measurement signals (app/device context, time, consent state, and automatic events). From version 2.1.0 these limited signals are no longer sent either. On phones where the system already allows notifications, these versions register for push at start, possibly before you answer the privacy form.</p>
         </div>
     </section>
 
     <section id="mobile-att">
         <div class="lang-zh">
-            <h2>iOS 研究 App：Apple 追蹤授權與廣告</h2>
-            <p>Options Explorer、US Stocks 與 TW Stocks 的 iOS 版本會使用 Apple 的 App Tracking Transparency（ATT）系統視窗，詢問是否允許跨其他公司 App 與網站的廣告追蹤。授權且符合適用廣告同意選擇時，Google Mobile Ads 可能使用廣告識別碼與廣告互動資料，結合其他公司提供的資料，用於個人化廣告與廣告成效衡量。這項系統授權與 UMP 廣告選擇、詳細使用分析開關各自獨立；其中一項同意不代表其他項目也同意。</p>
-            <p>拒絕、限制或無法確認 ATT 狀態時，App 只請求非個人化廣告（不授予廣告使用者資料與個人化），市場資訊與研究功能照常使用。廣告形式包括橫幅、回到 App 時的開啟廣告、事先提示的全螢幕插頁，以及您主動選擇觀看的獎勵廣告。我們不藉其他識別方式繞過拒絕追蹤的選擇。</p>
-            <p>您可以在 iOS「設定 → 隱私權與安全性 → 追蹤」變更授權；App 會在回到前景時重新檢查，已拒絕後不會反覆要求。Android 沒有 Apple ATT 視窗，使用 UMP 與裝置廣告控制。</p>
+            <h2>研究 App：廣告與 Apple 追蹤授權</h2>
+            <p>Options Explorer、US Stocks 與 TW Stocks 顯示 Google AdMob 廣告。廣告可能包括橫幅、事先提示的全螢幕插頁、您主動選擇觀看的獎勵廣告，以及 Android 上回到 App 時的開啟廣告。Google 可能處理裝置識別碼、由 IP 位址推估的大略位置、廣告互動與診斷資料。廣告與「使用分析」開關無關；關閉使用分析不會關閉廣告。</p>
+            <p><strong>iPhone 與 iPad</strong>：2.1.0 版起，App 最早在您第二次開啟時，才會顯示 Apple 的追蹤授權視窗（ATT）。在您回答之前，App 可能已經顯示廣告，但只請求非個人化廣告。您不允許時也是如此，市場資訊與研究功能照常使用。</p>
+            <p>只有在您允許追蹤後，App 才會請求個人化廣告；在歐洲經濟區、英國與瑞士，還需要您在 Google 隱私表單中同意相關廣告用途。此時 Google 可能使用廣告識別碼，結合其他公司 App 與網站的資料，用於個人化廣告與成效衡量。我們不會用其他識別方式繞過您的拒絕。</p>
+            <p>您可以在 iOS「設定 → 隱私權與安全性 → 追蹤」變更授權。<strong>Android</strong> 沒有 Apple 追蹤授權視窗，請使用 App 內的廣告隱私選項（適用時）與裝置的廣告設定。</p>
         </div>
         <div class="lang-en">
-            <h2>iOS research apps: Apple tracking authorization and ads</h2>
-            <p>The iOS versions of Options Explorer, US Stocks, and TW Stocks use Apple's App Tracking Transparency (ATT) system prompt to ask about advertising tracking across other companies' apps and websites. When authorized and consistent with applicable advertising choices, Google Mobile Ads may use advertising identifiers and ad-interaction data together with data from other companies for personalized advertising and ad measurement. ATT, UMP advertising choices, and the detailed usage analytics switch are separate; permission for one does not grant the others.</p>
-            <p>When ATT is denied, restricted, or cannot be verified, the app requests only non-personalized ads (ad user data and personalization are not granted); market information and research remain usable. Ad formats are banners, an app-open ad when you return to the app, full-screen interstitials announced in advance, and rewarded ads you choose to watch. We do not use alternative identifiers to bypass a tracking refusal.</p>
-            <p>Change authorization in iOS Settings → Privacy &amp; Security → Tracking. The app checks again on returning to the foreground and does not repeatedly ask after a refusal. Android does not show Apple's ATT prompt and uses UMP and device advertising controls.</p>
+            <h2>Research apps: ads and Apple tracking permission</h2>
+            <p>Options Explorer, US Stocks, and TW Stocks show Google AdMob ads. These may include banners, full-screen interstitials announced in advance, rewarded ads you choose to watch, and, on Android, an app-open ad when you return to the app. Google may process device identifiers, an approximate location inferred from your IP address, ad interactions and diagnostics. Ads do not depend on the “Usage analytics” switch; turning analytics off does not turn ads off.</p>
+            <p><strong>iPhone and iPad</strong>: from version 2.1.0, the app shows Apple's tracking prompt (App Tracking Transparency, ATT) the second time you open the app at the earliest. Ads may appear before you answer, but the app requests only non-personalized ads until then. The same applies if you do not allow tracking; market information and research remain usable.</p>
+            <p>The app requests personalized ads only after you allow tracking. In the EEA, the UK and Switzerland you must also consent to the advertising purposes in Google's privacy form. Google may then use the advertising identifier together with data from other companies' apps and websites for personalized advertising and ad measurement. We do not use alternative identifiers to bypass a refusal.</p>
+            <p>Change the permission in iOS Settings → Privacy &amp; Security → Tracking. <strong>Android</strong> does not show Apple's prompt; use the advertising privacy options in the app, where available, and your device's ad settings.</p>
         </div>
     </section>
 
     <section id="mobile-push-purchases">
         <div class="lang-zh">
             <h2>研究 App：推播通知、購買與訂閱</h2>
-            <p><strong>推播通知（選用）</strong>：您在 App 內同意並在系統允許通知後，App 會透過 Firebase Anonymous Auth 取得一組匿名 uid（保存在裝置上），並把推播 token（iOS 為 Apple APNs token，Android 為 Google FCM token）連同平台、bundle ID、訂閱市場、語言／地區、時區、通知偏好（例如訊號變化推播開關、追蹤的代號、勿擾時段）寫入 Firestore 的 <code>users/{uid}</code>，用於傳送您選擇的通知。若系統已允許通知，App 啟動時會同步最新 token。uid 與 token 不包含姓名、email 或 Apple／Google 帳號。您可在 App 設定或系統設定關閉通知；如需刪除這些紀錄，請使用支援此功能的 App 內「刪除我的資料」（Options Explorer）或來信 <a href="mailto:admin@dappgo.com">admin@dappgo.com</a>。自下一版 App 起，推播註冊、通知偏好與 App 內意見回饋改由 DappGo 自有伺服器（data.dappgo.com）處理，不再寫入 Google Firestore。</p>
-            <p><strong>去除廣告與訂閱</strong>：購買透過 Apple App Store 或 Google Play 結帳，DappGo 不接觸信用卡或銀行資訊。RevenueCat 為我們處理購買驗證與權益，接收商店交易資訊與一組匿名 App User ID（由 RevenueCat SDK 產生，不是您的 Apple ID 或 Google 帳號）；RevenueCat 也會收到廣告曝光與收益事件，用於收益統計。</p>
-            <p><strong>US Stocks 估值頁</strong>：讀取估值資料時，App 會在請求標頭附上 RevenueCat 匿名 App User ID，DappGo 資料服務（data.dappgo.com）據此向 RevenueCat 查詢訂閱是否有效，結果僅在伺服器記憶體暫存最多 72 小時，不用於分析或廣告。7 天免費試用不需付款資料：資料服務發出一張有簽章、含到期時間的試用憑證，保存在您裝置的鑰匙圈／安全儲存，之後隨估值請求送出；憑證不含裝置或個人識別碼。</p>
+            <p><strong>推播通知（選用）</strong>：2.1.0 版起，只有在您打開通知後，App 才會登記推播。您可以點選通知小卡、打開任一警示，或在設定中開啟。這是您要求的服務，因此會立即登記，與隱私表單無關：表單管的是使用分析、當機報告和廣告，不論您是否回答或同意，都可以使用通知。</p>
+            <p>登記時，App 會透過 Google Firebase 建立一組匿名帳號 ID，並把推播 token（iOS 為 Apple APNs token，Android 為 Google FCM token）連同平台、App 名稱、市場、語言／地區、時區與通知設定，保存在 DappGo 的伺服器（data.dappgo.com），用於傳送通知。這些資料不含姓名、email 或 Apple／Google 帳號。您可在 App 設定或系統設定關閉通知，也可用「設定 → 隱私 → 刪除我的資料」刪除這筆紀錄。</p>
+            <p><strong>2.1.0 以前的版本</strong>會在系統允許通知時登記推播。Android 12 及更早版本預設允許通知，因此可能在首次開啟 App 時就已登記。更新後，既有的登記會繼續有效並保持更新，直到您刪除資料。</p>
+            <p><strong>去除廣告與訂閱</strong>：購買透過 Apple App Store 或 Google Play 結帳，DappGo 不接觸信用卡或銀行資訊。RevenueCat 為我們處理購買驗證與權益，接收商店交易資訊與一組匿名 App User ID（由 RevenueCat SDK 產生，不是您的 Apple ID 或 Google 帳號）；RevenueCat 也會收到廣告曝光、點擊與收益事件，用於收益統計。這不受「使用分析」開關控制。</p>
+            <p><strong>估值頁</strong>：若您有有效的訂閱，App 讀取估值資料時會附上 RevenueCat 匿名 App User ID，讓 DappGo 資料服務（data.dappgo.com）確認訂閱是否有效，不用於分析或廣告。</p>
+            <p><strong>7 天估值試用</strong>：不需要付款資料，到期自動結束，不會收費；試用期間仍會顯示廣告。資料服務會發出一張有期限的試用憑證，存在您的手機上，之後隨估值請求送出。憑證不含裝置或個人識別碼。</p>
         </div>
         <div class="lang-en">
             <h2>Research apps: push notifications, purchases and subscriptions</h2>
-            <p><strong>Push notifications (optional)</strong>: after you agree in the app and the system allows notifications, the app obtains an anonymous uid through Firebase Anonymous Authentication (kept on the device) and writes your push token (an Apple APNs token on iOS, a Google FCM token on Android) to <code>users/{uid}</code> in Firestore, together with platform, bundle ID, subscribed markets, language/region, time zone and notification preferences (for example the signal-change switch, followed tickers and quiet hours). This is used only to deliver the notifications you chose. If notifications are already allowed, the app refreshes the token at launch. The uid and token contain no name, email, or Apple/Google account. Turn notifications off in the app or in system settings; to delete these records, use the in-app "Delete my data" where available (Options Explorer) or email <a href="mailto:admin@dappgo.com">admin@dappgo.com</a>. Starting with the next app versions, push registration, notification preferences and in-app feedback are processed on DappGo's own servers (data.dappgo.com) instead of Google Firestore.</p>
-            <p><strong>Ad removal and subscriptions</strong>: purchases are paid through the Apple App Store or Google Play; DappGo never receives card or bank details. RevenueCat processes purchase validation and entitlements for us and receives store transaction details and an anonymous App User ID generated by the RevenueCat SDK (not your Apple ID or Google account). RevenueCat also receives ad impression and revenue events for revenue reporting.</p>
-            <p><strong>US Stocks valuation page</strong>: valuation requests carry the anonymous RevenueCat App User ID in a request header. The DappGo data service (data.dappgo.com) uses it to ask RevenueCat whether the subscription is active and keeps the answer only in server memory for up to 72 hours; it is not used for analytics or advertising. The 7-day free trial needs no payment details: the data service issues a signed trial pass with an expiry time, which is stored in your device keychain / secure storage and sent with valuation requests. The pass contains no device or personal identifier.</p>
+            <p><strong>Push notifications (optional)</strong>: from version 2.1.0, the app registers for push only after you turn notifications on. You can do this from the notification card, by turning on any alert, or in Settings. You asked for this service, so the app registers right away, whatever the privacy form says. The form covers usage analytics, crash reports and ads; you can use notifications whether or not you have answered it or consented.</p>
+            <p>To register, the app creates an anonymous account ID through Google Firebase and stores your push token (an Apple APNs token on iOS, a Google FCM token on Android) on DappGo's servers (data.dappgo.com), together with platform, app name, market, language/region, time zone and notification settings. We use this to deliver notifications. The record contains no name, email, or Apple/Google account. You can turn notifications off in the app or in system settings, and delete the record with Settings → Privacy → “Delete my data”.</p>
+            <p><strong>Versions before 2.1.0</strong> register for push when the system allows notifications. Android 12 and earlier allow them by default, so this may have happened the first time you opened the app. After you update the app, an existing registration continues and is kept current until you delete your data.</p>
+            <p><strong>Ad removal and subscriptions</strong>: purchases are paid through the Apple App Store or Google Play; DappGo never receives card or bank details. RevenueCat processes purchase validation and entitlements for us and receives store transaction details and an anonymous RevenueCat App User ID generated by its SDK (not your Apple ID or Google account). RevenueCat also receives ad impression, click and revenue events for revenue reporting. The “Usage analytics” switch does not control this.</p>
+            <p><strong>Valuation page</strong>: if you have an active subscription, valuation requests carry the anonymous RevenueCat App User ID so that the DappGo data service (data.dappgo.com) can confirm it. It is not used for analytics or advertising.</p>
+            <p><strong>7-day valuation trial</strong>: it needs no payment details, ends by itself and charges nothing. Ads still show during the trial. The data service issues a signed trial pass with an expiry time, which is stored on your phone and sent with valuation requests. The pass contains no device or personal identifier.</p>
         </div>
     </section>
 
@@ -533,14 +581,15 @@
     <div class="lang-zh">
         <h2>我們收集什麼</h2>
 
-        <p><strong>以下 Firebase / Firestore 項目依 App 而異：TW Stocks、US Stocks 與 Options Explorer 的選用功能使用方式不同；Number Merge 請見上方專屬說明。</strong></p>
+        <p><strong>以下 App 項目適用於 TW Stocks、US Stocks 與 Options Explorer；Number Merge 與 DappGo News 請見上方專屬說明。</strong></p>
 
         <h3>App 使用資料</h3>
         <ul>
-            <li><strong>匿名 Firebase uid</strong>（Firebase Anonymous Auth 自動產生，存在裝置上）— 三款研究 App 在您開啟推播時使用，Options Explorer 的 App 內刪除功能也會用它找到您的紀錄；<u>未綁定您的姓名或 email</u>。詳見上方「推播通知、購買與訂閱」。</li>
-            <li><strong>推播 token</strong>（Apple APNs／Google FCM）與通知偏好 — 僅在您開啟推播後收集。</li>
-            <li><strong>RevenueCat 匿名 App User ID</strong> — 用於購買驗證；US Stocks 估值頁也會送到 DappGo 資料服務確認訂閱。</li>
-            <li><strong>使用事件與當機報告</strong>：研究 App 依上方說明處理有限衡量訊號、詳細自訂事件與 Crashlytics 當機報告（歐洲經濟區、英國與瑞士以外預設開啟，這些地區須先同意；可隨時在設定關閉）。Google Mobile Ads 的廣告資料處理獨立依廣告設定、同意與裝置控制進行。</li>
+            <li><strong>安裝編號</strong> — Google Firebase 在首次開啟時登記，用於運作其服務。</li>
+            <li><strong>匿名帳號 ID、推播 token（Apple APNs／Google FCM）與通知設定</strong> — 您打開通知後收集（較早版本：系統允許通知後）；<u>不連結您的姓名或 email</u>。</li>
+            <li><strong>RevenueCat 匿名 App User ID 與購買紀錄</strong> — 用於驗證購買與訂閱。</li>
+            <li><strong>使用分析與當機報告</strong> — 依上方說明與您的選擇收集。</li>
+            <li><strong>廣告資料</strong> — 由 Google 處理裝置識別碼、大略位置、廣告互動與診斷資料，依廣告選擇與裝置設定而定。</li>
         </ul>
 
         <h3>訂閱 email</h3>
@@ -558,7 +607,7 @@
             <li><strong>Feedback Form</strong>：Email（選填）/ 產品 / 類型 / 訊息 / App 版本（選填）。</li>
         </ul>
         <p>
-            這些資料透過 Google Forms 處理（Google 為 DappGo 的 data processor），儲存於 Google Workspace（admin@dappgo.com 帳號），保留期限為 3 年（之後永久刪除，包含所有識別欄位，不保留可重新識別的資料），用途僅限回覆您的提交與內部產品改善，不會用來行銷、不轉售給第三方。
+            這些資料透過 Google Forms 處理，儲存於我們的 Google Workspace 帳號，只用於回覆您的提交與改善產品，不會用來行銷，也不會轉售給第三方。我們會保留到您要求刪除為止，請來信 <a href="mailto:admin@dappgo.com">admin@dappgo.com</a> 提出。
         </p>
 
         <h3>網站 analytics</h3>
@@ -569,14 +618,15 @@
     <div class="lang-en">
         <h2>What we collect</h2>
 
-        <p><strong>The Firebase / Firestore items below vary by app: TW Stocks, US Stocks, and Options Explorer use different optional flows. See the Number Merge section above for that game's separate data flow.</strong></p>
+        <p><strong>The app items below apply to TW Stocks, US Stocks, and Options Explorer. See the sections above for Number Merge and DappGo News.</strong></p>
 
         <h3>App usage</h3>
         <ul>
-            <li>Anonymous Firebase uid (auto-generated by Firebase Anonymous Auth, stored on device) — used by the three research apps when you turn on push notifications, and by Options Explorer's in-app deletion to find your records; <u>it is not linked to your name or email</u>. See "push notifications, purchases and subscriptions" above.</li>
-            <li>Push token (Apple APNs / Google FCM) and notification preferences — collected only after you turn on notifications.</li>
-            <li>Anonymous RevenueCat App User ID — used for purchase validation; the US Stocks valuation page also sends it to the DappGo data service to confirm a subscription.</li>
-            <li>Usage events and crash reports: research apps process limited measurement signals, detailed custom events, and Crashlytics crash reports as described above (on by default outside the EEA, the UK and Switzerland, where they need your consent first; can be turned off in Settings). Google Mobile Ads data handling is independent and follows advertising configuration, consent, and device controls.</li>
+            <li><strong>Installation ID</strong> — registered by Google Firebase on first open to run its services.</li>
+            <li><strong>Anonymous account ID, push token (Apple APNs / Google FCM) and notification settings</strong> — collected after you turn notifications on (earlier versions: once the system allows notifications); <u>not linked to your name or email</u>.</li>
+            <li><strong>Anonymous RevenueCat App User ID and purchase records</strong> — used to verify purchases and subscriptions.</li>
+            <li><strong>Usage analytics and crash reports</strong> — collected as described above and according to your choices.</li>
+            <li><strong>Advertising data</strong> — Google processes device identifiers, approximate location, ad interactions and diagnostics, depending on your advertising choices and device settings.</li>
         </ul>
 
         <h3>Subscription email</h3>
@@ -594,7 +644,7 @@
             <li><strong>Feedback Form</strong>: Email (optional) / Product / Type / Message / App version (optional).</li>
         </ul>
         <p>
-            Form data is processed by Google Forms (Google as DappGo's data processor), stored in Google Workspace under admin@dappgo.com, retained for 3 years (then permanently deleted — all identifying fields removed; no re-identifiable data is retained), and used only to reply to your submission and improve the product. It is not used for marketing or resold to third parties; processing by the disclosed service providers still applies.
+            Form data is processed by Google Forms and stored in our Google Workspace account. We use it only to reply to you and improve the product, not for marketing, and we do not resell it. We keep it until you ask us to delete it; email <a href="mailto:admin@dappgo.com">admin@dappgo.com</a> to ask.
         </p>
 
         <h3>Website analytics</h3>
@@ -603,71 +653,53 @@
         </p>
     </div>
 
-    <!-- Firestore collections (C1 disclosure) -->
+    <!-- Server-side records of the research apps -->
     <div class="lang-zh">
-        <h2>App 端儲存的 Firestore 集合</h2>
-        <p>
-            使用需要後端服務的 App 功能時，App 可能透過 Firebase Anonymous Auth 取得一組<strong>匿名 uid</strong>。此 uid 為 Firebase 自動產生的隨機識別碼，<strong>不包含您的姓名、email、Apple ID 或任何直接識別資訊</strong>。三款研究 App 都不會在一般瀏覽時建立此識別碼；只有開啟選用推播（或 Options Explorer 的回饋功能）時才會使用。
-        </p>
-        <p>
-            以下為目前使用中的集合及歷史資料說明（Firebase 為資料處理者）：
-        </p>
+        <h2>研究 App 在我們伺服器上的紀錄</h2>
+        <p>這些紀錄連結的是匿名帳號 ID，不含姓名、email、Apple ID 或 Google 帳號。</p>
         <ul>
-            <li><strong><code>events/</code></strong> — 部分其他股票 App 版本的匿名事件紀錄。Options Explorer 目前版本不寫入此集合；既有舊資料依原本的保留政策處理。</li>
-            <li><strong><code>feedback/</code></strong> — 使用者主動透過 App 內 Feedback 表單提交的文字意見：uid、類別、評分、訊息內容、App 版本。用於產品改善與審計紀錄。<strong>保留：3 年後刪除識別欄位。</strong></li>
-            <li><strong><code>users/{uid}</code></strong> — 推播 token（iOS：Apple APNs；Android：Google FCM）、平台、通知偏好、locale、device_tz、bundle_id、訂閱市場（markets_subscribed）、註冊時間；模擬器註冊另標記 is_simulator。token 為 Apple／Google 提供的不透明裝置識別碼，不包含姓名或帳號。<strong>保留：直到您刪除資料或 token 失效為止；關閉通知會停止發送。</strong></li>
-            <li><strong><code>push_log/</code></strong> — 推播發送嘗試紀錄：uid、market、結果（success/failure）、timestamp。用於除錯與發送品質監測。<strong>保留：30 天以上，依除錯需要。</strong></li>
-            <li><strong><code>iv_history/{ticker}</code></strong> — 每檔 ticker 的每日 IV 快照。<strong>不與使用者綁定，無隱私影響。</strong></li>
+            <li><strong>推播登記</strong>：推播 token、平台、App、市場、語言／地區、時區、通知設定與登記時間。<strong>保留到您刪除資料為止。</strong>關閉通知會停止發送，但不會刪除紀錄；移除 App 前，請先在 App 內刪除。</li>
+            <li><strong>推播發送紀錄</strong>：匿名帳號 ID、市場、結果與時間，用於確認通知是否送達。<strong>約保留 7 天。</strong></li>
+            <li><strong>意見回饋</strong>：舊版 Options Explorer 可在 App 內送出意見，內容包括文字、類別、評分、App 版本與系統版本。2.1.0 版改為開啟我們的支援頁面。</li>
+            <li><strong>舊版資料</strong>：較早的 App 版本可能留下匿名事件紀錄。</li>
         </ul>
-        <p>
-            Options Explorer 可在 App「設定」內點選「<strong>刪除我的資料</strong>」，立即清除上述與您 uid 相關的 Firestore 文件；US Stocks 與 TW Stocks 請來信要求刪除。如需更進階的請求（例如資料匯出、特定欄位修正），請來信 <a href="mailto:admin@dappgo.com">admin@dappgo.com</a>。
-        </p>
+        <p>三款 App 都可在「設定 → 隱私 → <strong>刪除我的資料</strong>」刪除推播登記、意見回饋與舊版事件紀錄。逐步說明與會保留的資料，見<a href="/zh/delete-data/">刪除你的資料</a>。其他請求（例如資料匯出或更正）請來信 <a href="mailto:admin@dappgo.com">admin@dappgo.com</a>。</p>
     </div>
     <div class="lang-en">
-        <h2>Firestore collections stored on our backend</h2>
-        <p>
-            When a feature needs a backend service, the app may obtain an <strong>anonymous uid</strong> via Firebase Anonymous Authentication. This is a random identifier issued by Firebase and contains <strong>no name, email, Apple ID, or other directly-identifying information</strong>. None of the three research apps creates it during ordinary browsing; it is used only when you turn on optional push notifications (or for Options Explorer feedback).
-        </p>
-        <p>
-            The collections in use, and historical records (Firebase acts as data processor):
-        </p>
+        <h2>Research app records on our servers</h2>
+        <p>These records are linked to the anonymous account ID. They contain no name, email, Apple ID or Google account.</p>
         <ul>
-            <li><strong><code>events/</code></strong> — anonymous product-event records from some other stock-app versions. The current Options Explorer version does not write to this collection; legacy records follow their existing retention policy.</li>
-            <li><strong><code>feedback/</code></strong> — user-submitted text feedback from the in-app Feedback form: uid, category, rating, body, app version. Used for product improvement and audit. <strong>Retention: identifying fields removed after 3 years.</strong></li>
-            <li><strong><code>users/{uid}</code></strong> — push token (Apple APNs on iOS, Google FCM on Android), platform, notification preferences, locale, device_tz, bundle_id, markets_subscribed, registration time; simulator registrations are marked is_simulator. Tokens are opaque device identifiers issued by Apple or Google and contain no name or account. <strong>Retention: until you delete your data or the token becomes invalid; turning notifications off stops delivery.</strong></li>
-            <li><strong><code>push_log/</code></strong> — record of push delivery attempts: uid, market, outcome (success/failure), timestamp. Used for debugging and delivery-quality monitoring. <strong>Retention: 30+ days as needed for debugging.</strong></li>
-            <li><strong><code>iv_history/{ticker}</code></strong> — per-ticker daily IV snapshot. <strong>Not user-scoped, no privacy impact.</strong></li>
+            <li><strong>Push registration</strong>: push token, platform, app, market, language/region, time zone, notification settings and registration time. <strong>Kept until you delete your data.</strong> Turning notifications off stops delivery but does not delete the record, so delete it in the app before you remove the app.</li>
+            <li><strong>Push delivery log</strong>: anonymous account ID, market, result and time, used to check that notifications arrive. <strong>Kept for about 7 days.</strong></li>
+            <li><strong>Feedback</strong>: older versions of Options Explorer could send feedback from the app, with the text, category, rating, app version and system version. Version 2.1.0 opens our support page instead.</li>
+            <li><strong>Records from older versions</strong>: earlier app versions may have left anonymous event records.</li>
         </ul>
-        <p>
-            In Options Explorer, tap <strong>"Delete my data"</strong> in Settings to immediately clear the Firestore documents tied to your uid; for US Stocks and TW Stocks, email us to request deletion. For more advanced requests (export, field-level correction), email <a href="mailto:admin@dappgo.com">admin@dappgo.com</a>.
-        </p>
+        <p>In all three apps, Settings → Privacy → <strong>“Delete my data”</strong> deletes the push registration, feedback and records from older versions. Step-by-step instructions, and what is kept: <a href="/delete-data/">Delete your data</a>. For other requests, such as export or correction, email <a href="mailto:admin@dappgo.com">admin@dappgo.com</a>.</p>
     </div>
 
     <!-- AI Processing -->
     <div class="lang-zh">
         <h2>AI 處理</h2>
         <p>
-            DappGo 使用第三方大型語言模型（Google Gemini）對公開市場數據生成分析與洞察。重要說明：
+            DappGo 使用第三方 AI 服務，對公開市場數據生成分析與洞察。重要說明：
         </p>
         <ul>
             <li>AI prompt 內容<strong>僅包含公開市場數據</strong>（股價、成交量、財報、新聞標題等公開資訊），<strong>絕不包含您的個人資料、watchlist、表單內容、或任何 App 使用紀錄</strong>。</li>
             <li>AI 生成的內容是模型對公開資料的解讀，<strong>不構成投資建議</strong>，亦不替代專業財務諮詢。</li>
             <li>我們<strong>不使用您的資料訓練任何 ML 模型</strong>。</li>
-            <li>第三方 AI 提供者：Google Gemini API（依
-                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> 處理）。</li>
+            <li>進行這項分析時，這些服務只會收到公開市場數據，不會收到您的個人資料。</li>
         </ul>
     </div>
     <div class="lang-en">
         <h2>AI Processing</h2>
         <p>
-            DappGo uses third-party large language models (Google Gemini) to generate analysis and insights on public market data. Key points:
+            DappGo uses third-party AI services to generate analysis and insights on public market data. Key points:
         </p>
         <ul>
             <li>AI prompts contain ONLY public market data (prices, volume, earnings, news headlines) — never your personal info, watchlist, form submissions, or app usage.</li>
             <li>AI-generated content is the model's interpretation of public data and does <strong>NOT</strong> constitute investment advice or a substitute for professional counsel.</li>
             <li>We do <strong>NOT</strong> use your data to train any ML model.</li>
-            <li>Third-party AI provider: Google Gemini API (processed under
-                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>).</li>
+            <li>For this analysis, these services receive public market data only, never your personal data.</li>
         </ul>
     </div>
 
@@ -698,16 +730,16 @@
         <h2>第三方服務</h2>
         <ul>
             <li><strong>Google Analytics 4</strong>（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy</a>，Google LLC）— 網站匿名訪客分析，IP 已自動匿名化；資料中心 US。</li>
-            <li><strong>Firebase Analytics（GA4 in-app，Google LLC）</strong> — 研究 App 使用上方說明的 Advanced Consent Mode，詳細自訂事件依「選擇性詳細使用分析」開關（歐洲經濟區、英國與瑞士以外預設開啟，這些地區須先同意）；DappGo News 與 Number Merge 依 UMP 同意狀態。產品分析事件不存於 Firestore。</li>
-            <li><strong>Firebase Crashlytics</strong>（Google LLC）— 研究 App 的當機報告，依同一分析開關；在歐洲經濟區、英國與瑞士也須先取得 UMP 同意。</li>
-            <li><strong>Firebase Firestore &amp; Anonymous Auth</strong>（Google LLC）— 研究 App 的推播註冊與回饋後端；儲存 users、push_log、feedback、iv_history 及舊事件資料，以匿名 uid 連結。資料中心 US（multi-region nam5）；歐盟傳輸依 Google 的 DPF 認證與 Firebase DPA 中的 SCCs。</li>
-            <li><strong>Apple Push Notification Service (APNs) 與 Firebase Cloud Messaging (FCM)</strong>（Apple Inc.／Google LLC）— 傳遞推播通知至您的 iOS／Android 裝置。我們將不透明的推播 token 儲存於 <code>users/{uid}</code>，並透過 Apple／Google 伺服器傳送通知 payload。Apple 不向我們透露您的 Apple ID。資料處理依 <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 隱私政策</a>規範。</li>
+            <li><strong>Firebase Analytics</strong>（Google LLC）— 研究 App 的使用分析，依上方說明與您的選擇；DappGo News 與 Number Merge 依 UMP 同意狀態。</li>
+            <li><strong>Firebase Crashlytics</strong>（Google LLC）— 研究 App 的當機報告，依上方說明與您的選擇。</li>
+            <li><strong>Firebase 安裝編號與匿名帳號</strong>（Google LLC）— 登記 App 的安裝編號，並為推播建立匿名帳號 ID。較早版本的匿名紀錄也曾存放於 Google。歐盟傳輸依 Google 的 DPF 認證與 Firebase DPA 中的 SCCs。</li>
+            <li><strong>Apple Push Notification Service (APNs) 與 Firebase Cloud Messaging (FCM)</strong>（Apple Inc.／Google LLC）— 傳遞推播通知至您的 iOS／Android 裝置。我們在自己的伺服器保存推播 token，並透過 Apple／Google 伺服器傳送通知內容。Apple 不向我們透露您的 Apple ID。資料處理依 <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 隱私政策</a>規範。</li>
             <li><strong>Google Forms</strong>（Google LLC）— 處理 Contact Form 與 Feedback Form 提交；data sub-processor for DappGo。</li>
             <li><strong>Google Workspace</strong>（Google LLC）— admin@dappgo.com 信箱、Drive 儲存 Form 回應、Apps Script 執行週期任務（每週彙總、每日報告寄送）。</li>
-            <li><strong>Google Gemini API</strong>（Google LLC）— AI 分析公開市場數據（無個人資料），詳見上方 §AI 處理。</li>
-            <li><strong>Google Mobile Ads / AdMob</strong>（Google LLC）— Number Merge 與 DappGo News 的廣告，以及三款研究 App 的橫幅、回到 App 時的開啟廣告、事先提示的插頁與選擇觀看的獎勵廣告；可能處理裝置識別、網路推估的一般位置、產品互動、廣告資料、診斷與效能資料，依 AdMob 設定、UMP、ATT（iOS 研究 App）、所在地區與裝置設定而定。跨公司追蹤用途請見上方 ATT 說明。</li>
-            <li><strong>RevenueCat</strong>（RevenueCat, Inc.，<a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">privacy</a>）— 去除廣告與訂閱的購買驗證與權益管理；處理匿名 App User ID、商店交易資訊，以及廣告曝光與收益事件。</li>
-            <li><strong>DappGo 資料服務</strong>（data.dappgo.com，經 Cloudflare）— 提供市場資料；US Stocks 估值頁的訂閱確認與 7 天試用憑證在此處理（見上方說明）。</li>
+            <li><strong>AI 服務</strong>：分析公開市場數據，不含個人資料，詳見上方「AI 處理」。</li>
+            <li><strong>Google Mobile Ads / AdMob</strong>（Google LLC）— Number Merge 與 DappGo News 的廣告，以及三款研究 App 的橫幅、事先提示的插頁、選擇觀看的獎勵廣告與 Android 上回到 App 時的開啟廣告；可能處理裝置識別、網路推估的一般位置、產品互動、廣告資料、診斷與效能資料，依 Google 隱私表單、ATT（iOS 研究 App）、所在地區與裝置設定而定。跨公司追蹤用途請見上方 ATT 說明。</li>
+            <li><strong>RevenueCat</strong>（RevenueCat, Inc.，<a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">privacy</a>）— 去除廣告與訂閱的購買驗證與權益管理；處理匿名 App User ID、商店交易資訊，以及廣告曝光、點擊與收益事件。</li>
+            <li><strong>DappGo 資料服務</strong>（data.dappgo.com，經 Cloudflare）— 提供市場資料，並處理三款研究 App 的推播登記、估值頁訂閱確認與 7 天試用憑證（見上方說明）。</li>
             <li><strong>GitHub Pages / GitHub Inc.</strong>（Microsoft Corp.）— 託管本網站、訂閱清單存放於 private repository；資料中心 US。GitHub（Microsoft）為訂閱清單儲存的資料處理者，處理依 <a href="https://github.com/customer-terms" target="_blank" rel="noopener">GitHub 客戶條款（含資料保護協議）</a>及 Microsoft 的 DPF 認證規範。</li>
             <li><strong>jsDelivr</strong> — CDN，提供每日報告 JSON 公開端點。</li>
             <li><strong>訂閱流程</strong> — 訂閱 email 透過 Google Forms 收集（資料存放依 Google Workspace 規範，受 Google DPA 約束）。FormSubmit 已於 2026-05-10 自資料流程中移除。</li>
@@ -719,16 +751,16 @@
         <h2>Third parties</h2>
         <ul>
             <li><strong>Google Analytics 4</strong> (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy</a>, Google LLC) — anonymized website visitor analytics; IP anonymization enabled; US data center.</li>
-            <li><strong>Firebase Analytics (GA4 in-app, Google LLC)</strong> — research apps use Advanced Consent Mode as described above, with detailed custom events following the "Optional detailed usage analytics" switch (on by default outside the EEA, the UK and Switzerland, where it needs your consent first); DappGo News and Number Merge follow the UMP consent state. Product-analytics events are not stored in Firestore.</li>
-            <li><strong>Firebase Crashlytics</strong> (Google LLC) — crash reports in the research apps, following the same analytics switch and, in the EEA, the UK and Switzerland, the same UMP consent.</li>
-            <li><strong>Firebase Firestore &amp; Anonymous Auth</strong> (Google LLC) — push-registration and feedback backend for the research apps, storing users, push_log, feedback, shared market-data, and legacy event records, linked by the anonymous uid. US data center (multi-region nam5); EU transfers are governed by Google's DPF certification and SCCs in the Firebase DPA.</li>
-            <li><strong>Apple Push Notification Service (APNs) and Firebase Cloud Messaging (FCM)</strong> (Apple Inc. / Google LLC) — deliver push notifications to your iOS / Android device. We store the opaque push token in <code>users/{uid}</code> and send notification payloads via Apple's or Google's servers. Apple does not disclose your Apple ID to us. Governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's privacy policy</a>.</li>
+            <li><strong>Firebase Analytics</strong> (Google LLC) — usage analytics in the research apps, as described above and according to your choices; DappGo News and Number Merge follow the UMP consent state.</li>
+            <li><strong>Firebase Crashlytics</strong> (Google LLC) — crash reports in the research apps, as described above and according to your choices.</li>
+            <li><strong>Firebase installation ID and anonymous accounts</strong> (Google LLC) — registers the app's installation ID and creates the anonymous account ID used for push. Anonymous records from older versions were also stored with Google. EU transfers are governed by Google's DPF certification and SCCs in the Firebase DPA.</li>
+            <li><strong>Apple Push Notification Service (APNs) and Firebase Cloud Messaging (FCM)</strong> (Apple Inc. / Google LLC) — deliver push notifications to your iOS / Android device. We store the push token on our own servers and send the notification content through Apple's or Google's servers. Apple does not disclose your Apple ID to us. Governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's privacy policy</a>.</li>
             <li><strong>Google Forms</strong> (Google LLC) — processes Contact and Feedback form submissions on DappGo's behalf.</li>
             <li><strong>Google Workspace</strong> (Google LLC) — admin@dappgo.com mailbox, Drive storage of form responses, Apps Script for scheduled tasks (weekly digest, daily report sending).</li>
-            <li><strong>Google Gemini API</strong> (Google LLC) — AI analysis on public market data only (no personal data); see "AI Processing" above.</li>
-            <li><strong>Google Mobile Ads / AdMob</strong> (Google LLC) — ads in Number Merge and DappGo News, plus banners, an app-open ad on return, announced interstitials and opt-in rewarded ads in the three research apps; may process device identifiers, network-inferred coarse location, product interaction, advertising data, diagnostics, and performance data depending on AdMob configuration, UMP, ATT (iOS research apps), region, and device settings. Cross-company tracking purposes are described in the ATT section above.</li>
-            <li><strong>RevenueCat</strong> (RevenueCat, Inc., <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">privacy</a>) — purchase validation and entitlements for ad removal and subscriptions; processes an anonymous App User ID, store transaction details, and ad impression and revenue events.</li>
-            <li><strong>DappGo data service</strong> (data.dappgo.com, through Cloudflare) — serves market data; handles the US Stocks valuation subscription check and the 7-day trial pass (see above).</li>
+            <li><strong>AI services</strong>: analysis of public market data only, with no personal data; see "AI Processing" above.</li>
+            <li><strong>Google Mobile Ads / AdMob</strong> (Google LLC) — ads in Number Merge and DappGo News, plus banners, announced interstitials, opt-in rewarded ads and, on Android, an app-open ad on return in the three research apps; may process device identifiers, network-inferred coarse location, product interaction, advertising data, diagnostics, and performance data depending on Google's privacy form, ATT (iOS research apps), region, and device settings. Cross-company tracking purposes are described in the ATT section above.</li>
+            <li><strong>RevenueCat</strong> (RevenueCat, Inc., <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">privacy</a>) — purchase validation and entitlements for ad removal and subscriptions; processes an anonymous App User ID, store transaction details, and ad impression, click and revenue events.</li>
+            <li><strong>DappGo data service</strong> (data.dappgo.com, through Cloudflare) — serves market data, and handles push registration, the valuation subscription check and the 7-day trial pass for the three research apps (see above).</li>
             <li><strong>GitHub Pages / GitHub Inc.</strong> (Microsoft Corp.) — hosts this website; subscriber list stored in a private repository; US data center. GitHub (Microsoft) is the data processor for the stored subscriber list; processing is governed by the <a href="https://github.com/customer-terms" target="_blank" rel="noopener">GitHub Customer Terms, including its Data Protection Agreement</a>, and Microsoft's DPF certification.</li>
             <li><strong>jsDelivr</strong> — CDN serving daily report JSON files.</li>
             <li><strong>Subscription flow</strong> — Subscription emails are collected via Google Forms (data residency follows Google Workspace; governed by Google's DPA). FormSubmit has been removed from the data flow as of 2026-05-10.</li>
@@ -741,15 +773,17 @@
     <div class="lang-zh">
         <h2>資料保留</h2>
         <ul>
-            <li>Form 提交內容（Contact / Feedback）：收到後 <strong>3 年</strong>永久刪除（包含姓名、email 等識別欄位），不保留可重新識別的資料。</li>
+            <li>表單內容（聯絡與意見）：直到您要求刪除為止。</li>
             <li>訂閱 email：直到您退訂為止。</li>
+            <li>研究 App 的推播登記：直到您刪除資料為止；推播發送紀錄約 7 天。</li>
         </ul>
     </div>
     <div class="lang-en">
         <h2>Data retention</h2>
         <ul>
-            <li>Form submissions (Contact / Feedback): permanently deleted 3 years after receipt — name, email, and any identifying fields are removed; no re-identifiable data is retained.</li>
+            <li>Form submissions (contact and feedback): until you ask us to delete them.</li>
             <li>Subscription email: until you unsubscribe.</li>
+            <li>Push registration of the research apps: until you delete your data; push delivery log: about 7 days.</li>
         </ul>
     </div>
 
@@ -791,7 +825,7 @@
     <div class="lang-zh">
         <h2>您的權利</h2>
         <ul>
-            <li><strong>App 內「刪除我的資料」按鈕</strong>：Options Explorer 的「設定」內提供一鍵刪除按鈕，立即清除與您匿名 uid 相關的 Firestore 文件（例如 feedback、users/{uid}、push_log；若有舊 events 資料也會一併處理）；其他 App 請來信要求刪除。逐步說明見<a href="/zh/delete-data/">刪除你的資料</a>。產品分析事件不寫入 Firestore；Firebase Analytics 行為與刪除請求方式請見上方 Advanced Consent Mode 說明。</li>
+            <li><strong>App 內「刪除我的資料」按鈕</strong>：Options Explorer、US Stocks 與 TW Stocks 的「設定 → 隱私」都有此按鈕，會刪除與您匿名帳號 ID 連結的伺服器紀錄。逐步說明與會保留的資料，見<a href="/zh/delete-data/">刪除你的資料</a>。已送到 Google 的使用分析與當機報告不會由此按鈕刪除，請來信 <a href="mailto:admin@dappgo.com">admin@dappgo.com</a> 提出請求。</li>
             <li><strong>GDPR</strong>（歐盟使用者，第 15-22 條）：可行使<strong>查閱權（Art. 15）</strong>、<strong>更正權（Art. 16）</strong>、<strong>刪除權／被遺忘權（Art. 17）</strong>、<strong>限制處理權（Art. 18）</strong>、<strong>資料可攜權（Art. 20）</strong>、<strong>異議權（Art. 21）</strong>、以及<strong>不受自動化決定影響權（Art. 22）</strong>。可透過 App 內「刪除我的資料」按鈕（適用刪除權）或寄信至 <a href="mailto:admin@dappgo.com">admin@dappgo.com</a> 行使其餘權利。我們承諾於收到合理可驗證請求後 30 天內回覆。您亦有權向您所在歐盟成員國的主管監督機關提出申訴，名錄請見 <a href="https://www.edpb.europa.eu/about-edpb/our-members_en" target="_blank" rel="noopener">EDPB 成員名錄</a>。</li>
             <li><strong>CCPA / CPRA</strong>（加州使用者，§1798.100 et seq.）：可行使<strong>知情權（§1798.110）</strong>、<strong>刪除權（§1798.105）</strong>、<strong>更正權（§1798.106）</strong>、<strong>限制使用敏感個人資訊（§1798.121）</strong>、以及<strong>選擇退出販售／分享</strong>（§1798.120）。廣告資料處理與控制方式見上方 ATT／廣告說明；ATT 不取代其他適用的隱私選擇。可透過 App 內「刪除我的資料」按鈕或寄信 <a href="mailto:admin@dappgo.com">admin@dappgo.com</a> 行使。</li>
             <li><strong>回覆期限計算</strong>：查閱 / 刪除請求的回覆期限，依 GDPR 第 12(3) 條規定（1 個月，複雜請求可延長 2 個月）及 CCPA §1798.130（45 天，可延長一次），從我們<strong>收到可驗證請求之日</strong>起算。</li>
@@ -801,7 +835,7 @@
     <div class="lang-en">
         <h2>Your rights</h2>
         <ul>
-            <li><strong>In-app "Delete my data" button</strong>: Options Explorer exposes a one-tap delete button in Settings that purges Firestore documents tied to your anonymous uid (for example feedback, users/{uid}, and push_log; legacy events are also handled where applicable); for other apps, email us to request deletion. Step-by-step instructions: <a href="/delete-data/">Delete your data</a>. Product-analytics events are not written to Firestore; Firebase Analytics behavior and deletion requests are described in the Advanced Consent Mode section above.</li>
+            <li><strong>In-app "Delete my data" button</strong>: Options Explorer, US Stocks and TW Stocks all have this button in Settings → Privacy. It deletes the server records linked to your anonymous account ID. Step-by-step instructions, and what is kept: <a href="/delete-data/">Delete your data</a>. The button does not delete usage analytics and crash reports already sent to Google; email <a href="mailto:admin@dappgo.com">admin@dappgo.com</a> to ask about those.</li>
             <li><strong>GDPR</strong> (EU users, Arts. 15–22): you may exercise the <strong>right of access (Art. 15)</strong>, <strong>rectification (Art. 16)</strong>, <strong>erasure / right to be forgotten (Art. 17)</strong>, <strong>restriction of processing (Art. 18)</strong>, <strong>data portability (Art. 20)</strong>, <strong>objection (Art. 21)</strong>, and the right to <strong>not be subject to automated decision-making (Art. 22)</strong>. Use the in-app "Delete my data" button (for erasure) or email <a href="mailto:admin@dappgo.com">admin@dappgo.com</a> for any other right. We reply within 30 days of a verifiable request. You also have the right to lodge a complaint with your local EU supervisory authority — directory at <a href="https://www.edpb.europa.eu/about-edpb/our-members_en" target="_blank" rel="noopener">EDPB member directory</a>.</li>
             <li><strong>CCPA / CPRA</strong> (California users, §1798.100 et seq.): you may exercise the <strong>right to know (§1798.110)</strong>, <strong>delete (§1798.105)</strong>, <strong>correct (§1798.106)</strong>, <strong>limit use of sensitive personal information (§1798.121)</strong>, and <strong>opt out of sale/sharing (§1798.120)</strong>. See the ATT and advertising sections above for advertising processing and controls; ATT does not replace other applicable privacy choices. Use the in-app "Delete my data" button or email <a href="mailto:admin@dappgo.com">admin@dappgo.com</a>.</li>
             <li><strong>Response time limits</strong>: Time limits for responding to access/deletion requests are calculated from the date we receive a verifiable request, in accordance with GDPR Article 12(3) (1 month, extendable by 2 additional months for complex requests) and CCPA §1798.130 (45 days, extendable once).</li>
@@ -813,23 +847,23 @@
     <div class="lang-zh">
         <h2>處理活動的法律基礎（GDPR 第 6 條）</h2>
         <ul>
-            <li><strong>選用 Firebase 服務</strong>：GDPR 第 6(1)(a) 條或第 6(1)(b) 條（依功能而定）。研究 App 僅在您開啟推播（或 Options Explorer 回饋）時使用匿名服務識別碼；可透過 Options Explorer「設定 → 刪除我的資料」或寄信至 admin@dappgo.com 要求刪除。</li>
+            <li><strong>使用分析、當機報告與個人化廣告</strong>（歐洲經濟區、英國與瑞士）：GDPR 第 6(1)(a) 條 — 您在隱私表單中的同意，可隨時在 App 設定中撤回。</li>
+            <li><strong>推播通知與匿名帳號</strong>：GDPR 第 6(1)(a) 條或第 6(1)(b) 條（依功能而定）。可透過「設定 → 隱私 → 刪除我的資料」或寄信至 admin@dappgo.com 要求刪除。</li>
             <li><strong>購買驗證與訂閱確認（RevenueCat、DappGo 資料服務）</strong>：GDPR 第 6(1)(b) 條 — 履行您購買的服務。</li>
             <li><strong>自願填寫的意見 / 聯絡表單提交</strong>：GDPR 第 6(1)(a) 條（明確同意）或第 6(1)(b) 條（提交內容涉及業務洽詢時適用，即契約前措施）。您可隨時發 email 至 <a href="mailto:admin@dappgo.com">admin@dappgo.com</a> 要求刪除任何已提交資料，以撤回同意。</li>
             <li><strong>Email 電子報訂閱</strong>（功能上線時）：GDPR 第 6(1)(a) 條 — 明確的主動訂閱同意。每封郵件均附有退訂連結。</li>
             <li><strong>透過 Google Analytics 4 的網站 analytics</strong>：GDPR 第 6(1)(f) 條 — 為衡量網站效能的合法利益。您可透過瀏覽器的「不追蹤」設定或封鎖 GA cookie 來退出。</li>
-            <li><strong>透過 Google Gemini 的 AI 分析</strong>：GDPR 第 6(1)(f) 條 — 為提供 App 核心功能的合法利益。Prompt 僅包含公開市場數據（無個人資料、無使用者識別資訊、無行為資料）。Google 的處理依其 AI/ML 條款規範；AI 輸出回傳至我們的引擎後以相同方式呈現給所有使用者，不進行個人化訓練。</li>
         </ul>
     </div>
     <div class="lang-en">
         <h2>Legal Basis for Processing (Art. 6 GDPR)</h2>
         <ul>
-            <li><strong>Optional Firebase services</strong>: Article 6(1)(a) or Article 6(1)(b), depending on the feature. The research apps use an anonymous service identifier only when you turn on push notifications (or for Options Explorer feedback); request deletion through Options Explorer "Settings → Delete my data" or by emailing admin@dappgo.com.</li>
+            <li><strong>Usage analytics, crash reports and personalized ads</strong> (EEA, UK and Switzerland): Article 6(1)(a) — your consent in the privacy form, which you can withdraw in the app's Settings at any time.</li>
+            <li><strong>Push notifications and the anonymous account</strong>: Article 6(1)(a) or Article 6(1)(b), depending on the feature. Request deletion through Settings → Privacy → Delete my data or by emailing admin@dappgo.com.</li>
             <li><strong>Purchase validation and subscription checks (RevenueCat, DappGo data service)</strong>: Article 6(1)(b) — performing the service you bought.</li>
             <li><strong>Voluntary feedback / contact form submissions</strong>: Article 6(1)(a) (explicit consent) or Article 6(1)(b) GDPR where the submission relates to a business inquiry (pre-contractual steps). You may withdraw consent at any time by emailing <a href="mailto:admin@dappgo.com">admin@dappgo.com</a> requesting deletion of any submitted information.</li>
             <li><strong>Email newsletter subscription</strong> (when implemented): Article 6(1)(a) — explicit opt-in. Unsubscribe link in every email.</li>
             <li><strong>Website analytics via Google Analytics 4</strong>: Article 6(1)(f) — legitimate interests in website performance. You can opt out via your browser's "do not track" settings or by blocking GA cookies.</li>
-            <li><strong>AI commentary via Google Gemini</strong>: Article 6(1)(f) GDPR — legitimate interests in providing core app functionality. Prompts contain only public market data (no personal information, no user identifiers, no behavioral data). Google's processing is governed by their AI/ML terms; outputs are returned to our engine and rendered to all users identically — no per-user training.</li>
         </ul>
     </div>
 
@@ -837,13 +871,13 @@
     <div class="lang-zh">
         <h2>兒童與 COPPA</h2>
         <p>
-            Options Explorer 是 iOS 與 Android 的公開市場與選擇權研究工具，不含社群動態、聊天、賭博、獎勵或兒童導向功能。它不會在一般瀏覽時建立 Firebase Anonymous Auth uid；只有開啟選用推播或送出回饋時，才會使用此服務識別碼。一般瀏覽不要求姓名、email 或 GPS／精確定位權限；廣告 SDK 仍可能依上述同意與裝置設定處理裝置識別碼及網路推估的一般位置，原生 Analytics 另依上方說明處理。App Store 的年齡分級依 Apple App Store Connect 問卷計算；本專案的建議答案記錄於 <code>docs/app-store/age-rating.md</code>。若您認為我們收到兒童的個人資訊，請透過 <a href="mailto:admin@dappgo.com">admin@dappgo.com</a> 聯絡我們，我們會審查並刪除。
+            Options Explorer 是 iOS 與 Android 的公開市場與選擇權研究工具，不含社群動態、聊天、賭博、獎勵或兒童導向功能。匿名帳號 ID 在您打開通知後建立；較早版本的差異見上方「推播通知」。一般瀏覽不要求姓名、email 或 GPS／精確定位權限；廣告 SDK 仍可能依上述同意與裝置設定處理裝置識別碼及網路推估的一般位置，使用分析另依上方說明處理。App Store 的年齡分級依 Apple App Store Connect 問卷計算。若您認為我們收到兒童的個人資訊，請透過 <a href="mailto:admin@dappgo.com">admin@dappgo.com</a> 聯絡我們，我們會審查並刪除。
         </p>
     </div>
     <div class="lang-en">
         <h2>Children &amp; COPPA</h2>
         <p>
-            Options Explorer is an iOS and Android public-market and options-research tool. It has no social feed, chat, gambling, rewards, or child-directed features. It does not create a Firebase Anonymous Auth uid during ordinary browsing; this service identifier is used only when the user turns on optional push notifications or submits feedback. Ordinary browsing does not require names, email addresses, or GPS / precise-location permission. The ad SDK may still process device identifiers and network-inferred coarse location according to the choices and settings above; native Analytics is described separately above. The App Store age rating is calculated from Apple's App Store Connect questionnaire; the recommended answers are recorded in <code>docs/app-store/age-rating.md</code>. If a child or parent believes we received a child's personal information, contact <a href="mailto:admin@dappgo.com">admin@dappgo.com</a>; we will review and delete it.
+            Options Explorer is an iOS and Android public-market and options-research tool. It has no social feed, chat, gambling, rewards, or child-directed features. The anonymous account ID is created after you turn notifications on; see "Push notifications" above for earlier versions. Ordinary browsing does not require names, email addresses, or GPS / precise-location permission. The ad SDK may still process device identifiers and network-inferred coarse location according to the choices and settings above; usage analytics is described separately above. The App Store age rating is calculated from Apple's App Store Connect questionnaire. If a child or parent believes we received a child's personal information, contact <a href="mailto:admin@dappgo.com">admin@dappgo.com</a>; we will review and delete it.
         </p>
     </div>
 
@@ -865,11 +899,11 @@
     <div class="lang-zh">
         <h2>訂閱與付費</h2>
         <p>
-            DappGo App 與每日報告的核心內容<strong>免費使用</strong>。App 提供選購的「去除廣告」，US Stocks 另提供估值頁訂閱（含 7 天免費試用，不需付款資料）：
+            DappGo App 與每日報告的核心內容<strong>免費使用</strong>。App 提供選購的「去除廣告」，三款研究 App 另提供包含估值頁的訂閱；估值頁有 7 天免費試用，不需付款資料，到期自動結束：
         </p>
         <ul>
             <li>購買透過 <strong>Apple In-App Purchase</strong> 或 <strong>Google Play 結帳</strong>處理；我們<strong>不接觸您的信用卡或銀行資訊</strong>。</li>
-            <li><strong>RevenueCat</strong> 代我們驗證商店交易與權益，使用匿名 App User ID，不含您的 Apple ID、Google 帳號或聯絡資訊。US Stocks 估值頁的訂閱確認方式見上方「推播通知、購買與訂閱」。</li>
+            <li><strong>RevenueCat</strong> 代我們驗證商店交易與權益，使用匿名 App User ID，不含您的 Apple ID、Google 帳號或聯絡資訊。估值頁的訂閱確認方式見上方「推播通知、購買與訂閱」。</li>
             <li>訂閱的<strong>取消、退款</strong>：iOS 請至「設定 → Apple ID → 訂閱」，Android 請至 Google Play「付款和訂閱」，依各商店條款處理。</li>
             <li><strong>EU 使用者</strong>享有適用的撤回權，可透過 Apple 或 Google 申請退款。</li>
             <li>任何付費結構變更（價格上調、功能調整）將提前通知並依商店規則要求您重新確認。</li>
@@ -878,11 +912,11 @@
     <div class="lang-en">
         <h2>Subscriptions &amp; Paid Features</h2>
         <p>
-            The core content of the DappGo apps and daily reports is <strong>free</strong>. The apps offer an optional "Remove ads" purchase, and US Stocks offers a valuation-page subscription (with a 7-day free trial that needs no payment details):
+            The core content of the DappGo apps and daily reports is <strong>free</strong>. The apps offer an optional "Remove ads" purchase, and the three research apps offer a subscription that includes the valuation pages. The valuation pages have a 7-day free trial that needs no payment details and ends by itself:
         </p>
         <ul>
             <li>Purchases are processed by <strong>Apple In-App Purchase</strong> or <strong>Google Play billing</strong>; we <strong>never receive your credit card or bank info</strong>.</li>
-            <li><strong>RevenueCat</strong> validates store transactions and entitlements for us using an anonymous App User ID that contains no Apple ID, Google account, or contact info. How the US Stocks valuation page confirms a subscription is described under "push notifications, purchases and subscriptions" above.</li>
+            <li><strong>RevenueCat</strong> validates store transactions and entitlements for us using an anonymous App User ID that contains no Apple ID, Google account, or contact info. How the valuation page confirms a subscription is described under "push notifications, purchases and subscriptions" above.</li>
             <li>Cancel or refund subscriptions via iOS Settings → Apple ID → Subscriptions, or Google Play → Payments &amp; subscriptions, per each store's terms.</li>
             <li>EU users have the applicable right of withdrawal; request refunds through Apple or Google.</li>
             <li>Any pricing or feature changes will be notified in advance and require re-confirmation under store rules.</li>
@@ -896,12 +930,10 @@
             重大變更會於本頁公告。我們會：
         </p>
         <ul>
-            <li>更新頁首「最後更新」日期；</li>
-            <li>對 email 訂閱者透過每日報告 footer 通知；</li>
-            <li>App 啟動時若偵測到新版 PP，將顯示一次性提示。</li>
+            <li>更新頁首的「最後更新」日期，並在本頁說明重要變更。</li>
         </ul>
         <p>
-            對於影響同意型處理的重大變更（例如，針對現有資料類型引入新的使用目的），我們將要求明確的重新同意，而非僅依靠被動通知。建議您定期檢視本頁。
+            如果變更需要您的同意，我們會在變更生效前先詢問您。建議您定期檢視本頁。
         </p>
     </div>
     <div class="lang-en">
@@ -910,12 +942,10 @@
             Material changes will be announced on this page. We will:
         </p>
         <ul>
-            <li>Update the "Last updated" date above;</li>
-            <li>Notify email subscribers via the daily report footer;</li>
-            <li>Display a one-time prompt in-app on launch when a new policy version is detected.</li>
+            <li>Update the "Last updated" date above and describe important changes on this page.</li>
         </ul>
         <p>
-            For material changes that affect consent-based processing (e.g., introducing a new data use for an existing data type), we will request affirmative re-consent rather than relying on passive notification. We recommend reviewing this page periodically.
+            If a change needs your consent, we will ask for it before the change takes effect. We recommend reviewing this page from time to time.
         </p>
     </div>
 
