@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "built_at_utc": "2026-12-16T20:15:42Z",
+  "built_at_utc": "2026-12-16T22:45:38Z",
   "source": "https://dappgo.com/reports/",
   "markets": {
     "us": {
       "report_date": "2026-12-16",
-      "generated_at_utc": "2026-12-16T19:22:35Z",
+      "generated_at_utc": "2026-12-16T21:45:03Z",
       "schema_version": "1.2.0",
-      "data_hash": "da3d5e53aa4c534c5cc50208513c8abd2a98f7d615043e8e76e0827af9132b47",
+      "data_hash": "9a3f777933f09f48ae46c4331dcbf8e723b9cd6f9ca99f80d2a7bca6feafc807",
       "coverage": {
         "covered": 44,
         "expected": 44,
@@ -16,7 +16,7 @@
       "web_url": "https://dappgo.com/us-stocks/",
       "regime": "risk_off",
       "breadth_score": 0.364,
-      "advance_decline_ratio": 5.29,
+      "advance_decline_ratio": 4.38,
       "vol_regime": "high",
       "one_liner": {
         "en": "Today's report: 44 tickers, market regime: risk-off.",
@@ -26,68 +26,68 @@
         {
           "symbol": "AVGO",
           "name": "Broadcom Inc.",
-          "return_pct": 14.81,
-          "close": 363.24
-        },
-        {
-          "symbol": "ANT",
-          "name": "Anthropic",
-          "return_pct": 13.08,
-          "close": 133.97
+          "return_pct": 14.01,
+          "close": 360.68
         },
         {
           "symbol": "ORCL",
           "name": "Oracle Corporation",
-          "return_pct": 11.39,
-          "close": 110.67
+          "return_pct": 13.16,
+          "close": 112.42
+        },
+        {
+          "symbol": "ANT",
+          "name": "Anthropic",
+          "return_pct": 10.91,
+          "close": 131.4
         },
         {
           "symbol": "MU",
           "name": "Micron Technology, Inc.",
-          "return_pct": 8.59,
-          "close": 802.54
+          "return_pct": 8.48,
+          "close": 801.79
         }
       ],
       "losers": [
         {
           "symbol": "IREN",
           "name": "IREN Limited",
-          "return_pct": -14.21,
-          "close": 12.26
-        },
-        {
-          "symbol": "XOM",
-          "name": "Exxon Mobil Corporation",
-          "return_pct": -10.03,
-          "close": 146.93
+          "return_pct": -14,
+          "close": 12.29
         },
         {
           "symbol": "SHEL",
           "name": "Shell plc",
-          "return_pct": -10.01,
-          "close": 89.73
+          "return_pct": -10.35,
+          "close": 89.39
+        },
+        {
+          "symbol": "XOM",
+          "name": "Exxon Mobil Corporation",
+          "return_pct": -10.05,
+          "close": 146.9
         },
         {
           "symbol": "CVX",
           "name": "Chevron Corporation",
-          "return_pct": -9.28,
-          "close": 192.67
+          "return_pct": -9.21,
+          "close": 192.81
         }
       ],
       "picks": [
         {
           "symbol": "COST",
           "name": "Costco Wholesale Corporation",
-          "score": 63,
+          "score": 64,
           "signals": {
             "en": [
-              "Below MA20 5.6%",
-              "RSI 35 near oversold",
+              "Below MA20 6.0%",
+              "RSI 33 near oversold",
               "Golden KD cross"
             ],
             "zh": [
-              "低於 MA20 -5.6%",
-              "RSI 35 接近超賣",
+              "低於 MA20 -6.0%",
+              "RSI 33 接近超賣",
               "KD 黃金交叉"
             ]
           }
@@ -95,16 +95,16 @@
         {
           "symbol": "AAPL",
           "name": "Apple Inc.",
-          "score": 62,
+          "score": 63,
           "signals": {
             "en": [
-              "Below MA20 5.6%",
-              "RSI 33 near oversold",
+              "Below MA20 5.8%",
+              "RSI 32 near oversold",
               "Golden KD cross"
             ],
             "zh": [
-              "低於 MA20 -5.6%",
-              "RSI 33 接近超賣",
+              "低於 MA20 -5.8%",
+              "RSI 32 接近超賣",
               "KD 黃金交叉"
             ]
           }
@@ -112,16 +112,16 @@
         {
           "symbol": "GOOG",
           "name": "Alphabet Inc. (Class C)",
-          "score": 60,
+          "score": 61,
           "signals": {
             "en": [
-              "Below MA20 4.8%",
-              "RSI 37 near oversold",
+              "Below MA20 5.1%",
+              "RSI 36 near oversold",
               "Golden KD cross"
             ],
             "zh": [
-              "低於 MA20 -4.8%",
-              "RSI 37 接近超賣",
+              "低於 MA20 -5.1%",
+              "RSI 36 接近超賣",
               "KD 黃金交叉"
             ]
           }
@@ -255,9 +255,9 @@
     },
     "options": {
       "report_date": "2026-12-16",
-      "generated_at_utc": "2026-12-16T19:45:50Z",
+      "generated_at_utc": "2026-12-16T20:46:38Z",
       "schema_version": "1.4.0",
-      "data_hash": "71c3433acbab3b1b31876991b39e5c936762850e4c60b0dad099b04f36bceaa0",
+      "data_hash": "0c83c2651d690cdee2a6a1889d11e4aa5bcd9f89d1ef573e50441726fa01a12b",
       "coverage": {
         "covered": 35,
         "expected": 36,
@@ -268,102 +268,102 @@
         {
           "symbol": "SOXL",
           "strategy": "sell_put",
-          "strike": 32,
-          "premium": 3.2,
+          "strike": 33,
+          "premium": 3.35,
           "expiry": "2026-12-31",
           "dte": 15,
-          "iv": 175.5,
-          "pop": 55,
-          "annualized": 243.3,
-          "score": 68.8
-        },
-        {
-          "symbol": "AVGO",
-          "strategy": "sell_put",
-          "strike": 325,
-          "premium": 1.02,
-          "expiry": "2026-12-21",
-          "dte": 5,
-          "iv": 65.3,
-          "pop": 91,
-          "annualized": 22.9,
-          "score": 57
+          "iv": 174,
+          "pop": 55.3,
+          "annualized": 247,
+          "score": 69.3
         },
         {
           "symbol": "AMD",
           "strategy": "sell_put",
-          "strike": 405,
-          "premium": 2.76,
+          "strike": 412.5,
+          "premium": 2.85,
           "expiry": "2026-12-21",
           "dte": 5,
-          "iv": 87.8,
-          "pop": 84.2,
-          "annualized": 49.7,
-          "score": 56.9
+          "iv": 83.5,
+          "pop": 84.7,
+          "annualized": 50.4,
+          "score": 56.2
         },
         {
           "symbol": "SNDK",
           "strategy": "sell_put",
-          "strike": 82,
-          "premium": 2.15,
+          "strike": 83,
+          "premium": 2.2,
           "expiry": "2026-12-24",
           "dte": 8,
           "iv": 113.3,
-          "pop": 70.2,
-          "annualized": 119.6,
-          "score": 55.2
+          "pop": 70.9,
+          "annualized": 120.9,
+          "score": 56.1
+        },
+        {
+          "symbol": "SKHY",
+          "strategy": "sell_put",
+          "strike": 116,
+          "premium": 1.53,
+          "expiry": "2026-12-24",
+          "dte": 8,
+          "iv": 84.3,
+          "pop": 78.9,
+          "annualized": 60.2,
+          "score": 53.6
         }
       ],
       "gainers": [
         {
           "symbol": "SOXL",
           "name": "Direxion Daily Semiconductor Bull 3X Shares",
-          "return_pct": 17.98,
-          "close": 35.56
+          "return_pct": 21.89,
+          "close": 36.74
         },
         {
           "symbol": "SNDK",
           "name": "Sandisk Corporation",
-          "return_pct": 10.37,
-          "close": 90.78
-        },
-        {
-          "symbol": "SKHY",
-          "name": "SK hynix Inc.",
-          "return_pct": 8.53,
-          "close": 127.48
+          "return_pct": 12.15,
+          "close": 92.24
         },
         {
           "symbol": "AMD",
           "name": "Advanced Micro Devices, Inc.",
-          "return_pct": 8.46,
-          "close": 450.97
+          "return_pct": 10.09,
+          "close": 457.74
+        },
+        {
+          "symbol": "SKHY",
+          "name": "SK hynix Inc.",
+          "return_pct": 9.92,
+          "close": 129.11
         }
       ],
       "losers": [
         {
           "symbol": "SBUX",
           "name": "Starbucks Corporation",
-          "return_pct": -0.99,
-          "close": 101.88
-        },
-        {
-          "symbol": "SPCX",
-          "name": "Space Exploration Technologies Corp. (SpaceX)",
-          "return_pct": -0.86,
-          "close": 147.96
+          "return_pct": -2.18,
+          "close": 100.66
         },
         {
           "symbol": "TLT",
           "name": "iShares 20+ Year Treasury Bond ETF",
-          "return_pct": -0.84,
-          "close": 81.64
+          "return_pct": -0.93,
+          "close": 81.56
         },
         {
-          "symbol": "AMZN",
-          "name": "Amazon.com Inc.",
-          "return_pct": -0.48,
-          "close": 249.66
+          "symbol": "SPCX",
+          "name": "Space Exploration Technologies Corp. (SpaceX)",
+          "return_pct": -0.59,
+          "close": 148.38
+        },
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc.",
+          "return_pct": -0.54,
+          "close": 325.9
         }
       ],
       "backtest": {
@@ -375,13 +375,31 @@
   "news": [
     {
       "market": "us",
+      "symbol": "AVGO",
+      "name": "Broadcom Inc.",
+      "source": "Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/exclusivespacex-developing-inhouse-ai-chip-with-broadcom-sources-say-5090932",
+      "published_at_utc": "2026-12-16T21:24:24Z",
+      "title": {
+        "original": "Exclusive-SpaceX developing in-house AI chip with Broadcom, sources say",
+        "en": null
+      },
+      "image": {
+        "url": "https://content-media.investing.com/trkd-images/LYNXNPEMBF25V_L.jpg",
+        "width": null,
+        "height": null
+      },
+      "news_url": "https://news.dappgo.com/us/?stock=AVGO"
+    },
+    {
+      "market": "us",
       "symbol": "ANT",
       "name": "Anthropic",
-      "source": "TipRanks",
-      "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-stock-ant-rises-piper-185237098.html",
-      "published_at_utc": "2026-12-16T18:52:37Z",
+      "source": "PR Newswire",
+      "url": "https://finance.yahoo.com/technology/ai/articles/icf-achieves-select-partner-status-210500434.html",
+      "published_at_utc": "2026-12-16T21:05:00Z",
       "title": {
-        "original": "Anthropic Stock (ANT) Rises; Piper Sandler Assigns Buy Rating, Cites “Rapid Innovation”",
+        "original": "ICF Achieves Select Partner Status in Anthropic's Claude Partner Network",
         "en": null
       },
       "image": null,
@@ -389,85 +407,67 @@
     },
     {
       "market": "us",
-      "symbol": "NVDA",
-      "name": "NVIDIA Corporation",
-      "source": "Investing.com",
-      "url": "https://www.investing.com/news/stock-market-news/nvidia-ceo-huang-disclosed-more-sexual-encounters-with-foreign-nationals-nyt-reports-5088665",
-      "published_at_utc": "2026-12-16T18:37:12Z",
-      "title": {
-        "original": "Nvidia CEO Huang acknowledged more affairs with foreigners, sources say",
-        "en": null
-      },
-      "image": {
-        "url": "https://content-media.investing.com/trkd-images/LYNXNPEMBF01T_L.jpg",
-        "width": null,
-        "height": null
-      },
-      "news_url": "https://news.dappgo.com/us/?stock=NVDA"
-    },
-    {
-      "market": "us",
       "symbol": "AAPL",
       "name": "Apple Inc.",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZ0NJQ3BRUU5aaFI1T1cxZlVCMXFZZFpJOEkzYkJfUTAtMXRMZVE3MEg4UUZqSE5vd29PU2NQMUdIUE1FR1RpWDJGMGxOYjVkQXpCekdIb0w4Q0NoS2hfVUdnQ2hQcVZEaEgycHBhZzFCUnFFRzZ5LXhFbENOLUFLQkVjMDZXai1VYXppajZ5Z0o?oc=5",
-      "published_at_utc": "2026-12-16T18:14:10Z",
+      "source": "upi",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMXB2Qk1rb050blRDdGNNUHp1ZTBxbll5akw0VTQ5YVBvbUFUZ1pYa1lOU21qazVwOTlmZzBpMUFYUU5ySXZ4QU5HazZEQ09JdndCZTR4V2lxMFdFRU12ZC05VEgydHdnc1lzQXNFbXdhbDlodDBlWS02SFBQM2xVVGlsUzQtSEltLTl3YWZJNzNxSUZQMlRB0gGcAUFVX3lxTE9KMHlldEM5VG1uU2tJVW1Pam9udG1ST3ZYaUhvbG5pQURUQ3kwcUIyZFpGMUJfOExpa0xKSHJyM29oaGo5NHJNTllRNm5kcEJjWkF4dkFVcFJhbEU4YmtZbFR6R1pHMEJ6aVR3ZEhwYUh0cVhHY1BidTJiYVl0aTRwS2xwMkt0dE5ERUtUbktKNVFKUTFMVWpCUHNSag?oc=5",
+      "published_at_utc": "2026-12-16T20:20:58Z",
       "title": {
-        "original": "Why Apple's $8.5 Billion Deal Matters for Micron",
-        "en": "Why Apple's $8.5 Billion Deal Matters for Micron"
+        "original": "Apple, Micron expand partnership to build memory chips in Virginia",
+        "en": "Apple, Micron expand partnership to build memory chips in Virginia"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/us/?stock=AAPL"
     },
     {
       "market": "us",
-      "symbol": "MSFT",
-      "name": "Microsoft Corporation",
-      "source": "Cybersecurity Dive",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNVGVyVjdlaTFWdGhtX3JVZjRpOVBWYS1SdnNUMDlMOUYwYmp0YWU5SVJEUHk4SUQ1dTZ5Nk9GMzVoSlFPTHhhMnBxVF9wZ0J1NEtXNWwzYWdINU5iRmFoaTFFVDFIN2FHaUNvb1Nha0RtUE5yTWtCUDBQR3JGeENtckVnUjk0d3liZWk2VTRmRnJ0Mk1vYzBVeTJEYlE0b2NhY3p2cQ?oc=5",
-      "published_at_utc": "2026-12-16T17:54:29Z",
+      "symbol": "AMZN",
+      "name": "Amazon.com Inc.",
+      "source": "Amazon Web Services",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZjB5THh1a3AyZVB0d2VnRXZ2QTZCaWFia3I5MHpzWlBsX1ZiS0tIZnRiR25fdURtM2RIaDNPazFXOS1BVXBiS21EZDVFbzBWSlBoRzNoMDBmSWM4akNZQ0xnc0RsOTZGMm0zRGJHRHVVY2IzS00tSmJWc2J0M2xKMXJuM1YxS0c4OVpMd2NhZzdzQjgwbk9sTXRwX2F1eEJmVlpqcjlkcXZhT3h4Sk9zNl9DdVRUdw?oc=5",
+      "published_at_utc": "2026-12-16T19:53:32Z",
       "title": {
-        "original": "‘The scale here is really unreal’: Microsoft flaw opens floodgate of AI-fueled cyberattacks on federal agencies",
-        "en": "‘The scale here is really unreal’: Microsoft flaw opens floodgate of AI-fueled cyberattacks on federal agencies"
+        "original": "How Sevii builds autonomous cyber defense agents with Amazon Bedrock",
+        "en": "How Sevii builds autonomous cyber defense agents with Amazon Bedrock"
       },
       "image": null,
+      "news_url": "https://news.dappgo.com/us/?stock=AMZN"
+    },
+    {
+      "market": "us",
+      "symbol": "NVDA",
+      "name": "NVIDIA Corporation",
+      "source": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=00f2c57c390183497c5c6646d0029e950454cf9f781a5dff2bd83c079b398080",
+      "published_at_utc": "2026-12-16T19:47:34Z",
+      "title": {
+        "original": "S&P Tech Is “Supposed to Grow 44%” in Earnings Next Year, per CNBC’s Closing Bell. Can Nvidia, Microsoft Deliver?",
+        "en": null
+      },
+      "image": {
+        "url": "https://res.cloudinary.com/tikr/images/w_600,h_400,c_scale/f_webp,q_auto/v1791460370/images/FEATURED-IMAGE-MAKER-1718/FEATURED-IMAGE-MAKER-1718.png?_i=AA",
+        "width": 1200,
+        "height": 630
+      },
+      "news_url": "https://news.dappgo.com/us/?stock=NVDA"
+    },
+    {
+      "market": "us",
+      "symbol": "MSFT",
+      "name": "Microsoft Corporation",
+      "source": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=00f2c57c390183497c5c6646d0029e950454cf9f781a5dff2bd83c079b398080",
+      "published_at_utc": "2026-12-16T19:47:34Z",
+      "title": {
+        "original": "S&P Tech Is “Supposed to Grow 44%” in Earnings Next Year, per CNBC’s Closing Bell. Can Nvidia, Microsoft Deliver?",
+        "en": null
+      },
+      "image": {
+        "url": "https://res.cloudinary.com/tikr/images/w_600,h_400,c_scale/f_webp,q_auto/v1791460370/images/FEATURED-IMAGE-MAKER-1718/FEATURED-IMAGE-MAKER-1718.png?_i=AA",
+        "width": 1200,
+        "height": 630
+      },
       "news_url": "https://news.dappgo.com/us/?stock=MSFT"
-    },
-    {
-      "market": "us",
-      "symbol": "SPCX",
-      "name": "Space Exploration Technologies Corp. (SpaceX)",
-      "source": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=14a5ecfd04aa905f7aec1077babe1b666d3d7e1f4eda0abc792cb41748b01dc9",
-      "published_at_utc": "2026-12-16T17:52:02Z",
-      "title": {
-        "original": "Should Investors Buy SpaceX Stock Before 2027? The Bull and Bear Case",
-        "en": null
-      },
-      "image": {
-        "url": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2Fb20f5f629d5f4760fe3728b9d34b4f5e79deb513-2675x1783.jpg&w=1200&op=resize",
-        "width": 1200,
-        "height": 630
-      },
-      "news_url": "https://news.dappgo.com/us/?stock=SPCX"
-    },
-    {
-      "market": "us",
-      "symbol": "GOOG",
-      "name": "Alphabet Inc. (Class C)",
-      "source": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=fc815f866177ed5b09feaa49ab9d21319995b789fc983028d752c0256aaca636",
-      "published_at_utc": "2026-12-16T16:58:30Z",
-      "title": {
-        "original": "Piper Sandler Sees Google’s Hardware Business Growing “From $8 Billion” to $100 Billion-Plus. Watch Out, Nvidia",
-        "en": null
-      },
-      "image": {
-        "url": "https://res.cloudinary.com/tikr/images/w_600,h_400,c_scale/f_webp,q_auto/v1791890270/images/Cipher-Digital/Cipher-Digital.png?_i=AA",
-        "width": 1200,
-        "height": 630
-      },
-      "news_url": "https://news.dappgo.com/us/?stock=GOOG"
     },
     {
       "market": "tw",

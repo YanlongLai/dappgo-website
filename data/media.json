@@ -1434,6 +1434,12 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "-wCTkyDOxK8",
+          "title": "Nvidia: AI worries meet a Trump law",
+          "published_utc": "2026-12-16T20:30:29Z",
+          "kind": "short"
+        },
+        {
           "id": "e_UVXToEqsA",
           "title": "Big Tech dividends: time for a rewrite?",
           "published_utc": "2026-12-16T17:00:25Z",
@@ -1515,12 +1521,6 @@
           "id": "1tBf-T5wuTg",
           "title": "Fed's AI warning: who feels it?",
           "published_utc": "2026-12-09T17:00:25Z",
-          "kind": "short"
-        },
-        {
-          "id": "qNHaq_ztWU4",
-          "title": "Insider sales, ad miss and a crash?",
-          "published_utc": "2026-12-09T02:30:39Z",
           "kind": "short"
         }
       ]
@@ -1625,6 +1625,12 @@
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "-wCTkyDOxK8",
+        "title": "Nvidia: AI worries meet a Trump law",
+        "published_utc": "2026-12-16T20:30:29Z",
+        "kind": "short"
+      },
       {
         "id": "e_UVXToEqsA",
         "title": "Big Tech dividends: time for a rewrite?",
