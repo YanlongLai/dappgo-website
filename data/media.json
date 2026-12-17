@@ -11,6 +11,89 @@
       "cover": "https://rss.dappgo.com/en/cover.png",
       "episodes": [
         {
+          "slug": "2026-12-17",
+          "number": 10,
+          "title": "Ep 10 · Cloud gains vs AI jitters?",
+          "short_title": "Cloud gains vs AI jitters?",
+          "description": "Episode 10, covering Dec 14 (Mon) to Dec 16 (Wed). Cloud gains vs AI jitters? 5 stories: “Oracle cloud boom versus AI jitters?”, “Anthropic breathes life into AI trade?”, “Microsoft Copilot user surge?”, “Apple memory deal long-term?”, “Chevron power plant approval impact?”. Next time we check: We will watch Oracle, whether it closes below its 20-day average of $104.83. We will watch Microsoft, whether it closes above its 20-day average of $468.32. We will watch Apple, whether it closes above its 20-day average of $346.66. For information only, not investment advice. New episodes every Monday and Thursday: follow to hear how these levels turn out.",
+          "lede": "Oracle rose +15.7% while Microsoft was down -4.0%, a stark split. Anthropic added +8.0% even as Nvidia turmoil deepened, leaving the AI trade uncertain.",
+          "covers": "Covers Mon Dec 14 to Wed Dec 16",
+          "published_utc": "2026-12-17T17:51:39Z",
+          "duration_s": 457,
+          "audio": "https://rss.dappgo.com/en/episodes/2026-12-17.mp3",
+          "audio_bytes": 7317255,
+          "cover": "https://rss.dappgo.com/en/episodes/2026-12-17.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "Opening"
+            },
+            {
+              "t": "01:18",
+              "s": 78,
+              "name": "Scorecard"
+            },
+            {
+              "t": "01:51",
+              "s": 111,
+              "name": "Oracle cloud boom versus AI jitters?"
+            },
+            {
+              "t": "02:38",
+              "s": 158,
+              "name": "Anthropic breathes life into AI trade?"
+            },
+            {
+              "t": "03:25",
+              "s": 205,
+              "name": "Microsoft Copilot user surge?"
+            },
+            {
+              "t": "04:11",
+              "s": 251,
+              "name": "Apple memory deal long-term?"
+            },
+            {
+              "t": "05:01",
+              "s": 301,
+              "name": "Chevron power plant approval impact?"
+            },
+            {
+              "t": "05:49",
+              "s": 349,
+              "name": "Weekly wrap: cloud gains, AI jitters, energy moves"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "Last time's checks: 1 of 3 happened",
+              "items": [
+                {
+                  "result": "miss",
+                  "text": "Microsoft close above $482.09"
+                },
+                {
+                  "result": "hit",
+                  "text": "Broadcom"
+                },
+                {
+                  "result": "miss",
+                  "text": "Apple close above $350.36"
+                }
+              ]
+            },
+            "next": {
+              "head": "Next time we check (Mon Dec 21)",
+              "items": [
+                "We will watch Oracle, whether it closes below its 20-day average of $104.83.",
+                "We will watch Microsoft, whether it closes above its 20-day average of $468.32.",
+                "We will watch Apple, whether it closes above its 20-day average of $346.66."
+              ]
+            }
+          }
+        },
+        {
           "slug": "2026-12-14",
           "number": 9,
           "title": "Ep 9 · News is loud: did prices listen?",
@@ -710,6 +793,93 @@
       "description": "每週一、四，用約 7 分鐘把這幾天的台股新聞和數字對一遍：先講發生什麼事，再看股價怎麼走，最後留下下次要對答案的價位。下一集開頭公開打分數，說中、沒說中都照講。新聞很吵，數字很誠實。本節目使用 AI 合成語音朗讀，所有數字都經過 DappGo 資料核對。內容僅供參考，非投資建議。",
       "cover": "https://rss.dappgo.com/zh/cover.png",
       "episodes": [
+        {
+          "slug": "2026-12-17",
+          "number": 10,
+          "title": "第 10 集｜太空題材與重電：誰的漲勢是真的？",
+          "short_title": "太空題材與重電：誰的漲勢是真的？",
+          "description": "第 10 集，涵蓋 12 月 14 日（週一）到 12 月 16 日（週三）。太空題材與重電：誰的漲勢是真的？5 則新聞：「太空法規鬆綁，華通能否接單？」、「嘉澤漲停，漲勢站得穩嗎？」、「AI 電力需求篩選期，華城擴產優勢？」、「外資回補，台塑化能否止跌？」、「南電被列處置，賣壓會加重嗎？」。下次要對答案的事：首先，觀察華通能否站上 20 日均線 193.2 元。接著，觀察嘉澤能否跌破 20 日均線 1,542.25 元。最後，觀察華城能否跌破 20 日均線 494.48 元。內容僅供參考，非投資建議。每週一、四更新，訂閱就能在下一集開頭一起對答案。",
+          "lede": "華通區間跌幅 -14.5%，嘉澤卻漲 +11.3%，同樣題材卻冰火兩重。欸，差這麼多？",
+          "covers": "涵蓋 12/14（一）到 12/16（三）",
+          "published_utc": "2026-12-17T16:54:28Z",
+          "duration_s": 443,
+          "audio": "https://rss.dappgo.com/zh/episodes/2026-12-17.mp3",
+          "audio_bytes": 7093229,
+          "cover": "https://rss.dappgo.com/zh/episodes/2026-12-17.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "開場"
+            },
+            {
+              "t": "01:15",
+              "s": 75,
+              "name": "上集對答案"
+            },
+            {
+              "t": "01:47",
+              "s": 107,
+              "name": "太空法規鬆綁，華通能否接單？"
+            },
+            {
+              "t": "02:38",
+              "s": 158,
+              "name": "嘉澤漲停，漲勢站得穩嗎？"
+            },
+            {
+              "t": "03:15",
+              "s": 195,
+              "name": "AI 電力需求篩選期，華城擴產優勢？"
+            },
+            {
+              "t": "03:56",
+              "s": 236,
+              "name": "外資回補，台塑化能否止跌？"
+            },
+            {
+              "t": "04:40",
+              "s": 280,
+              "name": "南電被列處置，賣壓會加重嗎？"
+            },
+            {
+              "t": "05:23",
+              "s": 323,
+              "name": "本週重點回顧"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "上集對答案：4 題中 0 題成立",
+              "items": [
+                {
+                  "result": "miss",
+                  "text": "智邦收盤跌破 1,509.5 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "鴻海收盤站上 217.9 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "台化收盤站上 63.4 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "Tsla"
+                }
+              ]
+            },
+            "next": {
+              "head": "下一集要對答案（12/21 週一）",
+              "items": [
+                "首先，觀察華通能否站上 20 日均線 193.2 元。",
+                "接著，觀察嘉澤能否跌破 20 日均線 1,542.25 元。",
+                "最後，觀察華城能否跌破 20 日均線 494.48 元。"
+              ]
+            }
+          }
+        },
         {
           "slug": "2026-12-14",
           "number": 9,
@@ -1434,6 +1604,12 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "NBNEB9MWvWM",
+          "title": "Ep 10 · Cloud gains vs AI jitters?",
+          "published_utc": "2026-12-17T17:59:37Z",
+          "kind": "video"
+        },
+        {
           "id": "KLK7S8G5p98",
           "title": "Nvidia nears chip sale to Anthropic",
           "published_utc": "2026-12-16T23:30:33Z",
@@ -1516,12 +1692,6 @@
           "title": "Merger collapse, AI test: who holds up?",
           "published_utc": "2026-12-09T23:30:39Z",
           "kind": "short"
-        },
-        {
-          "id": "hfIoUKXKJvk",
-          "title": "AAPL: Apple: app boom or cost squeeze?",
-          "published_utc": "2026-12-09T20:30:35Z",
-          "kind": "short"
         }
       ]
     },
@@ -1530,6 +1700,12 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "CUAklQuw9rw",
+          "title": "第 10 集｜太空題材與重電：誰的漲勢是真的？",
+          "published_utc": "2026-12-17T17:03:10Z",
+          "kind": "video"
+        },
         {
           "id": "_5EE8as0L_I",
           "title": "智邦土洋對作，為何仍飆漲停？",
@@ -1613,12 +1789,6 @@
           "title": "第 9 集｜好消息滿天，股價為何下跌？",
           "published_utc": "2026-12-14T12:56:53Z",
           "kind": "video"
-        },
-        {
-          "id": "441_MsdcjBc",
-          "title": "華通：太空利多為何沒救股價？",
-          "published_utc": "2026-12-14T10:45:34Z",
-          "kind": "short"
         }
       ]
     }
