@@ -1604,6 +1604,12 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "zFvrPj55m-s",
+          "title": "Anthropic rises on Nvidia chip deal buzz",
+          "published_utc": "2026-12-17T20:30:33Z",
+          "kind": "short"
+        },
+        {
           "id": "NBNEB9MWvWM",
           "title": "Ep 10 · Cloud gains vs AI jitters?",
           "published_utc": "2026-12-17T17:59:37Z",
@@ -1685,12 +1691,6 @@
           "id": "akYyVeY5qxo",
           "title": "Chip stocks rally: can the gains hold?",
           "published_utc": "2026-12-10T02:30:35Z",
-          "kind": "short"
-        },
-        {
-          "id": "8p3lj71YBEU",
-          "title": "Merger collapse, AI test: who holds up?",
-          "published_utc": "2026-12-09T23:30:39Z",
           "kind": "short"
         }
       ]
@@ -1795,6 +1795,12 @@
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "zFvrPj55m-s",
+        "title": "Anthropic rises on Nvidia chip deal buzz",
+        "published_utc": "2026-12-17T20:30:33Z",
+        "kind": "short"
+      },
       {
         "id": "KLK7S8G5p98",
         "title": "Nvidia nears chip sale to Anthropic",
