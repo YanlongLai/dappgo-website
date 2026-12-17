@@ -1434,6 +1434,12 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "KLK7S8G5p98",
+          "title": "Nvidia nears chip sale to Anthropic",
+          "published_utc": "2026-12-16T23:30:33Z",
+          "kind": "short"
+        },
+        {
           "id": "-wCTkyDOxK8",
           "title": "Nvidia: AI worries meet a Trump law",
           "published_utc": "2026-12-16T20:30:29Z",
@@ -1516,12 +1522,6 @@
           "title": "AAPL: Apple: app boom or cost squeeze?",
           "published_utc": "2026-12-09T20:30:35Z",
           "kind": "short"
-        },
-        {
-          "id": "1tBf-T5wuTg",
-          "title": "Fed's AI warning: who feels it?",
-          "published_utc": "2026-12-09T17:00:25Z",
-          "kind": "short"
         }
       ]
     },
@@ -1530,6 +1530,18 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "jLDej7W1zp4",
+          "title": "凱基金：外資連賣，投信為何接？",
+          "published_utc": "2026-12-17T01:45:34Z",
+          "kind": "short"
+        },
+        {
+          "id": "4Xg_PMZ1IPI",
+          "title": "蘋果鎖定美光記憶體，成本壓力能解？",
+          "published_utc": "2026-12-17T00:30:33Z",
+          "kind": "short"
+        },
         {
           "id": "F8G1UiVu7CE",
           "title": "緯穎大漲，逆轉秀誰帶動？",
@@ -1607,24 +1619,18 @@
           "title": "台積電 (2330)：成熟製程漲價能否抗跌？",
           "published_utc": "2026-12-14T02:15:24Z",
           "kind": "short"
-        },
-        {
-          "id": "NTDoQN7a_GU",
-          "title": "大立光 (3008)：三星新機效應能否帶動拉貨？",
-          "published_utc": "2026-12-14T01:45:26Z",
-          "kind": "short"
-        },
-        {
-          "id": "4rqmEhtqM0Y",
-          "title": "大立光 (3008)：蘋果新機備貨能救股價？",
-          "published_utc": "2026-12-13T10:45:27Z",
-          "kind": "short"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "KLK7S8G5p98",
+        "title": "Nvidia nears chip sale to Anthropic",
+        "published_utc": "2026-12-16T23:30:33Z",
+        "kind": "short"
+      },
       {
         "id": "-wCTkyDOxK8",
         "title": "Nvidia: AI worries meet a Trump law",
@@ -1771,6 +1777,18 @@
       }
     ],
     "zh": [
+      {
+        "id": "jLDej7W1zp4",
+        "title": "凱基金：外資連賣，投信為何接？",
+        "published_utc": "2026-12-17T01:45:34Z",
+        "kind": "short"
+      },
+      {
+        "id": "4Xg_PMZ1IPI",
+        "title": "蘋果鎖定美光記憶體，成本壓力能解？",
+        "published_utc": "2026-12-17T00:30:33Z",
+        "kind": "short"
+      },
       {
         "id": "F8G1UiVu7CE",
         "title": "緯穎大漲，逆轉秀誰帶動？",
