@@ -1604,6 +1604,12 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "g-_8nlM2LrU",
+          "title": "Nvidia: why the rally after Congress?",
+          "published_utc": "2026-12-18T20:30:44Z",
+          "kind": "short"
+        },
+        {
           "id": "3H7NF2qrx0g",
           "title": "Microsoft rebounds, yet doubts linger",
           "published_utc": "2026-12-18T14:30:19Z",
@@ -1685,12 +1691,6 @@
           "id": "ohDtSnft68k",
           "title": "Senators want Nvidia China sales halted",
           "published_utc": "2026-12-14T23:30:39Z",
-          "kind": "short"
-        },
-        {
-          "id": "rEQfR5ZpkQQ",
-          "title": "Oracle up, yet nerves over OpenAI bet",
-          "published_utc": "2026-12-14T17:00:41Z",
           "kind": "short"
         }
       ]
@@ -1795,6 +1795,12 @@
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "g-_8nlM2LrU",
+        "title": "Nvidia: why the rally after Congress?",
+        "published_utc": "2026-12-18T20:30:44Z",
+        "kind": "short"
+      },
       {
         "id": "3H7NF2qrx0g",
         "title": "Microsoft rebounds, yet doubts linger",
