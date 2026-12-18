@@ -1604,6 +1604,12 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "3H7NF2qrx0g",
+          "title": "Microsoft rebounds, yet doubts linger",
+          "published_utc": "2026-12-18T14:30:19Z",
+          "kind": "short"
+        },
+        {
           "id": "BcLsXPNz5KQ",
           "title": "Oracle: build-out funded, shares climb",
           "published_utc": "2026-12-18T02:30:28Z",
@@ -1686,12 +1692,6 @@
           "title": "Oracle up, yet nerves over OpenAI bet",
           "published_utc": "2026-12-14T17:00:41Z",
           "kind": "short"
-        },
-        {
-          "id": "c1HgZEkFWlc",
-          "title": "Ep 9 · News is loud: did prices listen?",
-          "published_utc": "2026-12-14T12:55:37Z",
-          "kind": "video"
         }
       ]
     },
@@ -1700,6 +1700,18 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "uMOxeh7nWU8",
+          "title": "南亞科新廠裝機，股價卻收黑",
+          "published_utc": "2026-12-18T13:45:43Z",
+          "kind": "short"
+        },
+        {
+          "id": "oaEv31VE4K8",
+          "title": "瑞昱靠機器人題材，漲幅有多大？",
+          "published_utc": "2026-12-18T10:45:38Z",
+          "kind": "short"
+        },
         {
           "id": "zM9XZG78ldQ",
           "title": "欣興說到做到護盤，股價單日大漲",
@@ -1777,24 +1789,18 @@
           "title": "鴻海評等利多，股價為何仍跌？",
           "published_utc": "2026-12-15T13:45:31Z",
           "kind": "short"
-        },
-        {
-          "id": "MU-PJzynuOI",
-          "title": "友達賣地有利益，法人為何仍賣？",
-          "published_utc": "2026-12-15T10:45:24Z",
-          "kind": "short"
-        },
-        {
-          "id": "0lXssIeESHE",
-          "title": "群益台灣精選高息：配息新高誰接？",
-          "published_utc": "2026-12-15T02:15:31Z",
-          "kind": "short"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "3H7NF2qrx0g",
+        "title": "Microsoft rebounds, yet doubts linger",
+        "published_utc": "2026-12-18T14:30:19Z",
+        "kind": "short"
+      },
       {
         "id": "BcLsXPNz5KQ",
         "title": "Oracle: build-out funded, shares climb",
@@ -1965,6 +1971,18 @@
       }
     ],
     "zh": [
+      {
+        "id": "uMOxeh7nWU8",
+        "title": "南亞科新廠裝機，股價卻收黑",
+        "published_utc": "2026-12-18T13:45:43Z",
+        "kind": "short"
+      },
+      {
+        "id": "oaEv31VE4K8",
+        "title": "瑞昱靠機器人題材，漲幅有多大？",
+        "published_utc": "2026-12-18T10:45:38Z",
+        "kind": "short"
+      },
       {
         "id": "zM9XZG78ldQ",
         "title": "欣興說到做到護盤，股價單日大漲",
