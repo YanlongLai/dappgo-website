@@ -38,10 +38,10 @@ The output is research and educational material. DappGo is not a broker or an in
 
 Page: https://dappgo.com/tw-stocks/
 
-After-close research on 100 Taiwan-listed stocks and the 0050 ETF: daily signal scores, trend charts with moving averages, RSI and MACD, a sector rotation map, institutional flows, announcements and AI summary. Not real-time. Free with ads. Optional Remove Ads and DappGo Pro. For information only, not investment advice.
+After-close research on 100 Taiwan-listed stocks and 5 ETFs (0050, 006208, 0056, 00878, 00919): daily signal scores, trend charts with moving averages, RSI and MACD, a sector rotation map, institutional flows, announcements and AI summary. Not real-time. Free with ads. Optional Remove Ads and DappGo Pro. For information only, not investment advice.
 
 #### Which stocks does TW Stocks cover?
-100 stocks listed on the Taiwan Stock Exchange and the 0050 ETF. Coverage may change.
+100 stocks listed on the Taiwan Stock Exchange and 5 ETFs (0050, 006208, 0056, 00878, 00919). Coverage may change.
 
 #### How often is it updated?
 After the Taiwan market close each trading day. The report shows its date and generation time.
@@ -62,10 +62,10 @@ The apps are free with ads. A one-time Remove Ads purchase removes ads permanent
 
 Page: https://dappgo.com/us-stocks/
 
-Daily research on 36 reviewed US stocks: technical readings, price charts, an 11-sector heat map, institutional holdings, insider filings, options activity and AI summary commentary. Daily closing data, not real-time. Free with ads. Optional Remove Ads and DappGo Pro. For information only, not investment advice.
+Daily research on 44 reviewed US stocks: technical readings, price charts, an 11-sector heat map, institutional holdings, insider filings, options activity and AI summary commentary. Daily closing data, not real-time. Free with ads. Optional Remove Ads and DappGo Pro. For information only, not investment advice.
 
 #### Which stocks does US Stocks cover?
-36 reviewed US stocks and ETFs, plus a view of all 11 GICS sectors.
+44 reviewed US stocks and ETFs, plus a view of all 11 GICS sectors.
 
 #### How often is it updated?
 Each US trading day, from end-of-day public data. The report shows its date and generation time.
