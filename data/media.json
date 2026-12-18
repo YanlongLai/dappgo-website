@@ -1604,6 +1604,18 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "BcLsXPNz5KQ",
+          "title": "Oracle: build-out funded, shares climb",
+          "published_utc": "2026-12-18T02:30:28Z",
+          "kind": "short"
+        },
+        {
+          "id": "lIMxE3npAk4",
+          "title": "Microsoft withheld a Copilot figure",
+          "published_utc": "2026-12-17T23:30:34Z",
+          "kind": "short"
+        },
+        {
           "id": "zFvrPj55m-s",
           "title": "Anthropic rises on Nvidia chip deal buzz",
           "published_utc": "2026-12-17T20:30:33Z",
@@ -1680,18 +1692,6 @@
           "title": "Ep 9 · News is loud: did prices listen?",
           "published_utc": "2026-12-14T12:55:37Z",
           "kind": "video"
-        },
-        {
-          "id": "t2pZUhK8TCM",
-          "title": "Ep 8 · Loud pops, quiet weeks: what was real?",
-          "published_utc": "2026-12-10T13:00:19Z",
-          "kind": "video"
-        },
-        {
-          "id": "akYyVeY5qxo",
-          "title": "Chip stocks rally: can the gains hold?",
-          "published_utc": "2026-12-10T02:30:35Z",
-          "kind": "short"
         }
       ]
     },
@@ -1700,6 +1700,24 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "zM9XZG78ldQ",
+          "title": "欣興說到做到護盤，股價單日大漲",
+          "published_utc": "2026-12-18T02:15:23Z",
+          "kind": "short"
+        },
+        {
+          "id": "DJ-7MUdOBws",
+          "title": "鴻海晶片傳遭竊，股價卻漲了",
+          "published_utc": "2026-12-18T01:45:33Z",
+          "kind": "short"
+        },
+        {
+          "id": "KdFGlf24Mbg",
+          "title": "微軟算力傳退租，股價卻反彈",
+          "published_utc": "2026-12-18T00:30:38Z",
+          "kind": "short"
+        },
         {
           "id": "CUAklQuw9rw",
           "title": "第 10 集｜太空題材與重電：誰的漲勢是真的？",
@@ -1771,30 +1789,24 @@
           "title": "群益台灣精選高息：配息新高誰接？",
           "published_utc": "2026-12-15T02:15:31Z",
           "kind": "short"
-        },
-        {
-          "id": "fVhr7atiGGM",
-          "title": "日月光投控：南科租地是轉機？",
-          "published_utc": "2026-12-15T01:45:27Z",
-          "kind": "short"
-        },
-        {
-          "id": "ulj22Y3d0p8",
-          "title": "投信大逃殺，南電股價為何破底？",
-          "published_utc": "2026-12-14T13:45:32Z",
-          "kind": "short"
-        },
-        {
-          "id": "uiX_wCtaD9I",
-          "title": "第 9 集｜好消息滿天，股價為何下跌？",
-          "published_utc": "2026-12-14T12:56:53Z",
-          "kind": "video"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "BcLsXPNz5KQ",
+        "title": "Oracle: build-out funded, shares climb",
+        "published_utc": "2026-12-18T02:30:28Z",
+        "kind": "short"
+      },
+      {
+        "id": "lIMxE3npAk4",
+        "title": "Microsoft withheld a Copilot figure",
+        "published_utc": "2026-12-17T23:30:34Z",
+        "kind": "short"
+      },
       {
         "id": "zFvrPj55m-s",
         "title": "Anthropic rises on Nvidia chip deal buzz",
@@ -1953,6 +1965,24 @@
       }
     ],
     "zh": [
+      {
+        "id": "zM9XZG78ldQ",
+        "title": "欣興說到做到護盤，股價單日大漲",
+        "published_utc": "2026-12-18T02:15:23Z",
+        "kind": "short"
+      },
+      {
+        "id": "DJ-7MUdOBws",
+        "title": "鴻海晶片傳遭竊，股價卻漲了",
+        "published_utc": "2026-12-18T01:45:33Z",
+        "kind": "short"
+      },
+      {
+        "id": "KdFGlf24Mbg",
+        "title": "微軟算力傳退租，股價卻反彈",
+        "published_utc": "2026-12-18T00:30:38Z",
+        "kind": "short"
+      },
       {
         "id": "_5EE8as0L_I",
         "title": "智邦土洋對作，為何仍飆漲停？",
