@@ -171,7 +171,7 @@
       const reg = m.regime || "neutral";
       const breadth = Math.round((m.breadth_score ?? 0) * 100);
       const line = lang === "zh" ? m.one_liner.zh || m.one_liner.en : m.one_liner.en || m.one_liner.zh;
-      return `<article class="card spot">${cardHead(label, name, m, productId)}
+      return `<article class="card spot" data-market="${key}">${cardHead(label, name, m, productId)}
         <div class="regime-row"><span class="pill ${regimeClass(reg)}">${esc(t().regime[reg] || reg)}</span>
           <div class="meter"><div class="meter-label"><span>${esc(t().breadth)}</span><span>${breadth}% · ${esc(t().adv)} ${esc(m.advance_decline_ratio ?? "—")}</span></div><div class="meter-bar"><i style="--w:${Math.min(100, Math.max(0, breadth))}%"></i></div></div></div>
         ${line ? `<p class="one-liner">${esc(line)}</p>` : ""}
@@ -185,7 +185,7 @@
       const name = t().nOpt;
       const ideas = m.ideas.map((i) => `<li><b>${esc(i.symbol)}</b><span>${esc(i.strategy === "sell_call" ? t().sellCall : t().sellPut)} $${esc(i.strike)} · ${esc(i.dte)}d</span><span class="score">${esc(i.score)}</span>
         <small>${esc(t().exp)} ${esc(i.expiry)} · ${esc(t().pop)} ${esc(i.pop)}% · ${esc(t().iv)} ${esc(i.iv)}% · ${esc(t().ann)} ${esc(i.annualized)}%</small></li>`).join("");
-      return `<article class="card spot">${cardHead(t().mOpt, name, m, "options-explorer")}
+      return `<article class="card spot" data-market="options">${cardHead(t().mOpt, name, m, "options-explorer")}
         <div><div class="movers"><div><h3>${esc(t().ideas)}</h3></div></div><ul class="ideas">${ideas}</ul></div>
         <div class="movers">${moverList(t().today, m.gainers.slice(0, 3))}${moverList(t().todayDown, m.losers.slice(0, 3))}</div>
         <div class="card-actions"><a class="open-link" href="${esc(appUrl(m.web_url, lang))}">${esc(fill(t().open, { name }))} <span aria-hidden="true">↗</span></a>${storeLinks("options-explorer")}</div>
@@ -288,8 +288,8 @@
     countTo($("[data-stat-verified]"), `${markets.length}/${markets.length}`);
     $("[data-pulse-source]").textContent = fill(t().sourceLine, { built: pulse.built_at_utc.replace("T", " ").replace("Z", "") });
 
-    const tape = [[t().tabUs, pulse.markets.us], [t().tabTw, pulse.markets.tw], [t().mOptShort, pulse.markets.options]].flatMap(([tag, m]) =>
-      [...m.gainers, ...m.losers].map((r) => `<a class="tape-item" href="${esc(appUrl(m.web_url, lang))}"><em>${esc(tag)}</em>${esc(r.symbol)} <span class="${tone(r.return_pct)}">${pct(r.return_pct)}</span></a>`));
+    const tape = [[t().tabUs, "us", pulse.markets.us], [t().tabTw, "tw", pulse.markets.tw], [t().mOptShort, "options", pulse.markets.options]].flatMap(([tag, market, m]) =>
+      [...m.gainers, ...m.losers].map((r) => `<a class="tape-item" data-market="${market}" href="${esc(appUrl(m.web_url, lang))}"><em>${esc(tag)}</em>${esc(r.symbol)} <span class="${tone(r.return_pct)}">${pct(r.return_pct)}</span></a>`));
     $("[data-tape]").innerHTML = tape.join("") + tape.join("").replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ');
 
     renderBrief();
@@ -357,7 +357,7 @@
       const kind = { bullish: "bull", risk_on: "bull", bearish: "bear", risk_off: "bear", mixed: "mixed" }[m.regime] || "neutral";
       const share = m.breadth_score == null ? null : Math.round(m.breadth_score * 100);
       const breadth = share == null ? "" : `<i class="brief-meter" style="--w:${Math.min(100, Math.max(0, share))}%" aria-hidden="true"></i>${esc(t().breadth)} ${share}%`;
-      return `<li style="--i:${i}"><a href="${esc(appUrl(m.web_url, lang))}"><span class="brief-market">${esc(name)}<time datetime="${esc(m.report_date)}">${esc(m.report_date)}</time></span>`
+      return `<li style="--i:${i}" data-market="${key}"><a href="${esc(appUrl(m.web_url, lang))}"><span class="brief-market">${esc(name)}<time datetime="${esc(m.report_date)}">${esc(m.report_date)}</time></span>`
         + `<span class="pill pill-${kind}">${esc(t().regime[m.regime] || m.regime || "—")}</span><span class="brief-fact">${breadth}</span><span class="brief-move">${move(m.gainers[0])}</span></a></li>`;
     });
     const o = pulse.markets.options;

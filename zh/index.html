@@ -435,12 +435,21 @@ html[lang="zh-Hant"] .hero-accent::after { bottom: -.12em; }
 .tape-item { display: inline-flex; align-items: baseline; gap: 10px; padding: 14px 28px; font: 500 14px var(--mono); white-space: nowrap; border-right: 1px solid var(--hero-line); text-decoration: none; color: var(--hero-ink); }
 .tape-item:hover { background: var(--hero-fill); }
 .tape-item em { font-style: normal; color: var(--hero-muted); font-size: 11px; }
-.tape .up { color: #34d399; }
-.tape .down { color: #ff7a6b; }
+.tape .up { color: var(--tape-up, #34d399); }
+.tape .down { color: var(--tape-down, #ff7a6b); }
+.tape [data-market="tw"] { --tape-up: #ff7a6b; --tape-down: #34d399; }
 @media (prefers-color-scheme: light) { html[lang="zh-Hant"] .tape .up { color: var(--up); } html[lang="zh-Hant"] .tape .down { color: var(--down); } }
 @keyframes tape { to { transform: translateX(-50%); } }
 .up { color: var(--up); }
 .down { color: var(--down); }
+
+/* Market colours: US and options show green up / red down (the default above); Taiwan shows red up / green down.
+   A scope marks its market with data-market="tw"; report pages are marked by their canonical URL. */
+[data-market="tw"], html:has(link[rel="canonical"][href*="/reports/tw/"]) { --up: #d93a2b; --down: #0e9f6e; --mood-up: #0e9f6e; --mood-down: #d93a2b; }
+/* --mood-*: the market-regime pills (bullish/bearish) keep green/red in every market; they are a label, not a price change. */
+@media (prefers-color-scheme: dark) {
+  [data-market="tw"], html:has(link[rel="canonical"][href*="/reports/tw/"]) { --up: #ff6b5b; --down: #34d399; --mood-up: #34d399; --mood-down: #ff6b5b; }
+}
 
 /* Sections */
 .section { padding-block: clamp(72px, 10vw, 128px); }
@@ -484,8 +493,8 @@ html:not(.js) .wire-tabs { display: none; }
 .card-date b { color: var(--ink); font-weight: 600; font-size: 13px; margin-right: 8px; }
 .pill { display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--label); padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em; }
 .pill-neutral { background: var(--brand-soft); color: var(--brand); }
-.pill-bull { background: color-mix(in srgb, var(--up) 14%, transparent); color: var(--up); }
-.pill-bear { background: color-mix(in srgb, var(--down) 14%, transparent); color: var(--down); }
+.pill-bull { background: color-mix(in srgb, var(--mood-up, var(--up)) 14%, transparent); color: var(--mood-up, var(--up)); }
+.pill-bear { background: color-mix(in srgb, var(--mood-down, var(--down)) 14%, transparent); color: var(--mood-down, var(--down)); }
 .pill-mixed, .pill-stale { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
 .regime-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .meter { flex: 1 1 140px; }
@@ -830,21 +839,21 @@ html[lang="zh-Hant"] .pod-kicker { text-transform: none; letter-spacing: .02em; 
           </header>
           <div class="board" data-board data-reveal>
             <!-- pulse:board:start -->
-<article class="card spot"><div class="card-top"><div><div class="card-market"><img src="/assets/app-icons/us-stocks-icon-128.webp?v=20261028" alt="" width="22" height="22" />美股</div><div class="card-name">US Stocks</div></div>
+<article class="card spot" data-market="us"><div class="card-top"><div><div class="card-market"><img src="/assets/app-icons/us-stocks-icon-128.webp?v=20261028" alt="" width="22" height="22" />美股</div><div class="card-name">US Stocks</div></div>
         <div class="card-date"><b>2026-12-21</b>發布於 2026-12-21 19:22 UTC</div><div class="card-coverage">分析範圍 44/44</div></div>
         <div class="regime-row"><span class="pill pill-bear">避險情緒</span>
           <div class="meter"><div class="meter-label"><span>市場廣度</span><span>71% · 漲跌家數比 1.44</span></div><div class="meter-bar"><i style="--w:71%"></i></div></div></div>
         <p class="one-liner">今日 44 檔個股，市場環境風險規避（SPY 跌破 200MA + 波動偏高 = 風險規避）。</p>
         <div class="movers"><div><h3>5 日漲最多</h3><ul><li><span>SOXL</span><span class="up">+37.71%</span><small>Direxion Daily Semiconductor Bull 3X Shares</small></li><li><span>NET</span><span class="up">+25.91%</span><small>Cloudflare, Inc.</small></li><li><span>ORCL</span><span class="up">+23.05%</span><small>Oracle Corporation</small></li><li><span>AMD</span><span class="up">+22.00%</span><small>Advanced Micro Devices, Inc.</small></li></ul></div><div><h3>5 日跌最多</h3><ul><li><span>TLT</span><span class="down">-2.40%</span><small>iShares 20+ Year Treasury Bond ETF</small></li><li><span>DUK</span><span class="down">-1.03%</span><small>Duke Energy Corporation</small></li><li><span>SBUX</span><span class="down">-0.83%</span><small>Starbucks Corporation</small></li><li><span>COST</span><span class="down">-0.44%</span><small>Costco Wholesale Corporation</small></li></ul></div></div>
         <div class="card-actions"><a class="open-link" href="https://dappgo.com/zh/us-stocks/">打開 US Stocks <span aria-hidden="true">↗</span></a><span class="stores"><a class="store" href="https://apps.apple.com/app/id6768116546?pt=128886683&amp;ct=web-zh-home-card&amp;mt=8" target="_blank" rel="noopener noreferrer">iOS</a><a class="store" href="https://play.google.com/store/apps/details?id=com.dappgo.usstocksapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dzh-home-card" target="_blank" rel="noopener noreferrer">Android</a></span></div>
-      </article><article class="card spot"><div class="card-top"><div><div class="card-market"><img src="/assets/app-icons/tw-stocks-icon-128.webp?v=20261028" alt="" width="22" height="22" />台股</div><div class="card-name">Taiwan Stocks</div></div>
+      </article><article class="card spot" data-market="tw"><div class="card-top"><div><div class="card-market"><img src="/assets/app-icons/tw-stocks-icon-128.webp?v=20261028" alt="" width="22" height="22" />台股</div><div class="card-name">Taiwan Stocks</div></div>
         <div class="card-date"><b>2026-12-21</b>發布於 2026-12-21 08:39 UTC</div><div class="card-coverage">分析範圍 105/105</div></div>
         <div class="regime-row"><span class="pill pill-bear">避險情緒</span>
           <div class="meter"><div class="meter-label"><span>市場廣度</span><span>47% · 漲跌家數比 4.44</span></div><div class="meter-bar"><i style="--w:47%"></i></div></div></div>
         <p class="one-liner">今日 3 檔偏多訊號 / 3 檔偏空訊號，市場環境風險規避（加權指數跌破 200MA + 波動偏高 = 風險規避）。</p>
         <div class="movers"><div><h3>5 日漲最多</h3><ul><li><span>3533</span><span class="up">+28.01%</span><small>嘉澤</small></li><li><span>1519</span><span class="up">+27.50%</span><small>華城</small></li><li><span>2395</span><span class="up">+26.18%</span><small>研華</small></li><li><span>7750</span><span class="up">+23.02%</span><small>新代</small></li></ul></div><div><h3>5 日跌最多</h3><ul><li><span>2880</span><span class="down">-13.77%</span><small>華南金</small></li><li><span>2890</span><span class="down">-7.47%</span><small>永豐金</small></li><li><span>1802</span><span class="down">-6.57%</span><small>台玻</small></li><li><span>2886</span><span class="down">-5.84%</span><small>兆豐金</small></li></ul></div></div>
         <div class="card-actions"><a class="open-link" href="https://dappgo.com/zh/tw-stocks/">打開 Taiwan Stocks <span aria-hidden="true">↗</span></a><span class="stores"><a class="store" href="https://apps.apple.com/app/id6768116538?pt=128886683&amp;ct=web-zh-home-card&amp;mt=8" target="_blank" rel="noopener noreferrer">iOS</a><a class="store" href="https://play.google.com/store/apps/details?id=com.dappgo.twstocksapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dzh-home-card" target="_blank" rel="noopener noreferrer">Android</a></span></div>
-      </article><article class="card spot"><div class="card-top"><div><div class="card-market"><img src="/assets/app-icons/options-icon-128.webp?v=20261028" alt="" width="22" height="22" />美股選擇權</div><div class="card-name">Options Explorer</div></div>
+      </article><article class="card spot" data-market="options"><div class="card-top"><div><div class="card-market"><img src="/assets/app-icons/options-icon-128.webp?v=20261028" alt="" width="22" height="22" />美股選擇權</div><div class="card-name">Options Explorer</div></div>
         <div class="card-date"><b>2026-12-21</b>發布於 2026-12-21 19:45 UTC</div><div class="card-coverage">分析範圍 36/36</div></div>
         <div><div class="movers"><div><h3>評分最高的策略</h3></div></div><ul class="ideas"><li><b>SOXL</b><span>賣出 Put $38 · 18d</span><span class="score">59.8</span>
         <small>到期 2027-01-08 · 獲利機率 58.9% · IV 132.2% · 年化報酬 141.9%</small></li><li><b>NET</b><span>賣出 Put $352.5 · 10d</span><span class="score">52.4</span>
