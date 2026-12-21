@@ -11,7 +11,7 @@
 - US Stocks (iOS, Android): daily research on reviewed US stocks. [Page](https://dappgo.com/us-stocks/)
 - TW Stocks (iOS, Android): after-close research on Taiwan stocks. [Page](https://dappgo.com/tw-stocks/)
 - Options Explorer (iOS, Android): US options research. [Page](https://dappgo.com/options/)
-- News Markets (Android): US and Taiwan market news by company, with AI viewpoints. [Google Play](https://play.google.com/store/apps/details?id=com.dappgo.newsapp); web news at [US](https://news.dappgo.com/us/) and [Taiwan](https://news.dappgo.com/tw/).
+- News Markets (iOS, Android): US and Taiwan market news by company, with AI viewpoints. [App Store](https://apps.apple.com/app/id6824590051), [Google Play](https://play.google.com/store/apps/details?id=com.dappgo.newsapp); web news at [US](https://news.dappgo.com/us/) and [Taiwan](https://news.dappgo.com/tw/).
 - [Number RPG](https://dappgo.com/number-rpg/): number-merge puzzle RPG. [App Store](https://apps.apple.com/us/app/number-rpg/id6827756398), [Google Play](https://play.google.com/store/apps/details?id=com.dappgo.numberrpg)
 - Number Merge (Android): number puzzle game. [Google Play](https://play.google.com/store/apps/details?id=com.dappgo.numbermerge)
 
@@ -49,7 +49,7 @@ Cite the dated report page, with its session date, from the [daily report archiv
 - Taiwan Stocks: iOS and Android are available.
 - US Stocks: iOS and Android are available.
 - Number Merge: Android only (Google Play).
-- News Markets: Android only (Google Play).
+- News Markets: iOS and Android are available.
 - Number RPG: iOS and Android are available.
 
 ## Website and policies
