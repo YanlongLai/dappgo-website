@@ -1604,6 +1604,36 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "qFB0-QhNLfM",
+          "title": "Senate passes chip export bills",
+          "published_utc": "2026-12-20T23:30:39Z",
+          "kind": "short"
+        },
+        {
+          "id": "feDj67KcAu4",
+          "title": "Meta's Muse data may reach your ads",
+          "published_utc": "2026-12-20T20:30:39Z",
+          "kind": "short"
+        },
+        {
+          "id": "RE0dNsKheQs",
+          "title": "Meta will share Muse data to target ads",
+          "published_utc": "2026-12-19T20:30:32Z",
+          "kind": "short"
+        },
+        {
+          "id": "cJs3SvfGkeA",
+          "title": "What is behind Intel's chip slide?",
+          "published_utc": "2026-12-19T02:30:37Z",
+          "kind": "short"
+        },
+        {
+          "id": "mjh5PFx01Q8",
+          "title": "Oracle's cloud boom meets a cash burn",
+          "published_utc": "2026-12-18T23:30:38Z",
+          "kind": "short"
+        },
+        {
           "id": "g-_8nlM2LrU",
           "title": "Nvidia: why the rally after Congress?",
           "published_utc": "2026-12-18T20:30:44Z",
@@ -1662,36 +1692,6 @@
           "title": "Oracle jumps, yet Nvidia stays jittery",
           "published_utc": "2026-12-16T14:31:06Z",
           "kind": "short"
-        },
-        {
-          "id": "3n92kRgmC14",
-          "title": "Cloudflare up 10% on a large contract",
-          "published_utc": "2026-12-16T02:30:25Z",
-          "kind": "short"
-        },
-        {
-          "id": "3W4337JnT3Y",
-          "title": "Europe approves Tesla driving software",
-          "published_utc": "2026-12-15T23:30:33Z",
-          "kind": "short"
-        },
-        {
-          "id": "_wu03Xdr4ec",
-          "title": "Claude widgets: why is Anthropic rising?",
-          "published_utc": "2026-12-15T17:00:23Z",
-          "kind": "short"
-        },
-        {
-          "id": "7HppCSMlTqo",
-          "title": "What dragged the Nasdaq fund lower?",
-          "published_utc": "2026-12-15T02:30:52Z",
-          "kind": "short"
-        },
-        {
-          "id": "ohDtSnft68k",
-          "title": "Senators want Nvidia China sales halted",
-          "published_utc": "2026-12-14T23:30:39Z",
-          "kind": "short"
         }
       ]
     },
@@ -1700,6 +1700,36 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "BrdJC8ZCXsY",
+          "title": "華碩轉單歐美，這週漲多少？",
+          "published_utc": "2026-12-21T02:15:27Z",
+          "kind": "short"
+        },
+        {
+          "id": "qM5pCphvkdE",
+          "title": "第一金：回落是大盤拖累嗎？",
+          "published_utc": "2026-12-21T01:45:28Z",
+          "kind": "short"
+        },
+        {
+          "id": "VeDYVW5hpIM",
+          "title": "鴻海旗下公司下市，股民為何不走？",
+          "published_utc": "2026-12-20T13:45:44Z",
+          "kind": "short"
+        },
+        {
+          "id": "wPv3XERNqK8",
+          "title": "葉培城回應轉運風波，技嘉受關注",
+          "published_utc": "2026-12-20T10:45:26Z",
+          "kind": "short"
+        },
+        {
+          "id": "ZUcNbIiG7ik",
+          "title": "華南金：資金回流，股價在等什麼？",
+          "published_utc": "2026-12-19T10:45:34Z",
+          "kind": "short"
+        },
         {
           "id": "uMOxeh7nWU8",
           "title": "南亞科新廠裝機，股價卻收黑",
@@ -1759,42 +1789,42 @@
           "title": "緯穎大漲，逆轉秀誰帶動？",
           "published_utc": "2026-12-16T13:45:40Z",
           "kind": "short"
-        },
-        {
-          "id": "BbLQY20Bebk",
-          "title": "華邦電：記憶體題材為何點火？",
-          "published_utc": "2026-12-16T10:45:36Z",
-          "kind": "short"
-        },
-        {
-          "id": "1OvyyCOjNHc",
-          "title": "群創技術獲獎，法人為何偏賣？",
-          "published_utc": "2026-12-16T02:15:36Z",
-          "kind": "short"
-        },
-        {
-          "id": "Ogzd4s-h194",
-          "title": "巴逆逆曬單，台灣50跌勢為何升溫？",
-          "published_utc": "2026-12-16T01:45:31Z",
-          "kind": "short"
-        },
-        {
-          "id": "vOiVrPT_HzU",
-          "title": "甲骨文：雲端爆發股價為何急漲？",
-          "published_utc": "2026-12-16T00:30:42Z",
-          "kind": "short"
-        },
-        {
-          "id": "FLj1BijFu6A",
-          "title": "鴻海評等利多，股價為何仍跌？",
-          "published_utc": "2026-12-15T13:45:31Z",
-          "kind": "short"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "qFB0-QhNLfM",
+        "title": "Senate passes chip export bills",
+        "published_utc": "2026-12-20T23:30:39Z",
+        "kind": "short"
+      },
+      {
+        "id": "feDj67KcAu4",
+        "title": "Meta's Muse data may reach your ads",
+        "published_utc": "2026-12-20T20:30:39Z",
+        "kind": "short"
+      },
+      {
+        "id": "RE0dNsKheQs",
+        "title": "Meta will share Muse data to target ads",
+        "published_utc": "2026-12-19T20:30:32Z",
+        "kind": "short"
+      },
+      {
+        "id": "cJs3SvfGkeA",
+        "title": "What is behind Intel's chip slide?",
+        "published_utc": "2026-12-19T02:30:37Z",
+        "kind": "short"
+      },
+      {
+        "id": "mjh5PFx01Q8",
+        "title": "Oracle's cloud boom meets a cash burn",
+        "published_utc": "2026-12-18T23:30:38Z",
+        "kind": "short"
+      },
       {
         "id": "g-_8nlM2LrU",
         "title": "Nvidia: why the rally after Congress?",
@@ -1977,6 +2007,36 @@
       }
     ],
     "zh": [
+      {
+        "id": "BrdJC8ZCXsY",
+        "title": "華碩轉單歐美，這週漲多少？",
+        "published_utc": "2026-12-21T02:15:27Z",
+        "kind": "short"
+      },
+      {
+        "id": "qM5pCphvkdE",
+        "title": "第一金：回落是大盤拖累嗎？",
+        "published_utc": "2026-12-21T01:45:28Z",
+        "kind": "short"
+      },
+      {
+        "id": "VeDYVW5hpIM",
+        "title": "鴻海旗下公司下市，股民為何不走？",
+        "published_utc": "2026-12-20T13:45:44Z",
+        "kind": "short"
+      },
+      {
+        "id": "wPv3XERNqK8",
+        "title": "葉培城回應轉運風波，技嘉受關注",
+        "published_utc": "2026-12-20T10:45:26Z",
+        "kind": "short"
+      },
+      {
+        "id": "ZUcNbIiG7ik",
+        "title": "華南金：資金回流，股價在等什麼？",
+        "published_utc": "2026-12-19T10:45:34Z",
+        "kind": "short"
+      },
       {
         "id": "uMOxeh7nWU8",
         "title": "南亞科新廠裝機，股價卻收黑",
