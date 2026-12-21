@@ -1701,6 +1701,12 @@
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
         {
+          "id": "PNtsz5Ler3o",
+          "title": "台股震盪，台灣50人氣不減",
+          "published_utc": "2026-12-21T10:45:32Z",
+          "kind": "short"
+        },
+        {
           "id": "BrdJC8ZCXsY",
           "title": "華碩轉單歐美，這週漲多少？",
           "published_utc": "2026-12-21T02:15:27Z",
@@ -1782,12 +1788,6 @@
           "id": "4Xg_PMZ1IPI",
           "title": "蘋果鎖定美光記憶體，成本壓力能解？",
           "published_utc": "2026-12-17T00:30:33Z",
-          "kind": "short"
-        },
-        {
-          "id": "F8G1UiVu7CE",
-          "title": "緯穎大漲，逆轉秀誰帶動？",
-          "published_utc": "2026-12-16T13:45:40Z",
           "kind": "short"
         }
       ]
@@ -2007,6 +2007,12 @@
       }
     ],
     "zh": [
+      {
+        "id": "PNtsz5Ler3o",
+        "title": "台股震盪，台灣50人氣不減",
+        "published_utc": "2026-12-21T10:45:32Z",
+        "kind": "short"
+      },
       {
         "id": "BrdJC8ZCXsY",
         "title": "華碩轉單歐美，這週漲多少？",
