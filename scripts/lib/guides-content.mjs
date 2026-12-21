@@ -473,7 +473,7 @@ export const PAGES = [
       <h2>What is built on it</h2>
       <ul>
         <li><a href="${p("/us-stocks/")}">US Stocks</a>, <a href="${p("/tw-stocks/")}">TW Stocks</a> and <a href="${p("/options/")}">Options Explorer</a> on iOS and Android.</li>
-        <li><a href="https://play.google.com/store/apps/details?id=com.dappgo.newsapp">News Markets</a> on Android and <a href="https://news.dappgo.com/">DappGo News</a> on the web.</li>
+        <li>News Markets on <a href="https://apps.apple.com/app/id6824590051">iOS</a> and <a href="https://play.google.com/store/apps/details?id=com.dappgo.newsapp">Android</a>, and <a href="https://news.dappgo.com/">DappGo News</a> on the web.</li>
         <li>The DappGo podcasts, in <a href="https://rss.dappgo.com/en/">English</a> and <a href="https://rss.dappgo.com/zh/">Chinese</a>.</li>
         <li>Our YouTube channels, <a href="https://www.youtube.com/@DappGo">@DappGo</a> and <a href="https://www.youtube.com/@DappGoTW">@DappGoTW</a>.</li>
       </ul>
@@ -498,7 +498,7 @@ export const PAGES = [
       <h2>建立在其上的產品</h2>
       <ul>
         <li><a href="${p("/us-stocks/")}">US Stocks</a>、<a href="${p("/tw-stocks/")}">TW Stocks</a> 與 <a href="${p("/options/")}">Options Explorer</a>，提供 iOS 與 Android 版。</li>
-        <li>Android 版的 <a href="https://play.google.com/store/apps/details?id=com.dappgo.newsapp">News Markets</a>，以及網頁版新聞 <a href="https://news.dappgo.com/">DappGo News</a>。</li>
+        <li>iOS 與 Android 版的 News Markets（<a href="https://apps.apple.com/app/id6824590051">App Store</a>、<a href="https://play.google.com/store/apps/details?id=com.dappgo.newsapp">Google Play</a>），以及網頁版新聞 <a href="https://news.dappgo.com/">DappGo News</a>。</li>
         <li>DappGo Podcast，分<a href="https://rss.dappgo.com/zh/">中文</a>與<a href="https://rss.dappgo.com/en/">英文</a>節目。</li>
         <li>YouTube 頻道 <a href="https://www.youtube.com/@DappGoTW">@DappGoTW</a> 與 <a href="https://www.youtube.com/@DappGo">@DappGo</a>。</li>
       </ul>

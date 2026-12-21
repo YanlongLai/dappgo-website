@@ -76,6 +76,10 @@
         }
       ],
       "stores": {
+        "ios": {
+          "status": "live",
+          "url": "https://apps.apple.com/app/id6824590051"
+        },
         "android": {
           "status": "live",
           "url": "https://play.google.com/store/apps/details?id=com.dappgo.newsapp"
