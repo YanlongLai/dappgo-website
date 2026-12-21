@@ -11,6 +11,176 @@
       "cover": "https://rss.dappgo.com/en/cover.png",
       "episodes": [
         {
+          "slug": "2026-12-17",
+          "number": 10,
+          "title": "Ep 10 · Cloud gains vs AI jitters?",
+          "short_title": "Cloud gains vs AI jitters?",
+          "description": "Episode 10, covering Dec 14 (Mon) to Dec 16 (Wed). Cloud gains vs AI jitters? 5 stories: “Oracle cloud boom versus AI jitters?”, “Anthropic breathes life into AI trade?”, “Microsoft Copilot user surge?”, “Apple memory deal long-term?”, “Chevron power plant approval impact?”. Next time we check: We will watch Oracle, whether it closes below its 20-day average of $104.83. We will watch Microsoft, whether it closes above its 20-day average of $468.32. We will watch Apple, whether it closes above its 20-day average of $346.66. For information only, not investment advice. New episodes every Monday and Thursday: follow to hear how these levels turn out.",
+          "lede": "Oracle rose +15.7% while Microsoft was down -4.0%, a stark split. Anthropic added +8.0% even as Nvidia turmoil deepened, leaving the AI trade uncertain.",
+          "covers": "Covers Mon Dec 14 to Wed Dec 16",
+          "published_utc": "2026-12-17T17:51:39Z",
+          "duration_s": 457,
+          "audio": "https://rss.dappgo.com/en/episodes/2026-12-17.mp3",
+          "audio_bytes": 7317255,
+          "cover": "https://rss.dappgo.com/en/episodes/2026-12-17.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "Opening"
+            },
+            {
+              "t": "01:18",
+              "s": 78,
+              "name": "Scorecard"
+            },
+            {
+              "t": "01:51",
+              "s": 111,
+              "name": "Oracle cloud boom versus AI jitters?"
+            },
+            {
+              "t": "02:38",
+              "s": 158,
+              "name": "Anthropic breathes life into AI trade?"
+            },
+            {
+              "t": "03:25",
+              "s": 205,
+              "name": "Microsoft Copilot user surge?"
+            },
+            {
+              "t": "04:11",
+              "s": 251,
+              "name": "Apple memory deal long-term?"
+            },
+            {
+              "t": "05:01",
+              "s": 301,
+              "name": "Chevron power plant approval impact?"
+            },
+            {
+              "t": "05:49",
+              "s": 349,
+              "name": "Weekly wrap: cloud gains, AI jitters, energy moves"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "Last time's checks: 1 of 3 happened",
+              "items": [
+                {
+                  "result": "miss",
+                  "text": "Microsoft close above $482.09"
+                },
+                {
+                  "result": "hit",
+                  "text": "Broadcom"
+                },
+                {
+                  "result": "miss",
+                  "text": "Apple close above $350.36"
+                }
+              ]
+            },
+            "next": {
+              "head": "Next time we check (Mon Dec 21)",
+              "items": [
+                "We will watch Oracle, whether it closes below its 20-day average of $104.83.",
+                "We will watch Microsoft, whether it closes above its 20-day average of $468.32.",
+                "We will watch Apple, whether it closes above its 20-day average of $346.66."
+              ]
+            }
+          }
+        },
+        {
+          "slug": "2026-12-14",
+          "number": 9,
+          "title": "Ep 9 · News is loud: did prices listen?",
+          "short_title": "News is loud: did prices listen?",
+          "description": "Episode 9, covering Dec 10 (Thu) to Dec 13 (Sun). News is loud: did prices listen? 5 stories: “Does a Windows scare move a stock?”, “Does iMessage news move Apple?”, “Can a safety debate lift a stock?”, “Can Alexa leave the house?”, “Is the bear case still alive?”. Next time we check: Microsoft, whether it closes above its 20-day average of about $482. Apple, whether it closes above its 20-day average of about $350. Broadcom, whether its next completed close is higher than $351. For information only, not investment advice. New episodes every Monday and Thursday: follow to hear how these levels turn out.",
+          "lede": "The odd part of the week is that Broadcom rose 10.9%. Wow, really?",
+          "covers": "Covers Thu Dec 10 to Sun Dec 13",
+          "published_utc": "2026-12-14T12:47:54Z",
+          "duration_s": 448,
+          "audio": "https://rss.dappgo.com/en/episodes/2026-12-14.mp3",
+          "audio_bytes": 7168044,
+          "cover": "https://rss.dappgo.com/en/episodes/2026-12-14.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "Opening"
+            },
+            {
+              "t": "01:19",
+              "s": 79,
+              "name": "Did our checks hold up?"
+            },
+            {
+              "t": "02:00",
+              "s": 120,
+              "name": "Does a Windows scare move a stock?"
+            },
+            {
+              "t": "02:46",
+              "s": 166,
+              "name": "Does iMessage news move Apple?"
+            },
+            {
+              "t": "03:31",
+              "s": 211,
+              "name": "Can a safety debate lift a stock?"
+            },
+            {
+              "t": "04:14",
+              "s": 254,
+              "name": "Can Alexa leave the house?"
+            },
+            {
+              "t": "05:01",
+              "s": 301,
+              "name": "Is the bear case still alive?"
+            },
+            {
+              "t": "05:44",
+              "s": 344,
+              "name": "The week in short"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "Last time's checks: 3 of 4 happened",
+              "items": [
+                {
+                  "result": "hit",
+                  "text": "Broadcom"
+                },
+                {
+                  "result": "hit",
+                  "text": "Anthropic"
+                },
+                {
+                  "result": "miss",
+                  "text": "Sandisk close above $94.87"
+                },
+                {
+                  "result": "hit",
+                  "text": "Broadcom close above $328.55"
+                }
+              ]
+            },
+            "next": {
+              "head": "Next time we check (Thu Dec 17)",
+              "items": [
+                "Microsoft, whether it closes above its 20-day average of about $482.",
+                "Apple, whether it closes above its 20-day average of about $350.",
+                "Broadcom, whether its next completed close is higher than $351."
+              ]
+            }
+          }
+        },
+        {
           "slug": "2026-12-10",
           "number": 8,
           "title": "Ep 8 · Loud pops, quiet weeks: what was real?",
@@ -623,6 +793,180 @@
       "description": "每週一、四，用約 7 分鐘把這幾天的台股新聞和數字對一遍：先講發生什麼事，再看股價怎麼走，最後留下下次要對答案的價位。下一集開頭公開打分數，說中、沒說中都照講。新聞很吵，數字很誠實。本節目使用 AI 合成語音朗讀，所有數字都經過 DappGo 資料核對。內容僅供參考，非投資建議。",
       "cover": "https://rss.dappgo.com/zh/cover.png",
       "episodes": [
+        {
+          "slug": "2026-12-17",
+          "number": 10,
+          "title": "第 10 集｜太空題材與重電：誰的漲勢是真的？",
+          "short_title": "太空題材與重電：誰的漲勢是真的？",
+          "description": "第 10 集，涵蓋 12 月 14 日（週一）到 12 月 16 日（週三）。太空題材與重電：誰的漲勢是真的？5 則新聞：「太空法規鬆綁，華通能否接單？」、「嘉澤漲停，漲勢站得穩嗎？」、「AI 電力需求篩選期，華城擴產優勢？」、「外資回補，台塑化能否止跌？」、「南電被列處置，賣壓會加重嗎？」。下次要對答案的事：首先，觀察華通能否站上 20 日均線 193.2 元。接著，觀察嘉澤能否跌破 20 日均線 1,542.25 元。最後，觀察華城能否跌破 20 日均線 494.48 元。內容僅供參考，非投資建議。每週一、四更新，訂閱就能在下一集開頭一起對答案。",
+          "lede": "華通區間跌幅 -14.5%，嘉澤卻漲 +11.3%，同樣題材卻冰火兩重。欸，差這麼多？",
+          "covers": "涵蓋 12/14（一）到 12/16（三）",
+          "published_utc": "2026-12-17T16:54:28Z",
+          "duration_s": 443,
+          "audio": "https://rss.dappgo.com/zh/episodes/2026-12-17.mp3",
+          "audio_bytes": 7093229,
+          "cover": "https://rss.dappgo.com/zh/episodes/2026-12-17.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "開場"
+            },
+            {
+              "t": "01:15",
+              "s": 75,
+              "name": "上集對答案"
+            },
+            {
+              "t": "01:47",
+              "s": 107,
+              "name": "太空法規鬆綁，華通能否接單？"
+            },
+            {
+              "t": "02:38",
+              "s": 158,
+              "name": "嘉澤漲停，漲勢站得穩嗎？"
+            },
+            {
+              "t": "03:15",
+              "s": 195,
+              "name": "AI 電力需求篩選期，華城擴產優勢？"
+            },
+            {
+              "t": "03:56",
+              "s": 236,
+              "name": "外資回補，台塑化能否止跌？"
+            },
+            {
+              "t": "04:40",
+              "s": 280,
+              "name": "南電被列處置，賣壓會加重嗎？"
+            },
+            {
+              "t": "05:23",
+              "s": 323,
+              "name": "本週重點回顧"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "上集對答案：4 題中 0 題成立",
+              "items": [
+                {
+                  "result": "miss",
+                  "text": "智邦收盤跌破 1,509.5 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "鴻海收盤站上 217.9 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "台化收盤站上 63.4 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "Tsla"
+                }
+              ]
+            },
+            "next": {
+              "head": "下一集要對答案（12/21 週一）",
+              "items": [
+                "首先，觀察華通能否站上 20 日均線 193.2 元。",
+                "接著，觀察嘉澤能否跌破 20 日均線 1,542.25 元。",
+                "最後，觀察華城能否跌破 20 日均線 494.48 元。"
+              ]
+            }
+          }
+        },
+        {
+          "slug": "2026-12-14",
+          "number": 9,
+          "title": "第 9 集｜好消息滿天，股價為何下跌？",
+          "short_title": "好消息滿天，股價為何下跌？",
+          "description": "第 9 集，涵蓋 12 月 10 日（週四）到 12 月 13 日（週日）。好消息滿天，股價為何下跌？5 則新聞：「智邦走高，股價跟上了嗎？」、「台化攜手合作，股價買帳嗎？」、「台塑添購設備，股價撐得住嗎？」、「鴻海獲頒榮譽，股價有感嗎？」、「AI 沒泡沫，緯創股價怎麼說？」。下次要對答案的事：智邦，下次看收盤會不會跌破 20 日均線 1,509.5 元。台化，下次看收盤能不能站回 20 日均線 63.4 元。鴻海，下次看收盤能不能站回 20 日均線 217.9 元。內容僅供參考，非投資建議。每週一、四更新，訂閱就能在下一集開頭一起對答案。",
+          "lede": "小語，智邦的新聞寫震盪走高，聽起來很強，對吧？對，可是它這段期間的區間漲跌為 -7.5%。",
+          "covers": "涵蓋 12/10（四）到 12/13（日）",
+          "published_utc": "2026-12-14T12:05:28Z",
+          "duration_s": 437,
+          "audio": "https://rss.dappgo.com/zh/episodes/2026-12-14.mp3",
+          "audio_bytes": 6987903,
+          "cover": "https://rss.dappgo.com/zh/episodes/2026-12-14.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "開場"
+            },
+            {
+              "t": "01:13",
+              "s": 73,
+              "name": "上次的觀察，結果如何？"
+            },
+            {
+              "t": "01:49",
+              "s": 109,
+              "name": "智邦走高，股價跟上了嗎？"
+            },
+            {
+              "t": "02:33",
+              "s": 153,
+              "name": "台化攜手合作，股價買帳嗎？"
+            },
+            {
+              "t": "03:17",
+              "s": 197,
+              "name": "台塑添購設備，股價撐得住嗎？"
+            },
+            {
+              "t": "03:59",
+              "s": 239,
+              "name": "鴻海獲頒榮譽，股價有感嗎？"
+            },
+            {
+              "t": "04:47",
+              "s": 287,
+              "name": "AI 沒泡沫，緯創股價怎麼說？"
+            },
+            {
+              "t": "05:30",
+              "s": 330,
+              "name": "這幾天的重點整理"
+            }
+          ],
+          "checks": {
+            "last": {
+              "head": "上集對答案：4 題中 1 題成立",
+              "items": [
+                {
+                  "result": "hit",
+                  "text": "華城收盤跌破 491.28 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "國巨收盤站上 357.95 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "光聖收盤站上 1,022.85 元"
+                },
+                {
+                  "result": "miss",
+                  "text": "Tsla"
+                }
+              ]
+            },
+            "next": {
+              "head": "下一集要對答案（12/17 週四）",
+              "items": [
+                "智邦，下次看收盤會不會跌破 20 日均線 1,509.5 元。",
+                "台化，下次看收盤能不能站回 20 日均線 63.4 元。",
+                "鴻海，下次看收盤能不能站回 20 日均線 217.9 元。"
+              ]
+            }
+          }
+        },
         {
           "slug": "2026-12-10",
           "number": 8,
@@ -1260,93 +1604,93 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
-          "id": "t2pZUhK8TCM",
-          "title": "Ep 8 · Loud pops, quiet weeks: what was real?",
-          "published_utc": "2026-12-10T13:00:19Z",
+          "id": "qFB0-QhNLfM",
+          "title": "Senate passes chip export bills",
+          "published_utc": "2026-12-20T23:30:39Z",
+          "kind": "short"
+        },
+        {
+          "id": "feDj67KcAu4",
+          "title": "Meta's Muse data may reach your ads",
+          "published_utc": "2026-12-20T20:30:39Z",
+          "kind": "short"
+        },
+        {
+          "id": "RE0dNsKheQs",
+          "title": "Meta will share Muse data to target ads",
+          "published_utc": "2026-12-19T20:30:32Z",
+          "kind": "short"
+        },
+        {
+          "id": "cJs3SvfGkeA",
+          "title": "What is behind Intel's chip slide?",
+          "published_utc": "2026-12-19T02:30:37Z",
+          "kind": "short"
+        },
+        {
+          "id": "mjh5PFx01Q8",
+          "title": "Oracle's cloud boom meets a cash burn",
+          "published_utc": "2026-12-18T23:30:38Z",
+          "kind": "short"
+        },
+        {
+          "id": "g-_8nlM2LrU",
+          "title": "Nvidia: why the rally after Congress?",
+          "published_utc": "2026-12-18T20:30:44Z",
+          "kind": "short"
+        },
+        {
+          "id": "3H7NF2qrx0g",
+          "title": "Microsoft rebounds, yet doubts linger",
+          "published_utc": "2026-12-18T14:30:19Z",
+          "kind": "short"
+        },
+        {
+          "id": "BcLsXPNz5KQ",
+          "title": "Oracle: build-out funded, shares climb",
+          "published_utc": "2026-12-18T02:30:28Z",
+          "kind": "short"
+        },
+        {
+          "id": "lIMxE3npAk4",
+          "title": "Microsoft withheld a Copilot figure",
+          "published_utc": "2026-12-17T23:30:34Z",
+          "kind": "short"
+        },
+        {
+          "id": "zFvrPj55m-s",
+          "title": "Anthropic rises on Nvidia chip deal buzz",
+          "published_utc": "2026-12-17T20:30:33Z",
+          "kind": "short"
+        },
+        {
+          "id": "NBNEB9MWvWM",
+          "title": "Ep 10 · Cloud gains vs AI jitters?",
+          "published_utc": "2026-12-17T17:59:37Z",
           "kind": "video"
         },
         {
-          "id": "akYyVeY5qxo",
-          "title": "Chip stocks rally: can the gains hold?",
-          "published_utc": "2026-12-10T02:30:35Z",
+          "id": "KLK7S8G5p98",
+          "title": "Nvidia nears chip sale to Anthropic",
+          "published_utc": "2026-12-16T23:30:33Z",
           "kind": "short"
         },
         {
-          "id": "8p3lj71YBEU",
-          "title": "Merger collapse, AI test: who holds up?",
-          "published_utc": "2026-12-09T23:30:39Z",
+          "id": "-wCTkyDOxK8",
+          "title": "Nvidia: AI worries meet a Trump law",
+          "published_utc": "2026-12-16T20:30:29Z",
           "kind": "short"
         },
         {
-          "id": "hfIoUKXKJvk",
-          "title": "AAPL: Apple: app boom or cost squeeze?",
-          "published_utc": "2026-12-09T20:30:35Z",
+          "id": "e_UVXToEqsA",
+          "title": "Big Tech dividends: time for a rewrite?",
+          "published_utc": "2026-12-16T17:00:25Z",
           "kind": "short"
         },
         {
-          "id": "1tBf-T5wuTg",
-          "title": "Fed's AI warning: who feels it?",
-          "published_utc": "2026-12-09T17:00:25Z",
-          "kind": "short"
-        },
-        {
-          "id": "qNHaq_ztWU4",
-          "title": "Insider sales, ad miss and a crash?",
-          "published_utc": "2026-12-09T02:30:39Z",
-          "kind": "short"
-        },
-        {
-          "id": "RnfXkayuYh4",
-          "title": "Texas and ratings: will prices react?",
-          "published_utc": "2026-12-08T17:00:26Z",
-          "kind": "short"
-        },
-        {
-          "id": "L-jq2CiTIIc",
-          "title": "TSLA: Tesla: what now after merger talks end?",
-          "published_utc": "2026-12-08T14:30:30Z",
-          "kind": "short"
-        },
-        {
-          "id": "j0ANoxSbgQY",
-          "title": "Chips and cloud: why the slide?",
-          "published_utc": "2026-12-08T02:30:28Z",
-          "kind": "short"
-        },
-        {
-          "id": "s09F9ohdybA",
-          "title": "Merger collapse and funding questions?",
-          "published_utc": "2026-12-07T23:30:38Z",
-          "kind": "short"
-        },
-        {
-          "id": "QJE5-HljN1g",
-          "title": "MSFT: Microsoft: can AI news halt the slide?",
-          "published_utc": "2026-12-07T20:30:33Z",
-          "kind": "short"
-        },
-        {
-          "id": "xvhnjDW4z98",
-          "title": "Chips and AI: how deep is the pressure?",
-          "published_utc": "2026-12-07T17:00:31Z",
-          "kind": "short"
-        },
-        {
-          "id": "mcALH7-wR7Y",
-          "title": "MU: Micron Technology: peak or longer boom?",
-          "published_utc": "2026-12-07T14:30:25Z",
-          "kind": "short"
-        },
-        {
-          "id": "rzdX4ZshOPI",
-          "title": "Ep 7 · Loud headlines: did prices agree?",
-          "published_utc": "2026-12-07T13:43:01Z",
-          "kind": "video"
-        },
-        {
-          "id": "exRBetdSX0Y",
-          "title": "Chip stocks: is OpenAI worry spreading?",
-          "published_utc": "2026-12-05T02:30:34Z",
+          "id": "ly7_EhV_3_8",
+          "title": "Oracle jumps, yet Nvidia stays jittery",
+          "published_utc": "2026-12-16T14:31:06Z",
           "kind": "short"
         }
       ]
@@ -1357,93 +1701,93 @@
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
         {
-          "id": "pE0yQXcDawo",
-          "title": "富世達 (6805)：機器人題材能否翻身？",
-          "published_utc": "2026-12-11T01:45:38Z",
+          "id": "PNtsz5Ler3o",
+          "title": "台股震盪，台灣50人氣不減",
+          "published_utc": "2026-12-21T10:45:32Z",
           "kind": "short"
         },
         {
-          "id": "mml7vHeykzA",
-          "title": "中信金 (2891)與鴻海 (2317)：利多為何沒反映在股價？",
-          "published_utc": "2026-12-10T13:45:37Z",
+          "id": "BrdJC8ZCXsY",
+          "title": "華碩轉單歐美，這週漲多少？",
+          "published_utc": "2026-12-21T02:15:27Z",
           "kind": "short"
         },
         {
-          "id": "sEBUe4vK0mI",
-          "title": "第 8 集｜好消息不少，股價為何還在跌？",
-          "published_utc": "2026-12-10T12:59:22Z",
+          "id": "qM5pCphvkdE",
+          "title": "第一金：回落是大盤拖累嗎？",
+          "published_utc": "2026-12-21T01:45:28Z",
+          "kind": "short"
+        },
+        {
+          "id": "VeDYVW5hpIM",
+          "title": "鴻海旗下公司下市，股民為何不走？",
+          "published_utc": "2026-12-20T13:45:44Z",
+          "kind": "short"
+        },
+        {
+          "id": "wPv3XERNqK8",
+          "title": "葉培城回應轉運風波，技嘉受關注",
+          "published_utc": "2026-12-20T10:45:26Z",
+          "kind": "short"
+        },
+        {
+          "id": "ZUcNbIiG7ik",
+          "title": "華南金：資金回流，股價在等什麼？",
+          "published_utc": "2026-12-19T10:45:34Z",
+          "kind": "short"
+        },
+        {
+          "id": "uMOxeh7nWU8",
+          "title": "南亞科新廠裝機，股價卻收黑",
+          "published_utc": "2026-12-18T13:45:43Z",
+          "kind": "short"
+        },
+        {
+          "id": "oaEv31VE4K8",
+          "title": "瑞昱靠機器人題材，漲幅有多大？",
+          "published_utc": "2026-12-18T10:45:38Z",
+          "kind": "short"
+        },
+        {
+          "id": "zM9XZG78ldQ",
+          "title": "欣興說到做到護盤，股價單日大漲",
+          "published_utc": "2026-12-18T02:15:23Z",
+          "kind": "short"
+        },
+        {
+          "id": "DJ-7MUdOBws",
+          "title": "鴻海晶片傳遭竊，股價卻漲了",
+          "published_utc": "2026-12-18T01:45:33Z",
+          "kind": "short"
+        },
+        {
+          "id": "KdFGlf24Mbg",
+          "title": "微軟算力傳退租，股價卻反彈",
+          "published_utc": "2026-12-18T00:30:38Z",
+          "kind": "short"
+        },
+        {
+          "id": "CUAklQuw9rw",
+          "title": "第 10 集｜太空題材與重電：誰的漲勢是真的？",
+          "published_utc": "2026-12-17T17:03:10Z",
           "kind": "video"
         },
         {
-          "id": "EF7nZ4UAjy0",
-          "title": "智邦 (2345)：營收創高能帶股價走多遠？",
-          "published_utc": "2026-12-10T10:45:37Z",
+          "id": "_5EE8as0L_I",
+          "title": "智邦土洋對作，為何仍飆漲停？",
+          "published_utc": "2026-12-17T10:45:38Z",
           "kind": "short"
         },
         {
-          "id": "3fpX6ryBNVA",
-          "title": "台達電 (2308)：營收強股價弱？",
-          "published_utc": "2026-12-10T02:15:36Z",
+          "id": "jLDej7W1zp4",
+          "title": "凱基金：外資連賣，投信為何接？",
+          "published_utc": "2026-12-17T01:45:34Z",
           "kind": "short"
         },
         {
-          "id": "C44YBr4Lie0",
-          "title": "富世達 (6805)：蘋果題材救得了股價？",
-          "published_utc": "2026-12-10T01:45:34Z",
-          "kind": "short"
-        },
-        {
-          "id": "FXryMFlFGLA",
-          "title": "特斯拉 (TSLA)：持股出場後能止跌？",
-          "published_utc": "2026-12-10T00:30:38Z",
-          "kind": "short"
-        },
-        {
-          "id": "xgJXxpgcpMc",
-          "title": "獎項、說明會、充電：誰撐得住？",
-          "published_utc": "2026-12-09T13:45:27Z",
-          "kind": "short"
-        },
-        {
-          "id": "uOS_MugRb40",
-          "title": "台塑化 (6505)：下跌後撐得住嗎？",
-          "published_utc": "2026-12-09T10:45:31Z",
-          "kind": "short"
-        },
-        {
-          "id": "UiqNlFbxjvo",
-          "title": "廣達 (2382)：營收亮眼，股價跟得上？",
-          "published_utc": "2026-12-09T02:15:26Z",
-          "kind": "short"
-        },
-        {
-          "id": "h58hOq-KZZA",
-          "title": "光聖 (6442)：和聖募資降價，信心撐得住？",
-          "published_utc": "2026-12-09T01:45:39Z",
-          "kind": "short"
-        },
-        {
-          "id": "-REWu1Zfq-s",
-          "title": "節電、展覽與併購，漲勢能延續？",
-          "published_utc": "2026-12-08T13:45:28Z",
-          "kind": "short"
-        },
-        {
-          "id": "-WYqIk_vf00",
-          "title": "技嘉 (2376)：AI展出能撐起反彈？",
-          "published_utc": "2026-12-08T10:45:21Z",
-          "kind": "short"
-        },
-        {
-          "id": "gyTlg90GFcA",
-          "title": "藥華藥 (6446)：營收創高，股價撐得住？",
-          "published_utc": "2026-12-08T02:15:37Z",
-          "kind": "short"
-        },
-        {
-          "id": "-0BFLQX7TnQ",
-          "title": "光聖 (6442)：急跌之後壓力還在嗎？",
-          "published_utc": "2026-12-08T01:45:28Z",
+          "id": "4Xg_PMZ1IPI",
+          "title": "蘋果鎖定美光記憶體，成本壓力能解？",
+          "published_utc": "2026-12-17T00:30:33Z",
           "kind": "short"
         }
       ]
@@ -1451,6 +1795,126 @@
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "qFB0-QhNLfM",
+        "title": "Senate passes chip export bills",
+        "published_utc": "2026-12-20T23:30:39Z",
+        "kind": "short"
+      },
+      {
+        "id": "feDj67KcAu4",
+        "title": "Meta's Muse data may reach your ads",
+        "published_utc": "2026-12-20T20:30:39Z",
+        "kind": "short"
+      },
+      {
+        "id": "RE0dNsKheQs",
+        "title": "Meta will share Muse data to target ads",
+        "published_utc": "2026-12-19T20:30:32Z",
+        "kind": "short"
+      },
+      {
+        "id": "cJs3SvfGkeA",
+        "title": "What is behind Intel's chip slide?",
+        "published_utc": "2026-12-19T02:30:37Z",
+        "kind": "short"
+      },
+      {
+        "id": "mjh5PFx01Q8",
+        "title": "Oracle's cloud boom meets a cash burn",
+        "published_utc": "2026-12-18T23:30:38Z",
+        "kind": "short"
+      },
+      {
+        "id": "g-_8nlM2LrU",
+        "title": "Nvidia: why the rally after Congress?",
+        "published_utc": "2026-12-18T20:30:44Z",
+        "kind": "short"
+      },
+      {
+        "id": "3H7NF2qrx0g",
+        "title": "Microsoft rebounds, yet doubts linger",
+        "published_utc": "2026-12-18T14:30:19Z",
+        "kind": "short"
+      },
+      {
+        "id": "BcLsXPNz5KQ",
+        "title": "Oracle: build-out funded, shares climb",
+        "published_utc": "2026-12-18T02:30:28Z",
+        "kind": "short"
+      },
+      {
+        "id": "lIMxE3npAk4",
+        "title": "Microsoft withheld a Copilot figure",
+        "published_utc": "2026-12-17T23:30:34Z",
+        "kind": "short"
+      },
+      {
+        "id": "zFvrPj55m-s",
+        "title": "Anthropic rises on Nvidia chip deal buzz",
+        "published_utc": "2026-12-17T20:30:33Z",
+        "kind": "short"
+      },
+      {
+        "id": "KLK7S8G5p98",
+        "title": "Nvidia nears chip sale to Anthropic",
+        "published_utc": "2026-12-16T23:30:33Z",
+        "kind": "short"
+      },
+      {
+        "id": "-wCTkyDOxK8",
+        "title": "Nvidia: AI worries meet a Trump law",
+        "published_utc": "2026-12-16T20:30:29Z",
+        "kind": "short"
+      },
+      {
+        "id": "e_UVXToEqsA",
+        "title": "Big Tech dividends: time for a rewrite?",
+        "published_utc": "2026-12-16T17:00:25Z",
+        "kind": "short"
+      },
+      {
+        "id": "ly7_EhV_3_8",
+        "title": "Oracle jumps, yet Nvidia stays jittery",
+        "published_utc": "2026-12-16T14:31:06Z",
+        "kind": "short"
+      },
+      {
+        "id": "3n92kRgmC14",
+        "title": "Cloudflare up 10% on a large contract",
+        "published_utc": "2026-12-16T02:30:25Z",
+        "kind": "short"
+      },
+      {
+        "id": "3W4337JnT3Y",
+        "title": "Europe approves Tesla driving software",
+        "published_utc": "2026-12-15T23:30:33Z",
+        "kind": "short"
+      },
+      {
+        "id": "_wu03Xdr4ec",
+        "title": "Claude widgets: why is Anthropic rising?",
+        "published_utc": "2026-12-15T17:00:23Z",
+        "kind": "short"
+      },
+      {
+        "id": "7HppCSMlTqo",
+        "title": "What dragged the Nasdaq fund lower?",
+        "published_utc": "2026-12-15T02:30:52Z",
+        "kind": "short"
+      },
+      {
+        "id": "ohDtSnft68k",
+        "title": "Senators want Nvidia China sales halted",
+        "published_utc": "2026-12-14T23:30:39Z",
+        "kind": "short"
+      },
+      {
+        "id": "rEQfR5ZpkQQ",
+        "title": "Oracle up, yet nerves over OpenAI bet",
+        "published_utc": "2026-12-14T17:00:41Z",
+        "kind": "short"
+      },
       {
         "id": "akYyVeY5qxo",
         "title": "Chip stocks rally: can the gains hold?",
@@ -1543,6 +2007,180 @@
       }
     ],
     "zh": [
+      {
+        "id": "PNtsz5Ler3o",
+        "title": "台股震盪，台灣50人氣不減",
+        "published_utc": "2026-12-21T10:45:32Z",
+        "kind": "short"
+      },
+      {
+        "id": "BrdJC8ZCXsY",
+        "title": "華碩轉單歐美，這週漲多少？",
+        "published_utc": "2026-12-21T02:15:27Z",
+        "kind": "short"
+      },
+      {
+        "id": "qM5pCphvkdE",
+        "title": "第一金：回落是大盤拖累嗎？",
+        "published_utc": "2026-12-21T01:45:28Z",
+        "kind": "short"
+      },
+      {
+        "id": "VeDYVW5hpIM",
+        "title": "鴻海旗下公司下市，股民為何不走？",
+        "published_utc": "2026-12-20T13:45:44Z",
+        "kind": "short"
+      },
+      {
+        "id": "wPv3XERNqK8",
+        "title": "葉培城回應轉運風波，技嘉受關注",
+        "published_utc": "2026-12-20T10:45:26Z",
+        "kind": "short"
+      },
+      {
+        "id": "ZUcNbIiG7ik",
+        "title": "華南金：資金回流，股價在等什麼？",
+        "published_utc": "2026-12-19T10:45:34Z",
+        "kind": "short"
+      },
+      {
+        "id": "uMOxeh7nWU8",
+        "title": "南亞科新廠裝機，股價卻收黑",
+        "published_utc": "2026-12-18T13:45:43Z",
+        "kind": "short"
+      },
+      {
+        "id": "oaEv31VE4K8",
+        "title": "瑞昱靠機器人題材，漲幅有多大？",
+        "published_utc": "2026-12-18T10:45:38Z",
+        "kind": "short"
+      },
+      {
+        "id": "zM9XZG78ldQ",
+        "title": "欣興說到做到護盤，股價單日大漲",
+        "published_utc": "2026-12-18T02:15:23Z",
+        "kind": "short"
+      },
+      {
+        "id": "DJ-7MUdOBws",
+        "title": "鴻海晶片傳遭竊，股價卻漲了",
+        "published_utc": "2026-12-18T01:45:33Z",
+        "kind": "short"
+      },
+      {
+        "id": "KdFGlf24Mbg",
+        "title": "微軟算力傳退租，股價卻反彈",
+        "published_utc": "2026-12-18T00:30:38Z",
+        "kind": "short"
+      },
+      {
+        "id": "_5EE8as0L_I",
+        "title": "智邦土洋對作，為何仍飆漲停？",
+        "published_utc": "2026-12-17T10:45:38Z",
+        "kind": "short"
+      },
+      {
+        "id": "jLDej7W1zp4",
+        "title": "凱基金：外資連賣，投信為何接？",
+        "published_utc": "2026-12-17T01:45:34Z",
+        "kind": "short"
+      },
+      {
+        "id": "4Xg_PMZ1IPI",
+        "title": "蘋果鎖定美光記憶體，成本壓力能解？",
+        "published_utc": "2026-12-17T00:30:33Z",
+        "kind": "short"
+      },
+      {
+        "id": "F8G1UiVu7CE",
+        "title": "緯穎大漲，逆轉秀誰帶動？",
+        "published_utc": "2026-12-16T13:45:40Z",
+        "kind": "short"
+      },
+      {
+        "id": "BbLQY20Bebk",
+        "title": "華邦電：記憶體題材為何點火？",
+        "published_utc": "2026-12-16T10:45:36Z",
+        "kind": "short"
+      },
+      {
+        "id": "1OvyyCOjNHc",
+        "title": "群創技術獲獎，法人為何偏賣？",
+        "published_utc": "2026-12-16T02:15:36Z",
+        "kind": "short"
+      },
+      {
+        "id": "Ogzd4s-h194",
+        "title": "巴逆逆曬單，台灣50跌勢為何升溫？",
+        "published_utc": "2026-12-16T01:45:31Z",
+        "kind": "short"
+      },
+      {
+        "id": "vOiVrPT_HzU",
+        "title": "甲骨文：雲端爆發股價為何急漲？",
+        "published_utc": "2026-12-16T00:30:42Z",
+        "kind": "short"
+      },
+      {
+        "id": "FLj1BijFu6A",
+        "title": "鴻海評等利多，股價為何仍跌？",
+        "published_utc": "2026-12-15T13:45:31Z",
+        "kind": "short"
+      },
+      {
+        "id": "MU-PJzynuOI",
+        "title": "友達賣地有利益，法人為何仍賣？",
+        "published_utc": "2026-12-15T10:45:24Z",
+        "kind": "short"
+      },
+      {
+        "id": "0lXssIeESHE",
+        "title": "群益台灣精選高息：配息新高誰接？",
+        "published_utc": "2026-12-15T02:15:31Z",
+        "kind": "short"
+      },
+      {
+        "id": "fVhr7atiGGM",
+        "title": "日月光投控：南科租地是轉機？",
+        "published_utc": "2026-12-15T01:45:27Z",
+        "kind": "short"
+      },
+      {
+        "id": "ulj22Y3d0p8",
+        "title": "投信大逃殺，南電股價為何破底？",
+        "published_utc": "2026-12-14T13:45:32Z",
+        "kind": "short"
+      },
+      {
+        "id": "441_MsdcjBc",
+        "title": "華通：太空利多為何沒救股價？",
+        "published_utc": "2026-12-14T10:45:34Z",
+        "kind": "short"
+      },
+      {
+        "id": "-oVVY7ES1ag",
+        "title": "台積電 (2330)：成熟製程漲價能否抗跌？",
+        "published_utc": "2026-12-14T02:15:24Z",
+        "kind": "short"
+      },
+      {
+        "id": "NTDoQN7a_GU",
+        "title": "大立光 (3008)：三星新機效應能否帶動拉貨？",
+        "published_utc": "2026-12-14T01:45:26Z",
+        "kind": "short"
+      },
+      {
+        "id": "4rqmEhtqM0Y",
+        "title": "大立光 (3008)：蘋果新機備貨能救股價？",
+        "published_utc": "2026-12-13T10:45:27Z",
+        "kind": "short"
+      },
+      {
+        "id": "g0cUvVH2uSY",
+        "title": "富邦金 (2881)：AI基建題材為何未救股價？",
+        "published_utc": "2026-12-12T10:45:31Z",
+        "kind": "short"
+      },
       {
         "id": "pE0yQXcDawo",
         "title": "富世達 (6805)：機器人題材能否翻身？",
