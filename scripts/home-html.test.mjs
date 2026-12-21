@@ -53,10 +53,12 @@ test("both snapshots expose dated coverage, names, returns, options and every so
       assert.ok(html.includes(`${m.coverage.covered}/${m.coverage.expected}`));
       for (const row of [...m.gainers.slice(0, 3), ...m.losers.slice(0, 3)]) {
         assert.ok(html.includes(`<span>${esc(row.symbol)}</span>`));
-        assert.ok(html.includes(`<small>${esc(row.name)}</small>`));
+        // A row without a name (SPY in the options data of 2026-12-21) shows its symbol only.
+        if (row.name) assert.ok(html.includes(`<small>${esc(row.name)}</small>`));
         assert.ok(html.includes(`${row.return_pct > 0 ? "+" : ""}${row.return_pct.toFixed(2)}%`));
       }
       if (key !== "options") assert.ok(html.includes(esc(m.one_liner[html === en ? "en" : "zh"])));
+      assert.ok(!html.includes("<small>null</small>") && !html.includes("<small>undefined</small>"));
     }
     for (const idea of pulse.markets.options.ideas) {
       assert.ok(html.includes(esc(idea.expiry)));
