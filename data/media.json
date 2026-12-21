@@ -1604,6 +1604,18 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "I1nnfknXihc",
+          "title": "Anthropic in the news, yet shares fall",
+          "published_utc": "2026-12-21T17:00:38Z",
+          "kind": "short"
+        },
+        {
+          "id": "1yNdefX8Ewc",
+          "title": "Vistra: who wins Beaver Valley?",
+          "published_utc": "2026-12-21T14:30:27Z",
+          "kind": "short"
+        },
+        {
           "id": "qFB0-QhNLfM",
           "title": "Senate passes chip export bills",
           "published_utc": "2026-12-20T23:30:39Z",
@@ -1680,18 +1692,6 @@
           "title": "Nvidia: AI worries meet a Trump law",
           "published_utc": "2026-12-16T20:30:29Z",
           "kind": "short"
-        },
-        {
-          "id": "e_UVXToEqsA",
-          "title": "Big Tech dividends: time for a rewrite?",
-          "published_utc": "2026-12-16T17:00:25Z",
-          "kind": "short"
-        },
-        {
-          "id": "ly7_EhV_3_8",
-          "title": "Oracle jumps, yet Nvidia stays jittery",
-          "published_utc": "2026-12-16T14:31:06Z",
-          "kind": "short"
         }
       ]
     },
@@ -1700,6 +1700,12 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "bs9YU-hoW8M",
+          "title": "研華衝歷史新高，題材在哪？",
+          "published_utc": "2026-12-21T13:45:36Z",
+          "kind": "short"
+        },
         {
           "id": "PNtsz5Ler3o",
           "title": "台股震盪，台灣50人氣不減",
@@ -1783,18 +1789,24 @@
           "title": "凱基金：外資連賣，投信為何接？",
           "published_utc": "2026-12-17T01:45:34Z",
           "kind": "short"
-        },
-        {
-          "id": "4Xg_PMZ1IPI",
-          "title": "蘋果鎖定美光記憶體，成本壓力能解？",
-          "published_utc": "2026-12-17T00:30:33Z",
-          "kind": "short"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "I1nnfknXihc",
+        "title": "Anthropic in the news, yet shares fall",
+        "published_utc": "2026-12-21T17:00:38Z",
+        "kind": "short"
+      },
+      {
+        "id": "1yNdefX8Ewc",
+        "title": "Vistra: who wins Beaver Valley?",
+        "published_utc": "2026-12-21T14:30:27Z",
+        "kind": "short"
+      },
       {
         "id": "qFB0-QhNLfM",
         "title": "Senate passes chip export bills",
@@ -2007,6 +2019,12 @@
       }
     ],
     "zh": [
+      {
+        "id": "bs9YU-hoW8M",
+        "title": "研華衝歷史新高，題材在哪？",
+        "published_utc": "2026-12-21T13:45:36Z",
+        "kind": "short"
+      },
       {
         "id": "PNtsz5Ler3o",
         "title": "台股震盪，台灣50人氣不減",
