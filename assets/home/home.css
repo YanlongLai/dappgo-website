@@ -211,12 +211,21 @@ html[lang="zh-Hant"] .hero-accent::after { bottom: -.12em; }
 .tape-item { display: inline-flex; align-items: baseline; gap: 10px; padding: 14px 28px; font: 500 14px var(--mono); white-space: nowrap; border-right: 1px solid var(--hero-line); text-decoration: none; color: var(--hero-ink); }
 .tape-item:hover { background: var(--hero-fill); }
 .tape-item em { font-style: normal; color: var(--hero-muted); font-size: 11px; }
-.tape .up { color: #34d399; }
-.tape .down { color: #ff7a6b; }
+.tape .up { color: var(--tape-up, #34d399); }
+.tape .down { color: var(--tape-down, #ff7a6b); }
+.tape [data-market="tw"] { --tape-up: #ff7a6b; --tape-down: #34d399; }
 @media (prefers-color-scheme: light) { html[lang="zh-Hant"] .tape .up { color: var(--up); } html[lang="zh-Hant"] .tape .down { color: var(--down); } }
 @keyframes tape { to { transform: translateX(-50%); } }
 .up { color: var(--up); }
 .down { color: var(--down); }
+
+/* Market colours: US and options show green up / red down (the default above); Taiwan shows red up / green down.
+   A scope marks its market with data-market="tw"; report pages are marked by their canonical URL. */
+[data-market="tw"], html:has(link[rel="canonical"][href*="/reports/tw/"]) { --up: #d93a2b; --down: #0e9f6e; --mood-up: #0e9f6e; --mood-down: #d93a2b; }
+/* --mood-*: the market-regime pills (bullish/bearish) keep green/red in every market; they are a label, not a price change. */
+@media (prefers-color-scheme: dark) {
+  [data-market="tw"], html:has(link[rel="canonical"][href*="/reports/tw/"]) { --up: #ff6b5b; --down: #34d399; --mood-up: #34d399; --mood-down: #ff6b5b; }
+}
 
 /* Sections */
 .section { padding-block: clamp(72px, 10vw, 128px); }
@@ -260,8 +269,8 @@ html:not(.js) .wire-tabs { display: none; }
 .card-date b { color: var(--ink); font-weight: 600; font-size: 13px; margin-right: 8px; }
 .pill { display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--label); padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em; }
 .pill-neutral { background: var(--brand-soft); color: var(--brand); }
-.pill-bull { background: color-mix(in srgb, var(--up) 14%, transparent); color: var(--up); }
-.pill-bear { background: color-mix(in srgb, var(--down) 14%, transparent); color: var(--down); }
+.pill-bull { background: color-mix(in srgb, var(--mood-up, var(--up)) 14%, transparent); color: var(--mood-up, var(--up)); }
+.pill-bear { background: color-mix(in srgb, var(--mood-down, var(--down)) 14%, transparent); color: var(--mood-down, var(--down)); }
 .pill-mixed, .pill-stale { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
 .regime-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .meter { flex: 1 1 140px; }
