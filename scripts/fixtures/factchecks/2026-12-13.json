@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-13",
+  "section": {
+    "id": "factcheck",
+    "zh": "查證",
+    "en": "Fact checks"
+  },
+  "items": [
+    {
+      "id": "a1b2c3d4e5f6",
+      "note_id": "1999",
+      "section": "factcheck",
+      "platform": "x",
+      "written_at": "2026-12-13T18:02:00+00:00",
+      "category": "stocks",
+      "claim_type": "wrong_number",
+      "regions": [
+        "us"
+      ],
+      "tickers": [
+        "NVDA"
+      ],
+      "related_tickers": [],
+      "title_zh": "範例：某公司季營收數字被誤植",
+      "title_en": "Sample: a quarterly revenue figure was misstated",
+      "claim_zh": "網傳某公司上季營收下滑一半。",
+      "claim_en": "Posts claimed a company's revenue fell by half last quarter.",
+      "fact_zh": "公司財報顯示營收年增，並未下滑。https://x.com/a",
+      "fact_en": "The company's filing shows revenue rose year over year.",
+      "sources": [
+        "sec.gov",
+        "reuters.com"
+      ],
+      "lang": "en",
+      "checked_by": "support",
+      "rating_status": null,
+      "embed_post_id": "1866000000000000001",
+      "views_bucket": "1m"
+    },
+    {
+      "id": "0f0e0d0c0b0a",
+      "note_id": "2000",
+      "section": "factcheck",
+      "platform": "x",
+      "written_at": "2026-12-13T19:10:00+00:00",
+      "category": "world",
+      "claim_type": "old_or_out_of_context_media",
+      "regions": [
+        "middle_east"
+      ],
+      "tickers": [
+        "XOM"
+      ],
+      "related_tickers": [],
+      "title_zh": "範例：一段影片是多年前的舊片",
+      "title_en": "Sample: a video is years old",
+      "claim_zh": "網傳一段影片拍攝於本週。",
+      "claim_en": "Posts claimed a video was filmed this week.",
+      "fact_zh": "同一段影片多年前已由通訊社發布。",
+      "fact_en": "A news agency published the same footage years earlier.",
+      "sources": [
+        "apnews.com"
+      ],
+      "lang": "ar",
+      "checked_by": "support",
+      "rating_status": null
+    },
+    {
+      "id": "zzzz",
+      "category": "world",
+      "title_zh": "bad"
+    }
+  ]
+}

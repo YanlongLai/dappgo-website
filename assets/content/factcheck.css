@@ -1,0 +1,30 @@
+/* Fact-check pages (scripts/build-factchecks.mjs). Builds on home.css tokens and content.css. */
+.fc-filter[hidden] { display: none; }
+.fc-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; max-width: none; }
+.doc .fc-filter .chip { background: transparent; cursor: pointer; }
+.doc .fc-filter .chip span { margin-left: 6px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.doc .fc-filter .chip[aria-pressed="true"] { border-color: var(--brand); color: var(--brand); }
+.fc-day h2 a { color: inherit; text-decoration: none; }
+.fc-day h2 a:hover { color: var(--brand); text-decoration: underline; }
+.doc .fc-list, .doc .fc-archive { list-style: none; padding: 0; }
+.doc .fc-item { margin: 0; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.doc .fc-item:first-child { border-top: 1px solid var(--line); }
+.doc .fc-item h3 { margin-top: 8px; }
+.doc .fc-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.doc .fc-meta .fc-cat { color: var(--brand); font-weight: 600; }
+.doc .fc-claim, .doc .fc-fact { margin-top: 8px; }
+.doc .fc-claim b, .doc .fc-fact b { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
+.doc .fc-claim { color: var(--muted); }
+.doc .fc-sources { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.doc .fc-tickers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.doc .fc-tickers .chip b { font-weight: 700; }
+.doc .fc-archive li { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; font-variant-numeric: tabular-nums; }
+.doc .fc-archive li span { color: var(--muted); }
+.doc .fc-post { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; }
+.doc .fc-views { margin: 0; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.doc .fc-post-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 8px 0 0; font-size: 14px; }
+.doc .fc-post-actions .fc-load { background: transparent; cursor: pointer; }
+.doc .fc-post-actions .fc-load[hidden] { display: none; }
+.doc .fc-post-note { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+.doc .fc-embed:empty { display: none; }
+.doc .fc-embed { margin-top: 10px; max-width: 550px; }
