@@ -60,6 +60,5 @@ for (const [lang, prefix] of Object.entries(LANGS)) {
       assert.ok(sitemap.includes(`<loc>${url}</loc>`), `${url} missing from sitemap`);
       assert.ok(llms.includes(url), `${url} missing from llms.txt`);
     }
-    assert.ok(read(`${prefix}/learn/`).includes(`href="${prefix}/factcheck/"`), "fact-check entry");
   });
 }

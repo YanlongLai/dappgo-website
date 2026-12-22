@@ -10,6 +10,22 @@ import { LESSONS, NEXT_ASK } from "./guides-content.mjs";
 
 const read = (lang, slug) => fs.readFileSync(new URL(`../stories/${lang}/${slug}.src`, import.meta.url), "utf8");
 export const coverPath = (slug) => `/assets/learn/${slug}-cover.png`;
+
+// The homepage block: the three newest lessons (same date: the later one in LESSONS first).
+export function renderHomeLearn(lang) {
+  const t = lang === "zh" ? { h: "學習", all: "全部課程" } : { h: "Learn", all: "All lessons" };
+  const latest = [...LESSONS].reverse().sort((a, b) => b.published.localeCompare(a.published)).slice(0, 3);
+  const items = latest.map((l) => `            <li><a href="${localPath(lang, l.path)}"><span>${esc(l.tag[lang])}</span><b>${esc(l[lang][0])}</b></a></li>`).join("\n");
+  return `      <section class="learn-home" aria-labelledby="learn-title">
+        <div class="wrap">
+          <h2 id="learn-title">${t.h}</h2>
+          <ul>
+${items}
+          </ul>
+          <a class="open-link" href="${localPath(lang, "/learn/")}">${t.all} <span aria-hidden="true">→</span></a>
+        </div>
+      </section>`;
+}
 const TEXT = {
   en: { next: "Next story", go: "Read the next story", learn: "Learn" },
   zh: { next: "下一篇", go: "讀下一篇", learn: "學習" }
@@ -100,6 +116,12 @@ export function renderStory(lang, lesson) {
   html = lang === "zh"
     ? swap(html, /"\d+ 篇故事，你打開過 "/, `"${LESSONS.length} 篇故事，你打開過 "`, "story count")
     : swap(html, / of \d+ stories/, ` of ${LESSONS.length} stories`, "story count");
+  const guides = new RegExp(`<a href="(?:https://dappgo\\.com)?${localPath(lang, "/guides/")}"[^>]*>[^<]*</a>`);
+  const nav = html.match(/<nav class="nav"[\s\S]*?<\/nav>/)?.[0];
+  if (!nav || !guides.test(nav)) throw new Error(`story page ${path}: guides link not found in the header nav`);
+  html = html.replace(nav, () => nav.replace(guides, (a) => `${a}\n          <a href="${localPath(lang, "/learn/")}" aria-current="page">${TEXT[lang].learn}</a>`));
+  // Story styles come inline from the source; the site's own overrides load after them.
+  html = swap(html, /<\/head>/, `    <link rel="stylesheet" href="/assets/content/learn.css?v=${ASSET_VERSION}" />\n  </head>`, "head end");
   if (/\/prototypes\//.test(html)) throw new Error(`story page ${path}: still links to a prototype`);
   return html;
 }
