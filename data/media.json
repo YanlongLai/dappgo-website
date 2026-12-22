@@ -7,7 +7,7 @@
       "spotify": "https://open.spotify.com/show/2iYrfZJ93IDUMTUwZDUCsS",
       "tunein": "https://tunein.com/radio/p4879003",
       "title": "DappGo US Stocks Podcast",
-      "description": "Every Monday and Thursday, about 7 minutes on what US stock headlines said and what prices actually did. We tell the story, check it against the numbers, and leave price levels to check next time. The next episode opens by scoring them, hits and misses alike. Headlines are loud. Numbers are honest. Narrated with an AI voice; every number is checked against DappGo data. For information only, not investment advice.",
+      "description": "Every Monday and Thursday, about 7 minutes on what US stock headlines said and what prices actually did. We tell the story, check it against the numbers, and leave price levels to check next time. The next episode comes back to them and says where prices actually closed. Headlines are loud. Numbers are honest. Narrated with an AI voice; every number is checked against DappGo data. For information only, not investment advice.",
       "cover": "https://rss.dappgo.com/en/cover.png",
       "episodes": [
         {
@@ -790,7 +790,7 @@
       "spotify": "https://open.spotify.com/show/5qoipAJSyD0PS6WMmXWiIU",
       "tunein": "https://tunein.com/radio/p4879004",
       "title": "DappGo 台股播客",
-      "description": "每週一、四，用約 7 分鐘把這幾天的台股新聞和數字對一遍：先講發生什麼事，再看股價怎麼走，最後留下下次要對答案的價位。下一集開頭公開打分數，說中、沒說中都照講。新聞很吵，數字很誠實。本節目使用 AI 合成語音朗讀，所有數字都經過 DappGo 資料核對。內容僅供參考，非投資建議。",
+      "description": "每週一、四，用約 7 分鐘把這幾天的台股新聞和數字對一遍：先講發生什麼事，再看股價怎麼走，最後留下下次要對答案的價位。下一集回來看：後來收在哪裡，跟當時說的一不一樣。新聞很吵，數字很誠實。本節目使用 AI 合成語音朗讀，所有數字都經過 DappGo 資料核對。內容僅供參考，非投資建議。",
       "cover": "https://rss.dappgo.com/zh/cover.png",
       "episodes": [
         {
@@ -1499,6 +1499,18 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "XD-WPI_quZY",
+          "title": "Nvidia falls as Congress passes chip law",
+          "published_utc": "2026-12-22T17:00:33Z",
+          "kind": "short"
+        },
+        {
+          "id": "h4cmAJO6amE",
+          "title": "Anthropic fell 4% after a record close",
+          "published_utc": "2026-12-22T14:30:28Z",
+          "kind": "short"
+        },
+        {
           "id": "zjOHJiXNfKI",
           "title": "What is really driving Tesla's rally?",
           "published_utc": "2026-12-22T02:30:39Z",
@@ -1575,18 +1587,6 @@
           "title": "Oracle: build-out funded, shares climb",
           "published_utc": "2026-12-18T02:30:28Z",
           "kind": "short"
-        },
-        {
-          "id": "lIMxE3npAk4",
-          "title": "Microsoft withheld a Copilot figure",
-          "published_utc": "2026-12-17T23:30:34Z",
-          "kind": "short"
-        },
-        {
-          "id": "zFvrPj55m-s",
-          "title": "Anthropic rises on Nvidia chip deal buzz",
-          "published_utc": "2026-12-17T20:30:33Z",
-          "kind": "short"
         }
       ]
     },
@@ -1595,6 +1595,24 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "x-SSF5zbFwY",
+          "title": "鴻海倉庫少了一批 AI 晶片，它們去了哪裡？",
+          "published_utc": "2026-12-22T20:05:29Z",
+          "kind": "video"
+        },
+        {
+          "id": "C9nSWSR8Pgs",
+          "title": "台積電與南亞科：賣壓從哪來？",
+          "published_utc": "2026-12-22T13:45:32Z",
+          "kind": "short"
+        },
+        {
+          "id": "mlA_Cx0W36k",
+          "title": "新代攻漲停，外資卻在賣",
+          "published_utc": "2026-12-22T10:45:39Z",
+          "kind": "short"
+        },
         {
           "id": "Sjcsf90XA30",
           "title": "藥華藥收高，授權還是藥證推的？",
@@ -1666,30 +1684,24 @@
           "title": "瑞昱靠機器人題材，漲幅有多大？",
           "published_utc": "2026-12-18T10:45:38Z",
           "kind": "short"
-        },
-        {
-          "id": "zM9XZG78ldQ",
-          "title": "欣興說到做到護盤，股價單日大漲",
-          "published_utc": "2026-12-18T02:15:23Z",
-          "kind": "short"
-        },
-        {
-          "id": "DJ-7MUdOBws",
-          "title": "鴻海晶片傳遭竊，股價卻漲了",
-          "published_utc": "2026-12-18T01:45:33Z",
-          "kind": "short"
-        },
-        {
-          "id": "KdFGlf24Mbg",
-          "title": "微軟算力傳退租，股價卻反彈",
-          "published_utc": "2026-12-18T00:30:38Z",
-          "kind": "short"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "XD-WPI_quZY",
+        "title": "Nvidia falls as Congress passes chip law",
+        "published_utc": "2026-12-22T17:00:33Z",
+        "kind": "short"
+      },
+      {
+        "id": "h4cmAJO6amE",
+        "title": "Anthropic fell 4% after a record close",
+        "published_utc": "2026-12-22T14:30:28Z",
+        "kind": "short"
+      },
       {
         "id": "zjOHJiXNfKI",
         "title": "What is really driving Tesla's rally?",
@@ -1932,6 +1944,18 @@
       }
     ],
     "zh": [
+      {
+        "id": "C9nSWSR8Pgs",
+        "title": "台積電與南亞科：賣壓從哪來？",
+        "published_utc": "2026-12-22T13:45:32Z",
+        "kind": "short"
+      },
+      {
+        "id": "mlA_Cx0W36k",
+        "title": "新代攻漲停，外資卻在賣",
+        "published_utc": "2026-12-22T10:45:39Z",
+        "kind": "short"
+      },
       {
         "id": "Sjcsf90XA30",
         "title": "藥華藥收高，授權還是藥證推的？",
