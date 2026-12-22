@@ -481,12 +481,12 @@
       "market": "tw",
       "symbol": "2317",
       "name": "鴻海",
-      "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1CVms3aU5Ib24zUTA3anEwQTJGaVRWZDVvUkxGNjl5NGlfVTZtVXZ3ZjNKTVFTRTBkbmlvRUx1WHZiN280ZUpzOHRhME9zRVRVOEFEa2dJd04?oc=5",
-      "published_at_utc": "2026-12-22T07:36:17Z",
+      "source": "鏈新聞 ABMedia",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBLdnpKbThpQ09FVEtrYWVPVzhnczNTZUZsWVktNWZ3Z2xUNmdsWnoxUXpucjhlSUpOV0djQ055V1p5ZWUwT2FlcUlsQ1N3eFkta0tqN0cyTVE?oc=5",
+      "published_at_utc": "2026-12-22T05:58:26Z",
       "title": {
-        "original": "2317 鴻海 - 今天的成交量才28,734， 投信卻可買到1萬多張… 每天0... - 股市爆料同學會",
-        "en": "2317 Foxconn - Today's trading volume only 28,734, but investment trusts can buy 10000 many lots... Every day 0... - Stock Market Leaks Alumni Association"
+        "original": "鴻海估包辦八成以上輝達機櫃增產，OpenAI 買家借錢卻變難",
+        "en": null
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=2317"
@@ -495,12 +495,12 @@
       "market": "tw",
       "symbol": "2330",
       "name": "台積電",
-      "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5kUkRzWHZhUVBpR0NhZUtmZ29ka0NHenBZZ0lBTlZpeW1zOHgxSlJGbmlJZXU2OWZVWnJmTmpHTjZtSXBzZlpDelh6MDNBMnhKTzNlUXp3SkU?oc=5",
-      "published_at_utc": "2026-12-22T07:52:25Z",
+      "source": "ETtoday財經雲",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1ZMWM3LXNkSHZtNmxnM2N3Z2VnSkd0MEFDR2E5UHpIM3dKdGhSNWZQMFZEM215WEo1cy1JRGhSMWlUSy1IYlF5YTdLcmhxeFoycWfSAVBBVV95cUxOUkRjRGhZS0FmREF3UlJmZUk3RE5DRWhHZG1GR2Y0YzY4RHZmdElwdXJqemVnVWhWeEVtX3ItSDBqdV9BbFVlMGJ5enQxWkx0eg?oc=5",
+      "published_at_utc": "2026-12-22T07:13:08Z",
       "title": {
-        "original": "2330 台積電 - 中國囤積343 台浸沒式DUV 曝光機！ASML 維修服務若斷，36 個月產線停擺- 股市爆料同學會",
-        "en": "2330 TSMC - China hoards 343 immersion DUV exposure machines! If ASML maintenance service stops, 36 months production line halt - Stock Market Exposé Alumni Association"
+        "original": "台股收跌853點！月線、39都失守 台積電跌50元",
+        "en": "Taiwan stocks close down 853 points! Monthly line, 39 both breached TSMC falls 50 yuan"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=2330"
@@ -551,11 +551,11 @@
       "market": "tw",
       "symbol": "6669",
       "name": "緯穎",
-      "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE05TU1haXJoSU5zRGVtdEFuUkVSZ2tUakdIbi15VXZwVHJIYnJFbHZ1X09PbWdybTlQaEEwNFdMcTZXN0ljaTZnMDlCd3ZJUFVDREpjd3I2U3Q?oc=5",
-      "published_at_utc": "2026-12-21T14:49:16Z",
+      "source": "CMoney投資網誌",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBhUDVTZVdqZHZaOHlNaHVHMTVQQ1ctR0M3UW1QZ3Y0MXVnOTQ2R3hySXY5T2tpWUlWVms0a1o0d0RTNTVjUVhXMTZQb3hPNW9heU5VMEV2RVBIczRGSk9DVVdpc0s0Zk0yd1J3XzlOMnV3cGp4ZW9qSDhnU1FFVFU?oc=5",
+      "published_at_utc": "2026-12-21T12:58:50Z",
       "title": {
-        "original": "6669 緯穎- 《緯穎》盤中發出起漲訊號、盤後又入選「主動式ETF加碼」 - 股市爆料同學會",
+        "original": "00981A加碼長榮航與緯穎，這波持股調整會延續嗎？-孔明投資長",
         "en": null
       },
       "image": null,

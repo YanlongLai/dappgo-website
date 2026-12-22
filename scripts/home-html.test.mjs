@@ -6,6 +6,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { root, translateHome, writeOrCheck } from "./build-zh-home.mjs";
 import { I18N, esc, renderPulseHtml, appStructuredData, createPulseRenderer } from "./lib/home-html.mjs";
+import { isForumStory } from "./lib/forum-sources.mjs";
 
 const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
 const en = read("index.html");
@@ -121,7 +122,7 @@ test("canonical pulse build refreshes both pages and repairs HTML even on an unc
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "pulse-build-test-"));
   try {
     for (const name of ["index.html", "assets/home/home.js", "assets/home/home.css", "config/product-catalog.json", "data/pulse.json", "data/media.json", "scripts/lib/media-render.mjs", "scripts/lib/media-data.mjs", "scripts/lib/content-shell.mjs",
-      "scripts/build-pulse.mjs", "scripts/build-zh-home.mjs", "scripts/render-pulse-html.mjs", "scripts/lib/home-html.mjs", "scripts/lib/brand.mjs", "scripts/lib/market-data.mjs", "scripts/lib/dappgo-dev-client.mjs", "scripts/lib/store-links.mjs", "assets/store-links.js"]) {
+      "scripts/build-pulse.mjs", "scripts/build-zh-home.mjs", "scripts/render-pulse-html.mjs", "scripts/lib/home-html.mjs", "scripts/lib/brand.mjs", "scripts/lib/market-data.mjs", "scripts/lib/forum-sources.mjs", "scripts/lib/dappgo-dev-client.mjs", "scripts/lib/store-links.mjs", "assets/store-links.js"]) {
       const file = path.join(directory, name);
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.copyFileSync(path.join(root, name), file);
@@ -143,6 +144,14 @@ test("canonical pulse build refreshes both pages and repairs HTML even on an unc
         live_prices: [...market.gainers, ...market.losers].map((r) => ({ symbol: r.symbol, price: r.close, change_pct: r.return_pct })),
         ticker_metadata: Object.fromEntries([...market.gainers, ...market.losers].map((r) => [r.symbol, { name: r.name }]))
       };
+      if (key !== "options") {
+        const story = (slug, source, title) => ({ source, title, url: `https://example.com/${key}/${slug}`, published_at_utc: market.generated_at_utc });
+        responses[base + data_url_v2].ticker_data = { TEST: { name: "Test", news: [
+          story("board-suffix", "CMoney", "2330 台積電 - 討論- 股市爆料同學會"),
+          story("board-source", "PTT", "[標的] 2330"),
+          story("press", "經濟日報", "台積電法說會")
+        ] } };
+      }
     }
     fs.writeFileSync(path.join(directory, "responses.json"), JSON.stringify(responses));
     fs.writeFileSync(path.join(directory, "mock-fetch.mjs"), `import fs from "node:fs";
@@ -155,6 +164,7 @@ globalThis.fetch = async (url) => {
     assert.match(build(), /Homepage pulse snapshots: 2 files updated/);
     const readBuilt = (name) => fs.readFileSync(path.join(directory, name), "utf8");
     const data = readBuilt("data/pulse.json");
+    assert.deepEqual(JSON.parse(data).news.map((n) => n.url), ["https://example.com/us/press", "https://example.com/tw/press"], "forum stories never reach the homepage");
     const generated = readBuilt("index.html");
     assert.equal(renderPulseHtml(generated, JSON.parse(data), "en", catalog), generated);
     assert.equal(translateHome(generated, JSON.parse(data), catalog), readBuilt("zh/index.html"));
@@ -164,4 +174,10 @@ globalThis.fetch = async (url) => {
     assert.equal(readBuilt("index.html"), generated);
     assert.match(build(), /pulse unchanged[\s\S]*Homepage pulse snapshots: 0 files updated/);
   } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
+test("the committed homepage pulse carries no forum or discussion-board headlines", () => {
+  assert.ok(isForumStory({ source: "CMoney", title: "6669 緯穎 - 股市爆料同學會" }));
+  assert.ok(!isForumStory({ source: "CMoney投資網誌", title: "台灣經濟論壇登場" }));
+  assert.deepEqual(pulse.news.filter((n) => isForumStory({ source: n.source, title: n.title.original })), []);
 });
