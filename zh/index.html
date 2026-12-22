@@ -318,7 +318,7 @@ html[lang="zh-Hant"] {
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 400 16px/1.55 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 /* Figures line up in data blocks; running text keeps proportional digits. */
-.card, .brief, .tape, .hero-stats dd, .ideas, .data { font-variant-numeric: tabular-nums; }
+.card, .brief, .tape, .hero-stats dd, .data { font-variant-numeric: tabular-nums; }
 ::selection { background: var(--amber); color: var(--navy); }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
@@ -406,7 +406,7 @@ html[lang="zh-Hant"] .hero-accent::after { bottom: -.12em; }
 .brief-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 16px 20px; font: 800 17px/1 var(--display); letter-spacing: -0.01em; border-bottom: 1px solid var(--line); }
 .brief-head .brand-pulse { width: 44px; height: 13px; }
 .brief-head .brand-pulse polyline { stroke-width: 9; }
-.brief-rows { list-style: none; margin: 0; padding: 0; min-height: 186px; }
+.brief-rows { list-style: none; margin: 0; padding: 0; min-height: 155px; }
 .brief-rows li + li { border-top: 1px solid var(--line); }
 .js .brief-rows li { animation: rise .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 120ms); }
 .brief-rows a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; padding: 14px 20px; color: inherit; text-decoration: none; transition: background .2s ease; }
@@ -417,7 +417,6 @@ html[lang="zh-Hant"] .hero-accent::after { bottom: -.12em; }
 .brief-meter { position: relative; width: 56px; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .brief-meter::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); border-radius: 2px; background: var(--amber); transform-origin: 0 50%; animation: grow 1.2s var(--ease) both; }
 .brief-move { justify-self: end; font: 500 14px var(--mono); white-space: nowrap; }
-.brief-move .score { color: var(--brand); font-weight: 700; }
 .brief .pill { justify-self: end; }
 .brief-foot { margin: 0; padding: 12px 20px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); background: var(--surface-2); }
 
@@ -505,14 +504,10 @@ html:not(.js) .wire-tabs { display: none; }
 .one-liner { font: 600 18px/1.35 var(--display); letter-spacing: -0.01em; }
 .movers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .movers h3 { margin: 0 0 8px; font: 500 11px var(--label); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-.movers ul, .ideas { list-style: none; margin: 0; padding: 0; }
+.movers ul { list-style: none; margin: 0; padding: 0; }
 .movers li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; padding: 7px 0; border-top: 1px solid var(--line); font: 500 14px var(--mono); }
 .movers li span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .movers li small { grid-column: 1 / -1; color: var(--muted); font: 400 13px/1.4 var(--body); overflow-wrap: anywhere; }
-.ideas li { display: grid; grid-template-columns: 64px 1fr auto; gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--line); font: 500 13px var(--mono); align-items: baseline; }
-.ideas b { font-size: 15px; color: var(--ink); }
-.ideas small { grid-column: 2 / 4; color: var(--muted); font-size: 12px; }
-.ideas .score { color: var(--brand); font-weight: 700; }
 .card-actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-top: 16px; border-top: 1px solid var(--line); }
 .open-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; color: var(--brand); }
 .open-link:hover { text-decoration: underline; }
@@ -855,11 +850,7 @@ html[lang="zh-Hant"] .pod-kicker { text-transform: none; letter-spacing: .02em; 
         <div class="card-actions"><a class="open-link" href="https://dappgo.com/zh/tw-stocks/">打開 Taiwan Stocks <span aria-hidden="true">↗</span></a><span class="stores"><a class="store" href="https://apps.apple.com/app/id6768116538?pt=128886683&amp;ct=web-zh-home-card&amp;mt=8" target="_blank" rel="noopener noreferrer">iOS</a><a class="store" href="https://play.google.com/store/apps/details?id=com.dappgo.twstocksapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dzh-home-card" target="_blank" rel="noopener noreferrer">Android</a></span></div>
       </article><article class="card spot" data-market="options"><div class="card-top"><div><div class="card-market"><img src="/assets/app-icons/options-icon-128.webp?v=20261028" alt="" width="22" height="22" />美股選擇權</div><div class="card-name">Options Explorer</div></div>
         <div class="card-date"><b>2026-12-21</b>發布於 2026-12-21 21:24 UTC</div><div class="card-coverage">分析範圍 36/36</div></div>
-        <div><div class="movers"><div><h3>評分最高的策略</h3></div></div><ul class="ideas"><li><b>SOXL</b><span>賣出 Put $40 · 18d</span><span class="score">59.3</span>
-        <small>到期 2027-01-08 · 獲利機率 59.5% · IV 123.4% · 年化報酬 147.5%</small></li><li><b>SNDK</b><span>賣出 Put $82.5 · 10d</span><span class="score">52.5</span>
-        <small>到期 2026-12-31 · 獲利機率 78.4% · IV 77.5% · 年化報酬 50.9%</small></li><li><b>NET</b><span>賣出 Put $357.5 · 10d</span><span class="score">52.4</span>
-        <small>到期 2026-12-31 · 獲利機率 85.6% · IV 59% · 年化報酬 23.3%</small></li><li><b>MRVL</b><span>賣出 Put $157.5 · 10d</span><span class="score">51.9</span>
-        <small>到期 2026-12-31 · 獲利機率 84% · IV 61.3% · 年化報酬 29.9%</small></li></ul></div>
+        <p class="one-liner"><a class="open-link" href="/zh/guides/how-to-read-the-options-report/">如何閱讀選擇權報告 <span aria-hidden="true">→</span></a></p>
         <div class="movers"><div><h3>今日漲最多</h3><ul><li><span>NET</span><span class="up">+6.18%</span><small>Cloudflare, Inc.</small></li><li><span>ISRG</span><span class="up">+2.97%</span><small>Intuitive Surgical, Inc.</small></li><li><span>GOOG</span><span class="up">+2.61%</span><small>Alphabet Inc. (Class C)</small></li></ul></div><div><h3>今日跌最多</h3><ul><li><span>IREN</span><span class="down">-4.80%</span><small>IREN Limited</small></li><li><span>SOXL</span><span class="down">-2.28%</span><small>Direxion Daily Semiconductor Bull 3X Shares</small></li><li><span>QCOM</span><span class="down">-2.19%</span><small>QUALCOMM Incorporated</small></li></ul></div></div>
         <div class="card-actions"><a class="open-link" href="https://dappgo.com/zh/options/">打開 Options Explorer <span aria-hidden="true">↗</span></a><span class="stores"><a class="store" href="https://apps.apple.com/app/id6768116720?pt=128886683&amp;ct=web-zh-home-card&amp;mt=8" target="_blank" rel="noopener noreferrer">iOS</a><a class="store" href="https://play.google.com/store/apps/details?id=com.dappgo.optionsapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dzh-home-card" target="_blank" rel="noopener noreferrer">Android</a></span></div>
       </article>
@@ -1152,6 +1143,6 @@ html[lang="zh-Hant"] .pod-kicker { text-transform: none; letter-spacing: .02em; 
     </footer>
 
     <script src="/assets/store-links.js?v=20261111-nrpg" defer></script>
-    <script src="/assets/home/home.js?v=20261209-media" defer></script>
+    <script src="/assets/home/home.js?v=20261222-brief" defer></script>
   </body>
 </html>

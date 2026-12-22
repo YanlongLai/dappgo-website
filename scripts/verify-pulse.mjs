@@ -26,8 +26,7 @@ for (const key of ["us", "tw", "options"]) {
   require(/^[a-f0-9]{64}$/.test(m.data_hash || ""), `${key}: data_hash`);
   require(https(m.web_url), `${key}: web_url`);
   require(Array.isArray(m.gainers) && Array.isArray(m.losers), `${key}: movers`);
-  if (key === "options") require(Array.isArray(m.ideas), "options: ideas");
-  else require(m.one_liner && "en" in m.one_liner, `${key}: one_liner`);
+  if (key !== "options") require(m.one_liner && "en" in m.one_liner, `${key}: one_liner`);
 }
 require(Array.isArray(pulse.news), "news must be an array");
 for (const item of pulse.news || []) {
