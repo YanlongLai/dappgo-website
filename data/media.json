@@ -1604,6 +1604,12 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "I-fgAlHAsHQ",
+          "title": "Utilities lead while big funds lag",
+          "published_utc": "2026-12-21T20:30:37Z",
+          "kind": "short"
+        },
+        {
           "id": "I1nnfknXihc",
           "title": "Anthropic in the news, yet shares fall",
           "published_utc": "2026-12-21T17:00:38Z",
@@ -1685,12 +1691,6 @@
           "id": "KLK7S8G5p98",
           "title": "Nvidia nears chip sale to Anthropic",
           "published_utc": "2026-12-16T23:30:33Z",
-          "kind": "short"
-        },
-        {
-          "id": "-wCTkyDOxK8",
-          "title": "Nvidia: AI worries meet a Trump law",
-          "published_utc": "2026-12-16T20:30:29Z",
           "kind": "short"
         }
       ]
@@ -1795,6 +1795,12 @@
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "I-fgAlHAsHQ",
+        "title": "Utilities lead while big funds lag",
+        "published_utc": "2026-12-21T20:30:37Z",
+        "kind": "short"
+      },
       {
         "id": "I1nnfknXihc",
         "title": "Anthropic in the news, yet shares fall",
