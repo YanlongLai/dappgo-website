@@ -105,7 +105,14 @@ test("renders all three market cards and the wire from the pulse", async () => {
   const shown = [...wire.matchAll(/<time datetime="([^"]+)"/g)].map(([, iso]) => iso);
   assert.deepEqual(shown, [...shown].sort().reverse(), "wire is newest first");
   for (const n of us.filter((item) => item.image)) assert.ok(wire.includes(`src="${n.image.url.replace(/&/g, "&amp;")}"`), n.symbol);
-  assert.match(app.element("[data-brief]").innerHTML, /brief-market/);
+  const brief = app.element("[data-brief]").innerHTML;
+  assert.equal((brief.match(/class="brief-market"/g) || []).length, 2, "US and Taiwan only: no options pick in the hero");
+  for (const lang of ["/", "/zh/"]) {
+    const other = fixture({ pathname: lang });
+    await other.settle();
+    assert.doesNotMatch(other.element("[data-brief]").innerHTML + other.element('[data-app-live="options"] span').textContent, /Top setup|最高分|Sell [Pp]ut|Sell [Cc]all|賣出|class="score"/);
+    assert.match(other.element('[data-app-live="options"] span').textContent, /\d/);
+  }
   assert.match(app.element("[data-brief-foot]").textContent, /reports verified/);
   assert.ok(["live", "stale"].includes(app.element("[data-live-chip]").dataset.state));
 });
