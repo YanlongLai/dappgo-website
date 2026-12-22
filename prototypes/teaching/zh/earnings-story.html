@@ -118,6 +118,7 @@ html:root[lang="zh-Hant"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surfac
 .more .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.more .small .txt{padding:12px 14px 16px}.more .small .ttl{font-weight:700;margin-top:4px}
 .more .row{box-shadow:none;padding:16px 18px;margin-top:14px}.more .row b{display:block;font-size:var(--s3);line-height:1.5;margin:2px 0}
 .more a:focus-visible{outline:3px solid var(--accent-line);outline-offset:3px}
+.lesson .can{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--lift);padding:16px 18px;margin:28px 0}.doc .lesson .can p{margin:0;font-size:var(--s3)}.doc .lesson .can p+p{margin-top:8px}
 .opened{margin-top:28px;font-size:var(--s1);color:var(--muted)}.doc .opened p{font-size:inherit;margin:0 0 8px}.doc .opened ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0}.doc .opened li{margin:0;padding:3px 11px;font-size:var(--s1);line-height:1.6;border:1px solid var(--line);border-radius:999px}.doc .opened li.on{background:var(--accent-soft);color:var(--ink);border-color:transparent}.opened li.on::before{content:"✓ "}
 .opened[hidden],.now[hidden]{display:none}
 @media (prefers-reduced-motion:no-preference){.more .next,.more .small,.more .row{transition:transform .25s var(--ease)}.more a:hover{transform:translateY(-2px)}}
@@ -157,16 +158,16 @@ html:root[lang="zh-Hant"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surfac
       <p class="q" id="b1-q">生意和獲利都變多。隔天股價會漲嗎？猜猜看。</p>
       <p class="pick"><button type="button" class="btn" data-up="1">會漲</button><button type="button" class="btn" data-up="0">會跌</button></p>
       <p class="luck" role="status"></p>
+      <details class="env" open><summary><svg class="seal" viewBox="0 0 48 34" aria-hidden="true"><rect x="2" y="5" width="44" height="27" rx="3"/><path class="flap" d="M2 7L24 22L46 7"/></svg><span>Netflix 的信封：隔天結果</span></summary><div class="letter"><p class="move">隔天 <b>▼ 5.3%</b></p>
+        <div role="img" aria-label="Netflix 收盤價走勢。公布財報後第一天，收盤價明顯往下掉。"><svg viewBox="0 0 360 154" aria-hidden="true"><path class="cut" d="M196.8 6V132"/><path class="px" d="M12.0 75.8L45.6 75.3L79.2 66.3L112.8 75.5L146.4 78.5L180.0 83.6"/><path class="px" d="M213.6 99.7L247.2 90.8L280.8 96.1L314.4 104.7L348.0 110.8"/><path class="jump" d="M180.0 83.6L213.6 99.7"/><circle cx="180.0" cy="83.6" r="4.5"/><circle cx="213.6" cy="99.7" r="4.5"/><text x="12.0" y="148" text-anchor="start">10/13</text><text x="196.8" y="148" text-anchor="middle">｜公布</text><text x="348.0" y="148" text-anchor="end">10/27</text></svg></div>
+        <p>成績變好，股價還是跌。</p></div></details>
+    </div>
       <dl class="words">
         <div><dt>財報</dt><dd>公司每三個月交的成績單</dd></div>
         <div><dt>營收</dt><dd>賣東西收進來的錢</dd></div>
         <div><dt>本業獲利</dt><dd>做本行生意，扣掉花費後剩下的錢</dd></div>
         <div><dt>收盤價</dt><dd>股市當天最後的成交價</dd></div>
       </dl>
-      <details class="env" open><summary><svg class="seal" viewBox="0 0 48 34" aria-hidden="true"><rect x="2" y="5" width="44" height="27" rx="3"/><path class="flap" d="M2 7L24 22L46 7"/></svg><span>Netflix 的信封：隔天結果</span></summary><div class="letter"><p class="move">隔天 <b>▼ 5.3%</b></p>
-        <div role="img" aria-label="Netflix 收盤價走勢。公布財報後第一天，收盤價明顯往下掉。"><svg viewBox="0 0 360 154" aria-hidden="true"><path class="cut" d="M196.8 6V132"/><path class="px" d="M12.0 75.8L45.6 75.3L79.2 66.3L112.8 75.5L146.4 78.5L180.0 83.6"/><path class="px" d="M213.6 99.7L247.2 90.8L280.8 96.1L314.4 104.7L348.0 110.8"/><path class="jump" d="M180.0 83.6L213.6 99.7"/><circle cx="180.0" cy="83.6" r="4.5"/><circle cx="213.6" cy="99.7" r="4.5"/><text x="12.0" y="148" text-anchor="start">10/13</text><text x="196.8" y="148" text-anchor="middle">｜公布</text><text x="348.0" y="148" text-anchor="end">10/27</text></svg></div>
-        <p>成績變好，股價還是跌。為什麼，我們不知道。</p></div></details>
-    </div>
       <h2>換一家，再猜一次</h2>
       <div class="bet panel" id="b2" role="group" aria-labelledby="b2-q">
       <p class="when">Amazon・2026/7/30 收盤後公布財報</p>
@@ -176,18 +177,20 @@ html:root[lang="zh-Hant"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surfac
       <p class="luck" role="status"></p>
       <details class="env" open><summary><svg class="seal" viewBox="0 0 48 34" aria-hidden="true"><rect x="2" y="5" width="44" height="27" rx="3"/><path class="flap" d="M2 7L24 22L46 7"/></svg><span>Amazon 的信封：隔天結果</span></summary><div class="letter"><p class="move">隔天 <b>▲ 15.3%</b></p>
         <div role="img" aria-label="Amazon 收盤價走勢。公布財報後第一天，收盤價明顯往上跳。"><svg viewBox="0 0 360 154" aria-hidden="true"><path class="cut" d="M196.8 6V132"/><path class="px" d="M12.0 86.0L45.6 88.0L79.2 88.9L112.8 89.6L146.4 95.0L180.0 83.6"/><path class="px" d="M213.6 37.2L247.2 21.3L280.8 29.7L314.4 35.9L348.0 36.4"/><path class="jump" d="M180.0 83.6L213.6 37.2"/><circle cx="180.0" cy="83.6" r="4.5"/><circle cx="213.6" cy="37.2" r="4.5"/><text x="12.0" y="148" text-anchor="start">7/23</text><text x="196.8" y="148" text-anchor="middle">｜公布</text><text x="348.0" y="148" text-anchor="end">8/6</text></svg></div>
-        <p>成績一樣變好，這次漲了。為什麼，我們也不知道。</p></div></details>
+        <p>成績一樣變好，這次漲了。</p></div></details>
     </div>
-      <aside class="cta" aria-labelledby="cta-h"><h3 id="cta-h">自己翻翻成績單</h3><p>DappGo 美股 App：個股頁 →「更多」→「財報和基本面」，有公司申報資料時，看得到近一年的營收、營收年增（比再前一年多幾成）和淨利（連稅等都扣掉後剩的錢，和上面的本業獲利不同）。</p><p>免費下載、含廣告，不是投資建議。</p><p class="stores"><a data-store="ios" data-store-position="mid" href="https://apps.apple.com/app/id6768116546?pt=128886683&amp;ct=web-learn-earnings-story-mid&amp;mt=8" rel="noopener"><img src="/assets/store-badges/app-store-official.svg" alt="在 App Store 下載 DappGo 美股" width="132" height="44"></a><a data-store="android" data-store-position="mid" href="https://play.google.com/store/apps/details?id=com.dappgo.usstocksapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlearn-earnings-story-mid" rel="noopener"><img src="/assets/store-badges/google-play-official.svg" alt="在 Google Play 下載 DappGo 美股" width="149" height="44"></a></p></aside>
+      <aside class="cta" aria-labelledby="cta-h"><h3 id="cta-h">自己翻翻成績單</h3><p>DappGo 美股 App：個股頁 →「更多」→「財報和基本面」。有公司申報資料時，看得到近一年的營收、營收年增和淨利。</p><p>營收年增是比再前一年多幾成。淨利是連稅等都扣掉後剩的錢，和上面的本業獲利不同。</p><p>免費下載、含廣告。</p><p class="stores"><a data-store="ios" data-store-position="mid" href="https://apps.apple.com/app/id6768116546?pt=128886683&amp;ct=web-learn-earnings-story-mid&amp;mt=8" rel="noopener"><img src="/assets/store-badges/app-store-official.svg" alt="在 App Store 下載 DappGo 美股" width="132" height="44"></a><a data-store="android" data-store-position="mid" href="https://play.google.com/store/apps/details?id=com.dappgo.usstocksapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlearn-earnings-story-mid" rel="noopener"><img src="/assets/store-badges/google-play-official.svg" alt="在 Google Play 下載 DappGo 美股" width="149" height="44"></a></p></aside>
       <h2>成績變好，為什麼不一定漲？</h2>
-      <p>為什麼，我們不知道。這兩次只看得到：成績都變好，股價一跌一漲。</p>
+      <p>考 90 分，如果大家以為你會考 95，還是會失望。股價常常比的是原本的期待。</p>
+      <p>這兩次是不是這個原因，我們沒有資料可以證明。只看得到：成績都變好，股價一跌一漲。</p>
       <p>也別記成這幾句：</p>
       <ul>
         <li>「成績好就會跌」：不對，Amazon 漲了。</li>
         <li>「財報沒用」：它告訴你公司生意做得怎樣，只是單看它猜不出明天。</li>
-        <li>「反正靠運氣，買股票就是賭博」：猜中一天的漲跌是運氣，這不代表認識一家公司沒有用。</li>
+        <li>「反正靠運氣，買股票就是賭博」：猜中一天的漲跌是運氣。但認識一家公司，還是有用。</li>
       </ul>
       <p>兩個例子也沒辦法告訴你該買還是該賣。</p>
+      <div class="can"><p><strong>它能回答：</strong>公司的生意變好還是變差。</p><p><strong>它不能回答：</strong>股價明天會漲還是會跌。</p></div>
       <p>可以回朋友：「成績是成績，明天漲不漲，還不知道。」</p>
       <p>這些是過去的紀錄，不是預測或買賣建議。</p>
       <section class="panel now" aria-labelledby="now-h"><h2 id="now-h">現在呢？</h2>
@@ -195,7 +198,7 @@ html:root[lang="zh-Hant"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surfac
       <p class="big">收盤 63.07 美元，比公布財報前低 8.2%。</p>
       <dl><div><dt>10/20 收盤</dt><dd>68.69 美元</dd></div><div><dt>12/21 收盤</dt><dd>63.07 美元</dd></div><div><dt>相差</dt><dd>低 8.2%</dd></div></dl>
       <p>10/20 收盤後才公布財報，所以從那天的收盤價算起。</p>
-      <p class="fine">中間會影響股價的事很多，不能都算在那份財報上。這不是預測或買賣建議。資料來自 DappGo 美股每日報告。</p></section>
+      <p class="fine">中間會影響股價的事很多，不能都算在那份財報上。資料來自 DappGo 美股每日報告。</p></section>
       <details class="full"><summary>詳細數據</summary>
       <h3>成績單從哪來</h3>
       <p>都是公司自己送交美國證管會（SEC）的文件，比較的是一年前同一季。「本業獲利」就是文件裡的營業利益。</p>
@@ -207,7 +210,7 @@ html:root[lang="zh-Hant"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surfac
       <h3>「隔天」怎麼算</h3>
       <p>用公布日收盤比下一個交易日收盤：Netflix 68.69 → 65.04 美元（−5.3%），Amazon 235.50 → 271.58 美元（+15.3%）。第 5 個交易日比公布日收盤：Netflix −9.0%，Amazon +15.6%。收盤價取自 DappGo 已發布的價格歷史，未還原股利。</p>
       </details>
-      <aside class="cta" aria-label="DappGo 美股 App"><p>想看別家公司的財報數字？DappGo 美股 App 免費下載、含廣告。不是投資建議。</p><p class="stores"><a data-store="ios" data-store-position="end" href="https://apps.apple.com/app/id6768116546?pt=128886683&amp;ct=web-learn-earnings-story-end&amp;mt=8" rel="noopener"><img src="/assets/store-badges/app-store-official.svg" alt="在 App Store 下載 DappGo 美股" width="132" height="44"></a><a data-store="android" data-store-position="end" href="https://play.google.com/store/apps/details?id=com.dappgo.usstocksapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlearn-earnings-story-end" rel="noopener"><img src="/assets/store-badges/google-play-official.svg" alt="在 Google Play 下載 DappGo 美股" width="149" height="44"></a></p></aside>
+      <aside class="cta" aria-label="DappGo 美股 App"><p>想看別家公司的財報數字？DappGo 美股 App 免費下載、含廣告。</p><p class="stores"><a data-store="ios" data-store-position="end" href="https://apps.apple.com/app/id6768116546?pt=128886683&amp;ct=web-learn-earnings-story-end&amp;mt=8" rel="noopener"><img src="/assets/store-badges/app-store-official.svg" alt="在 App Store 下載 DappGo 美股" width="132" height="44"></a><a data-store="android" data-store-position="end" href="https://play.google.com/store/apps/details?id=com.dappgo.usstocksapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlearn-earnings-story-end" rel="noopener"><img src="/assets/store-badges/google-play-official.svg" alt="在 Google Play 下載 DappGo 美股" width="149" height="44"></a></p></aside>
       <section class="more" aria-labelledby="more-h"><h2 id="more-h">延伸閱讀</h2>
       <a class="next" href="/prototypes/teaching/zh/macd-kd-story.html"><svg class="cv" viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path class="f-wall" d="M0 0H1200V630H0Z"/><g class="f-glow"><path d="M120 0H420L214 630H-86Z"/><path d="M470 0H770L564 630H264Z"/></g><path class="f-table" d="M0 490H1200V630H0Z"/><ellipse class="f-shade" cx="330" cy="520" rx="90" ry="10" opacity=".6"/><ellipse class="f-shade" cx="870" cy="520" rx="90" ry="10" opacity=".6"/><g transform="translate(330 516) rotate(0) scale(1.35)"><path class="f-ink" d="M-44 0C-44-52-24-66-18-104H18C24-66 44-52 44 0Q0 14-44 0Z"/><circle class="f-ink" cy="-134" r="36"/><path class="s-ink2" stroke-width="7" d="M-20-146Q-14-158-2-160"/></g><g transform="translate(870 516) rotate(0) scale(1.35)"><path class="f-amber" d="M-44 0C-44-52-24-66-18-104H18C24-66 44-52 44 0Q0 14-44 0Z"/><circle class="f-amber" cy="-134" r="36"/><path class="s-amber2" stroke-width="7" d="M-20-146Q-14-158-2-160"/></g><path class="f-paper" d="M230 60H470Q500 60 500 90V210Q500 240 470 240H390L340 282L345 240H230Q200 240 200 210V90Q200 60 230 60ZM730 60H970Q1000 60 1000 90V210Q1000 240 970 240H855L860 282L810 240H730Q700 240 700 210V90Q700 60 730 60Z"/><path class="s-ink" stroke-width="14" d="M350 195V108M312 144L350 106L388 144"/><path class="s-amber" stroke-width="14" d="M850 106V192M812 156L850 194L888 156"/></svg><span class="txt"><span class="tag">下一篇・MACD／KD</span><span class="ask">成績單一季才一張。每天的圖上，兩個指標吵架時聽誰的？</span><span class="ttl">長榮：KD 說轉強，MACD 說還沒，聽誰的？</span><span class="go">讀下一篇</span></span></a>
       <div class="pair"><a class="small" href="/prototypes/teaching/zh/bollinger-story.html"><svg class="cv" viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path class="f-wall" d="M0 0H1200V630H0Z"/><g class="f-glow"><path d="M120 0H420L214 630H-86Z"/><path d="M470 0H770L564 630H264Z"/></g><path class="f-table" d="M0 540H1200V630H0Z"/><ellipse class="f-shade" cx="640" cy="582" rx="120" ry="13" opacity=".6"/><g opacity=".5" transform="translate(20 26)"><path class="s-shade" stroke-width="15" d="M270 150H930A20 20 0 0 1 944 184L672 440Q600 488 528 440L256 184A20 20 0 0 1 270 150Z"/><path class="f-shade" d="M600 287C570 262 505 268 498 345C492 415 545 462 575 462C588 462 592 456 600 456C608 456 612 462 625 462C655 462 708 415 702 345C695 268 630 262 600 287Z"/><circle class="f-shade" cx="270" cy="168" r="17"/><circle class="f-shade" cx="930" cy="168" r="17"/></g><path class="s-ink2" stroke-width="4" stroke-dasharray="3 15" opacity=".75" d="M300 200H900"/><path class="s-amber" stroke-width="16" d="M270 150H930A20 20 0 0 1 944 184L672 440Q600 488 528 440L256 184A20 20 0 0 1 270 150Z"/><path class="s-amber2" stroke-width="4" d="M285 147H915M272 192L520 426M928 192L680 426"/><path class="f-ink" d="M600 287C570 262 505 268 498 345C492 415 545 462 575 462C588 462 592 456 600 456C608 456 612 462 625 462C655 462 708 415 702 345C695 268 630 262 600 287Z"/><path class="s-ink2" stroke-width="10" d="M524 372C518 335 528 308 552 298"/><path class="s-ink" stroke-width="9" d="M600 290C601 270 606 254 616 242"/><path class="f-ink2" d="M614 264C630 232 664 224 694 234C680 264 644 276 614 264Z"/><circle class="f-ink" cx="270" cy="168" r="18"/><circle class="f-ink2" cx="265" cy="162" r="6"/><circle class="f-ink" cx="930" cy="168" r="18"/><circle class="f-ink2" cx="925" cy="162" r="6"/></svg><span class="txt"><span class="tag">布林通道</span><span class="ttl">蘋果跌到「下軌」，很便宜了嗎？</span></span></a><a class="small" href="/prototypes/teaching/zh/rsi-story.html"><svg class="cv" viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path class="f-wall" d="M0 0H1200V630H0Z"/><g class="f-glow"><path d="M120 0H420L214 630H-86Z"/><path d="M470 0H770L564 630H264Z"/></g><path class="f-table" d="M0 470H1200V630H0Z"/><ellipse class="f-shade" cx="190" cy="500" rx="90" ry="10" opacity=".6"/><ellipse class="f-shade" cx="330" cy="500" rx="90" ry="10" opacity=".6"/><ellipse class="f-shade" cx="985" cy="500" rx="80" ry="9" opacity=".6"/><path class="s-ink2" stroke-width="5" stroke-dasharray="3 15" d="M600 170V455"/><g transform="translate(185 498) rotate(-14) scale(1.5)"><path class="f-ink" d="M-44 0C-44-52-24-66-18-104H18C24-66 44-52 44 0Q0 14-44 0Z"/><circle class="f-ink" cy="-134" r="36"/><path class="s-ink2" stroke-width="7" d="M-20-146Q-14-158-2-160"/></g><g transform="translate(325 498) rotate(-14) scale(1.5)"><path class="f-ink" d="M-44 0C-44-52-24-66-18-104H18C24-66 44-52 44 0Q0 14-44 0Z"/><circle class="f-ink" cy="-134" r="36"/><path class="s-ink2" stroke-width="7" d="M-20-146Q-14-158-2-160"/></g><g transform="translate(990 498) rotate(9) scale(1.2)"><path class="f-ink" d="M-44 0C-44-52-24-66-18-104H18C24-66 44-52 44 0Q0 14-44 0Z"/><circle class="f-ink" cy="-134" r="36"/><path class="s-ink2" stroke-width="7" d="M-20-146Q-14-158-2-160"/></g><path class="s-amber" stroke-width="20" d="M60 384Q600 400 1130 384"/><path class="s-amber2" stroke-width="5" stroke-dasharray="10 22" d="M62 381Q600 397 1128 381"/><path class="f-ink" d="M462 388H498V486L480 468L462 486Z"/></svg><span class="txt"><span class="tag">RSI</span><span class="ttl">台積電跌到「超賣」，可以撿便宜嗎？</span></span></a></div>
@@ -217,15 +220,13 @@ html:root[lang="zh-Hant"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surfac
       <p class="note">最後更新：2026-12-21。</p>
       <p class="disclaimer">DappGo 發布的內容僅供研究與學習參考，不構成投資建議、推薦或任何證券的買賣要約。報價可能延遲或有誤，實際操作前請以券商或交易所資料為準。過去結果不代表未來表現。</p>
     <script>(function(){
-var rm=document.documentElement.classList.contains("rm");
 [["b1",0],["b2",1]].forEach(function(c){var box=document.getElementById(c[0]),env=box.querySelector("details"),luck=box.querySelector(".luck"),picks=Array.prototype.slice.call(box.querySelectorAll("button")),done=false;
 env.open=false;
 function lock(){done=true;picks.forEach(function(x){x.setAttribute("aria-disabled","true");if(!x.getAttribute("aria-pressed"))x.setAttribute("aria-pressed","false")})}
 env.addEventListener("toggle",function(){if(env.open)lock()});
 picks.forEach(function(b){b.onclick=function(){if(done)return;picks.forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});lock();env.open=true;
 var hit=+b.getAttribute("data-up")===c[1];
-luck.textContent="隔天是"+(c[1]?"漲":"跌")+"。你猜「"+b.textContent+"」，"+(hit?"猜中了，這是運氣。":"沒猜中，很正常。");
-env.querySelector(".letter").scrollIntoView({behavior:rm?"auto":"smooth",block:"nearest"})}})})
+luck.textContent="隔天是"+(c[1]?"漲":"跌")+"。你猜「"+b.textContent+"」，"+(hit?"猜中了，這是運氣。":"沒猜中，很正常。");}})})
 })();
 (function(){try{var K="dappgo.stories.opened",a=JSON.parse(localStorage.getItem(K)||"[]"),b=document.getElementById("opened"),n=0;if(!Array.isArray(a))a=[];if(a.indexOf("earnings")<0)a.push("earnings");localStorage.setItem(K,JSON.stringify(a));
 Array.prototype.forEach.call(b.querySelectorAll("li"),function(l){if(a.indexOf(l.getAttribute("data-s"))>=0){l.className="on";n++}});b.querySelector("p").textContent="6 篇故事，你打開過 "+n+" 篇（只記在這台裝置上）";b.hidden=false}catch(e){}})();
