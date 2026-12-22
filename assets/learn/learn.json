@@ -1,0 +1,66 @@
+{
+ "rsi": {
+  "written": true,
+  "path": "rsi",
+  "zh": [
+   "RSI",
+   "台積電跌到「超賣」，可以撿便宜嗎？",
+   "這檔股票最近是漲得多，還是跌得多。",
+   "接下來會漲還是會跌。"
+  ],
+  "en": [
+   "RSI",
+   "TSMC is “oversold.” Is it a bargain?",
+   "Whether recent days were mostly up or mostly down.",
+   "Where the price goes next."
+  ]
+ },
+ "ma": {
+  "written": true,
+  "path": "ma",
+  "zh": [
+   "均線",
+   "爸爸說鴻海「跌破年線」了",
+   "現在的價格比過去這段時間的平均高還是低。",
+   "跌破或站上之後會怎樣。"
+  ],
+  "en": [
+   "moving averages",
+   "Dad says Hon Hai broke its “yearly line”",
+   "Whether the price is above or below its average over a period.",
+   "What happens after it crosses the line."
+  ]
+ },
+ "institutions": {
+  "written": true,
+  "path": "institutions",
+  "zh": [
+   "三大法人",
+   "外資大賣台積電，股價會一直跌嗎？",
+   "大戶那幾天站在哪一邊。",
+   "他們為什麼這樣做，也不能告訴你之後會怎樣。"
+  ],
+  "en": [
+   "big investors",
+   "Foreign investors are selling TSMC. Will it keep falling?",
+   "Which side the big investors were on in those days.",
+   "Why they did it, or what happens next."
+  ]
+ },
+ "macd-kd": {
+  "written": true,
+  "path": "macd-kd",
+  "zh": [
+   "MACD／KD",
+   "長榮：KD 說轉強，MACD 說還沒，聽誰的？",
+   "短線和較長一點的走勢，各自往哪邊。",
+   "哪一個指標才是對的，也不能告訴你之後會怎樣。"
+  ],
+  "en": [
+   "MACD and KD",
+   "KD says up, MACD says not yet. Who’s right?",
+   "Which way the quick and the slower reading each point.",
+   "Which one is right, or what happens next."
+  ]
+ }
+}

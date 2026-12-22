@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { esc, localPath, ORIGIN, renderPage, UI } from "./lib/content-shell.mjs";
-import { LESSONS, PAGES } from "./lib/guides-content.mjs";
+import { learnConfig, learnLinks, LESSONS, PAGES } from "./lib/guides-content.mjs";
 import { coverPath, renderStory } from "./lib/story-render.mjs";
 import { faqJsonLd } from "./lib/faq-content.mjs";
 import { renderLlmsFull } from "./lib/llms-full.mjs";
@@ -69,7 +69,7 @@ ${c.items.map(([href, name, text]) => `        <li><a href="${p(href)}">${esc(na
     : page.path === "/about/"
       ? [{ "@context": "https://schema.org", "@type": "Organization", name: "DappGo", url: ORIGIN, logo: `${ORIGIN}/icons/icon-512.png`, email: "admin@dappgo.com", founder: { "@type": "Person", name: "Yenlung Lai" }, address: { "@type": "PostalAddress", addressRegion: "CA", addressCountry: "US" }, sameAs: ["https://www.facebook.com/dappgo", "https://www.instagram.com/dappgo/", "https://www.threads.com/@dappgo", "https://www.linkedin.com/company/dappgo/", "https://www.youtube.com/@DappGo", "https://www.youtube.com/@DappGoTW", "https://www.crunchbase.com/organization/dappgo", "https://rss.dappgo.com/en/", "https://rss.dappgo.com/zh/", "https://www.instagram.com/dappgo_tw/"] }]
       : [];
-  return renderPage({ lang, path: page.path, title: c.title, description: c.description, section: page.section, ads: page.ads, ogType: page.updated ? "article" : "website", crumbs, body: `${head}\n${main}${updated}`, jsonld, generator: "build-content.mjs", extraCss: c.cards ? ["/assets/content/learn.css"] : [] });
+  return renderPage({ lang, path: page.path, title: c.title, description: c.description, section: page.section, ads: page.ads, ogType: page.updated ? "article" : "website", crumbs, body: `${head}\n${learnLinks(lang, main)}${updated}`, jsonld, generator: "build-content.mjs", extraCss: c.cards ? ["/assets/content/learn.css"] : [] });
 }
 
 function sitemapEntry(enPath, lastmod, changefreq, priority) {
@@ -174,6 +174,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (!fs.existsSync(llmsFile) || fs.readFileSync(llmsFile, "utf8") !== llms) {
     if (check) throw new Error("llms-full.txt is out of date; run node scripts/build-content.mjs");
     fs.writeFileSync(llmsFile, llms);
+    changed++;
+  }
+  const learnFile = path.join(root, "assets/learn/learn.json");
+  const learn = `${JSON.stringify(learnConfig(), null, 1)}\n`;
+  if (!fs.existsSync(learnFile) || fs.readFileSync(learnFile, "utf8") !== learn) {
+    if (check) throw new Error("assets/learn/learn.json is out of date; run node scripts/build-content.mjs");
+    fs.writeFileSync(learnFile, learn);
     changed++;
   }
   const sitemapFile = path.join(root, "sitemap.xml");

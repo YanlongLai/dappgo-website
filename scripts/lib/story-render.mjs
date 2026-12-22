@@ -6,13 +6,13 @@
 // llms.txt lines, then run node scripts/build-content.mjs.
 import fs from "node:fs";
 import { ASSET_VERSION, esc, GA_SNIPPET, localPath, ORIGIN, UI } from "./content-shell.mjs";
-import { LESSONS, NEXT_ASK } from "./guides-content.mjs";
+import { learnLinks, LESSONS, NEXT_ASK } from "./guides-content.mjs";
 
 const read = (lang, slug) => fs.readFileSync(new URL(`../stories/${lang}/${slug}.src`, import.meta.url), "utf8");
 export const coverPath = (slug) => `/assets/learn/${slug}-cover.png`;
 const TEXT = {
-  en: { next: "Next story", go: "Read the next story", learn: "Learn" },
-  zh: { next: "下一篇", go: "讀下一篇", learn: "學習" }
+  en: { heading: "Read next", next: "Next story", go: "Read the next story", learn: "Learn" },
+  zh: { heading: "接著看", next: "下一篇", go: "讀下一篇", learn: "學習" }
 };
 
 function swap(html, pattern, value, what) {
@@ -30,10 +30,9 @@ function card(lang, lesson) {
   return { svg, title: titleOf(html), href: localPath(lang, lesson.path), tag: lesson.tag[lang] };
 }
 
-// The next story in reading order gets the large card, the two after it the small ones.
+// Two cards: the next story in reading order (large, with its question) and the one after it.
 function related(lang, index) {
-  const after = [1, 2, 3].map((i) => LESSONS[(index + i) % LESSONS.length]).filter((l, i, all) => l !== LESSONS[index] && all.indexOf(l) === i);
-  const [next, ...rest] = after;
+  const [next, after] = [1, 2].map((i) => LESSONS[(index + i) % LESSONS.length]).filter((l) => l !== LESSONS[index]);
   if (!next) return "";
   const key = `${LESSONS[index].slug}>${next.slug}`;
   const ask = NEXT_ASK[key]?.[lang];
@@ -42,9 +41,9 @@ function related(lang, index) {
   const n = card(lang, next);
   const tag = lang === "zh" ? `${t.next}・${n.tag}` : `${t.next} · ${n.tag}`;
   const big = `<a class="next" href="${n.href}">${n.svg}<span class="txt"><span class="tag">${esc(tag)}</span><span class="ask">${esc(ask)}</span><span class="ttl">${n.title}</span><span class="go">${t.go}</span></span></a>`;
-  if (!rest.length) return big;
-  const small = rest.map((l) => card(lang, l)).map((c) => `<a class="small" href="${c.href}">${c.svg}<span class="txt"><span class="tag">${esc(c.tag)}</span><span class="ttl">${c.title}</span></span></a>`);
-  return `${big}\n      <div class="pair">${small.join("")}</div>`;
+  if (!after || after === next) return big;
+  const c = card(lang, after);
+  return `${big}\n      <a class="next" style="margin-top:14px" href="${c.href}">${c.svg}<span class="txt"><span class="tag">${esc(c.tag)}</span><span class="ttl">${c.title}</span></span></a>`;
 }
 
 export function renderStory(lang, lesson) {
@@ -94,6 +93,7 @@ export function renderStory(lang, lesson) {
   html = html.replace(/(<a\b[^>]*?\shref=")https:\/\/dappgo\.com\//g, "$1/");
 
   const cards = related(lang, index);
+  html = swap(html, /(?<=<h2 id="more-h">)[^<]*(?=<\/h2>)/, TEXT[lang].heading, "further reading heading");
   html = swap(html, /<!--related-->|<a class="next"[\s\S]*?(?=\n\s*<a class="row")/, cards, "further reading");
   const opened = LESSONS.map((l) => `<li data-s="${l.slug}">${esc(l.tag[lang])}</li>`).join("");
   html = swap(html, /<div class="opened" id="opened" hidden><p><\/p><ul>.*?<\/ul>/, `<div class="opened" id="opened" hidden><p></p><ul>${opened}</ul>`, "opened list");
@@ -101,5 +101,5 @@ export function renderStory(lang, lesson) {
     ? swap(html, /"\d+ 篇故事，你打開過 "/, `"${LESSONS.length} 篇故事，你打開過 "`, "story count")
     : swap(html, / of \d+ stories/, ` of ${LESSONS.length} stories`, "story count");
   if (/\/prototypes\//.test(html)) throw new Error(`story page ${path}: still links to a prototype`);
-  return html;
+  return learnLinks(lang, html);
 }

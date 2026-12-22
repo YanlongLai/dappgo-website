@@ -15,6 +15,7 @@ export const LESSONS = [
     path: "/learn/rsi/",
     published: "2026-12-22",
     updated: "2026-12-22",
+    app: { zh: ["RSI", "這檔股票最近是漲得多，還是跌得多。", "接下來會漲還是會跌。"], en: ["RSI", "Whether recent days were mostly up or mostly down.", "Where the price goes next."] },
     tag: { en: "RSI", zh: "RSI" },
     en: ["TSMC is “oversold.” Is it a bargain?", "TSMC’s RSI fell below 30 twice in November 2026. Ten trading days later it was lower once and higher once. See the real closes, day by day."],
     zh: ["台積電跌到「超賣」，可以撿便宜嗎？", "2026 年 11 月台積電兩次 RSI 跌破 30，一次 10 個交易日後較低，一次較高。用真實收盤價一天一天看。"]
@@ -24,6 +25,7 @@ export const LESSONS = [
     path: "/learn/ma/",
     published: "2026-12-22",
     updated: "2026-12-22",
+    app: { zh: ["均線", "現在的價格比過去這段時間的平均高還是低。", "跌破或站上之後會怎樣。"], en: ["moving averages", "Whether the price is above or below its average over a period.", "What happens after it crosses the line."] },
     tag: { en: "Moving average", zh: "均線" },
     en: ["Dad says Hon Hai broke its “yearly line”", "Change the days in a moving average, then see real closing prices after Hon Hai fell below its 200-day average twice in 2026."],
     zh: ["爸爸說鴻海「跌破年線」了", "拉拉看均線的天數，再看鴻海 2026 年兩次跌破 200 日線之後的真實收盤價。"]
@@ -33,6 +35,7 @@ export const LESSONS = [
     path: "/learn/institutions/",
     published: "2026-12-22",
     updated: "2026-12-22",
+    app: { zh: ["三大法人", "大戶那幾天站在哪一邊。", "他們為什麼這樣做，也不能告訴你之後會怎樣。"], en: ["big investors", "Which side the big investors were on in those days.", "Why they did it, or what happens next."] },
     tag: { en: "Big three investors", zh: "三大法人" },
     en: ["Foreign investors are selling TSMC. Will it keep falling?", "Twice, foreign investors sold lots of TSMC. Five trading days later the price had barely moved once, and was up about 10% once. Guess, then watch the big three push."],
     zh: ["外資大賣台積電，股價會一直跌嗎？", "外資兩次大賣台積電，五個交易日後一次幾乎沒動，一次漲了一成。先猜，再看外資、投信、自營商每天怎麼推箱子。"]
@@ -42,11 +45,30 @@ export const LESSONS = [
     path: "/learn/macd-kd/",
     published: "2026-12-22",
     updated: "2026-12-22",
+    app: { zh: ["MACD／KD", "短線和較長一點的走勢，各自往哪邊。", "哪一個指標才是對的，也不能告訴你之後會怎樣。"], en: ["MACD and KD", "Which way the quick and the slower reading each point.", "Which one is right, or what happens next."] },
     tag: { en: "MACD / KD", zh: "MACD／KD" },
     en: ["KD says up, MACD says not yet. Who’s right?", "Two friends look at Evergreen Marine, a shipping stock. The quick one reads KD and the slow one reads MACD. Tap to see what each saw that day."],
     zh: ["長榮：KD 說轉強，MACD 說還沒，聽誰的？", "兩個朋友看同一檔長榮：快的看 KD，慢的看 MACD。點一下，看他們那天各看到什麼。"]
   }
 ];
+
+// Lesson code (the slug) to its address in each language: published lessons only.
+export const LEARN_URLS = Object.fromEntries(LESSONS.map((l) => [l.slug, { en: l.path, zh: `/zh${l.path}` }]));
+
+// Story and guide text may write [均線](learn:ma): a link once that lesson is published, plain text until then.
+// Inline scripts and styles are left alone.
+export const learnLinks = (lang, html, urls = LEARN_URLS) => html
+  .split(/(<(?:script|style)\b[\s\S]*?<\/(?:script|style)>)/)
+  .map((part, i) => i % 2 ? part : part.replace(/\[([^\[\]<>]*)\]\(learn:([\w-]+)\)/g,
+    (_, text, code) => Object.hasOwn(urls, code) ? `<a href="${urls[code][lang]}">${text}</a>` : text))
+  .join("");
+
+// The same table for the apps' remote config (assets/learn/learn.json).
+export const learnConfig = () => Object.fromEntries(LESSONS.map((l) => [l.slug, {
+  written: true,
+  path: l.slug,
+  ...Object.fromEntries(["zh", "en"].map((lang) => [lang, [l.app[lang][0], l[lang][0], l.app[lang][1], l.app[lang][2]]]))
+}]));
 
 // The question on a story's "next story" card, by "from>to".
 export const NEXT_ASK = {
@@ -398,23 +420,23 @@ export const PAGES = [
         <dt>Covered call</dt><dd>Selling a call against shares already owned.</dd>
         <dt>Days to expiry (DTE)</dt><dd>Calendar days until an option contract expires.</dd>
         <dt>Delta</dt><dd>How much an option's price changes for a one-dollar change in the share price. Its absolute value is also a rough estimate of the chance the option finishes in the money.</dd>
-        <dt>Foreign investors, investment trusts, dealers</dt><dd>The three institutional groups whose daily net buying and selling Taiwan's exchange publishes. Investment trusts are domestic fund managers; dealers are securities firms trading their own accounts.</dd>
+        <dt>[Foreign investors, investment trusts, dealers](learn:institutions)</dt><dd>The three institutional groups whose daily net buying and selling Taiwan's exchange publishes. Investment trusts are domestic fund managers; dealers are securities firms trading their own accounts.</dd>
         <dt>Historical volatility</dt><dd>The annualized standard deviation of a stock's daily returns over a past window, 20 sessions in DappGo's reports.</dd>
         <dt>Implied volatility (IV)</dt><dd>The volatility that makes an option-pricing model match the option's market price. It reflects what the market is paying for uncertainty, not what will happen.</dd>
         <dt>In the money, out of the money</dt><dd>A put is in the money when the share price is below the strike, a call when it is above. Out of the money is the reverse; an option that expires out of the money is worthless.</dd>
         <dt>Lot</dt><dd>In Taiwan, 1,000 shares. Institutional flows are quoted in lots.</dd>
-        <dt>MACD</dt><dd>Moving average convergence divergence: the 12-day exponential average minus the 26-day one, compared with its own 9-day average. The difference between the two is the histogram.</dd>
+        <dt>[MACD](learn:macd-kd)</dt><dd>Moving average convergence divergence: the 12-day exponential average minus the 26-day one, compared with its own 9-day average. The difference between the two is the histogram.</dd>
         <dt>Market regime</dt><dd>DappGo's one-word reading of the backdrop (risk-on, risk-off, neutral or mixed), computed from the benchmark's moving averages, its volatility and breadth.</dd>
         <dt>Median move</dt><dd>The middle value of the tracked tickers' one-day changes. Half moved more, half less.</dd>
-        <dt>Moving average</dt><dd>The average closing price over the last N sessions. The 20-day average tracks the short-term trend, the 200-day the long-term one.</dd>
+        <dt>[Moving average](learn:ma)</dt><dd>The average closing price over the last N sessions. The 20-day average tracks the short-term trend, the 200-day the long-term one.</dd>
         <dt>Payload hash</dt><dd>A fingerprint of a report's data file. Two pages showing the same hash were built from identical data.</dd>
         <dt>Premium</dt><dd>The price of an option, quoted per share. One US equity option contract covers 100 shares.</dd>
         <dt>Probability out of the money</dt><dd>A model estimate of the chance an option expires worthless, which is the outcome an option seller wants.</dd>
         <dt>Profit factor</dt><dd>Total gains divided by total losses across a set of trades. Below 1 means the set lost money overall.</dd>
-        <dt>RSI</dt><dd>Relative strength index, here over 14 sessions. It runs from 0 to 100 and compares recent gains with recent losses. At or below 30 is conventionally called oversold, at or above 70 overbought.</dd>
+        <dt>[RSI](learn:rsi)</dt><dd>Relative strength index, here over 14 sessions. It runs from 0 to 100 and compares recent gains with recent losses. At or below 30 is conventionally called oversold, at or above 70 overbought.</dd>
         <dt>Sector dispersion</dt><dd>The standard deviation of sector average moves on the day. Higher means sectors moved less in step.</dd>
         <dt>Session</dt><dd>One trading day on an exchange. Archive pages are filed by session date, not by the date the report was generated.</dd>
-        <dt>Stochastic oscillator (KD)</dt><dd>An indicator that places the close within its recent high-low range. %K is the fast line and %D its average; %K crossing above %D is read as momentum turning up.</dd>
+        <dt>[Stochastic oscillator (KD)](learn:macd-kd)</dt><dd>An indicator that places the close within its recent high-low range. %K is the fast line and %D its average; %K crossing above %D is read as momentum turning up.</dd>
         <dt>Strike</dt><dd>The price at which an option's underlying shares are bought or sold if it is exercised.</dd>
         <dt>Theta</dt><dd>How much value an option loses per day from the passage of time, all else equal.</dd>
         <dt>Underlying</dt><dd>The stock or ETF an option contract refers to.</dd>
@@ -433,18 +455,18 @@ export const PAGES = [
       <dl class="glossary">
         <dt>52 週位置</dt><dd>價格落在 52 週低點（0%）與高點（100%）之間的位置。</dd>
         <dt>Delta</dt><dd>股價每變動一元，選擇權價格的變動量。其絕對值也可粗略視為選擇權到期時落入價內的機率。</dd>
-        <dt>KD 指標</dt><dd>隨機指標，表示收盤價在近期高低區間中的位置。K 為快線，D 為其平均；K 由下往上穿越 D 被視為動能轉強。</dd>
-        <dt>MACD</dt><dd>指數平滑異同移動平均線：12 日指數均線減 26 日指數均線，再與自身的 9 日平均比較，兩者之差即柱狀體。</dd>
-        <dt>RSI</dt><dd>相對強弱指標，報告採 14 日。數值介於 0 到 100，比較近期的漲幅與跌幅。慣例上 30 以下稱超賣，70 以上稱過熱。</dd>
+        <dt>[KD 指標](learn:macd-kd)</dt><dd>隨機指標，表示收盤價在近期高低區間中的位置。K 為快線，D 為其平均；K 由下往上穿越 D 被視為動能轉強。</dd>
+        <dt>[MACD](learn:macd-kd)</dt><dd>指數平滑異同移動平均線：12 日指數均線減 26 日指數均線，再與自身的 9 日平均比較，兩者之差即柱狀體。</dd>
+        <dt>[RSI](learn:rsi)</dt><dd>相對強弱指標，報告採 14 日。數值介於 0 到 100，比較近期的漲幅與跌幅。慣例上 30 以下稱超賣，70 以上稱過熱。</dd>
         <dt>Theta</dt><dd>其他條件不變時，選擇權每天因時間流逝而減少的價值。</dd>
-        <dt>三大法人</dt><dd>外資、投信、自營商。台灣的交易所每日公布三者的買賣超。投信是國內基金公司，自營商是以自有資金交易的證券商。</dd>
+        <dt>[三大法人](learn:institutions)</dt><dd>外資、投信、自營商。台灣的交易所每日公布三者的買賣超。投信是國內基金公司，自營商是以自有資金交易的證券商。</dd>
         <dt>中位數漲跌幅</dt><dd>追蹤標的單日漲跌幅的中間值：一半高於它，一半低於它。</dd>
         <dt>市場廣度</dt><dd>一波走勢有多少標的共同參與。DappGo 的主要廣度數字，是價格高於自身 20 日均線的追蹤標的比例。</dd>
         <dt>市場環境</dt><dd>DappGo 對大盤背景的單詞判讀（風險偏好、風險規避、中性或訊號分歧），由指數的均線位置、波動與廣度算出。</dd>
         <dt>布林通道</dt><dd>20 日均線上下各兩個標準差形成的通道。價格貼近下緣，代表相對於自身近期區間偏低。</dd>
         <dt>年化報酬</dt><dd>把選擇權權利金換算成履約價的年百分比：權利金 ÷ 履約價 × 365 ÷ 到期天數。適合比較天期相近的合約；用在極短天期時容易誤導。</dd>
         <dt>交易日</dt><dd>交易所的一個營業日。檔案頁依交易日歸檔，而不是依報告產生的日期。</dd>
-        <dt>均線</dt><dd>最近 N 個交易日收盤價的平均。20 日均線反映短期趨勢，200 日均線（年線）反映長期趨勢。</dd>
+        <dt>[均線](learn:ma)</dt><dd>最近 N 個交易日收盤價的平均。20 日均線反映短期趨勢，200 日均線（年線）反映長期趨勢。</dd>
         <dt>到期天數（DTE）</dt><dd>距離選擇權合約到期的日曆天數。</dd>
         <dt>指數基準</dt><dd>衡量市場所用的指數。美股報告使用 SPY ETF，台股報告使用加權指數。</dd>
         <dt>涵蓋範圍</dt><dd>某一版報告中，預期標的實際有資料的檔數。</dd>
