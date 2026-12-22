@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-15",
+  "items": [
+    {
+      "id": "143b2d819b5f",
+      "written_at": "2026-12-16T04:50:05+00:00",
+      "platform": "x",
+      "category": "politics",
+      "claim_type": "ai_or_edited_media",
+      "tickers": [],
+      "related_tickers": [],
+      "title_zh": "哈利王子皇家晚宴驚悚影片疑為AI生成",
+      "title_en": "Video of Prince Harry at frightening royal dinner appears to be AI-generated",
+      "claim_zh": "網傳優雅皇家晚宴中賓客圍住哈利王子，梅根在一旁關切觀看。",
+      "claim_en": "Posts claimed an elegant royal dinner turned into a frightening moment when guests gathered around Prince Harry while Meghan looked on with concern.",
+      "fact_zh": "查無可信新聞媒體報導過這起皇家晚宴事件，影片看起來是AI生成。",
+      "fact_en": "Fact-checkers found no established news reports of any such royal dinner incident, and the video appears to be AI-generated.",
+      "sources": [
+        "leadstories.com",
+        "whatthefact.app"
+      ],
+      "checked_by": "support"
+    }
+  ]
+}

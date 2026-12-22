@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-17",
+  "items": [
+    {
+      "id": "604630bd463e",
+      "written_at": "2026-12-17T22:10:28+00:00",
+      "platform": "x",
+      "category": "society",
+      "claim_type": "old_or_out_of_context_media",
+      "tickers": [],
+      "related_tickers": [],
+      "title_zh": "科尼亞並未開設接吻課程，影片來自巴黎",
+      "title_en": "No kissing course opened in Konya; video was shot in Paris",
+      "claim_zh": "網傳科尼亞開設了接吻課程",
+      "claim_en": "Posts claimed a kissing course has opened in Konya",
+      "fact_zh": "影片出自巴黎的 Galerie Bertrand Grimont 藝廊，該藝廊於2026年9月25日發布；科尼亞開設接吻課程的說法是捏造的",
+      "fact_en": "The video comes from Galerie Bertrand Grimont in Paris, which posted it on September 25, 2026. The story of a kissing course opening in Konya is made up",
+      "sources": [
+        "malumatfurus.org"
+      ],
+      "checked_by": "support"
+    },
+    {
+      "id": "6edeb4a3059e",
+      "written_at": "2026-12-17T22:49:50+00:00",
+      "platform": "x",
+      "category": "science_tech",
+      "claim_type": "wrong_number",
+      "tickers": [],
+      "related_tickers": [],
+      "title_zh": "無線電訊號來自GJ 725A恆星系統，頻率42至50 MHz",
+      "title_en": "Radio signal detected from GJ 725A star system at 42-50 MHz",
+      "claim_zh": "網傳從地球11.5光年外的一顆行星傳來45 MHz無線電訊號",
+      "claim_en": "Posts claimed a 45 MHz radio signal arrived from a planet 11.5 light years from Earth",
+      "fact_zh": "訊號來自GJ 725A恆星系統，頻率範圍為42至50 MHz",
+      "fact_en": "The signal was detected from the GJ 725A star system at frequencies between 42 and 50 MHz",
+      "sources": [
+        "skyatnightmagazine.com",
+        "phys.org"
+      ],
+      "checked_by": "support",
+      "embed_post_id": "2133658405923680684",
+      "views_bucket": "100k"
+    }
+  ]
+}

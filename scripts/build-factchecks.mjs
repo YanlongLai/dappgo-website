@@ -4,6 +4,7 @@
 //   node scripts/build-factchecks.mjs                      render from data/factchecks/
 //   node scripts/build-factchecks.mjs --import <dir>       first copy the writer's export (writingAgent's
 //                                                          data/factchecks/), keeping only the public fields
+//                                                          and following data/factchecks-selection.json
 //   node scripts/build-factchecks.mjs --check              fail if a committed page or the sitemap block is stale
 // With no data files there are no pages and no sitemap entries.
 import fs from "node:fs";
@@ -113,11 +114,35 @@ export function upgradeData(base = root) {
   return rewritten;
 }
 
+/**
+ * The hand-checked days, from data/factchecks-selection.json: {"days": {<day>: {<item id>: {<text field>: corrected wording}}}}.
+ * A listed day keeps only the listed items, with that wording. Days not listed are imported as the writer exported them.
+ */
+export function loadSelection(base = root) {
+  const file = path.join(base, "data/factchecks-selection.json");
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")).days : {};
+}
+
+function selectItems(raw, fixes) {
+  if (!fixes) return raw;
+  const items = (Array.isArray(raw?.items) ? raw.items : []).filter((i) => Object.hasOwn(fixes, i?.id));
+  return {
+    items: items.map((item) => {
+      const fixed = { ...item, ...fixes[item.id] };
+      // A correction that cannot be published must not silently drop the item.
+      if (Object.keys(fixes[item.id]).some((field) => !TEXT_FIELDS.includes(field)) || (cleanItem(item) && !cleanItem(fixed))) throw new Error(`data/factchecks-selection.json: bad correction for ${item.id}`);
+      return fixed;
+    })
+  };
+}
+
 /** Copy the writer's day files into data/factchecks/, keeping only public fields. Returns the dates written. */
 export function importExport(srcDir, base = root) {
   const written = [];
+  const selection = loadSelection(base);
   for (const f of fs.readdirSync(srcDir).filter((f) => DAY_FILE.test(f)).sort()) {
-    const day = cleanDay(JSON.parse(fs.readFileSync(path.join(srcDir, f), "utf8")), f.slice(0, 10));
+    const date = f.slice(0, 10);
+    const day = cleanDay(selectItems(JSON.parse(fs.readFileSync(path.join(srcDir, f), "utf8")), selection[date]), date);
     const file = path.join(base, "data/factchecks", f);
     // A day the writer now has no items for still replaces an older copy, so its page goes away.
     if (!day.items.length && !fs.existsSync(file)) continue;

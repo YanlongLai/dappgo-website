@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-14",
+  "items": [
+    {
+      "id": "feef6deb43dd",
+      "written_at": "2026-12-14T17:27:58+00:00",
+      "platform": "x",
+      "category": "politics",
+      "claim_type": "old_or_out_of_context_media",
+      "tickers": [],
+      "related_tickers": [],
+      "title_zh": "2026年12月14日美國未有全國機場停飛",
+      "title_en": "No nationwide U.S. airport ground stop on December 14 2026",
+      "claim_zh": "網傳美國所有機場因安全考量被聯邦航空指揮中心實施停飛。",
+      "claim_en": "Posts claimed all U.S. airports have been placed under a ground stop by the Federal Aviation Command Center citing safety concerns.",
+      "fact_zh": "2026年12月14日美國並未實施全國停飛，只有奧蘭多、邁阿密、坦帕、紐約地區及華府等個別機場因天候暫停起降。最近一次全國停飛是11月13日，原因是通訊故障。",
+      "fact_en": "There was no nationwide U.S. ground stop on December 14, 2026, only weather stops at individual airports including Orlando, Miami, Tampa, and the New York and Washington areas. The last nationwide stop was on November 13, after a communications failure.",
+      "sources": [
+        "groundstop.app"
+      ],
+      "checked_by": "support"
+    },
+    {
+      "id": "84037014eff2",
+      "written_at": "2026-12-14T22:05:25+00:00",
+      "platform": "x",
+      "category": "health",
+      "claim_type": "missing_context",
+      "tickers": [],
+      "related_tickers": [],
+      "title_zh": "猴痘可透過非性皮膚接觸傳播",
+      "title_en": "Mpox spreads through non-sexual skin contact.",
+      "claim_zh": "貼文聲稱猴痘無法在無性接觸下感染，主要經由桑拿等場所的無保護同性行為傳播。",
+      "claim_en": "Posts claimed mpox cannot be contracted without sexual contact and spreads mainly via unprotected homosexual practices in saunas and dark rooms.",
+      "fact_zh": "根據巴西衛生部和世界衛生組織，猴痘可透過密切皮膚接觸（包括非性）、受污染物品或感染動物傳播。",
+      "fact_en": "According to Brazil's Ministry of Health and the WHO, mpox transmits through close skin-to-skin contact, including non-sexual, contaminated objects or infected animals.",
+      "sources": [
+        "gov.br",
+        "who.int"
+      ],
+      "checked_by": "support"
+    }
+  ]
+}
