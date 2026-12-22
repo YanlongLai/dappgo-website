@@ -46,8 +46,8 @@
       mUs: "United States", mTw: "Taiwan", mOpt: "US options",
       nUs: "US Stocks", nTw: "Taiwan Stocks", nOpt: "Options Explorer",
       published: "Published", breadth: "Breadth", adv: "Adv/Dec", gainers: "5D leaders", losers: "5D laggards",
-      today: "Today’s leaders", todayDown: "Today’s laggards", ideas: "Top-scored setups",
-      sellPut: "Sell put", sellCall: "Sell call", exp: "exp", pop: "POP", ann: "ann.", iv: "IV",
+      today: "Today’s leaders", todayDown: "Today’s laggards", optLesson: "How to read the options report",
+      sellPut: "Sell put", sellCall: "Sell call",
       open: "Open {name}", unavailable: "Today’s pulse could not be loaded. The apps below still have the latest report.",
       regime: { neutral: "Neutral", mixed: "Mixed", bullish: "Bullish", bearish: "Bearish", risk_on: "Risk-on", risk_off: "Risk-off" },
       ago: { m: "{n}m ago", h: "{n}h ago", d: "{n}d ago" }, moreOn: "{s} in News →", source: "Source",
@@ -110,8 +110,8 @@
       mUs: "美股", mTw: "台股", mOpt: "美股選擇權",
       nUs: "US Stocks", nTw: "Taiwan Stocks", nOpt: "Options Explorer",
       published: "發布於", breadth: "市場廣度", adv: "漲跌家數比", gainers: "5 日漲最多", losers: "5 日跌最多",
-      today: "今日漲最多", todayDown: "今日跌最多", ideas: "評分最高的策略",
-      sellPut: "賣出 Put", sellCall: "賣出 Call", exp: "到期", pop: "獲利機率", ann: "年化報酬", iv: "IV",
+      today: "今日漲最多", todayDown: "今日跌最多", optLesson: "如何閱讀選擇權報告",
+      sellPut: "賣出 Put", sellCall: "賣出 Call",
       open: "打開 {name}", unavailable: "今天的報告暫時載入不了，下方 App 裡仍有最新內容。",
       regime: { neutral: "中性", mixed: "多空分歧", bullish: "偏多", bearish: "偏空", risk_on: "資金偏積極", risk_off: "避險情緒" },
       ago: { m: "{n} 分鐘前", h: "{n} 小時前", d: "{n} 天前" }, moreOn: "{s} 相關新聞 →", source: "來源",
@@ -183,23 +183,26 @@
     function optionsCard() {
       const m = pulse.markets.options;
       const name = t().nOpt;
-      const ideas = m.ideas.map((i) => `<li><b>${esc(i.symbol)}</b><span>${esc(i.strategy === "sell_call" ? t().sellCall : t().sellPut)} $${esc(i.strike)} · ${esc(i.dte)}d</span><span class="score">${esc(i.score)}</span>
-        <small>${esc(t().exp)} ${esc(i.expiry)} · ${esc(t().pop)} ${esc(i.pop)}% · ${esc(t().iv)} ${esc(i.iv)}% · ${esc(t().ann)} ${esc(i.annualized)}%</small></li>`).join("");
+      // No strategy figures on the homepage (annualised return, win probability): a public lesson instead.
+      const lesson = `${lang === "zh" ? "/zh" : ""}/guides/how-to-read-the-options-report/`;
       return `<article class="card spot" data-market="options">${cardHead(t().mOpt, name, m, "options-explorer")}
-        <div><div class="movers"><div><h3>${esc(t().ideas)}</h3></div></div><ul class="ideas">${ideas}</ul></div>
+        <p class="one-liner"><a class="open-link" href="${lesson}">${esc(t().optLesson)} <span aria-hidden="true">→</span></a></p>
         <div class="movers">${moverList(t().today, m.gainers.slice(0, 3))}${moverList(t().todayDown, m.losers.slice(0, 3))}</div>
         <div class="card-actions"><a class="open-link" href="${esc(appUrl(m.web_url, lang))}">${esc(fill(t().open, { name }))} <span aria-hidden="true">↗</span></a>${storeLinks("options-explorer")}</div>
       </article>`;
     }
 
     function wireItem(n, i) {
-      const title = lang === "en" ? n.title.en || n.title.original : n.title.original;
+      // Owner 2026-12-22: Taiwan headlines keep their original Chinese on the English page (the machine translations read badly).
+      const keepOriginal = lang === "en" && n.market === "tw";
+      const title = lang === "en" && !keepOriginal ? n.title.en || n.title.original : n.title.original;
+      const titleLang = keepOriginal && /\p{Script=Han}/u.test(title) ? ' lang="zh-Hant"' : "";
       const label = /^\d+$/.test(n.symbol) && n.name && n.name !== n.symbol ? `${n.name} ${n.symbol}` : n.symbol;
       const media = n.image
         ? `<a class="wire-media" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="${esc(n.image.url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-symbol="${esc(n.symbol)}" data-label="${esc(label)}" /></a>`
         : `<div class="wire-media ph" aria-hidden="true"><b>${esc(label)}</b><em>${esc(n.source)}</em></div>`;
       return `<li class="spot${i === 0 && n.image ? " feature" : ""}" style="--i:${i}">${media}<div class="wire-body"><div class="wire-meta"><span class="wire-tag">${esc(n.symbol)}</span><span>${esc(n.name && n.name !== n.symbol ? n.name : "")}</span><span>·</span><time datetime="${esc(n.published_at_utc)}">${esc(fmtTime(n.published_at_utc))}</time></div>
-          <a class="wire-title" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>
+          <a class="wire-title"${titleLang} href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>
           <div class="wire-foot"><span>${esc(n.source)}</span><a href="${esc(n.news_url)}">${esc(fill(t().moreOn, { s: n.symbol }))}</a></div></div></li>`;
     }
 

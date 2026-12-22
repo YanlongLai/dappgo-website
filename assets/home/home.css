@@ -94,7 +94,7 @@ html[lang="zh-Hant"] {
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 400 16px/1.55 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 /* Figures line up in data blocks; running text keeps proportional digits. */
-.card, .brief, .tape, .hero-stats dd, .ideas, .data { font-variant-numeric: tabular-nums; }
+.card, .brief, .tape, .hero-stats dd, .data { font-variant-numeric: tabular-nums; }
 ::selection { background: var(--amber); color: var(--navy); }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
@@ -281,14 +281,10 @@ html:not(.js) .wire-tabs { display: none; }
 .one-liner { font: 600 18px/1.35 var(--display); letter-spacing: -0.01em; }
 .movers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .movers h3 { margin: 0 0 8px; font: 500 11px var(--label); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-.movers ul, .ideas { list-style: none; margin: 0; padding: 0; }
+.movers ul { list-style: none; margin: 0; padding: 0; }
 .movers li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; padding: 7px 0; border-top: 1px solid var(--line); font: 500 14px var(--mono); }
 .movers li span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .movers li small { grid-column: 1 / -1; color: var(--muted); font: 400 13px/1.4 var(--body); overflow-wrap: anywhere; }
-.ideas li { display: grid; grid-template-columns: 64px 1fr auto; gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--line); font: 500 13px var(--mono); align-items: baseline; }
-.ideas b { font-size: 15px; color: var(--ink); }
-.ideas small { grid-column: 2 / 4; color: var(--muted); font-size: 12px; }
-.ideas .score { color: var(--brand); font-weight: 700; }
 .card-actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-top: 16px; border-top: 1px solid var(--line); }
 .open-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; color: var(--brand); }
 .open-link:hover { text-decoration: underline; }

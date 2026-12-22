@@ -53,7 +53,7 @@ function options(source) {
     .slice(0, 4)
     .map((row) => ({
       symbol: row.symbol, strategy: row.strategy, strike: row.strike, premium: round(row.premium), expiry: row.expiry,
-      dte: row.dte, iv: round(row.iv, 1), pop: round(row.pop, 1), annualized: round(row.annualized, 1), score: round(row.cp, 1)
+      dte: row.dte, iv: round(row.iv, 1), score: round(row.cp, 1)
     }));
   const prices = [...(payload.live_prices || [])].filter((p) => Number.isFinite(p.change_pct));
   prices.sort((a, b) => b.change_pct - a.change_pct);
@@ -63,8 +63,7 @@ function options(source) {
     web_url: webUrl("options-explorer", "us"),
     ideas,
     gainers: prices.slice(0, 4).map(move),
-    losers: prices.slice(-4).reverse().map(move),
-    backtest: payload.summary ? { trades: payload.summary.total_trades, win_rate: payload.summary.win_rate } : null
+    losers: prices.slice(-4).reverse().map(move)
   };
 }
 
