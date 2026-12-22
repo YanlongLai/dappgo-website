@@ -265,7 +265,8 @@ html:root[lang="zh-Hant"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surfac
       <div class="opened" id="opened" hidden><p></p><ul><li data-s="rsi">RSI</li><li data-s="ma">均線</li><li data-s="institutions">三大法人</li><li data-s="earnings">財報</li><li data-s="macd-kd">MACD／KD</li><li data-s="bollinger">布林通道</li></ul></div></section>
       </div>
       <p class="note">最後更新：2026-12-21。</p>
-      <script>(function(S){
+      <p class="disclaimer">DappGo 發布的內容僅供研究與學習參考，不構成投資建議、推薦或任何證券的買賣要約。報價可能延遲或有誤，實際操作前請以券商或交易所資料為準。過去結果不代表未來表現。</p>
+<script>(function(S){
 var rm=document.documentElement.classList.contains("rm"),gs=document.getElementById("gs");
 function player(id,D){var el=document.getElementById(id),q=function(s){return el.querySelector(s)},o=function(n){return q('[data-o="'+n+'"]')},go=q('[data-a="go"]'),prev=q('[data-a="prev"]'),next=q('[data-a="next"]'),range=q("input"),clip=document.getElementById(id+"-clip"),k=20,timer=0;
 function show(n){k=Math.max(0,Math.min(20,n));var a=D[k];o("d").textContent=a[0];o("c").textContent=a[1];o("l").textContent=a[2];o("f").style.transform="scaleX("+a[3]+")";o("k").style.transform="translateX("+a[4]+"px)";o("say").textContent=a[5];clip.setAttribute("width",a[6]);range.value=k;range.setAttribute("aria-valuetext",a[0]+"，收盤 "+a[1]+" 美元");prev.setAttribute("aria-disabled",k===0);next.setAttribute("aria-disabled",k===20);if(k===20&&id==="s1")gs.classList.add("done")}
