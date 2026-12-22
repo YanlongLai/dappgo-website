@@ -94,5 +94,85 @@
    "Whether today is unusually far above or below its recent average.",
    "Whether this price is cheap."
   ]
+ },
+ "daily-move": {
+  "written": true,
+  "path": "daily-move",
+  "zh": [
+   "漲跌幅",
+   "今天的漲跌算大嗎？",
+   "這一天的漲跌，跟這檔股票自己平常比算不算大。",
+   "為什麼動，以及之後會漲還是會跌。"
+  ],
+  "en": [
+   "the daily move",
+   "Is today’s move a big one?",
+   "Whether that day’s move was big compared with the stock’s own usual days.",
+   "Why it moved, or which way it goes next."
+  ]
+ },
+ "drawdown": {
+  "written": true,
+  "path": "drawdown",
+  "zh": [
+   "距高點跌幅",
+   "比高點低 33%，代表什麼？",
+   "現在的價格離最近的高點有多遠。",
+   "股價回不回得去，或便不便宜。"
+  ],
+  "en": [
+   "the fall from a high",
+   "33% below the high. What does that mean?",
+   "How far the price is from its recent high.",
+   "Whether the price will get back, or whether it is cheap."
+  ]
+ },
+ "limit": {
+  "written": true,
+  "path": "limit",
+  "zh": [
+   "漲停和跌停",
+   "漲停和跌停是什麼？",
+   "價格已經走到當天能走的上限或下限。",
+   "隔天會往上還是往下。"
+  ],
+  "en": [
+   "price limits",
+   "What are limit-up and limit-down?",
+   "That the price has gone as far as it can that day.",
+   "Which way it goes the next day."
+  ]
+ },
+ "volume": {
+  "written": true,
+  "path": "volume",
+  "zh": [
+   "成交量",
+   "成交量變大，代表什麼？",
+   "那天換手的股數比平常多還是少。",
+   "是誰在買賣、為什麼，或之後會怎樣。"
+  ],
+  "en": [
+   "volume",
+   "Heavy trading. What does it mean?",
+   "Whether more or fewer shares than usual changed hands that day.",
+   "Who traded or why, or what happens next."
+  ]
+ },
+ "breadth": {
+  "written": true,
+  "path": "breadth",
+  "zh": [
+   "漲跌家數",
+   "指數漲了，我的股票為什麼沒漲？",
+   "那天漲的股票多，還是跌的股票多。",
+   "指數之後會怎樣，或你的股票為什麼動。"
+  ],
+  "en": [
+   "market breadth",
+   "The index rose. Why didn’t my stock?",
+   "Whether more stocks rose or fell that day.",
+   "Where the index goes next, or why your stock moved."
+  ]
  }
 }

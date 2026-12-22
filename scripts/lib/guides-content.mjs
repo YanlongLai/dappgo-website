@@ -69,6 +69,56 @@ export const LESSONS = [
     tag: { en: "Bollinger Bands", zh: "布林通道" },
     en: ["MediaTek hit the “lower band.” Cheap now?", "Twice, MediaTek closed below its lower Bollinger Band. 20 trading days later it was 8.9% lower once and 8.4% higher once. Drag to watch the band."],
     zh: ["聯發科跌到「下軌」，很便宜了嗎？", "聯發科兩次收盤掉到布林通道下軌外，20 個交易日後一次低 8.9%，一次高 8.4%。拖一拖，看橡皮筋變寬變窄。"]
+  },
+  {
+    slug: "daily-move",
+    path: "/learn/daily-move/",
+    published: "2026-12-23",
+    updated: "2026-12-23",
+    app: { zh: ["漲跌幅", "這一天的漲跌，跟這檔股票自己平常比算不算大。", "為什麼動，以及之後會漲還是會跌。"], en: ["the daily move", "Whether that day’s move was big compared with the stock’s own usual days.", "Why it moved, or which way it goes next."] },
+    tag: { en: "Daily move", zh: "漲跌幅" },
+    en: ["Is today’s move a big one?", "Two Taiwan stocks rose about the same on one day. Which day was rarer? Compare each with its own usual."],
+    zh: ["今天的漲跌算大嗎？", "中華電和國巨同一天漲差不多，哪一檔比較少見？先跟自己平常比。"]
+  },
+  {
+    slug: "drawdown",
+    path: "/learn/drawdown/",
+    published: "2026-12-23",
+    updated: "2026-12-23",
+    app: { zh: ["距高點跌幅", "現在的價格離最近的高點有多遠。", "股價回不回得去，或便不便宜。"], en: ["the fall from a high", "How far the price is from its recent high.", "Whether the price will get back, or whether it is cheap."] },
+    tag: { en: "Fall from a high", zh: "距高點跌幅" },
+    en: ["33% below the high. What does that mean?", "After a 33% fall, how much must a price rise to get back? A UMC example."],
+    zh: ["比高點低 33%，代表什麼？", "一檔股票跌了 33%，要漲多少才回得去原價？用聯電的例子看。"]
+  },
+  {
+    slug: "limit",
+    path: "/learn/limit/",
+    published: "2026-12-23",
+    updated: "2026-12-23",
+    app: { zh: ["漲停和跌停", "價格已經走到當天能走的上限或下限。", "隔天會往上還是往下。"], en: ["price limits", "That the price has gone as far as it can that day.", "Which way it goes the next day."] },
+    tag: { en: "Price limits", zh: "漲跌停" },
+    en: ["What are limit-up and limit-down?", "How far can a Taiwan stock move in a day, and why does limit-up show 9.96% instead of 10%?"],
+    zh: ["漲停和跌停是什麼？", "台股一天能漲跌多少？為什麼漲停顯示 9.96% 而不是剛好 10%？"]
+  },
+  {
+    slug: "volume",
+    path: "/learn/volume/",
+    published: "2026-12-23",
+    updated: "2026-12-23",
+    app: { zh: ["成交量", "那天換手的股數比平常多還是少。", "是誰在買賣、為什麼，或之後會怎樣。"], en: ["volume", "Whether more or fewer shares than usual changed hands that day.", "Who traded or why, or what happens next."] },
+    tag: { en: "Volume", zh: "成交量" },
+    en: ["Heavy trading. What does it mean?", "Quanta and TSMC both traded far more than usual. One rose, one fell. Volume only says the day was busy."],
+    zh: ["成交量變大，代表什麼？", "廣達和台積電都爆量，一檔漲、一檔跌。成交量只告訴你那天很熱鬧。"]
+  },
+  {
+    slug: "breadth",
+    path: "/learn/breadth/",
+    published: "2026-12-23",
+    updated: "2026-12-23",
+    app: { zh: ["漲跌家數", "那天漲的股票多，還是跌的股票多。", "指數之後會怎樣，或你的股票為什麼動。"], en: ["market breadth", "Whether more stocks rose or fell that day.", "Where the index goes next, or why your stock moved."] },
+    tag: { en: "Breadth", zh: "漲跌家數" },
+    en: ["The index rose. Why didn’t my stock?", "Taiwan’s index rose while more of 100 tracked stocks fell. Big companies weigh more in an index."],
+    zh: ["指數漲了，我的股票為什麼沒漲？", "加權指數漲了，追蹤的 100 檔卻是跌的多。大公司對指數影響比較大。"]
   }
 ];
 
@@ -97,7 +147,12 @@ export const NEXT_ASK = {
   "institutions>earnings": { en: "You know who is trading. What about the company’s own report card?", zh: "看完誰在買賣，公司自己的成績單呢？" },
   "earnings>macd-kd": { en: "Report cards come once a quarter. On a daily chart, what if two indicators argue?", zh: "成績單一季才一張。每天的圖上，兩個指標吵架時聽誰的？" },
   "macd-kd>bollinger": { en: "You have met two indicators. What is that gold band saying?", zh: "兩個指標都看過了。那條像橡皮筋的線，又在說什麼？" },
-  "bollinger>rsi": { en: "The gold band says it fell far. Is that the same as “oversold”?", zh: "橡皮筋說它「掉得遠」。那常聽到的「超賣」，是同一回事嗎？" }
+  "bollinger>daily-move": { en: "The band measures “far.” Is today’s move far for this stock?", zh: "通道在量「跳多遠」。那今天這一下，對這檔股票算大嗎？" },
+  "daily-move>drawdown": { en: "That was one day. After a long way down, how far is the way back?", zh: "看完一天的漲跌。那一路跌下來，要漲多少才回得去？" },
+  "drawdown>limit": { en: "Falling takes time. How far can a price go in a single day?", zh: "下坡可以走很久。那一天之內，最多能走多遠？" },
+  "limit>volume": { en: "At the limit you may not be able to trade. What does a very busy day say?", zh: "漲停時常常買不到。那成交特別熱鬧的一天，又代表什麼？" },
+  "volume>breadth": { en: "One stock can be busy. When the index rises, are most stocks rising?", zh: "看完一檔股票的熱鬧。指數上漲時，大部分股票也在漲嗎？" },
+  "breadth>rsi": { en: "The index is one number for many stocks. What can one number say about one stock?", zh: "指數是把很多公司算成一個數字。那一個數字能說出一檔股票什麼？" }
 };
 
 export const PAGES = [
@@ -435,18 +490,21 @@ export const PAGES = [
         <dt>Assignment</dt><dd>What happens when the buyer of an option exercises it. A put seller who is assigned must buy the shares at the strike; a call seller must sell them.</dd>
         <dt>Benchmark</dt><dd>The index a market is measured against. The US report uses the SPY exchange-traded fund; the Taiwan report uses the TAIEX.</dd>
         <dt>[Bollinger Bands](learn:bollinger)</dt><dd>A 20-day moving average with a band two standard deviations above and below it. Price near the lower band is low relative to its own recent range.</dd>
-        <dt>Breadth</dt><dd>How widely a market move is shared. DappGo's main breadth figure is the share of tracked tickers priced above their own 20-day moving average.</dd>
+        <dt>[Breadth](learn:breadth)</dt><dd>How widely a market move is shared. DappGo's main breadth figure is the share of tracked tickers priced above their own 20-day moving average.</dd>
         <dt>Cash-secured put</dt><dd>Selling a put while holding enough cash to buy the shares at the strike if assigned.</dd>
         <dt>Composite score</dt><dd>The 0 to 100 score the options report uses to rank contracts on one day, combining yield, distance from the share price, delta and time decay. See <a href="${p("/guides/how-dappgo-computes-signals/")}">the methodology</a>.</dd>
         <dt>Coverage</dt><dd>How many of a report's expected tickers actually have data in that revision.</dd>
         <dt>Covered call</dt><dd>Selling a call against shares already owned.</dd>
         <dt>Days to expiry (DTE)</dt><dd>Calendar days until an option contract expires.</dd>
+        <dt>[Daily move](learn:daily-move)</dt><dd>How much a price rose or fell in one day. The lesson compares it with the same stock's usual day: the median size of its recent daily moves.</dd>
         <dt>Delta</dt><dd>How much an option's price changes for a one-dollar change in the share price. Its absolute value is also a rough estimate of the chance the option finishes in the money.</dd>
+        <dt>[Drawdown](learn:drawdown)</dt><dd>How far the price is below an earlier high, as a percentage of that high.</dd>
         <dt>[Earnings report](learn:earnings)</dt><dd>A company's regular report of how its business did: revenue, earnings per share and, often, what it expects next.</dd>
         <dt>[Foreign investors, investment trusts, dealers](learn:institutions)</dt><dd>The three institutional groups whose daily net buying and selling Taiwan's exchange publishes. Investment trusts are domestic fund managers; dealers are securities firms trading their own accounts.</dd>
         <dt>Historical volatility</dt><dd>The annualized standard deviation of a stock's daily returns over a past window, 20 sessions in DappGo's reports.</dd>
         <dt>Implied volatility (IV)</dt><dd>The volatility that makes an option-pricing model match the option's market price. It reflects what the market is paying for uncertainty, not what will happen.</dd>
         <dt>In the money, out of the money</dt><dd>A put is in the money when the share price is below the strike, a call when it is above. Out of the money is the reverse; an option that expires out of the money is worthless.</dd>
+        <dt>[Limit-up, limit-down](learn:limit)</dt><dd>The highest and lowest price a Taiwan stock may trade at in a day, usually about 10% from the previous close.</dd>
         <dt>Lot</dt><dd>In Taiwan, 1,000 shares. Institutional flows are quoted in lots.</dd>
         <dt>[MACD](learn:macd-kd)</dt><dd>Moving average convergence divergence: the 12-day exponential average minus the 26-day one, compared with its own 9-day average. The difference between the two is the histogram.</dd>
         <dt>Market regime</dt><dd>DappGo's one-word reading of the backdrop (risk-on, risk-off, neutral or mixed), computed from the benchmark's moving averages, its volatility and breadth.</dd>
@@ -464,6 +522,7 @@ export const PAGES = [
         <dt>Theta</dt><dd>How much value an option loses per day from the passage of time, all else equal.</dd>
         <dt>Underlying</dt><dd>The stock or ETF an option contract refers to.</dd>
         <dt>Universe</dt><dd>The fixed list of tickers a report tracks.</dd>
+        <dt>[Volume](learn:volume)</dt><dd>The number of shares traded in a day.</dd>
         <dt>Win rate</dt><dd>The share of trades in a set that made money. It says nothing about the size of the wins and losses; read it with the profit factor.</dd>
         <dt>52-week position</dt><dd>Where the price sits between its 52-week low (0%) and high (100%).</dd>
       </dl>`
@@ -478,18 +537,22 @@ export const PAGES = [
       <dl class="glossary">
         <dt>52 週位置</dt><dd>價格落在 52 週低點（0%）與高點（100%）之間的位置。</dd>
         <dt>Delta</dt><dd>股價每變動一元，選擇權價格的變動量。其絕對值也可粗略視為選擇權到期時落入價內的機率。</dd>
+        <dt>[成交量](learn:volume)</dt><dd>一天裡成交的股數。</dd>
         <dt>[KD 指標](learn:macd-kd)</dt><dd>隨機指標，表示收盤價在近期高低區間中的位置。K 為快線，D 為其平均；K 由下往上穿越 D 被視為動能轉強。</dd>
         <dt>MACD</dt><dd>指數平滑異同移動平均線：12 日指數均線減 26 日指數均線，再與自身的 9 日平均比較，兩者之差即柱狀體。</dd>
         <dt>[RSI](learn:rsi)</dt><dd>相對強弱指標，報告採 14 日。數值介於 0 到 100，比較近期的漲幅與跌幅。慣例上 30 以下稱超賣，70 以上稱過熱。</dd>
         <dt>Theta</dt><dd>其他條件不變時，選擇權每天因時間流逝而減少的價值。</dd>
         <dt>[三大法人](learn:institutions)</dt><dd>外資、投信、自營商。台灣的交易所每日公布三者的買賣超。投信是國內基金公司，自營商是以自有資金交易的證券商。</dd>
         <dt>中位數漲跌幅</dt><dd>追蹤標的單日漲跌幅的中間值：一半高於它，一半低於它。</dd>
-        <dt>市場廣度</dt><dd>一波走勢有多少標的共同參與。DappGo 的主要廣度數字，是價格高於自身 20 日均線的追蹤標的比例。</dd>
+        <dt>[市場廣度](learn:breadth)</dt><dd>一波走勢有多少標的共同參與。DappGo 的主要廣度數字，是價格高於自身 20 日均線的追蹤標的比例。</dd>
         <dt>市場環境</dt><dd>DappGo 對大盤背景的單詞判讀（風險偏好、風險規避、中性或訊號分歧），由指數的均線位置、波動與廣度算出。</dd>
+        <dt>[回檔（距高點跌幅）](learn:drawdown)</dt><dd>價格比先前高點低多少，以那個高點的百分比表示。</dd>
         <dt>[布林通道](learn:bollinger)</dt><dd>20 日均線上下各兩個標準差形成的通道。價格貼近下緣，代表相對於自身近期區間偏低。</dd>
         <dt>年化報酬</dt><dd>把選擇權權利金換算成履約價的年百分比：權利金 ÷ 履約價 × 365 ÷ 到期天數。適合比較天期相近的合約；用在極短天期時容易誤導。</dd>
         <dt>交易日</dt><dd>交易所的一個營業日。檔案頁依交易日歸檔，而不是依報告產生的日期。</dd>
+        <dt>[漲跌幅](learn:daily-move)</dt><dd>價格一天漲或跌了多少。課程裡拿它和同一檔股票平常的一天比，也就是最近每日漲跌幅度的中位數。</dd>
         <dt>[財報](learn:earnings)</dt><dd>公司定期公布的成績單：營收、每股盈餘，常附上對下一季的預期。</dd>
+        <dt>[漲停、跌停](learn:limit)</dt><dd>台股一天內可以成交的最高價與最低價，一般是前一日收盤價上下約 10%。</dd>
         <dt>[均線](learn:ma)</dt><dd>最近 N 個交易日收盤價的平均。20 日均線反映短期趨勢，200 日均線（年線）反映長期趨勢。</dd>
         <dt>到期天數（DTE）</dt><dd>距離選擇權合約到期的日曆天數。</dd>
         <dt>指數基準</dt><dd>衡量市場所用的指數。美股報告使用 SPY ETF，台股報告使用加權指數。</dd>
@@ -556,7 +619,7 @@ export const PAGES = [
     section: "learn",
     ads: false,
     hub: true,
-    lastmod: "2026-12-22",
+    lastmod: "2026-12-23",
     en: {
       title: "Stock indicators, with real prices | DappGo",
       description: "Short lessons on stock indicators, worked through with real closing prices. Educational material, not investment advice.",

@@ -73,7 +73,7 @@ test("no dead internal link on any generated page", () => {
 });
 
 test("learn: markup links published lessons and leaves the rest as text", () => {
-  assert.equal(learnLinks("zh", "看[均線](learn:ma)和[量](learn:volume)"), '看<a href="/zh/learn/ma/">均線</a>和量');
+  assert.equal(learnLinks("zh", "看[均線](learn:ma)和[融資](learn:margin)"), '看<a href="/zh/learn/ma/">均線</a>和融資');
   assert.equal(learnLinks("en", "<script>'[a](learn:ma)'</script>"), "<script>'[a](learn:ma)'</script>");
 });
 
