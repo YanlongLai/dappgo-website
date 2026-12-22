@@ -78,7 +78,7 @@ html[lang="zh-Hant"] .doc h1,html[lang="zh-Hant"] .doc h2,html[lang="zh-Hant"] .
 .stage .ctl{display:none;flex-wrap:wrap;gap:6px;justify-content:center}.stage .ctl input{width:100%;height:36px;margin:0;accent-color:var(--ink)}
 .stage .box,.stage .who{transition:transform .35s}
 .lesson .btn{font:600 15px var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;justify-content:center}.lesson .btn[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.lesson .btn.main{background:var(--ink);color:var(--page);border-color:var(--ink);min-width:96px}.lesson .btn[aria-disabled="true"]{opacity:.4;cursor:default}.lesson .btn:focus-visible,.stage input:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-.guess p{margin:0}.guess .terms{font-size:14px;line-height:1.6;color:var(--muted);margin-bottom:8px}.guess .terms b{color:var(--ink)}.guess .gs-q{font-weight:700}.lesson .guess .gs-b{display:none;gap:10px;margin:8px 0 0}.gs-b .btn{flex:1}
+.guess p{margin:0}.guess .terms{font-size:14px;line-height:1.6;color:var(--muted);margin-top:8px}.guess .terms b{color:var(--ink)}.guess .gs-q{font-weight:700}.lesson .guess .gs-b{display:none;gap:10px;margin:8px 0 0}.gs-b .btn{flex:1}
 .js .stage .ctl{display:flex}.js .guess .gs-b{display:flex}.js .guess .gs-r{display:none}.js .guess.done .gs-r{display:block;margin-top:8px}.rm .stage *{transition:none!important}
 @media (prefers-reduced-motion:reduce){.stage *{transition:none!important}}
 .lesson .full>summary{cursor:pointer;font-weight:700;padding:14px 0}
@@ -143,10 +143,10 @@ html:root[lang="zh-Hant"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surfac
         <p class="doc-lede">同事滑著手機：「外資在倒台積電耶，我那張要不要賣？」</p>
       </header>
       <div class="lesson">
-      <div class="guess" id="gs" role="group" aria-labelledby="gs-q"><p class="terms"><b>三大法人</b>是三種大戶：<b>外資</b>（海外機構）、<b>投信</b>（國內基金公司）、<b>自營商</b>（券商自己）。<b>賣超</b>是賣的比買的多。<b>張</b>是一疊股票：1 張 1,000 股，台積電 1 張約 240 萬元。</p>
-      <p class="gs-q" id="gs-q">10 月有五天，外資大賣台積電，股價也跌。再過五個交易日（股市開門的日子），收盤價（當天最後成交價）會更高還是更低？</p>
+      <div class="guess" id="gs" role="group" aria-labelledby="gs-q"><p class="gs-q" id="gs-q">10 月有五天，外資大賣台積電，股價也跌。再過五個交易日（股市開門的日子），收盤價（當天最後成交價）會更高還是更低？</p>
       <p class="gs-b"><button type="button" class="btn" aria-pressed="false">更高</button><button type="button" class="btn" aria-pressed="false">更低</button></p>
-      <p class="gs-r" id="gs-r" role="status"><span id="gs-you"></span>答案是<b>更高</b>，但只高 0.2%，幾乎沒動。按下面的「播放」看每一天。</p></div>
+      <p class="gs-r" id="gs-r" role="status"><span id="gs-you"></span>答案是<b>更高</b>，但只高 0.2%，幾乎沒動。按下面的「播放」看每一天。</p>
+      <p class="terms"><b>三大法人</b>是三種大戶：<b>外資</b>（海外機構）、<b>投信</b>（國內基金公司）、<b>自營商</b>（券商自己）。<b>賣超</b>是賣的比買的多。<b>張</b>是一疊股票：1 張 1,000 股，台積電 1 張約 240 萬元。</p></div>
       <p>下面三個小人就是外資、投信、自營商：買超就往右推箱子，賣超就往左拖，箱子越長，張數越多。</p>
       <figure class="chart st stage" id="s1" data-market="tw"><p class="ch-title">10 月：三個人每天怎麼推箱子</p>
       <div class="ctl" role="group" aria-label="10 月：三個人每天怎麼推箱子，一天一天看"><button type="button" class="btn" data-a="prev">上一天</button><button type="button" class="btn main" data-a="go">播放</button><button type="button" class="btn" data-a="next">下一天</button>

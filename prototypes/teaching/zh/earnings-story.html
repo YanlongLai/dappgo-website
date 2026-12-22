@@ -81,7 +81,7 @@ html[lang="zh-Hant"] .doc h1,html[lang="zh-Hant"] .doc h2,html[lang="zh-Hant"] .
 .doc-head ul.answer{margin:22px 0 0;padding:0;list-style:none}.answer li{font-size:18px;line-height:1.6;margin:0 0 8px;padding-left:14px;border-left:4px solid var(--c-a,#257de0)}
 .lesson details.full{margin:28px 0;border:1px solid var(--line);border-radius:12px;padding:0 14px}.lesson details.full>summary{cursor:pointer;font-weight:700;padding:14px 0}
 .takeaway li{margin-bottom:8px}.words{margin:6px 0 10px;font-size:14px;line-height:1.55}.words div{display:flex;gap:8px}.words dt{flex:0 0 4.6em;font-weight:700}.words dd{margin:0}
-.lesson+.note{margin-top:28px}.bet{scroll-margin-top:76px}.bet p{margin:0}.bet .when{font-size:13px;color:var(--muted)}.bet .q{font-weight:700}.bet .nums{font-size:15px}.nums span{display:inline-block;margin-right:12px}.nums b{font-size:20px;font-variant-numeric:tabular-nums}
+.lesson+.note{margin-top:28px}@media (max-width:699px){.cover .cv{height:110px}}.bet{scroll-margin-top:76px}.bet p{margin:0}.bet .when{font-size:13px;color:var(--muted)}.bet .q{font-weight:700}.bet .nums{font-size:15px}.nums span{display:inline-block;margin-right:12px}.nums b{font-size:20px;font-variant-numeric:tabular-nums}
 .lesson .bet .pick{display:none;gap:10px;margin:8px 0}.pick .btn{flex:1}.lesson .btn{font:700 15px var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;justify-content:center}.lesson .btn[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.lesson .btn[aria-disabled="true"]{cursor:default}.lesson .btn[aria-disabled="true"][aria-pressed="false"]{opacity:.4}
 .lesson .btn:focus-visible,.env>summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .env>summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;font-weight:600;list-style:none}.env>summary::-webkit-details-marker{display:none}
@@ -151,18 +151,18 @@ html:root[lang="zh-Hant"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surfac
         <p class="doc-lede">朋友很興奮：「Netflix 成績比去年好！明天一定漲吧？」</p>
       </header>
       <div class="lesson">
-      <dl class="words">
-        <div><dt>財報</dt><dd>公司每三個月交的成績單</dd></div>
-        <div><dt>營收</dt><dd>賣東西收進來的錢</dd></div>
-        <div><dt>本業獲利</dt><dd>做本行生意，扣掉花費後剩下的錢</dd></div>
-        <div><dt>收盤價</dt><dd>股市當天最後的成交價</dd></div>
-      </dl>
       <div class="bet panel" id="b1" role="group" aria-labelledby="b1-q">
       <p class="when">Netflix・2026/10/20 收盤後公布財報</p>
       <p class="nums">比一年前同一季：<span>營收 <b>+12%</b></span> <span>本業獲利 <b>+37%</b></span></p>
       <p class="q" id="b1-q">生意和獲利都變多。隔天股價會漲嗎？猜猜看。</p>
       <p class="pick"><button type="button" class="btn" data-up="1">會漲</button><button type="button" class="btn" data-up="0">會跌</button></p>
       <p class="luck" role="status"></p>
+      <dl class="words">
+        <div><dt>財報</dt><dd>公司每三個月交的成績單</dd></div>
+        <div><dt>營收</dt><dd>賣東西收進來的錢</dd></div>
+        <div><dt>本業獲利</dt><dd>做本行生意，扣掉花費後剩下的錢</dd></div>
+        <div><dt>收盤價</dt><dd>股市當天最後的成交價</dd></div>
+      </dl>
       <details class="env" open><summary><svg class="seal" viewBox="0 0 48 34" aria-hidden="true"><rect x="2" y="5" width="44" height="27" rx="3"/><path class="flap" d="M2 7L24 22L46 7"/></svg><span>Netflix 的信封：隔天結果</span></summary><div class="letter"><p class="move">隔天 <b>▼ 5.3%</b></p>
         <div role="img" aria-label="Netflix 收盤價走勢。公布財報後第一天，收盤價明顯往下掉。"><svg viewBox="0 0 360 154" aria-hidden="true"><path class="cut" d="M196.8 6V132"/><path class="px" d="M12.0 75.8L45.6 75.3L79.2 66.3L112.8 75.5L146.4 78.5L180.0 83.6"/><path class="px" d="M213.6 99.7L247.2 90.8L280.8 96.1L314.4 104.7L348.0 110.8"/><path class="jump" d="M180.0 83.6L213.6 99.7"/><circle cx="180.0" cy="83.6" r="4.5"/><circle cx="213.6" cy="99.7" r="4.5"/><text x="12.0" y="148" text-anchor="start">10/13</text><text x="196.8" y="148" text-anchor="middle">｜公布</text><text x="348.0" y="148" text-anchor="end">10/27</text></svg></div>
         <p>成績變好，股價還是跌。為什麼，我們不知道。</p></div></details>
