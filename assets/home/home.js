@@ -405,6 +405,20 @@
     selectMarket(market === "us" ? "tw" : "us", true);
   });
   document.addEventListener("error", imageFallback, true);
+  // Long video: build the player on the first click only; a modified click still opens YouTube.
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest?.("a[data-play]");
+    if (!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const frame = document.createElement("iframe");
+    frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(link.dataset.play)}?autoplay=1&rel=0`;
+    frame.title = link.dataset.title;
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allowFullscreen = true;
+    link.replaceWith(frame);
+    frame.focus();
+  });
   window.addEventListener("resize", moveInk);
   document.fonts?.ready.then(moveInk);
 
