@@ -115,8 +115,8 @@ export function upgradeData(base = root) {
 }
 
 /**
- * The hand-checked days, from data/factchecks-selection.json: {"days": {<day>: {<item id>: {<text field>: corrected wording}}}}.
- * A listed day keeps only the listed items, with that wording. Days not listed are imported as the writer exported them.
+ * The hand-checked days, from data/factchecks-selection.json: {"days": {<day>: {<item id>: {<text field>: corrected wording,
+ * "sources": the sites that were opened and support the item}}}}. A listed day keeps only the listed items, with those values. Days not listed are imported as the writer exported them.
  */
 export function loadSelection(base = root) {
   const file = path.join(base, "data/factchecks-selection.json");
@@ -130,7 +130,7 @@ function selectItems(raw, fixes) {
     items: items.map((item) => {
       const fixed = { ...item, ...fixes[item.id] };
       // A correction that cannot be published must not silently drop the item.
-      if (Object.keys(fixes[item.id]).some((field) => !TEXT_FIELDS.includes(field)) || (cleanItem(item) && !cleanItem(fixed))) throw new Error(`data/factchecks-selection.json: bad correction for ${item.id}`);
+      if (Object.keys(fixes[item.id]).some((field) => ![...TEXT_FIELDS, "sources"].includes(field)) || (cleanItem(item) && !cleanItem(fixed))) throw new Error(`data/factchecks-selection.json: bad correction for ${item.id}`);
       return fixed;
     })
   };
