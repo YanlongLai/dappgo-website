@@ -170,6 +170,46 @@ const movers = (record) => {
 };
 const gapTo = (t, key) => (has(t.c) && has(t[key]) && t[key] !== 0 ? ((t.c - t[key]) / t[key]) * 100 : null);
 
+// The full ticker list of an equity report: grouped by sector (collapsed <details>), with filter chips, a search box
+// (both enhanced by assets/content/ticker-list.js) and, on phones, three visible columns per row. Same figures as the old flat table.
+function tickerList(lang, market, record, sorted, signalSet, priceHead) {
+  const heads = { d5: L(lang, "5 days", "5 日"), d30: L(lang, "30 days", "30 日"), rsi: "RSI 14", gap: L(lang, "Gap to 20-day avg", "20 日均線乖離") };
+  const order = [...record.sectors].sort((a, b2) => (b2.avg_change ?? -99) - (a.avg_change ?? -99));
+  const known = new Set(order.map((x) => x.name));
+  const groups = order.map((x) => ({ name: x.name, avg: x.avg_change, rows: sorted.filter((r) => r.sec === x.name) }));
+  const orphans = sorted.filter((r) => !known.has(r.sec));
+  for (const name of [...new Set(orphans.map((r) => r.sec))]) {
+    const rows = orphans.filter((r) => r.sec === name); const v = rows.filter((r) => has(r.d1));
+    groups.push({ name, avg: v.length ? v.reduce((a, r) => a + r.d1, 0) / v.length : null, rows });
+  }
+  const arrow = (v) => (has(v) ? `<span class="${v > 0 ? "up" : v < 0 ? "down" : ""}">${v > 0 ? "▲" : v < 0 ? "▼" : ""}${nf(Math.abs(v), 2, 2)}%</span>` : "—");
+  const row = (r) => {
+    const q = `${r.s} ${r.n}`.toLowerCase();
+    return `          <tr data-q="${esc(q)}" data-d1="${has(r.d1) ? r.d1 : ""}" data-sig="${signalSet.has(r.s) ? 1 : 0}"><th scope="row">${esc(r.s)}</th><td class="text name">${tickerName(lang, r)}</td><td class="c-close">${money(market, r.c)}</td><td class="c-d1">${pct(r.d1)}</td><td class="x" data-label="${heads.d5}">${pct(r.d5)}</td><td class="x" data-label="${heads.d30}">${pct(r.d30)}</td><td class="x" data-label="${heads.rsi}">${nf(r.rsi, 1, 1)}</td><td class="x" data-label="${heads.gap}">${pct(gapTo(r, "ma20"))}</td></tr>`;
+  };
+  const head = [L(lang, "Ticker", "代號"), L(lang, "Name", "名稱"), priceHead, L(lang, "1 day", "1 日"), heads.d5, heads.d30, heads.rsi, heads.gap];
+  const total = sorted.length, up = sorted.filter((r) => has(r.d1) && r.d1 > 0).length, down = sorted.filter((r) => has(r.d1) && r.d1 < 0).length, sig = sorted.filter((r) => signalSet.has(r.s)).length;
+  const chip = (key, text, n, on) => `<button type="button" class="tk-chip" data-filter="${key}" aria-pressed="${on ? "true" : "false"}">${text} <b>${n}</b></button>`;
+  const sectors = groups.filter((g) => g.rows.length).map((g) => `      <details class="tk-sector">
+        <summary><span class="tk-sname">${esc(sectorName(lang, g.name))}</span><span class="tk-n">${L(lang, `${g.rows.length} ${g.rows.length === 1 ? "ticker" : "tickers"}`, `${g.rows.length} 檔`)}</span><span class="tk-avg">${arrow(g.avg)}</span></summary>
+        <div class="table-scroll"><table class="data tk-table">
+          <thead><tr>${head.map((h, i) => `<th scope="col"${i < 2 ? ' class="text"' : ""}>${h}</th>`).join("")}</tr></thead>
+          <tbody>
+${g.rows.map(row).join("\n")}
+          </tbody>
+        </table></div>
+      </details>`).join("\n");
+  return `      <div class="tk" data-tk data-lang="${lang}">
+        <div class="tk-tools" hidden>
+          <div class="tk-chips" role="group" aria-label="${L(lang, "Filter the list", "篩選清單")}">${chip("all", L(lang, "All", "全部"), total, true)}${chip("up", L(lang, "Up", "上漲"), up, false)}${chip("down", L(lang, "Down", "下跌"), down, false)}${chip("sig", L(lang, "Signals", "有訊號"), sig, false)}</div>
+          <input class="tk-search" type="search" inputmode="search" autocomplete="off" placeholder="${L(lang, "Search ticker or name", "搜尋代號或名稱")}" aria-label="${L(lang, "Search ticker or name", "搜尋代號或名稱")}" />
+        </div>
+        <p class="tk-empty note" hidden>${L(lang, "No ticker matches.", "沒有符合的標的。")}</p>
+${sectors}
+      </div>
+      <script src="/assets/content/ticker-list.js?v=20261221" defer></script>`;
+}
+
 function equityAnalysis(lang, record, prev) {
   const m = MARKETS[record.market];
   const { regime: g, breadth: b } = record;
@@ -337,8 +377,6 @@ ${table(null, [L(lang, "Ticker", "代號"), L(lang, "Name", "名稱"), L(lang, "
     }
   }
 
-  const allHead = [L(lang, "Ticker", "代號"), L(lang, "Name", "名稱"), L(lang, "Sector", "類股"), priceHead, L(lang, "1 day", "1 日"), L(lang, "5 days", "5 日"), L(lang, "30 days", "30 日"), "RSI 14", L(lang, "Gap to 20-day avg", "20 日均線乖離")];
-  const allRows = sorted.map((r) => [sym(r), tickerName(lang, r), esc(sectorName(lang, r.sec)), money(market, r.c), pct(r.d1), pct(r.d5), pct(r.d30), nf(r.rsi, 1, 1), pct(gapTo(r, "ma20"))]);
 
   const body = `      <header class="doc-head">
         <p class="doc-kicker">${esc(L(lang, `${m.name.en} · Daily report`, `${m.name.zh}・每日報告`))}</p>
@@ -356,8 +394,8 @@ ${extremeSection}
 ${screenSection}
 ${extra}
       <h2>${L(lang, `All ${b.n} tracked tickers`, `全部 ${b.n} 檔追蹤標的`)}</h2>
-${paras([L(lang, "Sorted by one-day move. The 5-day and 30-day columns are the price changes carried in the report.", "依單日漲跌幅排序。5 日與 30 日欄位為報告所載的價格變動。")])}
-${table(null, allHead, allRows, 3)}
+${paras([L(lang, `Grouped by sector, in the order of the sector table above; each sector is sorted by one-day move. Tap a sector to open it. “Signals” means a ticker that appears in the mean-reversion screen or the momentum extremes above. The 5-day and 30-day columns are the price changes carried in the report.`, `依類股分組，順序同上方類股表，各類股內依單日漲跌幅排序。點一下類股即可展開。「有訊號」指出現在上方均值回歸篩選或動能極端值的標的。5 日與 30 日欄位為報告所載的價格變動。`)])}
+${tickerList(lang, market, record, sorted, new Set([...record.screen.map((x) => x.s), ...extremes.map((x) => x.s)]), priceHead)}
 ${reportMediaSection(media, lang, market, record.session_date, record.tickers.map((r) => r.s))}${aboutSection(lang, record)}
 ${pager(lang, market, prev, next)}`;
 
