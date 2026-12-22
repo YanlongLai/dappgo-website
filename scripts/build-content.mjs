@@ -96,8 +96,9 @@ export function renderAll(byMarket = loadRecords(), media = loadMedia()) {
       const enPath = `/reports/${market}/${record.session_date}/`;
       for (const lang of LANGS) out.set(fileFor(lang, enPath), renderDay(lang, record, records[i - 1] || null, records[i + 1] || null, media));
     });
-    // Newest first, so crawlers meet fresh sessions early.
-    for (const record of [...records].reverse()) sitemap.push(sitemapEntry(`/reports/${market}/${record.session_date}/`, record.generated_at_utc.slice(0, 10), "never", "0.5"));
+    // Only the newest session is listed: older session pages are noindex (see dayIndexing in report-render.mjs).
+    const newest = records.at(-1);
+    sitemap.push(sitemapEntry(`/reports/${market}/${newest.session_date}/`, newest.generated_at_utc.slice(0, 10), "never", "0.5"));
   }
   for (const page of PAGES) {
     for (const lang of LANGS) out.set(fileFor(lang, page.path), guidePage(lang, page));

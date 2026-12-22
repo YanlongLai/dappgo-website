@@ -15,12 +15,15 @@ const rel = (file) => path.relative(root, file).split(path.sep).join("/");
 const urlOf = (file) => "/" + rel(file).replace(/index\.html$/, "");
 const mainText = (html) => html.slice(html.indexOf("<main"), html.indexOf("</main>")).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const ADS = /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/;
+const SESSION = /^(?:\/zh)?\/reports\/(us|tw|options)\/(\d{4}-\d{2}-\d{2})\/$/;
+const isOld = (url, all = records) => { const m = url.match(SESSION); return Boolean(m) && m[2] !== all[m[1]].at(-1).session_date; };
+const robotsOf = (html) => [...html.matchAll(/<meta name="robots" content="([^"]*)"/g)].map((m) => m[1]);
 
 test("committed pages and the sitemap block match the generator", () => {
   for (const [file, html] of pages) assert.equal(fs.readFileSync(file, "utf8"), html, `${rel(file)} is stale; run node scripts/build-content.mjs`);
   const xml = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
   assert.equal(applySitemap(xml, sitemapBlock), xml);
-  for (const file of pages.keys()) assert.ok(xml.includes(`<loc>https://dappgo.com${urlOf(file)}</loc>`), `${urlOf(file)} missing from sitemap`);
+  for (const file of pages.keys()) assert.equal(xml.includes(`<loc>https://dappgo.com${urlOf(file)}</loc>`), !isOld(urlOf(file)), `${urlOf(file)} sitemap listing`);
 });
 
 test("every page has one h1, a canonical, both hreflang alternates, breadcrumbs and no broken values", () => {
@@ -64,16 +67,45 @@ test("internal links resolve to a page in the repository", () => {
   }
 });
 
-test("the ad loader is on daily reports and guides only", () => {
+test("the ad loader is on the newest daily reports and guides only", () => {
   for (const [file, html] of pages) {
     const url = urlOf(file).replace(/^\/zh/, "");
-    const article = /^\/reports\/(us|tw|options)\/\d{4}-\d{2}-\d{2}\/$/.test(url) || (/^\/guides\/[a-z-]+\/$/.test(url));
+    const article = (SESSION.test(url) && !isOld(url)) || /^\/guides\/[a-z-]+\/$/.test(url);
     assert.equal(ADS.test(html), article, `${urlOf(file)} ad loader`);
     assert.equal((html.match(/<script[^>]+adsbygoogle\.js/g) || []).length, article ? 1 : 0, url);
     assert.doesNotMatch(html, /<ins[^>]+adsbygoogle/, url);
   }
   for (const page of ["privacy.html", "terms.html", "support.html", "us-stocks/index.html", "zh/us-stocks/index.html", "tw-stocks/index.html", "options/index.html", "number-rpg/index.html"]) {
     assert.doesNotMatch(fs.readFileSync(path.join(root, page), "utf8"), ADS, `${page} must stay ad-free`);
+  }
+});
+
+test("only the newest session per market and language, and the overview pages, stay indexable", () => {
+  for (const [file, html] of pages) {
+    const url = urlOf(file);
+    assert.deepEqual(robotsOf(html), [isOld(url) ? "noindex, follow" : "index, follow"], url);
+    if (isOld(url)) assert.doesNotMatch(html, /adsbygoogle|googlesyndication|google-adsense/, `${url} must carry no ad code`);
+  }
+});
+
+test("a new session flips the previous one to noindex, ad-free and out of the sitemap, keeping its links", () => {
+  for (const market of MARKETS) {
+    const before = { ...records, [market]: records[market].slice(0, -1) };
+    const [previous, latest] = [before[market].at(-1), records[market].at(-1)];
+    const old = renderAll(before);
+    for (const prefix of ["", "/zh"]) {
+      const href = `${prefix}/reports/${market}/${previous.session_date}/`;
+      const file = path.join(root, href.slice(1), "index.html");
+      assert.deepEqual(robotsOf(old.pages.get(file)), ["index, follow"], href);
+      assert.match(old.pages.get(file), ADS, href);
+      assert.ok(old.sitemapBlock.includes(`<loc>https://dappgo.com${href}</loc>`), href);
+      const now = pages.get(file);
+      assert.deepEqual(robotsOf(now), ["noindex, follow"], href);
+      assert.doesNotMatch(now, /adsbygoogle|googlesyndication|google-adsense/, href);
+      assert.ok(!sitemapBlock.includes(`<loc>https://dappgo.com${href}</loc>`), href);
+      assert.ok(now.includes(`href="${prefix}/reports/${market}/${latest.session_date}/"`), `${href} links to the newer session`);
+      assert.ok(pages.get(path.join(root, prefix.slice(1), "reports", market, "index.html")).includes(`href="${href}"`), `${href} stays linked`);
+    }
   }
 });
 

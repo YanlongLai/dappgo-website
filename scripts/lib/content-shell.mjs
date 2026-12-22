@@ -75,7 +75,7 @@ export function withCsp(csp, extra) {
 }
 
 export function renderPage(page) {
-  const { lang, path: enPath, title, description, crumbs, body, ads = false, jsonld = [], ogType = "article", section = null, generator, alternates = true, langHref = null, ogImage = null, extraCss = [], cspExtra = null } = page;
+  const { lang, path: enPath, title, description, crumbs, body, ads = false, robots = "index, follow", jsonld = [], ogType = "article", section = null, generator, alternates = true, langHref = null, ogImage = null, extraCss = [], cspExtra = null } = page;
   const ui = UI[lang];
   const other = lang === "zh" ? "en" : "zh";
   const p = (target) => localPath(lang, target);
@@ -99,7 +99,7 @@ export function renderPage(page) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="Content-Security-Policy" content="${ads ? CSP_ADS : withCsp(CSP_BASE, cspExtra)}" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="${robots}" />
     ${themeColorMeta(lang)}
     <meta name="description" content="${esc(description)}" />
     <meta name="author" content="DappGo" />
