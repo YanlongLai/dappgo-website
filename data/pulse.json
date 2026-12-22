@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "built_at_utc": "2026-12-21T22:45:48Z",
+  "built_at_utc": "2026-12-22T09:20:39Z",
   "source": "https://dappgo.com/reports/",
   "markets": {
     "us": {
@@ -129,10 +129,10 @@
       ]
     },
     "tw": {
-      "report_date": "2026-12-21",
-      "generated_at_utc": "2026-12-21T08:39:11Z",
+      "report_date": "2026-12-22",
+      "generated_at_utc": "2026-12-22T08:41:52Z",
       "schema_version": "1.2.0",
-      "data_hash": "517f9817cde9ea5cd519bdcee6b2c681fffdccdcca37b5a4dee3cf098bddd835",
+      "data_hash": "2552b18fa0bd964bbbec1b3bd7f83c91cb2d01243b61b110db2d57b961428c4c",
       "coverage": {
         "covered": 105,
         "expected": 105,
@@ -140,8 +140,8 @@
       },
       "web_url": "https://dappgo.com/tw-stocks/",
       "regime": "risk_off",
-      "breadth_score": 0.467,
-      "advance_decline_ratio": 4.44,
+      "breadth_score": 0.343,
+      "advance_decline_ratio": 0.19,
       "vol_regime": "high",
       "one_liner": {
         "en": "Today's report: 3 bullish / 3 bearish signals, market regime: risk-off.",
@@ -149,105 +149,105 @@
       },
       "gainers": [
         {
-          "symbol": "3533",
-          "name": "嘉澤",
-          "return_pct": 28.01,
-          "close": 1805
-        },
-        {
-          "symbol": "1519",
-          "name": "華城",
-          "return_pct": 27.5,
-          "close": 619
-        },
-        {
-          "symbol": "2395",
-          "name": "研華",
-          "return_pct": 26.18,
-          "close": 853
+          "symbol": "2379",
+          "name": "瑞昱",
+          "return_pct": 35.14,
+          "close": 850
         },
         {
           "symbol": "7750",
           "name": "新代",
-          "return_pct": 23.02,
-          "close": 1630
+          "return_pct": 34.08,
+          "close": 1790
+        },
+        {
+          "symbol": "3533",
+          "name": "嘉澤",
+          "return_pct": 26.92,
+          "close": 1815
+        },
+        {
+          "symbol": "1519",
+          "name": "華城",
+          "return_pct": 24.84,
+          "close": 603
         }
       ],
       "losers": [
         {
           "symbol": "2880",
           "name": "華南金",
-          "return_pct": -13.77,
-          "close": 36
-        },
-        {
-          "symbol": "2890",
-          "name": "永豐金",
-          "return_pct": -7.47,
-          "close": 34.05
-        },
-        {
-          "symbol": "1802",
-          "name": "台玻",
-          "return_pct": -6.57,
-          "close": 54
+          "return_pct": -13.75,
+          "close": 34.8
         },
         {
           "symbol": "2886",
           "name": "兆豐金",
-          "return_pct": -5.84,
-          "close": 44.35
+          "return_pct": -10.21,
+          "close": 42.2
+        },
+        {
+          "symbol": "2890",
+          "name": "永豐金",
+          "return_pct": -8.84,
+          "close": 32.5
+        },
+        {
+          "symbol": "4904",
+          "name": "遠傳",
+          "return_pct": -4.65,
+          "close": 102.5
         }
       ],
       "picks": [
+        {
+          "symbol": "2409",
+          "name": "友達",
+          "score": 68,
+          "signals": {
+            "en": [
+              "Below MA20 6.5%",
+              "RSI 41 near oversold",
+              "MACD bullish turn"
+            ],
+            "zh": [
+              "低於 MA20 -6.5%",
+              "RSI 41 接近超賣",
+              "MACD 翻多"
+            ]
+          }
+        },
         {
           "symbol": "2891",
           "name": "中信金",
           "score": 63,
           "signals": {
             "en": [
-              "Below MA20 10.5%",
+              "Below MA20 9.8%",
               "RSI 32 near oversold",
               "Golden KD cross"
             ],
             "zh": [
-              "低於 MA20 -10.5%",
+              "低於 MA20 -9.8%",
               "RSI 32 接近超賣",
               "KD 黃金交叉"
             ]
           }
         },
         {
-          "symbol": "6505",
-          "name": "台塑化",
-          "score": 61,
+          "symbol": "2885",
+          "name": "元大金",
+          "score": 62,
           "signals": {
             "en": [
-              "Below MA20 10.0%",
-              "RSI 37 near oversold",
-              "Golden KD cross"
+              "Below MA20 3.6%",
+              "RSI 43 near oversold",
+              "MACD bullish turn"
             ],
             "zh": [
-              "低於 MA20 -10.0%",
-              "RSI 37 接近超賣",
-              "KD 黃金交叉"
-            ]
-          }
-        },
-        {
-          "symbol": "2890",
-          "name": "永豐金",
-          "score": 61,
-          "signals": {
-            "en": [
-              "Below MA20 7.1%",
-              "RSI 37 near oversold",
-              "Golden KD cross"
-            ],
-            "zh": [
-              "低於 MA20 -7.1%",
-              "RSI 37 接近超賣",
-              "KD 黃金交叉"
+              "低於 MA20 -3.6%",
+              "RSI 43 接近超賣",
+              "MACD 翻多"
             ]
           }
         }
@@ -481,12 +481,12 @@
       "market": "tw",
       "symbol": "2317",
       "name": "鴻海",
-      "source": "CMoney投資網誌",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPYjl4NGNrdnc1RXRsV1kzVERJLTVueXF1VE9rT1JaRW1DNjZZSFN2S3o4OS1sZ282TDVjUm1aaTBlRm5tQ005aUNQUlJhaVllY0FJaThWUEVockZkUzZaZEN5S1ZlU2NWbXNDOWhyc3N6VUI1U1Q1RS1GX2cyeG9LV3dR?oc=5",
-      "published_at_utc": "2026-12-21T08:20:27Z",
+      "source": "CMoney",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1CVms3aU5Ib24zUTA3anEwQTJGaVRWZDVvUkxGNjl5NGlfVTZtVXZ3ZjNKTVFTRTBkbmlvRUx1WHZiN280ZUpzOHRhME9zRVRVOEFEa2dJd04?oc=5",
+      "published_at_utc": "2026-12-22T07:36:17Z",
       "title": {
-        "original": "鴻海成立52年首度參加CES 2027，雙展位展示AI與電動車整合能力-財經焦點情報站",
-        "en": "Hon Hai, established 52 years ago, participates in CES 2027 for the first time, dual booths showcase AI and EV integration capabilities - Financial Focus Intelligence Station"
+        "original": "2317 鴻海 - 今天的成交量才28,734， 投信卻可買到1萬多張… 每天0... - 股市爆料同學會",
+        "en": "2317 Foxconn - Today's trading volume only 28,734, but investment trusts can buy 10000 many lots... Every day 0... - Stock Market Leaks Alumni Association"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=2317"
@@ -496,11 +496,11 @@
       "symbol": "2330",
       "name": "台積電",
       "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5QTUhNd2lFMmttYnFibGlEZERVQjdBUjBZd0JVX2dmTGRZdU1pcWlSblpfQ2loVUVrSWF0UlBUaVdUV0RVb3doa3pBMFFTZUdwcFZFT0k5US0?oc=5",
-      "published_at_utc": "2026-12-21T07:44:26Z",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5kUkRzWHZhUVBpR0NhZUtmZ29ka0NHenBZZ0lBTlZpeW1zOHgxSlJGbmlJZXU2OWZVWnJmTmpHTjZtSXBzZlpDelh6MDNBMnhKTzNlUXp3SkU?oc=5",
+      "published_at_utc": "2026-12-22T07:52:25Z",
       "title": {
-        "original": "2330 台積電 - 12/21三大法人買賣超，外資買現貨472億，卻加碼期貨空單- 股市爆料同學會",
-        "en": "2330 TSMC - 12/21 three major institutional investors net buy/sell, foreign investors buy spot 47200000000, but increase futures short positions - Stock Market Exposé Club"
+        "original": "2330 台積電 - 中國囤積343 台浸沒式DUV 曝光機！ASML 維修服務若斷，36 個月產線停擺- 股市爆料同學會",
+        "en": "2330 TSMC - China hoards 343 immersion DUV exposure machines! If ASML maintenance service stops, 36 months production line halt - Stock Market Exposé Alumni Association"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/tw/?stock=2330"
@@ -509,11 +509,11 @@
       "market": "tw",
       "symbol": "3231",
       "name": "緯創",
-      "source": "Yahoo股市",
-      "url": "https://news.google.com/rss/articles/CBMiggNBVV95cUxQMmZuYjl4Y05Sa3BORGxod3NKTlF6azJvbERpSVhJOG9IUEU1bmU1eGdDQVZ3Zk56MDk4NVpzWWxUQnJ0VTRrQkxrcHVqSnpnWWt0dXdleUNBQjhTeUFVckFuNWQyQVVROHRrUVlUcEhNTVJmQ0l4OWlULVNZQ3A4LXp1cU1qb3ozYzJURExaWm43amhUS3RmYjQ0REJSY0dLQnl2RVJiMTZRSXU2ZURZcU5PaU9JWkJib181NDUwOFhjU0NRc2ViWFpLbk1IM0VyY205a25tQVl5UW5UbFBVR2FKZUk3ODR0WTVtRHdyaVBYeWhHbmllMkxrOTloQU5HR2g2TWV0bXNRaUd4NmJVN2tHVWotWE16OTM1bC1hV0JfZGFFTGVOb2YxbzJ6OEJCV1ZVT1YyRkRYZmRhWjA2R0otUWFhcDZVUTNncktnSXhUb2JKYzZGZGJOMmVMWXhKQWgySzlVYWhnV0JyYndsTUhNaXFpak5PSUdjMThrNVJGQQ?oc=5",
-      "published_at_utc": "2026-12-21T06:33:45Z",
+      "source": "理財周刊",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9oXzVkazl5Z3ZiNGp6MlQyNi1LbV9iWXVqXzZJQ0xQd3JibVZOdFI5OXZiMEs0aEd3UF9TMmxVbXdoQl95Qmh2TU84TllSMzRTMG5uWHo0OTNKR3NXcUZtbmdqaDNrNno2U2Y3MVZKbw?oc=5",
+      "published_at_utc": "2026-12-22T07:14:55Z",
       "title": {
-        "original": "輝達「只租不賣」！ 台廠訂單恐洗牌 鴻海緯創受惠、4大廠拉警報",
+        "original": "AI商機燒夯！緯創砸223億啟動全球六大投資案 台廠掀起擴產潮",
         "en": null
       },
       "image": null,
@@ -523,11 +523,11 @@
       "market": "tw",
       "symbol": "2382",
       "name": "廣達",
-      "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1WSDlJSnBmZ0t6V2xVWDhleWpkLURSckYxWHlzZGNnUjNOam5yNHAwNWszc3FQR1pwWDZoeDdXTW5vM09PTkhSZTl4ZUh1QTRqdHln?oc=5",
-      "published_at_utc": "2026-12-20T13:07:31Z",
+      "source": "聚財網",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE94dVNMYjVXZDZRNk85U2xiZkdiXzlmYk5UVUZTS3RxNEVYTTdMQXZRdVV0Yk1Mc3YxM3BjU216Wl9HaE1mVE5FVU1tMnI?oc=5",
+      "published_at_utc": "2026-12-22T08:01:11Z",
       "title": {
-        "original": "廣達(2382) 個股概覽 | 個股 - 股市",
+        "original": "廣達 AI 伺服器大將楊麒令退休 董座林百里親發信表感謝敬意",
         "en": null
       },
       "image": null,
@@ -537,11 +537,11 @@
       "market": "tw",
       "symbol": "3036",
       "name": "文曄",
-      "source": "CMoney",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFB4aGJPNGY1NnFyT2RtNTl1UWljQjl4T3J5QnJtTTNuZ2c0SktxM053TEVxWi1xSDczUmtpalNKbGVwNHVkY3FRWHd5SDNBdEFZWTF6ejdMaDI?oc=5",
-      "published_at_utc": "2026-12-21T07:46:12Z",
+      "source": "優分析 UAnalyze",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAzYUN1YVNZU29jNm94ci14a1F3bHh2d1pxT05HcFhNRGJ3VktYYXl0TVVTeGhrVHJRb1BZUEpoVkE4SzN6WV9ubHNMUG8zTDhMZ0dlWVJB?oc=5",
+      "published_at_utc": "2026-12-22T06:30:50Z",
       "title": {
-        "original": "鉅亨速報 - Factset 最新調查：文曄(3036-TW)目標價調升至238元，幅度約3.48%",
+        "original": "InP缺口逾三成 文曄(3036)首度採購雷射晶片搶料源",
         "en": null
       },
       "image": null,
@@ -551,11 +551,11 @@
       "market": "tw",
       "symbol": "6669",
       "name": "緯穎",
-      "source": "永豐金證券",
-      "url": "https://news.google.com/rss/articles/CBMi0wRBVV95cUxQcXVKWkVFeFV0YUpQOVVNeW55RmI0bGpORzNlRFZuUk8xTzl3T0p5cWstMzVZN1JXcVQydkpkeVFIRGZuVkZSMVVicXJaWGd0M3pZRWJaNW1haUgySXlxd1o5VjJ4Rm5YaDZrRlE1TVZOeWxQZ0lPQTNtM3FhWl9WX2FoMjY4Mi03bkk0anlFQU5pdzVHaGJ6QTJtQjJrNXZyU0ZQWHZpc0VXSEFCVWN3YThEZlVtQTg1UjlMRTVhcVRnV0lDYzdFQi1PYUI2ZEV0NGMzMzExb1ZaWkYxZ3V2MU5mZXRHS05YVDUzWUp3cGRpTVdDZmVxYkhwRXktOHM1WVN1VEt1TDZXWWkzMjNrN3NfbkVQXzlHV2Zta2lNSFowYjUxcXZYZmJlWUVrSWFyeFFQSGpPM29YU2RDZzUzeTBpU2lieTV3SFRrLTA5VmxhcWE4VGhwclEtY012LXotVG9hMTNyTHBJQTdRU3BHSnB5dEVCclR3dHJDRWRGS2Vzbk9paW03VVh4REZWREVEbzlzMzF4NTdlWlEzaTN1ZnZnUzhSaS1ZSExocGdnQWs4bnVUR2ZhXy1YNEZFeGQzX19GXzJvY0laN3NGVmNBNWlxTjg4cHl3UUh2LVhUbXJ1VXNDN2JIcjNYUXVORnB3S3NhaWdPdWF5MTdZeFlaRFl2OVY2b3RueTkxX0JNVjlOVU5Qc3RwT2huRFctX3ZCWnh4b29JRHlGRGhYVXdybG80RFczVDFyaXVGS0NUMTNTRklFNkVOWHZDcnFvZVRaZTBB?oc=5",
-      "published_at_utc": "2026-12-21T05:14:50Z",
+      "source": "CMoney",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE05TU1haXJoSU5zRGVtdEFuUkVSZ2tUakdIbi15VXZwVHJIYnJFbHZ1X09PbWdybTlQaEEwNFdMcTZXN0ljaTZnMDlCd3ZJUFVDREpjd3I2U3Q?oc=5",
+      "published_at_utc": "2026-12-21T14:49:16Z",
       "title": {
-        "original": "三大法人買賣超 – 外資買超(2330)台積電、(2891)中信金，投信買超(6669)緯穎、(1301)台塑，法人合計買超205.02億元",
+        "original": "6669 緯穎- 《緯穎》盤中發出起漲訊號、盤後又入選「主動式ETF加碼」 - 股市爆料同學會",
         "en": null
       },
       "image": null,

@@ -794,6 +794,73 @@
       "cover": "https://rss.dappgo.com/zh/cover.png",
       "episodes": [
         {
+          "slug": "2026-12-21",
+          "number": 11,
+          "title": "第 11 集｜永續與題材：誰的漲勢是真的？",
+          "short_title": "永續與題材：誰的漲勢是真的？",
+          "description": "第 11 集，涵蓋 12 月 17 日（週四）到 12 月 20 日（週日）。永續與題材：誰的漲勢是真的？5 則新聞：「京元電子永續獲獎，股價能否回應？」、「台積電領漲大盤，後市怎麼看？」、「瑞昱入榜全球十強，題材能否持續？」、「鴻海跨界醫療，題材能否帶動股價？」、「東元雙銀獲獎，基本面是否改善？」。下次要對答案的事：觀察京元電子能否站上20日均線178.03元。觀察台積電能否站上20日均線2148.75元。觀察瑞昱能否跌破20日均線697.3元。內容僅供參考，非投資建議。每週一、四更新，訂閱就能在下一集開頭一起對答案。",
+          "lede": "這幾天台積電大漲，京元電子卻跌破均線，誰才是真贏家？哇，權值股帶頭卻有檔跌得這麼重！",
+          "covers": "涵蓋 12/17（四）到 12/20（日）",
+          "published_utc": "2026-12-21T23:06:29Z",
+          "duration_s": 459,
+          "audio": "https://rss.dappgo.com/zh/episodes/2026-12-21.mp3",
+          "audio_bytes": 7341079,
+          "cover": "https://rss.dappgo.com/zh/episodes/2026-12-21.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "開場"
+            },
+            {
+              "t": "01:26",
+              "s": 86,
+              "name": "上集對答案"
+            },
+            {
+              "t": "02:00",
+              "s": 120,
+              "name": "京元電子永續獲獎，股價能否回應？"
+            },
+            {
+              "t": "02:43",
+              "s": 163,
+              "name": "台積電領漲大盤，後市怎麼看？"
+            },
+            {
+              "t": "03:30",
+              "s": 210,
+              "name": "瑞昱入榜全球十強，題材能否持續？"
+            },
+            {
+              "t": "04:15",
+              "s": 255,
+              "name": "鴻海跨界醫療，題材能否帶動股價？"
+            },
+            {
+              "t": "05:00",
+              "s": 300,
+              "name": "東元雙銀獲獎，基本面是否改善？"
+            },
+            {
+              "t": "05:42",
+              "s": 342,
+              "name": "本期重點回顧"
+            }
+          ],
+          "checks": {
+            "last": null,
+            "next": {
+              "head": "下一集要對答案（12/24 週四）",
+              "items": [
+                "觀察京元電子能否站上20日均線178.03元。",
+                "觀察台積電能否站上20日均線2148.75元。",
+                "觀察瑞昱能否跌破20日均線697.3元。"
+              ]
+            }
+          }
+        },
+        {
           "slug": "2026-12-17",
           "number": 10,
           "title": "第 10 集｜太空題材與重電：誰的漲勢是真的？",
@@ -849,27 +916,7 @@
             }
           ],
           "checks": {
-            "last": {
-              "head": "上集對答案：4 題中 0 題成立",
-              "items": [
-                {
-                  "result": "miss",
-                  "text": "智邦收盤跌破 1,509.5 元"
-                },
-                {
-                  "result": "miss",
-                  "text": "鴻海收盤站上 217.9 元"
-                },
-                {
-                  "result": "miss",
-                  "text": "台化收盤站上 63.4 元"
-                },
-                {
-                  "result": "miss",
-                  "text": "Tsla"
-                }
-              ]
-            },
+            "last": null,
             "next": {
               "head": "下一集要對答案（12/21 週一）",
               "items": [
@@ -936,27 +983,7 @@
             }
           ],
           "checks": {
-            "last": {
-              "head": "上集對答案：4 題中 1 題成立",
-              "items": [
-                {
-                  "result": "hit",
-                  "text": "華城收盤跌破 491.28 元"
-                },
-                {
-                  "result": "miss",
-                  "text": "國巨收盤站上 357.95 元"
-                },
-                {
-                  "result": "miss",
-                  "text": "光聖收盤站上 1,022.85 元"
-                },
-                {
-                  "result": "miss",
-                  "text": "Tsla"
-                }
-              ]
-            },
+            "last": null,
             "next": {
               "head": "下一集要對答案（12/17 週四）",
               "items": [
@@ -1023,27 +1050,7 @@
             }
           ],
           "checks": {
-            "last": {
-              "head": "上集對答案：4 題中 3 題成立",
-              "items": [
-                {
-                  "result": "hit",
-                  "text": "台達電收盤跌破 1,130.5 元"
-                },
-                {
-                  "result": "hit",
-                  "text": "台積電收盤跌破 2,222.25 元"
-                },
-                {
-                  "result": "miss",
-                  "text": "富邦金收盤站上 144.68 元"
-                },
-                {
-                  "result": "hit",
-                  "text": "台塑化"
-                }
-              ]
-            },
+            "last": null,
             "next": {
               "head": "下一集要對答案（12/14 週一）",
               "items": [
@@ -1110,27 +1117,7 @@
             }
           ],
           "checks": {
-            "last": {
-              "head": "上集對答案：4 題中 1 題成立",
-              "items": [
-                {
-                  "result": "miss",
-                  "text": "聯茂收盤跌破 467 元"
-                },
-                {
-                  "result": "hit",
-                  "text": "台玻收盤跌破 65.57 元"
-                },
-                {
-                  "result": "miss",
-                  "text": "景碩收盤站上 596.88 元"
-                },
-                {
-                  "result": "miss",
-                  "text": "中信金"
-                }
-              ]
-            },
+            "last": null,
             "next": {
               "head": "下一集要對答案（12/10 週四）",
               "items": [
@@ -1197,27 +1184,7 @@
             }
           ],
           "checks": {
-            "last": {
-              "head": "上集對答案：4 題中 2 題成立",
-              "items": [
-                {
-                  "result": "miss",
-                  "text": "華通收盤跌破 178.25 元"
-                },
-                {
-                  "result": "hit",
-                  "text": "穎崴收盤站上 3,573 元"
-                },
-                {
-                  "result": "hit",
-                  "text": "欣興收盤站上 726.2 元"
-                },
-                {
-                  "result": "miss",
-                  "text": "南電"
-                }
-              ]
-            },
+            "last": null,
             "next": {
               "head": "下一集要對答案（12/7 週一）",
               "items": [
@@ -1284,27 +1251,7 @@
             }
           ],
           "checks": {
-            "last": {
-              "head": "上集對答案：4 題中 3 題成立",
-              "items": [
-                {
-                  "result": "miss",
-                  "text": "健策收盤站上 5,230 元"
-                },
-                {
-                  "result": "hit",
-                  "text": "台積電"
-                },
-                {
-                  "result": "hit",
-                  "text": "聯發科收盤站上 3,785.5 元"
-                },
-                {
-                  "result": "hit",
-                  "text": "健策收盤站上 5,067.5 元"
-                }
-              ]
-            },
+            "last": null,
             "next": {
               "head": "下一集要對答案（12/3 週四）",
               "items": [
@@ -1371,27 +1318,7 @@
             }
           ],
           "checks": {
-            "last": {
-              "head": "上集對答案：4 題中 1 題成立",
-              "items": [
-                {
-                  "result": "miss",
-                  "text": "台化收盤站上 69.85 元"
-                },
-                {
-                  "result": "miss",
-                  "text": "台積電收盤站上 2,276 元"
-                },
-                {
-                  "result": "hit",
-                  "text": "台達電"
-                },
-                {
-                  "result": "miss",
-                  "text": "兆豐金收盤站上 49.7 元"
-                }
-              ]
-            },
+            "last": null,
             "next": {
               "head": "下一集要對答案（11/30 週一）",
               "items": [
@@ -1458,23 +1385,7 @@
             }
           ],
           "checks": {
-            "last": {
-              "head": "上集對答案：3 題中 0 題成立",
-              "items": [
-                {
-                  "result": "miss",
-                  "text": "欣興收盤站上 888.75 元"
-                },
-                {
-                  "result": "miss",
-                  "text": "台達電收盤站上 1,307 元"
-                },
-                {
-                  "result": "miss",
-                  "text": "景碩"
-                }
-              ]
-            },
+            "last": null,
             "next": {
               "head": "下一集要對答案（11/26 週四）",
               "items": [
@@ -1541,23 +1452,7 @@
             }
           ],
           "checks": {
-            "last": {
-              "head": "上集對答案：3 題中 1 題成立",
-              "items": [
-                {
-                  "result": "hit",
-                  "text": "奇鋐收盤跌破 3,031.25 元"
-                },
-                {
-                  "result": "miss",
-                  "text": "台達電收盤站上 1,444.5 元"
-                },
-                {
-                  "result": "miss",
-                  "text": "國巨收盤站上 500.8 元"
-                }
-              ]
-            },
+            "last": null,
             "next": {
               "head": "下一集要對答案（11/23 週一）",
               "items": [
@@ -1603,6 +1498,18 @@
       "id": "UCLSE1kJwvUFS7bqdhUWb_Vw",
       "url": "https://www.youtube.com/@DappGo",
       "items": [
+        {
+          "id": "zjOHJiXNfKI",
+          "title": "What is really driving Tesla's rally?",
+          "published_utc": "2026-12-22T02:30:39Z",
+          "kind": "short"
+        },
+        {
+          "id": "uQubf3nd7Gs",
+          "title": "Cathie Wood loads up, yet shares slip",
+          "published_utc": "2026-12-21T23:30:22Z",
+          "kind": "short"
+        },
         {
           "id": "I-fgAlHAsHQ",
           "title": "Utilities lead while big funds lag",
@@ -1680,18 +1587,6 @@
           "title": "Anthropic rises on Nvidia chip deal buzz",
           "published_utc": "2026-12-17T20:30:33Z",
           "kind": "short"
-        },
-        {
-          "id": "NBNEB9MWvWM",
-          "title": "Ep 10 · Cloud gains vs AI jitters?",
-          "published_utc": "2026-12-17T17:59:37Z",
-          "kind": "video"
-        },
-        {
-          "id": "KLK7S8G5p98",
-          "title": "Nvidia nears chip sale to Anthropic",
-          "published_utc": "2026-12-16T23:30:33Z",
-          "kind": "short"
         }
       ]
     },
@@ -1700,6 +1595,24 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "Sjcsf90XA30",
+          "title": "藥華藥收高，授權還是藥證推的？",
+          "published_utc": "2026-12-22T02:15:37Z",
+          "kind": "short"
+        },
+        {
+          "id": "Q2L_kgUDYyc",
+          "title": "楊麒令退休，廣達股價卻漲",
+          "published_utc": "2026-12-22T01:45:29Z",
+          "kind": "short"
+        },
+        {
+          "id": "owHjgLULEi0",
+          "title": "第 11 集｜永續與題材：誰的漲勢是真的？",
+          "published_utc": "2026-12-21T23:13:07Z",
+          "kind": "video"
+        },
         {
           "id": "bs9YU-hoW8M",
           "title": "研華衝歷史新高，題材在哪？",
@@ -1771,30 +1684,24 @@
           "title": "微軟算力傳退租，股價卻反彈",
           "published_utc": "2026-12-18T00:30:38Z",
           "kind": "short"
-        },
-        {
-          "id": "CUAklQuw9rw",
-          "title": "第 10 集｜太空題材與重電：誰的漲勢是真的？",
-          "published_utc": "2026-12-17T17:03:10Z",
-          "kind": "video"
-        },
-        {
-          "id": "_5EE8as0L_I",
-          "title": "智邦土洋對作，為何仍飆漲停？",
-          "published_utc": "2026-12-17T10:45:38Z",
-          "kind": "short"
-        },
-        {
-          "id": "jLDej7W1zp4",
-          "title": "凱基金：外資連賣，投信為何接？",
-          "published_utc": "2026-12-17T01:45:34Z",
-          "kind": "short"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "zjOHJiXNfKI",
+        "title": "What is really driving Tesla's rally?",
+        "published_utc": "2026-12-22T02:30:39Z",
+        "kind": "short"
+      },
+      {
+        "id": "uQubf3nd7Gs",
+        "title": "Cathie Wood loads up, yet shares slip",
+        "published_utc": "2026-12-21T23:30:22Z",
+        "kind": "short"
+      },
       {
         "id": "I-fgAlHAsHQ",
         "title": "Utilities lead while big funds lag",
@@ -2025,6 +1932,18 @@
       }
     ],
     "zh": [
+      {
+        "id": "Sjcsf90XA30",
+        "title": "藥華藥收高，授權還是藥證推的？",
+        "published_utc": "2026-12-22T02:15:37Z",
+        "kind": "short"
+      },
+      {
+        "id": "Q2L_kgUDYyc",
+        "title": "楊麒令退休，廣達股價卻漲",
+        "published_utc": "2026-12-22T01:45:29Z",
+        "kind": "short"
+      },
       {
         "id": "bs9YU-hoW8M",
         "title": "研華衝歷史新高，題材在哪？",
