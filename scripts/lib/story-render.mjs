@@ -1,6 +1,6 @@
 // The public learn stories: scripts/stories/{en,zh}/<slug>.src is the story page as approved (prototype
-// markup); this turns it into /learn/<slug>/ and /zh/learn/<slug>/. The "further reading" cards and the
-// opened-stories list are rebuilt from LESSONS, so only published stories are ever linked.
+// markup); this turns it into /learn/<slug>/ and /zh/learn/<slug>/. The "further reading" cards are
+// built from LESSONS, so only published stories are ever linked.
 // To publish another story: copy its two pages to scripts/stories/, its cover to assets/learn/<slug>-cover.png,
 // add one LESSONS entry at its reading-order position, add the NEXT_ASK teasers the build asks for and the
 // llms.txt lines, then run node scripts/build-content.mjs.
@@ -110,12 +110,7 @@ export function renderStory(lang, lesson) {
   html = html.replace(/(<a\b[^>]*?\shref=")https:\/\/dappgo\.com\//g, "$1/");
 
   const cards = related(lang, index);
-  html = swap(html, /<!--related-->|<a class="next"[\s\S]*?(?=\n\s*<a class="row")/, cards, "further reading");
-  const opened = LESSONS.map((l) => `<li data-s="${l.slug}">${esc(l.tag[lang])}</li>`).join("");
-  html = swap(html, /<div class="opened" id="opened" hidden><p><\/p><ul>.*?<\/ul>/, `<div class="opened" id="opened" hidden><p></p><ul>${opened}</ul>`, "opened list");
-  html = lang === "zh"
-    ? swap(html, /"\d+ 篇故事，你打開過 "/, `"${LESSONS.length} 篇故事，你打開過 "`, "story count")
-    : swap(html, / of \d+ stories/, ` of ${LESSONS.length} stories`, "story count");
+  html = swap(html, /<!--related-->/, cards, "further reading");
   const guides = new RegExp(`<a href="(?:https://dappgo\\.com)?${localPath(lang, "/guides/")}"[^>]*>[^<]*</a>`);
   const nav = html.match(/<nav class="nav"[\s\S]*?<\/nav>/)?.[0];
   if (!nav || !guides.test(nav)) throw new Error(`story page ${path}: guides link not found in the header nav`);
