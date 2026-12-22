@@ -41,6 +41,16 @@ export const LESSONS = [
     zh: ["外資大賣台積電，股價會一直跌嗎？", "外資兩次大賣台積電，五個交易日後一次幾乎沒動，一次漲了一成。先猜，再看外資、投信、自營商每天怎麼推箱子。"]
   },
   {
+    slug: "earnings",
+    path: "/learn/earnings/",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    app: { zh: ["財報", "公司的生意變好還是變差。", "股價明天會漲還是會跌。"], en: ["earnings", "Whether the business did better or worse.", "Whether the stock will rise or fall tomorrow."] },
+    tag: { en: "Earnings", zh: "財報" },
+    en: ["Netflix made more money. Will it surely rise tomorrow?", "Read a company’s report card, guess the move, then open the envelope. Netflix and Amazon both had more revenue than a year earlier. Next day, one fell and one rose."],
+    zh: ["Netflix 賺更多了，明天一定漲？", "看完公司自己的成績單，先猜漲跌，再打開信封。Netflix 和 Amazon 營收都比一年前多，隔天一家跌、一家漲。"]
+  },
+  {
     slug: "macd-kd",
     path: "/learn/macd-kd/",
     published: "2026-12-22",
@@ -49,6 +59,16 @@ export const LESSONS = [
     tag: { en: "MACD / KD", zh: "MACD／KD" },
     en: ["KD says up, MACD says not yet. Who’s right?", "Two friends look at Evergreen Marine, a shipping stock. The quick one reads KD and the slow one reads MACD. Tap to see what each saw that day."],
     zh: ["長榮：KD 說轉強，MACD 說還沒，聽誰的？", "兩個朋友看同一檔長榮：快的看 KD，慢的看 MACD。點一下，看他們那天各看到什麼。"]
+  },
+  {
+    slug: "bollinger",
+    path: "/learn/bollinger/",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    app: { zh: ["布林通道", "今天跟最近比，是不是跳得特別遠。", "這個價錢便不便宜。"], en: ["Bollinger Bands", "Whether today is unusually far above or below its recent average.", "Whether this price is cheap."] },
+    tag: { en: "Bollinger Bands", zh: "布林通道" },
+    en: ["MediaTek hit the “lower band.” Cheap now?", "Twice, MediaTek closed below its lower Bollinger Band. 20 trading days later it was 8.9% lower once and 8.4% higher once. Drag to watch the band."],
+    zh: ["聯發科跌到「下軌」，很便宜了嗎？", "聯發科兩次收盤掉到布林通道下軌外，20 個交易日後一次低 8.9%，一次高 8.4%。拖一拖，看橡皮筋變寬變窄。"]
   }
 ];
 
@@ -74,8 +94,10 @@ export const learnConfig = () => Object.fromEntries(LESSONS.map((l) => [l.slug, 
 export const NEXT_ASK = {
   "rsi>ma": { en: "RSI only looks at recent days. What shows up when you average most of a year?", zh: "RSI 只看最近一小段。把整年的價格平均起來，會看到什麼？" },
   "ma>institutions": { en: "Prices draw the line. So who is buying and who is selling?", zh: "線是價格畫出來的。那是誰在買、誰在賣？" },
-  "institutions>macd-kd": { en: "You know who is trading. Back to price: when two indicators disagree, which one do you listen to?", zh: "看完誰在買賣，回到價格本身：兩個指標說法不同時，聽誰的？" },
-  "macd-kd>rsi": { en: "You have met two indicators. What about the one people call “oversold”?", zh: "兩個指標都看過了。那個常被說成「超賣」的數字呢？" }
+  "institutions>earnings": { en: "You know who is trading. What about the company’s own report card?", zh: "看完誰在買賣，公司自己的成績單呢？" },
+  "earnings>macd-kd": { en: "Report cards come once a quarter. On a daily chart, what if two indicators argue?", zh: "成績單一季才一張。每天的圖上，兩個指標吵架時聽誰的？" },
+  "macd-kd>bollinger": { en: "You have met two indicators. What is that gold band saying?", zh: "兩個指標都看過了。那條像橡皮筋的線，又在說什麼？" },
+  "bollinger>rsi": { en: "The gold band says it fell far. Is that the same as “oversold”?", zh: "橡皮筋說它「掉得遠」。那常聽到的「超賣」，是同一回事嗎？" }
 };
 
 export const PAGES = [
@@ -412,7 +434,7 @@ export const PAGES = [
         <dt>Annualized yield</dt><dd>An option premium expressed as a yearly percentage of the strike: premium ÷ strike × 365 ÷ days to expiry. Useful for comparing contracts of similar length; misleading for very short ones.</dd>
         <dt>Assignment</dt><dd>What happens when the buyer of an option exercises it. A put seller who is assigned must buy the shares at the strike; a call seller must sell them.</dd>
         <dt>Benchmark</dt><dd>The index a market is measured against. The US report uses the SPY exchange-traded fund; the Taiwan report uses the TAIEX.</dd>
-        <dt>Bollinger Bands</dt><dd>A 20-day moving average with a band two standard deviations above and below it. Price near the lower band is low relative to its own recent range.</dd>
+        <dt>[Bollinger Bands](learn:bollinger)</dt><dd>A 20-day moving average with a band two standard deviations above and below it. Price near the lower band is low relative to its own recent range.</dd>
         <dt>Breadth</dt><dd>How widely a market move is shared. DappGo's main breadth figure is the share of tracked tickers priced above their own 20-day moving average.</dd>
         <dt>Cash-secured put</dt><dd>Selling a put while holding enough cash to buy the shares at the strike if assigned.</dd>
         <dt>Composite score</dt><dd>The 0 to 100 score the options report uses to rank contracts on one day, combining yield, distance from the share price, delta and time decay. See <a href="${p("/guides/how-dappgo-computes-signals/")}">the methodology</a>.</dd>
@@ -420,6 +442,7 @@ export const PAGES = [
         <dt>Covered call</dt><dd>Selling a call against shares already owned.</dd>
         <dt>Days to expiry (DTE)</dt><dd>Calendar days until an option contract expires.</dd>
         <dt>Delta</dt><dd>How much an option's price changes for a one-dollar change in the share price. Its absolute value is also a rough estimate of the chance the option finishes in the money.</dd>
+        <dt>[Earnings report](learn:earnings)</dt><dd>A company's regular report of how its business did: revenue, earnings per share and, often, what it expects next.</dd>
         <dt>[Foreign investors, investment trusts, dealers](learn:institutions)</dt><dd>The three institutional groups whose daily net buying and selling Taiwan's exchange publishes. Investment trusts are domestic fund managers; dealers are securities firms trading their own accounts.</dd>
         <dt>Historical volatility</dt><dd>The annualized standard deviation of a stock's daily returns over a past window, 20 sessions in DappGo's reports.</dd>
         <dt>Implied volatility (IV)</dt><dd>The volatility that makes an option-pricing model match the option's market price. It reflects what the market is paying for uncertainty, not what will happen.</dd>
@@ -463,9 +486,10 @@ export const PAGES = [
         <dt>中位數漲跌幅</dt><dd>追蹤標的單日漲跌幅的中間值：一半高於它，一半低於它。</dd>
         <dt>市場廣度</dt><dd>一波走勢有多少標的共同參與。DappGo 的主要廣度數字，是價格高於自身 20 日均線的追蹤標的比例。</dd>
         <dt>市場環境</dt><dd>DappGo 對大盤背景的單詞判讀（風險偏好、風險規避、中性或訊號分歧），由指數的均線位置、波動與廣度算出。</dd>
-        <dt>布林通道</dt><dd>20 日均線上下各兩個標準差形成的通道。價格貼近下緣，代表相對於自身近期區間偏低。</dd>
+        <dt>[布林通道](learn:bollinger)</dt><dd>20 日均線上下各兩個標準差形成的通道。價格貼近下緣，代表相對於自身近期區間偏低。</dd>
         <dt>年化報酬</dt><dd>把選擇權權利金換算成履約價的年百分比：權利金 ÷ 履約價 × 365 ÷ 到期天數。適合比較天期相近的合約；用在極短天期時容易誤導。</dd>
         <dt>交易日</dt><dd>交易所的一個營業日。檔案頁依交易日歸檔，而不是依報告產生的日期。</dd>
+        <dt>[財報](learn:earnings)</dt><dd>公司定期公布的成績單：營收、每股盈餘，常附上對下一季的預期。</dd>
         <dt>[均線](learn:ma)</dt><dd>最近 N 個交易日收盤價的平均。20 日均線反映短期趨勢，200 日均線（年線）反映長期趨勢。</dd>
         <dt>到期天數（DTE）</dt><dd>距離選擇權合約到期的日曆天數。</dd>
         <dt>指數基準</dt><dd>衡量市場所用的指數。美股報告使用 SPY ETF，台股報告使用加權指數。</dd>

@@ -47,6 +47,22 @@
    "Why they did it, or what happens next."
   ]
  },
+ "earnings": {
+  "written": true,
+  "path": "earnings",
+  "zh": [
+   "財報",
+   "Netflix 賺更多了，明天一定漲？",
+   "公司的生意變好還是變差。",
+   "股價明天會漲還是會跌。"
+  ],
+  "en": [
+   "earnings",
+   "Netflix made more money. Will it surely rise tomorrow?",
+   "Whether the business did better or worse.",
+   "Whether the stock will rise or fall tomorrow."
+  ]
+ },
  "macd-kd": {
   "written": true,
   "path": "macd-kd",
@@ -61,6 +77,22 @@
    "KD says up, MACD says not yet. Who’s right?",
    "Which way the fast-reacting and the slow-reacting indicators each point right now.",
    "Which one is right, or what happens next."
+  ]
+ },
+ "bollinger": {
+  "written": true,
+  "path": "bollinger",
+  "zh": [
+   "布林通道",
+   "聯發科跌到「下軌」，很便宜了嗎？",
+   "今天跟最近比，是不是跳得特別遠。",
+   "這個價錢便不便宜。"
+  ],
+  "en": [
+   "Bollinger Bands",
+   "MediaTek hit the “lower band.” Cheap now?",
+   "Whether today is unusually far above or below its recent average.",
+   "Whether this price is cheap."
   ]
  }
 }
