@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { esc, localPath, ORIGIN, renderPage, UI } from "./lib/content-shell.mjs";
 import { learnConfig, learnLinks, LESSONS, PAGES } from "./lib/guides-content.mjs";
-import { coverPath, renderHomeLearn, renderStory } from "./lib/story-render.mjs";
+import { coverPath, IN_APP_SCRIPT, renderHomeLearn, renderStory } from "./lib/story-render.mjs";
 import { replaceRegion } from "./lib/home-html.mjs";
 import { faqJsonLd } from "./lib/faq-content.mjs";
 import { renderLlmsFull } from "./lib/llms-full.mjs";
@@ -69,7 +69,8 @@ ${c.items.map(([href, name, text]) => `        <li><a href="${p(href)}">${esc(na
     : page.path === "/about/"
       ? [{ "@context": "https://schema.org", "@type": "Organization", name: "DappGo", url: ORIGIN, logo: `${ORIGIN}/icons/icon-512.png`, email: "admin@dappgo.com", founder: { "@type": "Person", name: "Yenlung Lai" }, address: { "@type": "PostalAddress", addressRegion: "CA", addressCountry: "US" }, sameAs: ["https://www.facebook.com/dappgo", "https://www.instagram.com/dappgo/", "https://www.threads.com/@dappgo", "https://www.linkedin.com/company/dappgo/", "https://www.youtube.com/@DappGo", "https://www.youtube.com/@DappGoTW", "https://www.crunchbase.com/organization/dappgo", "https://rss.dappgo.com/en/", "https://rss.dappgo.com/zh/", "https://www.instagram.com/dappgo_tw/"] }]
       : [];
-  return renderPage({ lang, path: page.path, title: c.title, description: c.description, section: page.section, ads: page.ads, ogType: page.updated ? "article" : "website", crumbs, body: `${head}\n${learnLinks(lang, main)}${updated}`, jsonld, generator: "build-content.mjs", extraCss: c.cards ? ["/assets/content/learn.css"] : [] });
+  const html = renderPage({ lang, path: page.path, title: c.title, description: c.description, section: page.section, ads: page.ads, ogType: page.updated ? "article" : "website", crumbs, body: `${head}\n${learnLinks(lang, main)}${updated}`, jsonld, generator: "build-content.mjs", extraCss: c.cards ? ["/assets/content/learn.css"] : [] });
+  return c.cards ? html.replace("</head>", `  ${IN_APP_SCRIPT}\n  </head>`) : html;
 }
 
 function sitemapEntry(enPath, lastmod, changefreq, priority) {
