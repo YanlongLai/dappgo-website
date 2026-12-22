@@ -20,7 +20,7 @@ const CSP_ADS =
 export const UI = {
   en: {
     htmlLang: "en", ogLocale: "en_US", ogLocaleAlt: "zh_TW", skip: "Skip to content", homeLabel: "DappGo home", home: "Home",
-    reports: "Reports", guides: "Guides", podcast: "Podcast", apps: "Apps", about: "About", langName: "中文", langLabel: "切換至繁體中文",
+    reports: "Reports", guides: "Guides", learn: "Learn", podcast: "Podcast", apps: "Apps", about: "About", langName: "中文", langLabel: "切換至繁體中文",
     footReports: "Daily reports", footGuides: "Guides", footCompany: "DappGo", footLegal: "Support and legal",
     us: "US stocks", tw: "Taiwan stocks", options: "US options", allReports: "All reports", allGuides: "All guides",
     editorial: "Editorial policy and methodology", ai: "How we use AI", contact: "Contact", support: "Support", privacy: "Privacy", terms: "Terms",
@@ -29,7 +29,7 @@ export const UI = {
   },
   zh: {
     htmlLang: "zh-Hant", ogLocale: "zh_TW", ogLocaleAlt: "en_US", skip: "跳至主要內容", homeLabel: "DappGo 首頁", home: "首頁",
-    reports: "每日報告", guides: "閱讀指南", podcast: "播客", apps: "App", about: "關於", langName: "EN", langLabel: "Switch to English",
+    reports: "每日報告", guides: "閱讀指南", learn: "學習", podcast: "播客", apps: "App", about: "關於", langName: "EN", langLabel: "Switch to English",
     footReports: "每日報告", footGuides: "閱讀指南", footCompany: "DappGo", footLegal: "支援與法律",
     us: "美股", tw: "台股", options: "美股選擇權", allReports: "全部報告", allGuides: "全部指南",
     editorial: "編輯政策與方法", ai: "AI 使用說明", contact: "聯絡我們", support: "客服支援", privacy: "隱私權政策", terms: "服務條款",
@@ -66,7 +66,7 @@ function breadcrumbs(lang, crumbs) {
 }
 
 /**
- * @param {object} page  lang, path (English path, e.g. "/guides/glossary/"), title, description, section ("reports"|"guides"|"about"|null),
+ * @param {object} page  lang, path (English path, e.g. "/guides/glossary/"), title, description, section ("reports"|"guides"|"learn"|"about"|null),
  *                       crumbs [{name, href}], body (HTML), ads (boolean), jsonld (array of objects), ogType, generator (script name),
  *                       alternates (default true: hreflang pair with the other language; false for a page with no translation),
  *                       langHref (where the language switch goes; default this path in the other language), ogImage (absolute URL),
@@ -153,6 +153,7 @@ ${extraCss.map((href) => `    <link rel="stylesheet" href="${href}?v=${ASSET_VER
         <nav class="nav" aria-label="Main">
           ${nav("reports", p("/reports/"), ui.reports)}
           ${nav("guides", p("/guides/"), ui.guides)}
+          ${nav("learn", p("/learn/"), ui.learn)}
           ${nav("podcast", p("/podcast/"), ui.podcast)}
           <a href="${p("/")}#products">${esc(ui.apps)}</a>
           ${nav("about", p("/about/"), ui.about)}

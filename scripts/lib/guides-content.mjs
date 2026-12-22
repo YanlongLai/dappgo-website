@@ -534,26 +534,22 @@ export const PAGES = [
     hub: true,
     lastmod: "2026-12-22",
     en: {
-      title: "Learn: stock indicators with real data | DappGo",
+      title: "Stock indicators, with real prices | DappGo",
       description: "Short lessons on stock indicators, worked through with real closing prices. Educational material, not investment advice.",
-      kicker: "Learn",
-      h1: "Learn",
-      lede: "Stock indicators, worked through with real closing prices.",
+      crumb: "Learn",
+      h1: "Stock indicators, with real prices",
+      lede: "Short lessons, one question at a time, worked through day by day.",
       cards: LESSONS,
-      after: (p) => `<h2>Fact checks</h2>
-      <p><a href="${p("/factcheck/")}">Daily fact checks</a>: claims seen on X, each set beside what the sources show.</p>
-      <p>For how to read DappGo's own reports, see the <a href="${p("/guides/")}">guides</a>.</p>`
+      after: (p) => `<p>For how to read DappGo's own reports, see the <a href="${p("/guides/")}">guides</a>.</p>`
     },
     zh: {
-      title: "學習：用真實數據看懂股票指標｜DappGo",
+      title: "用真實股價，看懂股票指標｜DappGo",
       description: "用真實收盤價一步一步看懂常見股票指標的短篇課程。內容僅供學習參考，不是投資建議。",
-      kicker: "學習",
-      h1: "學習",
-      lede: "用真實收盤價，看懂常見的股票指標在說什麼。",
+      crumb: "學習",
+      h1: "用真實股價，看懂股票指標",
+      lede: "一篇回答一個問題，一天一天看指標怎麼變。",
       cards: LESSONS,
-      after: (p) => `<h2>查證</h2>
-      <p><a href="${p("/factcheck/")}">每日查證</a>：X 上流傳的說法，逐則對照資料來源。</p>
-      <p>想知道 DappGo 的報告怎麼讀，請看<a href="${p("/guides/")}">閱讀指南</a>。</p>`
+      after: (p) => `<p>想知道 DappGo 的報告怎麼讀，請看<a href="${p("/guides/")}">閱讀指南</a>。</p>`
     }
   },
   {

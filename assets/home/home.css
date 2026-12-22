@@ -521,3 +521,19 @@ html[lang="zh-Hant"] .pod-kicker { text-transform: none; letter-spacing: .02em; 
   .vid-card i { grid-column: 2; grid-row: 1 / span 2; }
   .vid-card::after { display: none; }
 }
+
+/* Newest lessons: a short strip between Listen & Watch and the products. */
+.learn-home { padding-block: 48px; border-top: 1px solid var(--line); }
+.learn-home h2 { font: 800 28px/1.2 var(--display); }
+.learn-home ul { list-style: none; margin: 16px 0 8px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.learn-home li a { display: block; height: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; }
+.learn-home li span { display: block; font-size: 13px; font-weight: 700; color: var(--muted); }
+.learn-home li b { display: block; margin-top: 4px; line-height: 1.4; }
+.learn-home li a:hover b, .learn-home li a:focus-visible b { text-decoration: underline; }
+/* The header links stay on one line without pushing the page sideways on narrow desktop windows. */
+@media (min-width: 821px) and (max-width: 1140px) {
+  .topbar-inner { gap: 12px; }
+  .nav { margin-left: 0; gap: 0; }
+  .nav a { padding-inline: 6px; white-space: nowrap; }
+  .topbar .live-chip { display: none; }
+}

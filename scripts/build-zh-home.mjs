@@ -3,7 +3,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { I18N, esc, renderPulseHtml } from "./lib/home-html.mjs";
+import { I18N, esc, renderPulseHtml, replaceRegion } from "./lib/home-html.mjs";
+import { renderHomeLearn } from "./lib/story-render.mjs";
 import { displayFontPreload, themeColorMeta } from "./lib/brand.mjs";
 
 // Swap exactly one occurrence, so a silent no-op cannot ship the English head on the Chinese page.
@@ -62,6 +63,7 @@ export function translateHome(english, pulse, catalog) {
   for (const [from, to] of ZH_SOCIAL) html = swapOnce(html, `<a href="${from}" target="_blank"`, `<a href="${to}" target="_blank"`);
   html = html.replace(/(<a class="lang" )[^>]*>[\s\S]*?<\/a>/,
     `$1href="/" data-lang-toggle hreflang="en" lang="en" aria-label="${esc(t.switchLanguage)}">${esc(t.languageName)}</a>`);
+  html = replaceRegion(html, "learn:home", renderHomeLearn("zh"));
   return renderPulseHtml(html, pulse, "zh", catalog);
 }
 

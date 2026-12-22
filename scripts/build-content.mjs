@@ -9,7 +9,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { esc, localPath, ORIGIN, renderPage, UI } from "./lib/content-shell.mjs";
 import { learnConfig, learnLinks, LESSONS, PAGES } from "./lib/guides-content.mjs";
-import { coverPath, renderStory } from "./lib/story-render.mjs";
+import { coverPath, renderHomeLearn, renderStory } from "./lib/story-render.mjs";
+import { replaceRegion } from "./lib/home-html.mjs";
 import { faqJsonLd } from "./lib/faq-content.mjs";
 import { renderLlmsFull } from "./lib/llms-full.mjs";
 import { renderDay, renderHub, renderMarketIndex } from "./lib/report-render.mjs";
@@ -45,10 +46,9 @@ function guidePage(lang, page) {
   const home = { name: ui.home, href: p("/") };
   const crumbs = page.section === "guides"
     ? page.hub ? [home, { name: ui.guides }] : [home, { name: ui.guides, href: p("/guides/") }, { name: c.h1 }]
-    : [home, { name: c.h1 }];
+    : [home, { name: c.crumb || c.h1 }];
   const head = `      <header class="doc-head">
-        <p class="doc-kicker">${esc(c.kicker)}</p>
-        <h1>${esc(c.h1)}</h1>
+${c.kicker ? `        <p class="doc-kicker">${esc(c.kicker)}</p>\n` : ""}        <h1>${esc(c.h1)}</h1>
         <p class="doc-lede">${esc(c.lede)}</p>
       </header>`;
   const cards = c.cards && `      <ul class="learn-cards">
@@ -174,6 +174,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (!fs.existsSync(llmsFile) || fs.readFileSync(llmsFile, "utf8") !== llms) {
     if (check) throw new Error("llms-full.txt is out of date; run node scripts/build-content.mjs");
     fs.writeFileSync(llmsFile, llms);
+    changed++;
+  }
+  // The homepage block that links the newest lessons.
+  for (const [lang, name] of [["en", "index.html"], ["zh", "zh/index.html"]]) {
+    const file = path.join(root, name);
+    const html = fs.readFileSync(file, "utf8");
+    const nextHtml = replaceRegion(html, "learn:home", renderHomeLearn(lang));
+    if (nextHtml === html) continue;
+    if (check) throw new Error(`${name} learn block is out of date; run node scripts/build-content.mjs`);
+    fs.writeFileSync(file, nextHtml);
     changed++;
   }
   const learnFile = path.join(root, "assets/learn/learn.json");
