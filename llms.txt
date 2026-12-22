@@ -45,6 +45,11 @@ Short stories worked through with real closing prices; educational, not investme
 - [Netflix made more money. Will it surely rise tomorrow?](https://dappgo.com/learn/earnings/) ([中文](https://dappgo.com/zh/learn/earnings/))
 - [KD says up, MACD says not yet. Who’s right?](https://dappgo.com/learn/macd-kd/) ([中文](https://dappgo.com/zh/learn/macd-kd/))
 - [MediaTek hit the “lower band.” Cheap now?](https://dappgo.com/learn/bollinger/) ([中文](https://dappgo.com/zh/learn/bollinger/))
+- [Is today’s move a big one?](https://dappgo.com/learn/daily-move/) ([中文](https://dappgo.com/zh/learn/daily-move/))
+- [33% below the high. What does that mean?](https://dappgo.com/learn/drawdown/) ([中文](https://dappgo.com/zh/learn/drawdown/))
+- [What are limit-up and limit-down?](https://dappgo.com/learn/limit/) ([中文](https://dappgo.com/zh/learn/limit/))
+- [Heavy trading. What does it mean?](https://dappgo.com/learn/volume/) ([中文](https://dappgo.com/zh/learn/volume/))
+- [The index rose. Why didn’t my stock?](https://dappgo.com/learn/breadth/) ([中文](https://dappgo.com/zh/learn/breadth/))
 
 ## Apps and web pages
 
