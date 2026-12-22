@@ -5,6 +5,9 @@ import { esc, localPath, ORIGIN, renderPage, UI } from "./content-shell.mjs";
 import { reportMediaSection } from "./media-render.mjs";
 
 const GENERATOR = "build-content.mjs";
+// Only the newest session of a market (no next record) is indexable and carries ad code. An older page keeps its
+// content and links but is "noindex, follow" and ad-free; the daily build rewrites it when a newer session arrives.
+const dayIndexing = (next) => (next ? { robots: "noindex, follow", ads: false } : { ads: true });
 const L = (lang, en, zh) => (lang === "zh" ? zh : en);
 const has = (v) => typeof v === "number" && Number.isFinite(v);
 const nf = (v, digits = 2, min = 0) => (has(v) ? v.toLocaleString("en-US", { minimumFractionDigits: min, maximumFractionDigits: digits }) : "—");
@@ -402,7 +405,7 @@ ${tickerList(lang, market, record, sorted, new Set([...record.screen.map((x) => 
 ${reportMediaSection(media, lang, market, record.session_date, record.tickers.map((r) => r.s))}${aboutSection(lang, record)}
 ${pager(lang, market, prev, next)}`;
 
-  return renderPage({ lang, path: dayPath(market, record.session_date), title, description, section: "reports", crumbs: crumbsFor(lang, market, record.session_date), body, ads: true, jsonld: [article(lang, record, title.replace(/ \| DappGo$|｜DappGo$/, ""), description)], generator: GENERATOR });
+  return renderPage({ lang, path: dayPath(market, record.session_date), title, description, section: "reports", crumbs: crumbsFor(lang, market, record.session_date), body, ...dayIndexing(next), jsonld: [article(lang, record, title.replace(/ \| DappGo$|｜DappGo$/, ""), description)], generator: GENERATOR });
 }
 
 // ───────────────────────── options ─────────────────────────
@@ -527,7 +530,7 @@ ${table(L(lang, "Five largest gains and five largest losses among the tracked un
 ${backtest}
 ${aboutSection(lang, record)}
 ${pager(lang, "options", prev, next)}`;
-  return renderPage({ lang, path: dayPath("options", record.session_date), title, description, section: "reports", crumbs: crumbsFor(lang, "options", record.session_date), body, ads: true, jsonld: [article(lang, record, title.replace(/ \| DappGo$|｜DappGo$/, ""), description)], generator: GENERATOR });
+  return renderPage({ lang, path: dayPath("options", record.session_date), title, description, section: "reports", crumbs: crumbsFor(lang, "options", record.session_date), body, ...dayIndexing(next), jsonld: [article(lang, record, title.replace(/ \| DappGo$|｜DappGo$/, ""), description)], generator: GENERATOR });
 }
 
 export const renderDay = (lang, record, prev, next, media = null) => (record.market === "options" ? renderOptionsDay(lang, record, prev, next) : renderEquityDay(lang, record, prev, next, media));

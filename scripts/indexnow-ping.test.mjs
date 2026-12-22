@@ -13,5 +13,6 @@ test("only changed sitemap pages are submitted", () => {
 });
 
 test("the live sitemap is readable", () => {
-  assert.ok(sitemapUrls(fs.readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8")).length > 100);
+  // Older daily report pages are not listed (they are noindex), so the floor covers the evergreen pages only.
+  assert.ok(sitemapUrls(fs.readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8")).length > 50);
 });
