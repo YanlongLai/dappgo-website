@@ -43,8 +43,8 @@ export const LESSONS = [
   {
     slug: "earnings",
     path: "/learn/earnings/",
-    published: "2026-12-23",
-    updated: "2026-12-23",
+    published: "2026-12-22",
+    updated: "2026-12-22",
     app: { zh: ["財報", "公司的生意變好還是變差。", "股價明天會漲還是會跌。"], en: ["earnings", "Whether the business did better or worse.", "Whether the stock will rise or fall tomorrow."] },
     tag: { en: "Earnings", zh: "財報" },
     en: ["Netflix made more money. Will it surely rise tomorrow?", "Read a company’s report card, guess the move, then open the envelope. Netflix and Amazon both had more revenue than a year earlier. Next day, one fell and one rose."],
@@ -63,8 +63,8 @@ export const LESSONS = [
   {
     slug: "bollinger",
     path: "/learn/bollinger/",
-    published: "2026-12-23",
-    updated: "2026-12-23",
+    published: "2026-12-22",
+    updated: "2026-12-22",
     app: { zh: ["布林通道", "今天跟最近比，是不是跳得特別遠。", "這個價錢便不便宜。"], en: ["Bollinger Bands", "Whether today is unusually far above or below its recent average.", "Whether this price is cheap."] },
     tag: { en: "Bollinger Bands", zh: "布林通道" },
     en: ["MediaTek hit the “lower band.” Cheap now?", "Twice, MediaTek closed below its lower Bollinger Band. 20 trading days later it was 8.9% lower once and 8.4% higher once. Drag to watch the band."],

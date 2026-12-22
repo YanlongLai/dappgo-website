@@ -269,7 +269,7 @@ html:root[lang="zh-Hant"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surfac
       <!--related-->
       </section>
       </div>
-      <p class="note">最後更新：2026-12-23。</p>
+      <p class="note">最後更新：2026-12-22。</p>
       <p class="disclaimer">DappGo 發布的內容僅供研究與學習參考，不構成投資建議、推薦或任何證券的買賣要約。報價可能延遲或有誤，實際操作前請以券商或交易所資料為準。過去結果不代表未來表現。</p>
 <script>(function(S){
 var rm=document.documentElement.classList.contains("rm"),gs=document.getElementById("gs");
