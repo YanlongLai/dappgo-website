@@ -7,4 +7,6 @@ not part of the live site structure, carry `noindex, nofollow`, leave out the an
 - `index.html`: list of the samples.
 - Charts are inline SVG drawn from the lessons' chart data (light and dark, data table on demand).
 
+The public lessons are the stories under `/learn/` and `/zh/learn/` (sources in `scripts/stories/`); the two `rsi.html` files here only redirect to `/learn/rsi/`.
+
 Generated outside this repo; do not edit by hand. Draft PR: review only, do not merge.

@@ -7,6 +7,55 @@ import { COMPANY_FAQ } from "./faq-content.mjs";
 const esc = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const faqBody = (items) => items.map(([q, a]) => `\n      <h2>${esc(q)}</h2>\n      <p>${esc(a)}</p>`).join("");
 
+// The published stories, in reading order. /learn/, the story pages' further-reading cards and the sitemap
+// follow this list; see scripts/lib/story-render.mjs for how to publish another one.
+export const LESSONS = [
+  {
+    slug: "rsi",
+    path: "/learn/rsi/",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    tag: { en: "RSI", zh: "RSI" },
+    en: ["TSMC is “oversold.” Is it a bargain?", "TSMC’s RSI fell below 30 twice in November 2026. Ten trading days later it was lower once and higher once. See the real closes, day by day."],
+    zh: ["台積電跌到「超賣」，可以撿便宜嗎？", "2026 年 11 月台積電兩次 RSI 跌破 30，一次 10 個交易日後較低，一次較高。用真實收盤價一天一天看。"]
+  },
+  {
+    slug: "ma",
+    path: "/learn/ma/",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    tag: { en: "Moving average", zh: "均線" },
+    en: ["Dad says Hon Hai broke its “yearly line”", "Change the days in a moving average, then see real closing prices after Hon Hai fell below its 200-day average twice in 2026."],
+    zh: ["爸爸說鴻海「跌破年線」了", "拉拉看均線的天數，再看鴻海 2026 年兩次跌破 200 日線之後的真實收盤價。"]
+  },
+  {
+    slug: "institutions",
+    path: "/learn/institutions/",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    tag: { en: "Big three investors", zh: "三大法人" },
+    en: ["Foreign investors are selling TSMC. Will it keep falling?", "Twice, foreign investors sold lots of TSMC. Five trading days later the price had barely moved once, and was up about 10% once. Guess, then watch the big three push."],
+    zh: ["外資大賣台積電，股價會一直跌嗎？", "外資兩次大賣台積電，五個交易日後一次幾乎沒動，一次漲了一成。先猜，再看外資、投信、自營商每天怎麼推箱子。"]
+  },
+  {
+    slug: "macd-kd",
+    path: "/learn/macd-kd/",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    tag: { en: "MACD / KD", zh: "MACD／KD" },
+    en: ["KD says up, MACD says not yet. Who’s right?", "Two friends look at Evergreen Marine, a shipping stock. The quick one reads KD and the slow one reads MACD. Tap to see what each saw that day."],
+    zh: ["長榮：KD 說轉強，MACD 說還沒，聽誰的？", "兩個朋友看同一檔長榮：快的看 KD，慢的看 MACD。點一下，看他們那天各看到什麼。"]
+  }
+];
+
+// The question on a story's "next story" card, by "from>to".
+export const NEXT_ASK = {
+  "rsi>ma": { en: "RSI only looks at recent days. What shows up when you average most of a year?", zh: "RSI 只看最近一小段。把整年的價格平均起來，會看到什麼？" },
+  "ma>institutions": { en: "Prices draw the line. So who is buying and who is selling?", zh: "線是價格畫出來的。那是誰在買、誰在賣？" },
+  "institutions>macd-kd": { en: "You know who is trading. Back to price: when two indicators disagree, which one do you listen to?", zh: "看完誰在買賣，回到價格本身：兩個指標說法不同時，聽誰的？" },
+  "macd-kd>rsi": { en: "You have met two indicators. What about the one people call “oversold”?", zh: "兩個指標都看過了。那個常被說成「超賣」的數字呢？" }
+};
+
 export const PAGES = [
   {
     path: "/guides/how-to-read-the-daily-stock-report/",
@@ -44,6 +93,7 @@ export const PAGES = [
 
       <h2>Momentum extremes</h2>
       <p>This section lists tickers whose 14-day RSI is at or below 30, or at or above 70, with the distance of the price from its 20-day average and its position inside the 52-week range. An RSI below 30 means selling has dominated the last fourteen sessions. It is often called oversold, which suggests a rebound is due. It is not due. In a persistent decline RSI can stay under 30 for weeks. Use the list to find where pressure is concentrated, then look at the 52-week position to see whether the stock is near the bottom of its range or simply cooling off near the top.</p>
+      <p>The lesson <a href="${p("/learn/rsi/")}">TSMC is “oversold.” Is it a bargain?</a> works through this with real prices.</p>
 
       <h2>Mean-reversion screen</h2>
       <p>The screen names up to three tickers that meet all of four conditions at once: price below the 20-day average, RSI between 30 and 55, a first sign of momentum turning up, and volatility that is not high relative to the rest of the universe. It then ranks the matches by a score. The page prints the conditions each match met.</p>
@@ -89,6 +139,7 @@ export const PAGES = [
 
       <h2>動能極端值</h2>
       <p>這一段列出 14 日 RSI 在 30 以下或 70 以上的標的，並附上價格與 20 日均線的乖離，以及在 52 週區間中的位置。RSI 低於 30 代表過去十四個交易日賣壓居多，常被稱為「超賣」，聽起來像是該反彈了。其實未必。在持續下跌的走勢中，RSI 可以連續幾週低於 30。這份清單的用途是找出壓力集中在哪裡，再搭配 52 週位置，判斷股價是貼近區間底部，還是只是在高檔降溫。</p>
+      <p>想用真實股價看一次，請讀<a href="${p("/learn/rsi/")}">台積電跌到「超賣」，可以撿便宜嗎？</a></p>
 
       <h2>均值回歸篩選</h2>
       <p>篩選最多列出三檔同時符合四項條件的標的：價格低於 20 日均線、RSI 介於 30 至 55、動能出現轉強的初步跡象，以及波動相對於追蹤範圍不算高。符合者再依分數排序，頁面會列出每一檔符合的條件。</p>
@@ -435,7 +486,8 @@ export const PAGES = [
         ["/guides/how-dappgo-computes-signals/", "How DappGo computes its signals", "The exact rules and thresholds behind every label and score in the reports."],
         ["/guides/glossary/", "Glossary", "Plain definitions of the terms used across the reports."]
       ],
-      after: (p) => `<p>The guides describe the reports as they are built today. To see them applied, open any session in the <a href="${p("/reports/")}">report archive</a>.</p>`
+      after: (p) => `<p>The guides describe the reports as they are built today. To see them applied, open any session in the <a href="${p("/reports/")}">report archive</a>.</p>
+      <p>New to RSI? Start with the lesson <a href="${p("/learn/rsi/")}">TSMC is “oversold.” Is it a bargain?</a></p>`
     },
     zh: {
       title: "DappGo 市場報告閱讀指南｜DappGo",
@@ -449,7 +501,33 @@ export const PAGES = [
         ["/guides/how-dappgo-computes-signals/", "DappGo 訊號怎麼算", "報告中每個標籤與分數背後的確切規則與門檻。"],
         ["/guides/glossary/", "名詞解釋", "以白話定義報告中用到的名詞。"]
       ],
-      after: (p) => `<p>這些指南描述的是報告目前的做法。想看實際套用的結果，請打開<a href="${p("/reports/")}">報告檔案庫</a>中的任一交易日。</p>`
+      after: (p) => `<p>這些指南描述的是報告目前的做法。想看實際套用的結果，請打開<a href="${p("/reports/")}">報告檔案庫</a>中的任一交易日。</p>
+      <p>不熟悉 RSI？先看這一課：<a href="${p("/learn/rsi/")}">台積電跌到「超賣」，可以撿便宜嗎？</a></p>`
+    }
+  },
+  {
+    path: "/learn/",
+    section: "learn",
+    ads: false,
+    hub: true,
+    lastmod: "2026-12-22",
+    en: {
+      title: "Stock indicators, with real prices | DappGo",
+      description: "Short lessons on stock indicators, worked through with real closing prices. Educational material, not investment advice.",
+      crumb: "Learn",
+      h1: "Stock indicators, with real prices",
+      lede: "Short lessons, one question at a time, worked through day by day.",
+      cards: LESSONS,
+      after: (p) => `<p>For how to read DappGo's own reports, see the <a href="${p("/guides/")}">guides</a>.</p>`
+    },
+    zh: {
+      title: "用真實股價，看懂股票指標｜DappGo",
+      description: "用真實收盤價一步一步看懂常見股票指標的短篇課程。內容僅供學習參考，不是投資建議。",
+      crumb: "學習",
+      h1: "用真實股價，看懂股票指標",
+      lede: "一篇回答一個問題，一天一天看指標怎麼變。",
+      cards: LESSONS,
+      after: (p) => `<p>想知道 DappGo 的報告怎麼讀，請看<a href="${p("/guides/")}">閱讀指南</a>。</p>`
     }
   },
   {

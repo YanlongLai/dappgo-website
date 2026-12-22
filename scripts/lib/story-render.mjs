@@ -1,0 +1,122 @@
+// The public learn stories: scripts/stories/{en,zh}/<slug>.src is the story page as approved (prototype
+// markup); this turns it into /learn/<slug>/ and /zh/learn/<slug>/. The "further reading" cards are
+// built from LESSONS, so only published stories are ever linked.
+// To publish another story: copy its two pages to scripts/stories/, its cover to assets/learn/<slug>-cover.png,
+// add one LESSONS entry at its reading-order position, add the NEXT_ASK teasers the build asks for and the
+// llms.txt lines, then run node scripts/build-content.mjs.
+import fs from "node:fs";
+import { ASSET_VERSION, esc, GA_SNIPPET, localPath, ORIGIN, UI } from "./content-shell.mjs";
+import { LESSONS, NEXT_ASK } from "./guides-content.mjs";
+
+const read = (lang, slug) => fs.readFileSync(new URL(`../stories/${lang}/${slug}.src`, import.meta.url), "utf8");
+export const coverPath = (slug) => `/assets/learn/${slug}-cover.png`;
+
+// The homepage block: the three newest lessons (same date: the later one in LESSONS first).
+export function renderHomeLearn(lang) {
+  const t = lang === "zh" ? { h: "學習", all: "全部課程" } : { h: "Learn", all: "All lessons" };
+  const latest = [...LESSONS].reverse().sort((a, b) => b.published.localeCompare(a.published)).slice(0, 3);
+  const items = latest.map((l) => `            <li><a href="${localPath(lang, l.path)}"><span>${esc(l.tag[lang])}</span><b>${esc(l[lang][0])}</b></a></li>`).join("\n");
+  return `      <section class="learn-home" aria-labelledby="learn-title">
+        <div class="wrap">
+          <h2 id="learn-title">${t.h}</h2>
+          <ul>
+${items}
+          </ul>
+          <a class="open-link" href="${localPath(lang, "/learn/")}">${t.all} <span aria-hidden="true">→</span></a>
+        </div>
+      </section>`;
+}
+const TEXT = {
+  en: { next: "Next story", go: "Read the next story", learn: "Learn" },
+  zh: { next: "下一篇", go: "讀下一篇", learn: "學習" }
+};
+
+function swap(html, pattern, value, what) {
+  if (!pattern.test(html)) throw new Error(`story page: ${what} not found`);
+  return html.replace(pattern, () => value);
+}
+
+const titleOf = (html) => html.match(/<title>(.*?) \| DappGo<\/title>/)[1];
+
+function card(lang, lesson) {
+  const html = read(lang, lesson.slug);
+  const svg = html.match(/<div class="cover">(<svg[\s\S]*?<\/svg>)<\/div>/)[1]
+    .replace(/<filter[\s\S]*?<\/filter>/g, "").replace(/<path [^>]*filter="url\([^>]*\/>/g, "")
+    .replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true" focusable="false"');
+  return { svg, title: titleOf(html), href: localPath(lang, lesson.path), tag: lesson.tag[lang] };
+}
+
+// The next story in reading order gets the large card, the two after it the small ones.
+function related(lang, index) {
+  const after = [1, 2, 3].map((i) => LESSONS[(index + i) % LESSONS.length]).filter((l, i, all) => l !== LESSONS[index] && all.indexOf(l) === i);
+  const [next, ...rest] = after;
+  if (!next) return "";
+  const key = `${LESSONS[index].slug}>${next.slug}`;
+  const ask = NEXT_ASK[key]?.[lang];
+  if (!ask) throw new Error(`story page: add NEXT_ASK["${key}"] in scripts/lib/guides-content.mjs`);
+  const t = TEXT[lang];
+  const n = card(lang, next);
+  const tag = lang === "zh" ? `${t.next}・${n.tag}` : `${t.next} · ${n.tag}`;
+  const big = `<a class="next" href="${n.href}">${n.svg}<span class="txt"><span class="tag">${esc(tag)}</span><span class="ask">${esc(ask)}</span><span class="ttl">${n.title}</span><span class="go">${t.go}</span></span></a>`;
+  if (!rest.length) return big;
+  const small = rest.map((l) => card(lang, l)).map((c) => `<a class="small" href="${c.href}">${c.svg}<span class="txt"><span class="tag">${esc(c.tag)}</span><span class="ttl">${c.title}</span></span></a>`);
+  return `${big}\n      <div class="pair">${small.join("")}</div>`;
+}
+
+export function renderStory(lang, lesson) {
+  const index = LESSONS.indexOf(lesson);
+  const other = lang === "zh" ? "en" : "zh";
+  const ui = UI[lang];
+  const path = localPath(lang, lesson.path);
+  const url = ORIGIN + path;
+  const enUrl = ORIGIN + lesson.path;
+  const image = ORIGIN + coverPath(lesson.slug);
+  let html = read(lang, lesson.slug);
+  const title = titleOf(html);
+  const description = html.match(/<meta name="description" content="([^"]*)"/)[1];
+  const crumbName = html.match(/<li aria-current="page">([^<]*)<\/li>/)[1];
+
+  const ld = [
+    {
+      "@context": "https://schema.org", "@type": "BreadcrumbList",
+      itemListElement: [[ui.home, ORIGIN + localPath(lang, "/")], [TEXT[lang].learn, ORIGIN + localPath(lang, "/learn/")], [crumbName, url]]
+        .map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item }))
+    },
+    {
+      "@context": "https://schema.org", "@type": "Article", headline: title, description, image, inLanguage: ui.htmlLang,
+      datePublished: lesson.published, dateModified: lesson.updated, mainEntityOfPage: url,
+      author: { "@type": "Organization", name: "DappGo", url: ORIGIN + localPath(lang, "/about/") },
+      publisher: { "@type": "Organization", name: "DappGo", url: ORIGIN }
+    }
+  ].map((o) => `    <script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n");
+
+  html = html.replace(/<!-- Generated by [^>]*-->\r?\n/g, "")
+    .replace(/<!doctype html>/i, "<!doctype html>\n<!-- Generated by scripts/build-content.mjs from scripts/stories/; do not edit this file by hand. -->");
+  html = swap(html, /<meta name="robots" content="[^"]*" \/>/, `<meta name="robots" content="index, follow" />
+    <link rel="canonical" href="${url}" />
+    <link rel="alternate" hreflang="en" href="${enUrl}" />
+    <link rel="alternate" hreflang="zh-Hant" href="${ORIGIN + localPath("zh", lesson.path)}" />
+    <link rel="alternate" hreflang="x-default" href="${enUrl}" />`, "robots meta");
+  html = swap(html, /<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />
+    <meta property="og:image" content="${image}" />`, "og:image");
+  html = swap(html, /<meta property="og:locale" content="[^"]*" \/>/, `<meta property="og:locale" content="${ui.ogLocale}" />
+    <meta property="og:locale:alternate" content="${ui.ogLocaleAlt}" />`, "og:locale");
+  html = swap(html, /<\/head>/, `${GA_SNIPPET}\n${ld}\n  </head>`, "head end");
+  html = html.replace(/(\/assets\/(?:home|content)\/[a-z]+\.css)\?v=[\w-]+/g, `$1?v=${ASSET_VERSION}`);
+
+  // Story links move to their public addresses.
+  html = swap(html, /<a class="lang" href="[^"]*"/, `<a class="lang" href="${localPath(other, lesson.path)}"`, "language switch");
+  html = swap(html, /<a href="\/prototypes\/teaching\/index\.html">/, `<a href="${localPath(lang, "/learn/")}">`, "learn breadcrumb");
+  html = html.replace(/(<a\b[^>]*?\shref=")https:\/\/dappgo\.com\//g, "$1/");
+
+  const cards = related(lang, index);
+  html = swap(html, /<!--related-->/, cards, "further reading");
+  const guides = new RegExp(`<a href="(?:https://dappgo\\.com)?${localPath(lang, "/guides/")}"[^>]*>[^<]*</a>`);
+  const nav = html.match(/<nav class="nav"[\s\S]*?<\/nav>/)?.[0];
+  if (!nav || !guides.test(nav)) throw new Error(`story page ${path}: guides link not found in the header nav`);
+  html = html.replace(nav, () => nav.replace(guides, (a) => `${a}\n          <a href="${localPath(lang, "/learn/")}" aria-current="page">${TEXT[lang].learn}</a>`));
+  // Story styles come inline from the source; the site's own overrides load after them.
+  html = swap(html, /<\/head>/, `    <link rel="stylesheet" href="/assets/content/learn.css?v=${ASSET_VERSION}" />\n  </head>`, "head end");
+  if (/\/prototypes\//.test(html)) throw new Error(`story page ${path}: still links to a prototype`);
+  return html;
+}

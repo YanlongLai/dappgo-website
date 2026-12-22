@@ -9,6 +9,9 @@
 .crumbs { font-size: 13px; color: var(--muted); margin-bottom: clamp(20px, 3vw, 32px); }
 .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; }
 .crumbs li + li::before { content: "/"; margin-right: 8px; color: var(--dim); }
+/* Beat the .doc list rules, which would indent the trail and drop its second item. */
+.doc .crumbs ol { padding-left: 0; }
+.doc .crumbs li { margin: 0; font-size: 13px; display: flex; align-items: center; }
 .crumbs a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }
 .crumbs a:hover { color: var(--brand); }
 
