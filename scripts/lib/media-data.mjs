@@ -11,5 +11,8 @@ export function loadMedia(base = repoRoot) {
     const dir = path.join(base, "media/podcast", lang);
     return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^(\d{4}-\d{2}-\d{2}|show)\.webp$/.test(f)).map((f) => `${lang}/${f.replace(/\.webp$/, "")}`).sort() : [];
   });
+  // Long videos are listed by hand (newest first): the channel feed cannot tell them from podcast videos.
+  const file = path.join(base, "data/longform.json");
+  media.longform = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
   return media;
 }

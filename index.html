@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google.com https://static.cloudflareinsights.com https://ep2.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://pagead2.googlesyndication.com https://cloudflareinsights.com https://*.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://fundingchoicesmessages.google.com https://ep2.adtrafficquality.google; font-src 'self'; media-src 'self' https://rss.dappgo.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google.com https://static.cloudflareinsights.com https://ep2.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://pagead2.googlesyndication.com https://cloudflareinsights.com https://*.adtrafficquality.google; frame-src https://www.youtube-nocookie.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://fundingchoicesmessages.google.com https://ep2.adtrafficquality.google; font-src 'self'; media-src 'self' https://rss.dappgo.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com"
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0F1B3D" />
@@ -717,6 +717,11 @@ html[lang="zh-Hant"] .pod-kicker { text-transform: none; letter-spacing: .02em; 
 .chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font: 600 13px var(--body); color: var(--ink); text-decoration: none; transition: border-color .2s ease, color .2s ease, transform .2s var(--ease); }
 .chip:hover { border-color: var(--brand); color: var(--brand); transform: translateY(-1px); }
 .listen .open-link { font: 600 14px var(--body); color: var(--brand); text-decoration: none; }
+.feature { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; width: min(100%, 860px); justify-self: center; }
+.feature-play, .feature iframe { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius); overflow: hidden; background: var(--navy); }
+.feature-play img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.feature-play i { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--amber); color: var(--navy); font-style: normal; font-size: 22px; }
+.feature-note { font: 500 12px var(--label); color: var(--muted); }
 .vids { display: flex; flex-direction: column; gap: 16px; }
 .vid-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .vid { display: block; color: var(--ink); text-decoration: none; }
@@ -1177,6 +1182,6 @@ html[lang="zh-Hant"] .pod-kicker { text-transform: none; letter-spacing: .02em; 
     </footer>
 
     <script src="/assets/store-links.js?v=20261111-nrpg" defer></script>
-    <script src="/assets/home/home.js?v=20261222-brief" defer></script>
+    <script src="/assets/home/home.js?v=20261222-video" defer></script>
   </body>
 </html>
