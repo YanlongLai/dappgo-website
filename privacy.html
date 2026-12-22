@@ -370,11 +370,11 @@
     <div class="summary">
         <div class="lang-zh">
             <strong>重點摘要：</strong>
-            TW Stocks、US Stocks、Options Explorer、DappGo News 與 Number Merge 的資料流程不同。三款研究 App 不需要註冊帳號，自選清單與警示存在手機上。2.1.0 版起，「使用分析」與「傳送當機報告」是設定中的兩個開關：在歐洲經濟區、英國與瑞士，您同意前不會傳送；其他地區預設開啟，可隨時關閉。App 啟動時仍會傳送少量運作所需的資料，例如 Google 的安裝編號，詳見下方說明。推播需要在我們的伺服器保存推播 token 與一組匿名 ID。購買由 Apple 或 Google 結帳，並由 RevenueCat 驗證。廣告選擇由 Google 隱私表單、Apple 追蹤授權與裝置設定各自管理。AI 分析只使用公開市場數據。
+            TW Stocks、US Stocks、Options Explorer、DappGo News 與 Number Merge 的資料流程不同。三款研究 App 不需要註冊帳號，自選清單與警示存在手機上。2.1.0 版起，「使用分析」與「傳送當機報告」是設定中的兩個開關：在歐洲經濟區、英國與瑞士，您同意前不會傳送；其他地區預設開啟，可隨時關閉。Google 可能依使用分析提供我們年齡層、興趣等分組統計；研究 App 目前只在歐洲經濟區、英國與瑞士您同意後才會如此，DappGo News 的情況見其專節。App 啟動時仍會傳送少量運作所需的資料，例如 Google 的安裝編號，詳見下方說明。推播需要在我們的伺服器保存推播 token 與一組匿名 ID。購買由 Apple 或 Google 結帳，並由 RevenueCat 驗證。廣告選擇由 Google 隱私表單、Apple 追蹤授權與裝置設定各自管理。AI 分析只使用公開市場數據。
         </div>
         <div class="lang-en">
             <strong>TL;DR:</strong>
-            TW Stocks, US Stocks, Options Explorer, DappGo News, and Number Merge have different data flows. The three research apps need no sign-up, and your watchlist and alerts are stored on your phone. From version 2.1.0, “Usage analytics” and “Send crash reports” are two separate switches in Settings. In the EEA, the UK and Switzerland neither is sent before you consent; elsewhere both are on by default and you can turn them off anytime. The app still sends a small amount of data it needs to run when it starts, such as a Google installation ID; see below. Push notifications need a push token and an anonymous ID on our servers. Purchases are paid through Apple or Google and verified by RevenueCat. Advertising choices are handled separately by Google's privacy form, Apple's tracking permission, and device settings. AI research uses public market data only.
+            TW Stocks, US Stocks, Options Explorer, DappGo News, and Number Merge have different data flows. The three research apps need no sign-up, and your watchlist and alerts are stored on your phone. From version 2.1.0, “Usage analytics” and “Send crash reports” are two separate switches in Settings. In the EEA, the UK and Switzerland neither is sent before you consent; elsewhere both are on by default and you can turn them off anytime. Google may use usage analytics to give us grouped statistics such as age range and interests; in the research apps this currently happens only in the EEA, the UK and Switzerland after you consent, and DappGo News is described in its own section. The app still sends a small amount of data it needs to run when it starts, such as a Google installation ID; see below. Push notifications need a push token and an anonymous ID on our servers. Purchases are paid through Apple or Google and verified by RevenueCat. Advertising choices are handled separately by Google's privacy form, Apple's tracking permission, and device settings. AI research uses public market data only.
         </div>
     </div>
 
@@ -390,6 +390,22 @@
             <p><strong>歐洲經濟區、英國與瑞士</strong>：您在 Google 隱私表單中同意前，不會傳送使用分析事件或當機報告；當機報告只留在手機上。您不同意時，兩者都不傳送，尚未送出的當機報告會刪除。在這些地區，只打開開關並不夠，還需要您在表單中同意。</p>
             <p><strong>其他地區</strong>：兩者預設開啟，歡迎畫面會說明，您可隨時在設定中關閉。若您以前已關閉使用分析，當機報告也會維持關閉。</p>
             <p><strong>關閉之後</strong>：不再傳送新的使用分析事件。關閉開關那一次使用期間產生的當機報告，仍可能在下次啟動時送出。關閉不會自動刪除已經送出的資料。</p>
+            <h3>受眾統計（Google signals）與位置、裝置資訊</h3>
+            <p>研究 App 使用的 Google Analytics 開啟了「Google signals」，讓我們了解使用者的大致組成，用來改善 App。要同時符合以下條件，Google 才可能把您的使用分析資料和它掌握的資訊連結起來：</p>
+            <ul>
+                <li>「使用分析」開啟，而且 App 已給 Google Analytics「在裝置上儲存與讀取廣告用資訊」的許可。目前 App 只在<strong>歐洲經濟區、英國與瑞士</strong>、且您在 Google 隱私表單中同意這項用途後給予許可。其他地區 App 不給這項許可，因此不會做這種連結。</li>
+                <li>Google 用來連結的是裝置的廣告 ID（iPhone 與 iPad 還需要您允許追蹤），以及已登入 Google 帳戶、且開啟個人化廣告者的帳戶資訊。</li>
+            </ul>
+            <p>這類資料我們只看到分組後的統計，例如年齡層、性別和興趣類別，不會知道某一個人的年齡或興趣。人數太少時，Google 可能不顯示數字。</p>
+            <p><strong>位置與裝置資訊</strong>：只要使用分析開啟（不分地區），Google 也會記錄由 IP 位址推估的城市等大略位置，以及裝置品牌、型號、系統版本、螢幕解析度等。App 不使用 GPS。</p>
+            <p>研究 App 不會把您的姓名、email、電話或使用者 ID 傳給 Google Analytics。</p>
+            <p><strong>如何關閉</strong>：</p>
+            <ul>
+                <li>App 的「設定 → 隱私」關閉「使用分析」，之後就不再傳送。</li>
+                <li>iPhone 與 iPad：「設定 → 隱私權與安全性 → 追蹤」，關閉本 App 的追蹤。</li>
+                <li>Android：「設定 → Google → 所有服務 → 廣告」刪除廣告 ID（名稱可能因機型而異）。</li>
+                <li>Google 帳戶：在<a href="https://myadcenter.google.com/" target="_blank" rel="noopener">我的廣告中心</a>關閉個人化廣告；在<a href="https://myactivity.google.com/" target="_blank" rel="noopener">我的活動</a>查看或刪除帳戶保存的活動紀錄。刪除帳戶活動不等於刪除已送到我們 Analytics 的資料；後者請來信 <a href="mailto:admin@dappgo.com">admin@dappgo.com</a>。</li>
+            </ul>
             <h3>回答表單前也會傳送的資料</h3>
             <p>無論您在哪裡、是否已回答隱私表單，App 都會連線到以下服務：</p>
             <ul>
@@ -417,6 +433,22 @@
             <p><strong>In the EEA, the UK and Switzerland</strong>, no usage analytics events or crash reports are sent before you consent in Google's privacy form; crash reports stay on your phone. If you refuse, neither is sent, and unsent crash reports are deleted. In these regions turning on a switch is not enough: you also need to consent in the form.</p>
             <p><strong>Elsewhere</strong>, both are on by default. The welcome screen says so, and you can turn them off in Settings anytime. If you had turned analytics off before, crash reports stay off too.</p>
             <p><strong>After you turn a switch off</strong>, no new usage analytics events are sent. A crash report from the session in which you turned crash reports off may still be sent at the next start. Turning a switch off does not automatically delete data that was already sent.</p>
+            <h3>Audience statistics (Google signals), location and device information</h3>
+            <p>“Google signals” is turned on in the Google Analytics property of the research apps, so that we can understand who our users are as a group and improve the apps. Google may link your usage analytics data with information it holds only when all of the following apply:</p>
+            <ul>
+                <li>“Usage analytics” is on, and the app has given Google Analytics permission to store and read advertising information on your device. Today the app gives this permission only <strong>in the EEA, the UK and Switzerland</strong>, after you consent to that purpose in Google's privacy form. Elsewhere the app does not give it, so no such linking takes place.</li>
+                <li>Google links through the device's advertising ID (on iPhone and iPad only if you also allow tracking), and through account information of people who are signed in to a Google Account with personalized ads turned on.</li>
+            </ul>
+            <p>From this we see only grouped statistics, such as age range, gender and interest categories. We do not learn the age or interests of any particular person. Google may hide figures when the group is too small.</p>
+            <p><strong>Location and device information</strong>: whenever usage analytics is on (in every region), Google also records an approximate location such as your city, inferred from your IP address, and your device brand, model, system version, screen resolution and similar details. The apps do not use GPS.</p>
+            <p>The research apps do not send your name, email, phone number or a user ID to Google Analytics.</p>
+            <p><strong>How to switch it off</strong>:</p>
+            <ul>
+                <li>Turn off “Usage analytics” in the app under Settings → Privacy. Nothing more is sent after that.</li>
+                <li>iPhone and iPad: Settings → Privacy &amp; Security → Tracking, and turn tracking off for the app.</li>
+                <li>Android: Settings → Google → All services → Ads, and delete the advertising ID (names can differ between phones).</li>
+                <li>Google Account: turn off personalized ads in <a href="https://myadcenter.google.com/" target="_blank" rel="noopener">My Ad Center</a>; see or delete the activity saved in your account in <a href="https://myactivity.google.com/" target="_blank" rel="noopener">My Activity</a>. Deleting account activity does not delete data already sent to our Analytics; email <a href="mailto:admin@dappgo.com">admin@dappgo.com</a> for that.</li>
+            </ul>
             <h3>What is sent even before you answer the form</h3>
             <p>Wherever you are, and whether or not you have answered the privacy form, the app contacts these services:</p>
             <ul>
@@ -546,11 +578,17 @@
     <div class="lang-zh">
         <h2>DappGo News（News Markets）</h2>
         <p>DappGo News 不需要帳號。Firebase Analytics 只在 UMP 同意狀態允許且您未在 App 內關閉分析時收集閱讀與廣告成效事件；在歐洲經濟區、英國與瑞士，您於隱私提示中同意前不會收集。App 也會在您開啟 AI 觀點時，把匿名閱讀次數（事件 ID、每天更換的隨機訪客 ID、市場、代號、語言、平台）送到 news.dappgo.com，用於統計熱門主題；不含廣告或裝置識別碼，關閉 App 內分析即停止並刪除此 ID。 首次開啟時，Google Firebase 會為這次安裝登記一組編號；它識別的是 App 的這次安裝，不含您的姓名或 email。分析開啟時，Google 會由 IP 位址推估大略位置。</p>
+        <p><strong>受眾統計（Google signals）</strong>：News 使用的 Google Analytics 也開啟了「Google signals」。分析開啟、且 App 已給 Google Analytics 廣告用的裝置儲存許可時，Google 可能用裝置的廣告 ID（iPhone 與 iPad 還需要您允許追蹤），以及已登入 Google 帳戶、且開啟個人化廣告者的帳戶資訊，把使用分析資料和它掌握的資訊連結起來。在歐洲經濟區、英國與瑞士，News 只在您於隱私表單中同意後給這項許可；在不需要這份同意的地區，App 會給這項許可。News 不給 Google Analytics「個人化廣告」的許可。這類資料我們只看到分組統計，例如年齡層、性別和興趣類別，不會知道某一個人的年齡或興趣。</p>
+        <p>分析開啟時，Google 記錄的大略位置可能到城市，也包括裝置品牌、型號與系統版本等。News 不會把您的姓名、email、電話或使用者 ID 傳給 Google Analytics。</p>
+        <p><strong>如何關閉</strong>：在 App 內關閉「匿名使用統計」。追蹤授權、Android 廣告 ID、我的廣告中心與我的活動的設定方式，同上方研究 App 的「如何關閉」。</p>
         <p>App 顯示 Google AdMob 廣告，廣告資料處理方式同上方 Google Mobile Ads 說明，並由 UMP 管理同意。選購「去除廣告」時由 Google Play 結帳，RevenueCat 以匿名 App User ID 驗證購買並接收廣告曝光與收益事件；DappGo 不接觸付款資訊。</p>
     </div>
     <div class="lang-en">
         <h2>DappGo News (News Markets)</h2>
         <p>DappGo News needs no account. Firebase Analytics collects reading and ad-performance events only when the UMP consent state allows it and you have not turned analytics off in the app; in the EEA, the UK and Switzerland nothing is collected until you consent in the privacy message. When you open an AI view, the app also sends an anonymous reading count (event ID, a random visitor ID that changes every day, market, ticker, language and platform) to news.dappgo.com to measure popular topics. It contains no advertising or device identifier; turning analytics off in the app stops it and deletes that ID. On first open, Google Firebase registers an ID for this installation; it identifies this copy of the app and contains no name or email. When analytics is on, Google derives an approximate location from your IP address.</p>
+        <p><strong>Audience statistics (Google signals)</strong>: “Google signals” is also turned on in the Google Analytics property News uses. When analytics is on and the app has given Google Analytics permission for advertising storage on your device, Google may link usage analytics data with information it holds, through the device's advertising ID (on iPhone and iPad only if you also allow tracking) and through account information of people signed in to a Google Account with personalized ads turned on. In the EEA, the UK and Switzerland News gives this permission only after you consent in the privacy form; where that consent is not required, the app gives it. News does not give Google Analytics permission for personalized advertising. From this we see only grouped statistics, such as age range, gender and interest categories, not the age or interests of any particular person.</p>
+        <p>When analytics is on, the approximate location Google records may be as detailed as your city, and it also records your device brand, model, system version and similar details. News does not send your name, email, phone number or a user ID to Google Analytics.</p>
+        <p><strong>How to switch it off</strong>: turn off “Anonymous usage metrics” in the app. For tracking permission, the Android advertising ID, My Ad Center and My Activity, see “How to switch it off” in the research apps section above.</p>
         <p>The app shows Google AdMob ads, handled as described for Google Mobile Ads in this policy, with consent managed by UMP. The optional "Remove ads" purchase is paid through Google Play; RevenueCat validates it with an anonymous App User ID and receives ad impression and revenue events. DappGo never receives payment details.</p>
     </div>
 
@@ -730,7 +768,7 @@
         <h2>第三方服務</h2>
         <ul>
             <li><strong>Google Analytics 4</strong>（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy</a>，Google LLC）— 網站匿名訪客分析，IP 已自動匿名化；資料中心 US。</li>
-            <li><strong>Firebase Analytics</strong>（Google LLC）— 研究 App 的使用分析，依上方說明與您的選擇；DappGo News 與 Number Merge 依 UMP 同意狀態。</li>
+            <li><strong>Firebase Analytics</strong>（Google LLC）— 研究 App 的使用分析（含 Google signals 受眾統計），依上方說明與您的選擇；DappGo News（同樣開啟 Google signals，見其專節）與 Number Merge 依 UMP 同意狀態。</li>
             <li><strong>Firebase Crashlytics</strong>（Google LLC）— 研究 App 的當機報告，依上方說明與您的選擇。</li>
             <li><strong>Firebase 安裝編號與匿名帳號</strong>（Google LLC）— 登記 App 的安裝編號，並為推播建立匿名帳號 ID。較早版本的匿名紀錄也曾存放於 Google。歐盟傳輸依 Google 的 DPF 認證與 Firebase DPA 中的 SCCs。</li>
             <li><strong>Apple Push Notification Service (APNs) 與 Firebase Cloud Messaging (FCM)</strong>（Apple Inc.／Google LLC）— 傳遞推播通知至您的 iOS／Android 裝置。我們在自己的伺服器保存推播 token，並透過 Apple／Google 伺服器傳送通知內容。Apple 不向我們透露您的 Apple ID。資料處理依 <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 隱私政策</a>規範。</li>
@@ -752,7 +790,7 @@
         <h2>Third parties</h2>
         <ul>
             <li><strong>Google Analytics 4</strong> (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy</a>, Google LLC) — anonymized website visitor analytics; IP anonymization enabled; US data center.</li>
-            <li><strong>Firebase Analytics</strong> (Google LLC) — usage analytics in the research apps, as described above and according to your choices; DappGo News and Number Merge follow the UMP consent state.</li>
+            <li><strong>Firebase Analytics</strong> (Google LLC) — usage analytics in the research apps (including Google signals audience statistics), as described above and according to your choices; DappGo News (Google signals also on, see its section) and Number Merge follow the UMP consent state.</li>
             <li><strong>Firebase Crashlytics</strong> (Google LLC) — crash reports in the research apps, as described above and according to your choices.</li>
             <li><strong>Firebase installation ID and anonymous accounts</strong> (Google LLC) — registers the app's installation ID and creates the anonymous account ID used for push. Anonymous records from older versions were also stored with Google. EU transfers are governed by Google's DPF certification and SCCs in the Firebase DPA.</li>
             <li><strong>Apple Push Notification Service (APNs) and Firebase Cloud Messaging (FCM)</strong> (Apple Inc. / Google LLC) — deliver push notifications to your iOS / Android device. We store the push token on our own servers and send the notification content through Apple's or Google's servers. Apple does not disclose your Apple ID to us. Governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's privacy policy</a>.</li>
