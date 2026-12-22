@@ -25,7 +25,7 @@ export const LESSONS = [
     path: "/learn/ma/",
     published: "2026-12-22",
     updated: "2026-12-22",
-    app: { zh: ["均線", "現在的價格比過去這段時間的平均高還是低。", "跌破或站上之後會怎樣。"], en: ["moving averages", "Whether the price is above or below its average over a period.", "What happens after it crosses the line."] },
+    app: { zh: ["均線", "現在的價格比過去這段時間的平均高還是低。", "跌破或站上之後會怎樣。"], en: ["Moving averages", "Whether the price is above or below its average over a period.", "What happens after it crosses the line."] },
     tag: { en: "Moving average", zh: "均線" },
     en: ["Dad says Hon Hai broke its “yearly line”", "Change the days in a moving average, then see real closing prices after Hon Hai fell below its 200-day average twice in 2026."],
     zh: ["爸爸說鴻海「跌破年線」了", "拉拉看均線的天數，再看鴻海 2026 年兩次跌破 200 日線之後的真實收盤價。"]
@@ -35,7 +35,7 @@ export const LESSONS = [
     path: "/learn/institutions/",
     published: "2026-12-22",
     updated: "2026-12-22",
-    app: { zh: ["三大法人", "大戶那幾天站在哪一邊。", "他們為什麼這樣做，也不能告訴你之後會怎樣。"], en: ["big investors", "Which side the big investors were on in those days.", "Why they did it, or what happens next."] },
+    app: { zh: ["三大法人", "外資、投信、自營商那幾天是買還是賣。", "他們為什麼這樣做，也不能告訴你之後會怎樣。"], en: ["institutional investors", "Whether institutional investors were buying or selling in those days.", "Why they did it, or what happens next."] },
     tag: { en: "Big three investors", zh: "三大法人" },
     en: ["Foreign investors are selling TSMC. Will it keep falling?", "Twice, foreign investors sold lots of TSMC. Five trading days later the price had barely moved once, and was up about 10% once. Guess, then watch the big three push."],
     zh: ["外資大賣台積電，股價會一直跌嗎？", "外資兩次大賣台積電，五個交易日後一次幾乎沒動，一次漲了一成。先猜，再看外資、投信、自營商每天怎麼推箱子。"]
@@ -45,7 +45,7 @@ export const LESSONS = [
     path: "/learn/macd-kd/",
     published: "2026-12-22",
     updated: "2026-12-22",
-    app: { zh: ["MACD／KD", "短線和較長一點的走勢，各自往哪邊。", "哪一個指標才是對的，也不能告訴你之後會怎樣。"], en: ["MACD and KD", "Which way the quick and the slower reading each point.", "Which one is right, or what happens next."] },
+    app: { zh: ["MACD／KD", "反應快的和反應慢的指標，現在各自往哪邊。", "哪一個指標才是對的，也不能告訴你之後會怎樣。"], en: ["MACD and KD", "Which way the fast-reacting and the slow-reacting indicators each point right now.", "Which one is right, or what happens next."] },
     tag: { en: "MACD / KD", zh: "MACD／KD" },
     en: ["KD says up, MACD says not yet. Who’s right?", "Two friends look at Evergreen Marine, a shipping stock. The quick one reads KD and the slow one reads MACD. Tap to see what each saw that day."],
     zh: ["長榮：KD 說轉強，MACD 說還沒，聽誰的？", "兩個朋友看同一檔長榮：快的看 KD，慢的看 MACD。點一下，看他們那天各看到什麼。"]
