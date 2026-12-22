@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import { renderHomeSnapshots } from "./render-pulse-html.mjs";
 import { GATEWAY, load } from "./lib/market-data.mjs";
+import { isForumStory } from "./lib/forum-sources.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -78,6 +79,7 @@ function news(market, { payload }) {
   for (const [symbol, ticker] of Object.entries(payload.ticker_data || {})) {
     for (const item of ticker.news || []) {
       if (!item.url || !/^https:\/\//.test(item.url) || !item.published_at_utc) continue;
+      if (isForumStory(item)) continue;
       // Headline, source name and outbound link only: compatible with link_and_source_name attribution.
       items.push({
         market, symbol, name: ticker.name || symbol, source: item.source, url: item.url, published_at_utc: item.published_at_utc,
