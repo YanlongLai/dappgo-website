@@ -66,6 +66,8 @@ test("long video card: own thumbnail, plain link until clicked, only for a langu
   const html = renderListen(media, "zh");
   const v = media.longform.zh[0];
   assert.match(html, new RegExp(`href="https://www\\.youtube\\.com/watch\\?v=${v.id}" data-play="${v.id}"`));
+  assert.ok(html.includes(`aria-label="播放：${v.title}"`), "the link says what it plays");
+  assert.match(renderListen({ ...media, longform: { en: [v] } }, "en"), /aria-label="Play: /);
   assert.ok(fs.existsSync(new URL(`../media/video/${v.id}.webp`, import.meta.url)), "thumbnail is committed");
   assert.doesNotMatch(renderListen({ ...media, longform: {} }, "zh"), /data-play/);
   assert.throws(() => renderListen({ ...media, longform: { zh: [{ ...v, id: "bad" }] } }, "zh"), /bad id/);

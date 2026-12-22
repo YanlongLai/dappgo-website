@@ -6,7 +6,7 @@ import { applyStoreLinks } from "./store-links.mjs";
 const L = {
   en: {
     latest: "Latest episode", ep: (n) => `Episode ${n}`, epShort: (n) => `Ep ${n}`, listenOn: "Listen on", allEpisodes: "All episodes",
-    videos: "Latest videos", subscribe: "Subscribe on YouTube", allVideos: "All videos", shorts: "Shorts", longVideo: "Latest story video", playNote: "The YouTube player loads only when you press play.",
+    videos: "Latest videos", subscribe: "Subscribe on YouTube", allVideos: "All videos", shorts: "Shorts", longVideo: "Latest story video", play: (title) => `Play: ${title}`, playNote: "The YouTube player loads only when you press play.",
     podcast: "Podcast", home: "Home", chapters: "Chapters", inEpisode: "In this episode", episodes: "Episodes",
     related: "Daily reports for this period", relatedMarket: "US stocks", app: "Follow these stocks in the app", appName: "US Stocks",
     hit: "Happened", miss: "Did not happen", open: "Open",
@@ -16,7 +16,7 @@ const L = {
   },
   zh: {
     latest: "最新一集", ep: (n) => `第 ${n} 集`, epShort: (n) => `第 ${n} 集`, listenOn: "收聽平台", allEpisodes: "全部集數",
-    videos: "最新影片", subscribe: "在 YouTube 訂閱", allVideos: "全部影片", shorts: "Shorts", longVideo: "最新長影片", playNote: "按下播放才會載入 YouTube 播放器。",
+    videos: "最新影片", subscribe: "在 YouTube 訂閱", allVideos: "全部影片", shorts: "Shorts", longVideo: "最新長影片", play: (title) => `播放：${title}`, playNote: "按下播放才會載入 YouTube 播放器。",
     podcast: "播客", home: "首頁", chapters: "本集章節", inEpisode: "本集重點", episodes: "全部集數",
     related: "這段期間的每日報告", relatedMarket: "台股", app: "在 App 追蹤這些股票", appName: "台股 App",
     hit: "成立", miss: "未成立", open: "開啟",
@@ -64,7 +64,7 @@ function longVideo(media, lang) {
   const t = L[lang];
   return `
             <div class="feature" data-reveal>
-              <a class="feature-play" href="https://www.youtube.com/watch?v=${v.id}" data-play="${v.id}" data-title="${esc(v.title)}" target="_blank" rel="noopener noreferrer">
+              <a class="feature-play" href="https://www.youtube.com/watch?v=${v.id}" data-play="${v.id}" data-title="${esc(v.title)}" aria-label="${esc(t.play(v.title))}" target="_blank" rel="noopener noreferrer">
                 <img src="/media/video/${v.id}.webp" width="1280" height="720" loading="lazy" decoding="async" alt="" />
                 <i aria-hidden="true">▶</i>
               </a>

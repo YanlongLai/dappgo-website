@@ -417,6 +417,7 @@
     frame.referrerPolicy = "strict-origin-when-cross-origin";
     frame.allowFullscreen = true;
     link.replaceWith(frame);
+    frame.focus();
   });
   window.addEventListener("resize", moveInk);
   document.fonts?.ready.then(moveInk);
