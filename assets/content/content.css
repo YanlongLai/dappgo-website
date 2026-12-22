@@ -119,3 +119,40 @@ html[lang="zh-Hant"] .doc h2, html[lang="zh-Hant"] .doc h3 { letter-spacing: 0; 
 @media (max-width: 640px) { .ep-head { grid-template-columns: 1fr; } .ep-cover { width: 160px; } .check { min-width: 64px; } }
 .report-pod span { color: var(--muted); }
 .report-pod a { font-weight: 600; }
+
+/* Report pages: the full ticker list, grouped by sector (assets/content/ticker-list.js adds the chips, search and row expansion) */
+.tk-tools { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 16px 0 10px; }
+.tk-tools[hidden], .tk-empty[hidden], .tk-sector[hidden], .tk tr[hidden] { display: none; }
+.tk-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tk-chip { font: 600 14px var(--body); color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.tk-chip b { font-weight: 700; margin-left: 4px; color: var(--muted); }
+.tk-chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.tk-chip[aria-pressed="true"] b { color: inherit; }
+.tk-search { flex: 1 1 200px; min-width: 0; font: 400 16px var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
+.tk-sector { border-top: 1px solid var(--line); }
+.tk-sector:last-of-type { border-bottom: 1px solid var(--line); }
+.tk-sector > summary { display: flex; align-items: baseline; gap: 14px; padding: 14px 4px; cursor: pointer; list-style: none; font: 600 16px var(--body); }
+.tk-sector > summary::-webkit-details-marker { display: none; }
+.tk-sector > summary::before { content: "▸"; color: var(--muted); font-size: 13px; width: 12px; transition: transform .15s; }
+.tk-sector[open] > summary::before { transform: rotate(90deg); }
+.tk-sname { flex: 1 1 auto; min-width: 0; }
+.tk-n { color: var(--muted); font-weight: 500; font-size: 14px; white-space: nowrap; }
+.tk-avg { min-width: 5.5em; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tk-sector .table-scroll { margin: 0 0 12px; }
+.tk-hit { background: color-mix(in srgb, var(--brand, #e8a33d) 20%, transparent); }
+.tk-empty { margin: 12px 0; }
+@media (max-width: 640px) {
+  .tk-table thead { display: none; }
+  .tk-table, .tk-table tbody { display: block; }
+  .tk-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 14px; padding: 9px 4px; border-top: 1px solid var(--line); cursor: pointer; }
+  .tk-table th, .tk-table td { display: block; padding: 0; border: 0; text-align: left; font-size: 15px; }
+  .tk-table th[scope="row"] { grid-column: 1; grid-row: 1; font-weight: 700; }
+  .tk-table td.name { grid-column: 1; grid-row: 2; color: var(--muted); font-size: 13px; }
+  .tk-table td.c-close { grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: right; font-variant-numeric: tabular-nums; }
+  .tk-table td.c-d1 { grid-column: 3; grid-row: 1 / span 2; align-self: center; text-align: right; min-width: 4.8em; font-variant-numeric: tabular-nums; }
+  .tk-table td.x { display: none; }
+  .tk-table tr.tk-open td.x { display: inline-block; grid-column: 1 / -1; font-size: 13px; text-align: left; margin-top: 2px; }
+  .tk-table tr.tk-open td.x::before { content: attr(data-label) ": "; color: var(--muted); }
+  .tk-table tr.tk-open td.x:first-of-type { margin-top: 8px; }
+}
+@media print { .tk-tools { display: none; } }
