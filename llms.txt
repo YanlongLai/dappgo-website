@@ -42,7 +42,9 @@ Short stories worked through with real closing prices; educational, not investme
 - [TSMC is “oversold.” Is it a bargain?](https://dappgo.com/learn/rsi/) ([中文](https://dappgo.com/zh/learn/rsi/))
 - [Dad says Hon Hai broke its “yearly line”](https://dappgo.com/learn/ma/) ([中文](https://dappgo.com/zh/learn/ma/))
 - [Foreign investors are selling TSMC. Will it keep falling?](https://dappgo.com/learn/institutions/) ([中文](https://dappgo.com/zh/learn/institutions/))
+- [Netflix made more money. Will it surely rise tomorrow?](https://dappgo.com/learn/earnings/) ([中文](https://dappgo.com/zh/learn/earnings/))
 - [KD says up, MACD says not yet. Who’s right?](https://dappgo.com/learn/macd-kd/) ([中文](https://dappgo.com/zh/learn/macd-kd/))
+- [MediaTek hit the “lower band.” Cheap now?](https://dappgo.com/learn/bollinger/) ([中文](https://dappgo.com/zh/learn/bollinger/))
 
 ## Apps and web pages
 

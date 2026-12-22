@@ -560,6 +560,24 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://dappgo.com/learn/earnings/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/earnings/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/earnings/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/earnings/" />
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/zh/learn/earnings/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/earnings/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/earnings/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/earnings/" />
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://dappgo.com/learn/macd-kd/</loc>
         <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/macd-kd/" />
         <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/macd-kd/" />
@@ -573,6 +591,24 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/macd-kd/" />
         <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/macd-kd/" />
         <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/macd-kd/" />
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/learn/bollinger/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/bollinger/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/bollinger/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/bollinger/" />
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/zh/learn/bollinger/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/bollinger/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/bollinger/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/bollinger/" />
         <lastmod>2026-12-22</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>

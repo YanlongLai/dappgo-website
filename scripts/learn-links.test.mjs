@@ -30,7 +30,7 @@ for (const [lang, prefix] of Object.entries(LANGS)) {
     for (const page of pages) {
       for (const link of internal(read(page))) {
         assert.ok(served(link), `${page} -> ${link}`);
-        assert.doesNotMatch(link, /prototypes\/|earnings|bollinger/, `${page} -> ${link}`);
+        assert.doesNotMatch(link, /prototypes\//, `${page} -> ${link}`);
       }
     }
   });
@@ -64,17 +64,16 @@ for (const [lang, prefix] of Object.entries(LANGS)) {
   });
 }
 
-test("no dead internal link on any generated page, and no earnings or Bollinger lesson link", () => {
+test("no dead internal link on any generated page", () => {
   for (const file of renderAll().pages.keys()) {
     const html = fs.readFileSync(file, "utf8");
     assert.doesNotMatch(html, /\]\(learn:/, file);
-    assert.doesNotMatch(html, /href="[^"]*\/learn\/(earnings|bollinger)/, file);
     for (const link of internal(html)) assert.ok(served(link), `${file} -> ${link}`);
   }
 });
 
 test("learn: markup links published lessons and leaves the rest as text", () => {
-  assert.equal(learnLinks("zh", "看[均線](learn:ma)和[財報](learn:earnings)"), '看<a href="/zh/learn/ma/">均線</a>和財報');
+  assert.equal(learnLinks("zh", "看[均線](learn:ma)和[量](learn:volume)"), '看<a href="/zh/learn/ma/">均線</a>和量');
   assert.equal(learnLinks("en", "<script>'[a](learn:ma)'</script>"), "<script>'[a](learn:ma)'</script>");
 });
 
