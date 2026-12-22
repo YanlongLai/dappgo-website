@@ -436,7 +436,7 @@ export const PAGES = [
         <dt>[RSI](learn:rsi)</dt><dd>Relative strength index, here over 14 sessions. It runs from 0 to 100 and compares recent gains with recent losses. At or below 30 is conventionally called oversold, at or above 70 overbought.</dd>
         <dt>Sector dispersion</dt><dd>The standard deviation of sector average moves on the day. Higher means sectors moved less in step.</dd>
         <dt>Session</dt><dd>One trading day on an exchange. Archive pages are filed by session date, not by the date the report was generated.</dd>
-        <dt>[Stochastic oscillator (KD)](learn:macd-kd)</dt><dd>An indicator that places the close within its recent high-low range. %K is the fast line and %D its average; %K crossing above %D is read as momentum turning up.</dd>
+        <dt>Stochastic oscillator (KD)</dt><dd>An indicator that places the close within its recent high-low range. %K is the fast line and %D its average; %K crossing above %D is read as momentum turning up.</dd>
         <dt>Strike</dt><dd>The price at which an option's underlying shares are bought or sold if it is exercised.</dd>
         <dt>Theta</dt><dd>How much value an option loses per day from the passage of time, all else equal.</dd>
         <dt>Underlying</dt><dd>The stock or ETF an option contract refers to.</dd>
@@ -456,7 +456,7 @@ export const PAGES = [
         <dt>52 週位置</dt><dd>價格落在 52 週低點（0%）與高點（100%）之間的位置。</dd>
         <dt>Delta</dt><dd>股價每變動一元，選擇權價格的變動量。其絕對值也可粗略視為選擇權到期時落入價內的機率。</dd>
         <dt>[KD 指標](learn:macd-kd)</dt><dd>隨機指標，表示收盤價在近期高低區間中的位置。K 為快線，D 為其平均；K 由下往上穿越 D 被視為動能轉強。</dd>
-        <dt>[MACD](learn:macd-kd)</dt><dd>指數平滑異同移動平均線：12 日指數均線減 26 日指數均線，再與自身的 9 日平均比較，兩者之差即柱狀體。</dd>
+        <dt>MACD</dt><dd>指數平滑異同移動平均線：12 日指數均線減 26 日指數均線，再與自身的 9 日平均比較，兩者之差即柱狀體。</dd>
         <dt>[RSI](learn:rsi)</dt><dd>相對強弱指標，報告採 14 日。數值介於 0 到 100，比較近期的漲幅與跌幅。慣例上 30 以下稱超賣，70 以上稱過熱。</dd>
         <dt>Theta</dt><dd>其他條件不變時，選擇權每天因時間流逝而減少的價值。</dd>
         <dt>[三大法人](learn:institutions)</dt><dd>外資、投信、自營商。台灣的交易所每日公布三者的買賣超。投信是國內基金公司，自營商是以自有資金交易的證券商。</dd>

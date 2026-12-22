@@ -87,7 +87,7 @@ html[lang="zh-Hant"] .doc h1,html[lang="zh-Hant"] .doc h2,html[lang="zh-Hant"] .
 .takeaway li{margin-bottom:8px}.st svg{display:block;width:100%;height:auto}.st text{fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}.st text.t2{fill:var(--muted);font-size:12px}.st text.b{font-weight:700;font-size:14px}.st text.up{fill:var(--c-up)}.st text.down{fill:var(--c-down)}
 .st path{fill:none;stroke-linejoin:round;stroke-linecap:round}.st path.u{stroke:var(--c-up);stroke-width:3}.st path.d{stroke:var(--c-down);stroke-width:3}.st path.flat{stroke:var(--muted);stroke-width:3}.st path.rsi{stroke:var(--ink);stroke-width:2.2}.st path.grid{stroke:var(--muted);stroke-dasharray:5 4}.st path.mark{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4}.st path.knot{stroke:var(--ink);stroke-width:3}
 .st .dot{fill:var(--ink)}.st .zone{fill:var(--muted);opacity:.16}.st .fu{fill:var(--c-up)}.st .fd{fill:var(--c-down)}.st .yes{fill:var(--ink);stroke:var(--ink);stroke-width:1.2}.st .no{fill:none;stroke:var(--muted);stroke-width:1.2}
-.lesson .seen,.lesson figure.st:not(.stage){background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--lift);padding:16px 18px;margin:20px 0}.lesson .seen p{margin:0}.lesson .seen-h{font-size:13px;color:var(--muted)}.lesson .seen-n{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:20px;font-variant-numeric:tabular-nums}.lesson .seen-r{font-size:18px}.lesson .seen-r b{font-size:28px}
+.lesson figure.st:not(.stage){background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--lift);padding:16px 18px;margin:20px 0}
 .lesson .up{color:var(--c-up)}.lesson .down{color:var(--c-down)}
 #rs-say{min-height:3.6em}.lesson .daylist>summary{cursor:pointer;padding:8px 0;color:var(--muted)}.lesson ol.days{list-style:none;padding:0;margin:14px 0}.lesson ol.days li{border-left:3px solid var(--line);padding:0 0 12px 12px;margin:0}.lesson ol.days li>span{margin-left:10px;color:var(--muted);font-variant-numeric:tabular-nums;font-size:.92em}.lesson ol.days li>span::after{content:"";display:block}
 .lesson .rule{background:var(--surface-2);border-radius:var(--r);padding:14px 18px}.lesson .full figure.st:not(.stage){box-shadow:none}.now .chart{margin:4px 0 0}
@@ -128,9 +128,17 @@ html:root[lang="zh-Hant"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surfac
 .more .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.more .small .txt{padding:12px 14px 16px}.more .small .ttl{font-weight:700;margin-top:4px}
 .more .row{box-shadow:none;padding:16px 18px;margin-top:14px}.more .row b{display:block;font-size:var(--s3);line-height:1.5;margin:2px 0}
 .more a:focus-visible{outline:3px solid var(--accent-line);outline-offset:3px}
-.lesson .can{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--lift);padding:16px 18px;margin:28px 0}.doc .lesson .can p{margin:0;font-size:var(--s3)}.doc .lesson .can p+p{margin-top:8px}
-.opened{margin-top:28px;font-size:var(--s1);color:var(--muted)}.doc .opened p{font-size:inherit;margin:0 0 8px}.doc .opened ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0}.doc .opened li{margin:0;padding:3px 11px;font-size:var(--s1);line-height:1.6;border:1px solid var(--line);border-radius:999px}.doc .opened li.on{background:var(--accent-soft);color:var(--ink);border-color:transparent}.opened li.on::before{content:"✓ "}
-.opened[hidden],.now[hidden]{display:none}
+.doc .lesson .can{background:none;border:0;border-left:3px solid var(--line);border-radius:0;box-shadow:none;padding:2px 0 2px 16px;margin:28px 0}.doc .lesson .can p{margin:0;font-size:var(--s3)}.doc .lesson .can p+p{margin-top:8px}
+.doc .lesson .cta.app{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:24px 0;margin:40px 0}
+.doc .lesson .cta.app h3{margin:0 0 6px;font-size:19px}
+.doc .lesson .cta.app p{font-size:16px;line-height:1.7;margin:0}
+.doc .lesson .cta.app p+p:not(.stores){margin-top:8px}
+.doc .lesson .cta.app .stores{display:flex;flex-wrap:wrap;margin:14px 0 0;gap:12px}
+.cta.app .stores img{display:block;height:40px;width:auto}
+.doc .lesson .cta.app .fine{font-size:13px;color:var(--muted);margin-top:10px}
+.doc>.cover,.doc>.crumbs,.doc>.doc-head,.doc>.lesson,.doc>p{max-width:680px;margin-left:auto;margin-right:auto}
+@media (min-width:700px){.lesson figure.st svg{max-width:480px;margin-inline:auto}}
+.now[hidden]{display:none}
 @media (prefers-reduced-motion:no-preference){.more .next,.more .small,.more .row{transition:transform .25s var(--ease)}.more a:hover{transform:translateY(-2px)}}
 @media (min-width:700px){.panel,.lesson .stage,.lesson .cta{padding:28px}.more .next{display:grid;grid-template-columns:1.1fr 1fr;align-items:center}.more .next .cv{height:100%}}</style>
   </head>
@@ -166,10 +174,9 @@ html:root[lang="zh-Hant"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surfac
       <div class="guess" id="gs" role="group" aria-labelledby="gs-q"><p class="gs-k">先猜一下</p><p class="gs-q" id="gs-q">11/4，RSI 27.3：十個交易日後比較高還是比較低？</p>
       <p class="gs-b"><button type="button" class="btn" aria-pressed="false">比較高</button><button type="button" class="btn" aria-pressed="false">比較低</button></p>
       <p class="gs-r" id="gs-r" role="status"><span id="gs-you"></span><span class="gs-ans">11/18 比 11/4 低了 3.8%，中間的 11/11 曾高了 6.0%。只是一次，不代表下一次。</span></p></div>
-      <div class="seen"><p class="seen-h">這天的資料（照數字重排，不是 App 截圖）</p><p class="seen-n"><b>台積電 2330</b><span>2,260</span><span class="down">▼ 1.53%</span></p><p class="seen-r">RSI (14)　<b>27.3</b></p></div>
-      <p>前一天的 RSI 還是 30.2，這天掉到 30 以下，這就是「超賣」。上面的 2,260 元是收盤價，也就是當天最後成交的價格。</p>
+      <p>前一天的 RSI 還是 30.2，這天掉到 30 以下，這就是「超賣」。那天收 2,260 元，這是收盤價，也就是當天最後成交的價格。</p>
       <h2>RSI 其實是一場拔河</h2>
-      <p>想像一條繩子，漲的錢在一邊拉，跌的錢在另一邊拉。RSI 是一個 0 到 100 的分數，算的是漲的那一邊占兩邊總和的百分之幾。它比的是錢，不是天數。</p>
+      <p>想像一條繩子，上漲的幾元在一邊拉，下跌的幾元在另一邊拉。RSI 是一個 0 到 100 的分數，算的是漲的那一邊占兩邊總和的百分之幾。它比的是錢，不是天數。</p>
       <h2>那後來呢？</h2>
       <figure class="chart st stage" id="rs" data-market="tw"><p class="ch-title">台積電（2330）2026/10/28 到 11/18</p>
       <p class="ro"><span><b id="rs-d">11 月 18 日</b><br>收盤 <span id="rs-c">2,175</span> 元</span><span class="ro-r">RSI <b id="rs-v">36.7</b></span></p>
@@ -189,9 +196,7 @@ html:root[lang="zh-Hant"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surfac
       </details>
       <p>同樣這一次，五個交易日後看，好像撿到了便宜；十個交易日後看，卻不是。</p>
       <p>11 月 4 日這天，漲的一邊是 7.1 元，跌的一邊是 18.9 元。這是最近平均每天漲多少、跌多少，越近的日子算得越重。</p>
-      <figure class="chart st" data-market="tw"><p class="ch-title">11 月 4 日的拔河：台積電</p><div role="img" aria-label="拔河條。漲的一邊 7.1 元，跌的一邊 18.9 元。漲的一邊占兩邊總和的 27.3%，這就是 RSI 27.3。"><svg viewBox="0 0 360 112" aria-hidden="true"><text class="b up" x="8.0" y="18.0" text-anchor="start">漲的一邊 7.1 元</text><text class="b down" x="352.0" y="18.0" text-anchor="end">跌的一邊 18.9 元</text><rect class="fu" x="8.0" y="30.0" width="93.9" height="34.0" rx="3"/><rect class="fd" x="101.9" y="30.0" width="250.1" height="34.0" rx="3"/><path class="knot" d="M101.9 24V72"/><text class="b" x="101.9" y="92.0" text-anchor="middle">漲的占 27.3% → RSI 27.3</text></svg></div></figure>
       <p>這兩個平均裡，大部分分量來自最近兩三週的漲跌。而 30 只是大家習慣畫的一條線，股價到這裡還可能再跌。</p>
-      <aside class="cta" aria-labelledby="cta-h"><h3 id="cta-h">看看你認識的股票現在是幾分</h3><p>打開 DappGo 台股 App 的個股頁。往下點開「技術指標」，就有「RSI (14)」。用收盤後的資料，不是即時報價。</p><p>App 免費下載，含廣告；看 RSI 不用訂閱。分數描述過去。</p><p class="stores"><a data-store="ios" data-store-position="mid" href="https://apps.apple.com/app/id6768116538?pt=128886683&amp;ct=web-learn-rsi-story-mid&amp;mt=8" rel="noopener"><img src="/assets/store-badges/app-store-official.svg" alt="在 App Store 下載 DappGo 台股" width="132" height="44"></a><a data-store="android" data-store-position="mid" href="https://play.google.com/store/apps/details?id=com.dappgo.twstocksapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlearn-rsi-story-mid" rel="noopener"><img src="/assets/store-badges/google-play-official.svg" alt="在 Google Play 下載 DappGo 台股" width="149" height="44"></a></p></aside>
       <h2>第二次，結果反過來</h2>
       <p>到了 11 月 20 日，RSI 是 27.9，又一次跌破 30。</p>
       <figure class="chart st" data-market="tw"><p class="ch-title">台積電（2330）2026/11/18 到 12/4</p><div role="img" aria-label="台積電真實收盤價與 RSI。11/20 收 2,000 元，RSI 27.9。11/24 收 2,230 元。11/27 收 2,180 元。12/4 收 2,260 元，RSI 50.0。"><svg viewBox="0 0 360 332" aria-hidden="true"><text class="t2" x="0.0" y="14.0" text-anchor="start">收盤價（元）</text><text class="t2" x="360.0" y="14.0" text-anchor="end">紅＝漲　綠＝跌　灰＝持平</text><path class="mark" d="M76.0 34V304"/><path class="d" d="M24.0 113.7L50.0 134.6"/><path class="d" d="M50.0 134.6L76.0 162.4"/><path class="u" d="M76.0 162.4L102.0 154.1"/><path class="u" d="M102.0 154.1L128.0 98.4"/><path class="d" d="M128.0 98.4L154.0 120.7"/><path class="d" d="M154.0 120.7L180.0 122.1"/><path class="u" d="M180.0 122.1L206.0 112.3"/><path class="u" d="M206.0 112.3L232.0 84.5"/><path class="flat" d="M232.0 84.5L258.0 84.5"/><path class="u" d="M258.0 84.5L284.0 76.2"/><path class="u" d="M284.0 76.2L310.0 74.8"/><path class="d" d="M310.0 74.8L336.0 90.1"/><g><circle class="dot" cx="24.0" cy="113.7" r="3.5"/><text class="b" x="20.0" y="101.7" text-anchor="start">2,175</text></g><g><circle class="dot" cx="76.0" cy="162.4" r="6"/><text class="b" x="76.0" y="184.4" text-anchor="middle">2,000</text></g><g><circle class="dot" cx="128.0" cy="98.4" r="3.5"/><text class="b" x="128.0" y="85.4" text-anchor="middle">2,230</text></g><g><circle class="dot" cx="206.0" cy="112.3" r="3.5"/><text class="b" x="210.0" y="134.3" text-anchor="middle">2,180</text></g><g><circle class="dot" cx="336.0" cy="90.1" r="3.5"/><text class="b" x="344.0" y="112.1" text-anchor="end">2,260</text></g><text class="t2" x="0.0" y="198.0" text-anchor="start">RSI</text><rect class="zone" x="24.0" y="274.0" width="312.0" height="30.0" rx="0"/><path class="grid" d="M24 274.0H336"/><text class="b" x="0.0" y="279.0" text-anchor="start">30</text><path class="rsi" d="M24.0 264.0L50.0 270.3L76.0 277.2L102.0 272.5L128.0 247.7L154.0 254.4L180.0 254.8L206.0 250.9L232.0 241.0L258.0 241.0L284.0 238.0L310.0 237.5L336.0 244.0"/><g><circle class="dot" cx="76.0" cy="277.2" r="6"/><text class="b" x="76.0" y="298.2" text-anchor="middle">27.9</text></g><g><circle class="dot" cx="128.0" cy="247.7" r="3.5"/><text class="b" x="128.0" y="235.7" text-anchor="middle">47.5</text></g><g><circle class="dot" cx="336.0" cy="244.0" r="3.5"/><text class="b" x="342.0" y="232.0" text-anchor="end">50.0</text></g><text class="b" x="76.0" y="324.0" text-anchor="middle">11/20</text><text class="t2" x="206.0" y="324.0" text-anchor="middle">11/27</text><text class="t2" x="336.0" y="324.0" text-anchor="middle">12/4</text></svg></div></figure>
@@ -204,14 +209,19 @@ html:root[lang="zh-Hant"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surfac
       <p>那陣子大多數股票本來就在跌，所以空心格子多，也不能說是 RSI 的問題。</p>
       <div class="can"><p><strong>它能回答：</strong>最近是漲得多，還是跌得多。</p><p><strong>它不能回答：</strong>是不是已經跌到底。</p></div>
       <p>回到午餐桌，你可以這樣告訴同事。「超賣」只代表最近跌掉的錢比漲的多很多。接下來是漲是跌，這個數字沒辦法告訴我們。</p>
-      <p>這些是過去的紀錄，不是預測或買賣建議。</p>
       <section class="panel now st" aria-labelledby="now-h"><h2 id="now-h">現在呢？</h2>
       <p class="asof">台積電（2330），<time datetime="2026-12-22">2026/12/22</time> 收盤</p>
       <p class="big">RSI (14) 是 48.5，在 30 和 70 中間。</p>
       <div class="chart" data-market="tw"><svg viewBox="0 0 360 36" aria-hidden="true"><rect class="fd" y="6" width="360" height="24" rx="3"/><rect class="fu" y="6" width="174.6" height="24"/><path class="knot" d="M174.6 1V35"/></svg></div>
       <dl><div><dt>收盤價</dt><dd>2,145 元</dd></div><div><dt>最低 RSI（12/11）</dt><dd>34.6</dd></div><div><dt>跌破過 30？</dt><dd>沒有</dd></div></dl>
       <p>這個月到 12/22 有 16 個交易日，RSI 沒有跌破過 30。</p>
-      <p class="fine">只是記下現在的分數，沒有說接下來會怎麼走。資料來自 DappGo 台股每日報告。</p></section>
+      <p class="fine">資料來自 DappGo 台股每日報告。</p></section>
+      <aside class="cta app" aria-labelledby="cta-h">
+        <h3 id="cta-h">換你查一檔</h3>
+        <p>在 DappGo 台股 App 打開任一檔股票，點「技術指標」，就能看到最新收盤的 RSI (14)。</p>
+        <p class="stores"><a data-store="ios" data-store-position="end" href="https://apps.apple.com/app/id6768116538?pt=128886683&amp;ct=web-learn-rsi-story-end&amp;mt=8" rel="noopener"><img src="/assets/store-badges/app-store-official.svg" alt="在 App Store 下載 DappGo 台股" width="132" height="44"></a><a data-store="android" data-store-position="end" href="https://play.google.com/store/apps/details?id=com.dappgo.twstocksapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlearn-rsi-story-end" rel="noopener"><img src="/assets/store-badges/google-play-official.svg" alt="在 Google Play 下載 DappGo 台股" width="149" height="44"></a></p>
+        <p class="fine">免費下載，含廣告。用收盤後資料，不是即時報價。</p>
+      </aside>
       <details class="full"><summary>詳細數據</summary>
       <h3>台積電逐日數字</h3>
       <div class="table-scroll"><table class="data"><thead><tr><th scope="col">日期（2026）</th><th scope="col">收盤價（元）</th><th scope="col">RSI (14)</th></tr></thead><tbody><tr><th scope="row">10/28</th><td>2,425</td><td>45.5</td></tr><tr><th scope="row">10/29</th><td>2,415</td><td>44.0</td></tr><tr><th scope="row">10/30</th><td>2,370</td><td>37.9</td></tr><tr><th scope="row">11/2</th><td>2,330</td><td>33.5</td></tr><tr><th scope="row">11/3</th><td>2,295</td><td>30.2</td></tr><tr><th scope="row">11/4</th><td>2,260</td><td>27.3</td></tr><tr><th scope="row">11/5</th><td>2,240</td><td>25.8</td></tr><tr><th scope="row">11/6</th><td>2,135</td><td>19.6</td></tr><tr><th scope="row">11/9</th><td>2,235</td><td>35.5</td></tr><tr><th scope="row">11/10</th><td>2,285</td><td>41.7</td></tr><tr><th scope="row">11/11</th><td>2,395</td><td>52.5</td></tr><tr><th scope="row">11/12</th><td>2,340</td><td>47.7</td></tr><tr><th scope="row">11/13</th><td>2,350</td><td>48.6</td></tr><tr><th scope="row">11/16</th><td>2,215</td><td>38.8</td></tr><tr><th scope="row">11/17</th><td>2,170</td><td>36.2</td></tr><tr><th scope="row">11/18</th><td>2,175</td><td>36.7</td></tr></tbody></table></div>
@@ -255,17 +265,15 @@ html:root[lang="zh-Hant"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surfac
       <ul><li><b>「跌破 30 就會反彈」</b>：在這個樣本裡，10 個交易日後較高的只有 40.8%。RSI 低，不代表跌夠了。</li><li><b>「RSI 讓股價漲跌」</b>：RSI 是用過去的股價算出來的，不會造成漲跌，也不能用來預測。</li><li><b>「看 5 天就知道結果」</b>：同一批訊號，5 天後有 57.6% 較高，10 天後只剩 40.8%。</li></ul>
       <p>使用時要注意：多數股票持續下跌的時候。這個樣本在 11/16 以前，跌破 30 的股票 10 個交易日後較高的只有 12.0%。</p>
       <h3>記住三件事</h3>
-      <ol class="takeaway"><li>RSI 比較最近漲的和跌的份量，範圍 0 到 100。</li><li>30 和 70 是習慣上的分界，不是轉彎點。</li><li>低 RSI 是描述已經跌很多，不是預告；看的時候也看看同一天其他股票。</li></ol>
+      <ol class="takeaway"><li>RSI 比較最近漲的和跌的份量，範圍 0 到 100。</li><li>30 和 70 是習慣上的分界，不是轉彎點。</li><li>低 RSI 只表示最近跌的份量比漲的大很多，不代表跌了多少，也不是預告；看的時候，也看看同一段時間大盤是不是也在跌。</li></ol>
       <h3>一個常見誤會</h3>
       <p>「跌破 30 就會反彈。」在我們的樣本裡（100 檔台股，2026-10-15 到 11-23 的 125 次），第 10 個交易日收盤價高於訊號日的只有 40.8%。</p>
       <h3>在 App 哪裡看</h3>
       <p>DappGo 台股和美股 App 的個股頁，技術指標裡的「RSI (14)」。括號裡的 14，就是用最近 14 天計算。它告訴你這檔股票最近漲多還是跌多，不告訴你接下來會怎麼走。</p>
       </details>
-      <aside class="cta" aria-label="DappGo 台股 App"><p>想看別檔股票的 RSI？DappGo 台股 App 免費下載、含廣告。</p><p class="stores"><a data-store="ios" data-store-position="end" href="https://apps.apple.com/app/id6768116538?pt=128886683&amp;ct=web-learn-rsi-story-end&amp;mt=8" rel="noopener"><img src="/assets/store-badges/app-store-official.svg" alt="在 App Store 下載 DappGo 台股" width="132" height="44"></a><a data-store="android" data-store-position="end" href="https://play.google.com/store/apps/details?id=com.dappgo.twstocksapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlearn-rsi-story-end" rel="noopener"><img src="/assets/store-badges/google-play-official.svg" alt="在 Google Play 下載 DappGo 台股" width="149" height="44"></a></p></aside>
       <section class="more" aria-labelledby="more-h"><h2 id="more-h">延伸閱讀</h2>
       <!--related-->
-      <a class="row" href="/zh/guides/glossary/#:~:text=RSI"><span class="tag">名詞解釋</span><b>RSI</b><span class="ttl">相對強弱指標，報告採 14 日。數值介於 0 到 100，比較近期的漲幅與跌幅。慣例上 30 以下稱超賣，70 以上稱過熱。</span></a>
-      <div class="opened" id="opened" hidden><p></p><ul></ul></div></section>
+      </section>
       </div>
       <p class="note">最後更新：2026-12-22。</p>
       <p class="disclaimer">DappGo 發布的內容僅供研究與學習參考，不構成投資建議、推薦或任何證券的買賣要約。報價可能延遲或有誤，實際操作前請以券商或交易所資料為準。過去結果不代表未來表現。</p>
@@ -301,8 +309,6 @@ function fill(){var p=(innerHeight*.95-sq.getBoundingClientRect().top)/(innerHei
 while(n<m)cells[n++].classList.remove("wait");if(n===125)removeEventListener("scroll",fill)}
 addEventListener("scroll",fill,{passive:true});fill()
 })([["11 月 4 日","2,260",27.3,7.1,18.9,0.273,"11 月 4 日，跌 35 元，收 2,260 元，RSI 降到 27.3。跌破 30，就是「超賣」的這一天。"],["11 月 5 日","2,240",25.8,6.6,19,0.258,"11 月 5 日，跌 20 元，收 2,240 元，RSI 降到 25.8。"],["11 月 6 日","2,135",19.6,6.1,25.1,0.196,"11 月 6 日，跌 105 元，收 2,135 元，RSI 降到 19.6。"],["11 月 9 日","2,235",35.5,12.8,23.3,0.355,"11 月 9 日，漲 100 元，收 2,235 元，RSI 升到 35.5。"],["11 月 10 日","2,285",41.7,15.5,21.7,0.417,"11 月 10 日，漲 50 元，收 2,285 元，RSI 升到 41.7。"],["11 月 11 日","2,395",52.5,22.2,20.1,0.525,"11 月 11 日，漲 110 元，收 2,395 元，RSI 升到 52.5。五個交易日後，比 11/4 高 6.0%。"],["11 月 12 日","2,340",47.7,20.6,22.6,0.477,"11 月 12 日，跌 55 元，收 2,340 元，RSI 降到 47.7。"],["11 月 13 日","2,350",48.6,19.9,21,0.486,"11 月 13 日，漲 10 元，收 2,350 元，RSI 升到 48.6。"],["11 月 16 日","2,215",38.8,18.5,29.1,0.388,"11 月 16 日，跌 135 元，收 2,215 元，RSI 降到 38.8。"],["11 月 17 日","2,170",36.2,17.1,30.3,0.362,"11 月 17 日，跌 45 元，收 2,170 元，RSI 降到 36.2。"],["11 月 18 日","2,175",36.7,16.3,28.1,0.367,"11 月 18 日，漲 5 元，收 2,175 元，RSI 升到 36.7。十個交易日後，比 11/4 低 3.8%。"]]);
-(function(){try{var K="dappgo.stories.opened",a=JSON.parse(localStorage.getItem(K)||"[]"),b=document.getElementById("opened"),n=0;if(!Array.isArray(a))a=[];if(a.indexOf("rsi")<0)a.push("rsi");localStorage.setItem(K,JSON.stringify(a));
-Array.prototype.forEach.call(b.querySelectorAll("li"),function(l){if(a.indexOf(l.getAttribute("data-s"))>=0){l.className="on";n++}});b.querySelector("p").textContent="6 篇故事，你打開過 "+n+" 篇（只記在這台裝置上）";b.hidden=false}catch(e){}})();
 (function(c){var t=c&&c.querySelector("time");if(t&&Date.now()-Date.parse(t.getAttribute("datetime"))>7*864e5)c.hidden=true})(document.querySelector(".now"))</script>
 </main>
 

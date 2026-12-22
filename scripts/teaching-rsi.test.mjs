@@ -2,6 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { LESSONS } from "./lib/guides-content.mjs";
 
 const read = (p) => fs.readFileSync(new URL(p, import.meta.url), "utf8");
 const html = read("../zh/learn/rsi/index.html");
@@ -64,19 +65,26 @@ test("both day tables", () => {
 
 test("tug of war and squares", () => {
   assert.ok(html.includes(`漲的一邊是 ${START.avgUp} 元，跌的一邊是 ${START.avgDown} 元`));
-  assert.ok(html.includes(`漲的占 ${START.rsi}% → RSI ${START.rsi}`));
   const sq = html.match(/<figure class="chart st" id="sq"[\s\S]*?<\/figure>/)[0];
   const cells = (c) => sq.split(`<rect class="${c}"`).length - 2; // one rect of each kind is the legend
   assert.deepEqual([cells("yes"), cells("no")], [data.squares.higher, data.squares.notHigher]);
   assert.equal(data.squares.higher + data.squares.notHigher, data.squares.total);
 });
 
-test("is indexable, tags both store links, does not quote the app's momentum label", () => {
+test("is indexable, does not quote the app's momentum label", () => {
   assert.match(html, /<meta name="robots" content="index, follow"/);
   assert.doesNotMatch(html, /href="[^"]*prototypes/);
   assert.doesNotMatch(html, /超賣反彈|技術反彈/);
-  for (const at of ["mid", "end"]) {
-    assert.ok(html.includes(`ct=web-learn-rsi-story-${at}&amp;mt=8`), at);
-    assert.ok(html.includes(`referrer=utm_source%3Dweb%26utm_medium%3Dlearn-rsi-story-${at}"`), at);
+});
+
+test("each story has exactly one app block and two store links", () => {
+  for (const lang of ["zh/", ""]) for (const { slug } of LESSONS) {
+    const page = read(`../${lang}learn/${slug}/index.html`), at = `${lang}learn/${slug}`;
+    assert.equal(page.match(/<aside class="cta[ "]/g)?.length, 1, at);
+    assert.equal(page.match(/<aside class="cta app"/g)?.length, 1, at);
+    const stores = [...page.matchAll(/data-store="(ios|android)" data-store-position="end"/g)].map((m) => m[1]);
+    assert.deepEqual([stores, page.match(/<a data-store="/g).length], [["ios", "android"], 2], at);
+    const campaign = `learn-${slug}-story${lang ? "" : "-en"}-end`;
+    assert.ok(page.includes(`ct=web-${campaign}&amp;mt=8`) && page.includes(`referrer=utm_source%3Dweb%26utm_medium%3D${campaign}"`), at);
   }
 });
