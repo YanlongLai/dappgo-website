@@ -6,14 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://rss.dappgo.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://cloudflareinsights.com; font-src 'self'; media-src 'self' https://rss.dappgo.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1B3D" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBF8F1" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1530" />
     <meta name="description" content="看完公司自己的成績單，先猜漲跌，再打開信封。Netflix 和 Amazon 營收都比一年前多，隔天一家跌、一家漲。" />
     <meta name="author" content="DappGo" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="Netflix 賺更多了，明天一定漲？ | DappGo" />
     <meta property="og:description" content="看完公司自己的成績單，先猜漲跌，再打開信封。Netflix 和 Amazon 營收都比一年前多，隔天一家跌、一家漲。" />
-    <meta property="og:image" content="https://dappgo.com/og-brand-zh.png" />
+    <meta property="og:image" content="https://dappgo.com/prototypes/teaching/img/earnings-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="插畫：信封裡露出一張成績單。" />
     <meta property="og:site_name" content="DappGo" />
     <meta property="og:locale" content="zh_TW" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -28,89 +31,7 @@
     <link rel="stylesheet" href="/assets/content/content.css?v=20261210-links" />
   <meta name="format-detection" content="date=no, telephone=no">
   <script>(function(c,u){c.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("rm");if(/Android/.test(u))c.add("os-android");else if(/iPhone|iPad|iPod/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1)c.add("os-ios")})(document.documentElement.classList,navigator.userAgent)</script>
-  </head>
-  <body class="doc-page">
-    <a class="skip" href="#main">跳至主要內容</a>
-    <header class="topbar">
-      <div class="wrap topbar-inner">
-        <a class="brand" href="https://dappgo.com/zh/" aria-label="DappGo 首頁">
-          <span class="brand-word" role="img" aria-label="DappGo"><span aria-hidden="true">Dapp</span><svg class="brand-pulse" viewBox="46 0 100 60" aria-hidden="true" focusable="false"><polyline points="46,32 56,32 74,10 96,52 118,4 136,32 146,32" /></svg><span aria-hidden="true">Go</span></span>
-        </a>
-        <nav class="nav" aria-label="Main">
-          <a href="https://dappgo.com/zh/reports/">每日報告</a>
-          <a href="https://dappgo.com/zh/guides/">閱讀指南</a>
-          <a href="https://dappgo.com/zh/podcast/">播客</a>
-          <a href="https://dappgo.com/zh/#products">App</a>
-          <a href="https://dappgo.com/zh/about/">關於</a>
-        </nav>
-        <div class="topbar-tools">
-        </div>
-      </div>
-    </header>
-
-    <main id="main" class="doc">
-      <nav class="crumbs" aria-label="頁面路徑"><ol><li><a href="https://dappgo.com/zh/">首頁</a></li><li><a href="/prototypes/teaching/index.html">學習</a></li><li aria-current="page">Netflix 財報故事</li></ol></nav>
-      <header class="doc-head">
-        <p class="doc-kicker">學習 · 故事版</p>
-        <h1><span style="display:inline-block">Netflix 賺更多了，</span><span style="display:inline-block">明天一定漲？</span></h1>
-        <p class="doc-lede">朋友很興奮：「Netflix 成績比去年好！明天一定漲吧？」</p>
-      </header>
-      <div class="lesson">
-      <dl class="words">
-        <div><dt>財報</dt><dd>公司每三個月交的成績單</dd></div>
-        <div><dt>營收</dt><dd>賣東西收進來的錢</dd></div>
-        <div><dt>本業獲利</dt><dd>做本行生意，扣掉花費後剩下的錢</dd></div>
-        <div><dt>收盤價</dt><dd>股市當天最後的成交價</dd></div>
-      </dl>
-      <div class="bet" id="b1" role="group" aria-labelledby="b1-q">
-      <p class="when">Netflix・2026/10/20 收盤後公布財報</p>
-      <p class="nums">比一年前同一季：<span>營收 <b>+12%</b></span> <span>本業獲利 <b>+37%</b></span></p>
-      <p class="q" id="b1-q">生意和獲利都變多。隔天股價會漲嗎？猜猜看。</p>
-      <p class="pick"><button type="button" class="btn" data-up="1">會漲</button><button type="button" class="btn" data-up="0">會跌</button></p>
-      <p class="luck" role="status"></p>
-      <details class="env" open><summary><svg class="seal" viewBox="0 0 48 34" aria-hidden="true"><rect x="2" y="5" width="44" height="27" rx="3"/><path class="flap" d="M2 7L24 22L46 7"/></svg><span>Netflix 的信封：隔天結果</span></summary><div class="letter"><p class="move">隔天 <b>▼ 5.3%</b></p>
-        <div role="img" aria-label="Netflix 收盤價走勢。公布財報後第一天，收盤價明顯往下掉。"><svg viewBox="0 0 360 154" aria-hidden="true"><path class="cut" d="M196.8 6V132"/><path class="px" d="M12.0 75.8L45.6 75.3L79.2 66.3L112.8 75.5L146.4 78.5L180.0 83.6"/><path class="px" d="M213.6 99.7L247.2 90.8L280.8 96.1L314.4 104.7L348.0 110.8"/><path class="jump" d="M180.0 83.6L213.6 99.7"/><circle cx="180.0" cy="83.6" r="4.5"/><circle cx="213.6" cy="99.7" r="4.5"/><text x="12.0" y="148" text-anchor="start">10/13</text><text x="196.8" y="148" text-anchor="middle">｜公布</text><text x="348.0" y="148" text-anchor="end">10/27</text></svg></div>
-        <p>成績變好，股價還是跌。為什麼，我們不知道。</p></div></details>
-    </div>
-      <h2>換一家，再猜一次</h2>
-      <div class="bet" id="b2" role="group" aria-labelledby="b2-q">
-      <p class="when">Amazon・2026/7/30 收盤後公布財報</p>
-      <p class="nums">比一年前同一季：<span>營收 <b>+20%</b></span> <span>本業獲利 <b>+43%</b></span></p>
-      <p class="q" id="b2-q">營收和本業獲利也都變多。這次呢？</p>
-      <p class="pick"><button type="button" class="btn" data-up="1">會漲</button><button type="button" class="btn" data-up="0">會跌</button></p>
-      <p class="luck" role="status"></p>
-      <details class="env" open><summary><svg class="seal" viewBox="0 0 48 34" aria-hidden="true"><rect x="2" y="5" width="44" height="27" rx="3"/><path class="flap" d="M2 7L24 22L46 7"/></svg><span>Amazon 的信封：隔天結果</span></summary><div class="letter"><p class="move">隔天 <b>▲ 15.3%</b></p>
-        <div role="img" aria-label="Amazon 收盤價走勢。公布財報後第一天，收盤價明顯往上跳。"><svg viewBox="0 0 360 154" aria-hidden="true"><path class="cut" d="M196.8 6V132"/><path class="px" d="M12.0 86.0L45.6 88.0L79.2 88.9L112.8 89.6L146.4 95.0L180.0 83.6"/><path class="px" d="M213.6 37.2L247.2 21.3L280.8 29.7L314.4 35.9L348.0 36.4"/><path class="jump" d="M180.0 83.6L213.6 37.2"/><circle cx="180.0" cy="83.6" r="4.5"/><circle cx="213.6" cy="37.2" r="4.5"/><text x="12.0" y="148" text-anchor="start">7/23</text><text x="196.8" y="148" text-anchor="middle">｜公布</text><text x="348.0" y="148" text-anchor="end">8/6</text></svg></div>
-        <p>成績一樣變好，這次漲了。為什麼，我們也不知道。</p></div></details>
-    </div>
-      <aside class="cta" aria-labelledby="cta-h"><h3 id="cta-h">自己翻翻成績單</h3><p>DappGo 美股 App：個股頁 →「更多」→「財報和基本面」，有公司申報資料時，看得到近一年的營收、營收年增（比再前一年多幾成）和淨利（連稅等都扣掉後剩的錢，和上面的本業獲利不同）。</p><p>免費下載、含廣告，不是投資建議。</p><p class="stores"><a data-store="ios" data-store-position="mid" href="https://apps.apple.com/app/id6768116546?pt=128886683&amp;ct=web-learn-earnings-story-mid&amp;mt=8" rel="noopener"><img src="/assets/store-badges/app-store-official.svg" alt="在 App Store 下載 DappGo 美股" width="132" height="44"></a><a data-store="android" data-store-position="mid" href="https://play.google.com/store/apps/details?id=com.dappgo.usstocksapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlearn-earnings-story-mid" rel="noopener"><img src="/assets/store-badges/google-play-official.svg" alt="在 Google Play 下載 DappGo 美股" width="149" height="44"></a></p></aside>
-      <h2>成績變好，為什麼不一定漲？</h2>
-      <p>為什麼，我們不知道。這兩次只看得到：成績都變好，股價一跌一漲。</p>
-      <p>也別記成這幾句：</p>
-      <ul>
-        <li>「成績好就會跌」：不對，Amazon 漲了。</li>
-        <li>「財報沒用」：它告訴你公司生意做得怎樣，只是單看它猜不出明天。</li>
-        <li>「反正靠運氣，買股票就是賭博」：猜中一天的漲跌是運氣，這不代表認識一家公司沒有用。</li>
-      </ul>
-      <p>兩個例子也沒辦法告訴你該買還是該賣。</p>
-      <p>可以回朋友：「成績是成績，明天漲不漲，還不知道。」</p>
-      <p>這些是過去的紀錄，不是預測或買賣建議。</p>
-      <details class="full"><summary>詳細數據</summary>
-      <h3>成績單從哪來</h3>
-      <p>都是公司自己送交美國證管會（SEC）的文件，比較的是一年前同一季。「本業獲利」就是文件裡的營業利益。</p>
-      <ul><li>Netflix 2026 第三季：營收 115.1 → 128.74 億美元；營業利益 32.48 → 44.59 億美元；稀釋每股盈餘 0.59 → 0.87 美元。</li><li>Amazon 2026 第二季：營收 1,677.02 → 2,006.06 億美元；營業利益 191.71 → 274.61 億美元；稀釋每股盈餘 1.68 → 5.75 美元。</li></ul>
-      <p>Netflix：<a href="https://www.sec.gov/Archives/edgar/data/1065280/000106528026000290/ex991_q326.htm" rel="noopener">第三季股東信</a>，2026-10-20 美東 16:01 由 SEC 受理。Amazon：<a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000024/amzn-20260630xex991.htm" rel="noopener">第二季公告</a>，2026-07-30 美東 16:06 受理。股市美東 16:00 收盤，兩份都在收盤後。</p>
-      <p>Amazon 這一季的每股盈餘含大筆業外投資利益（主要來自 Anthropic），所以上面的卡片看營業利益。</p>
-      <h3>這兩個案例怎麼選</h3>
-      <p>Netflix 是開場故事的主角，用它 2026 年第三季的財報。Amazon 是刻意挑來當反方向的對照。兩個例子不代表常見情況，也不能用來算機率。</p>
-      <h3>「隔天」怎麼算</h3>
-      <p>用公布日收盤比下一個交易日收盤：Netflix 68.69 → 65.04 美元（−5.3%），Amazon 235.50 → 271.58 美元（+15.3%）。第 5 個交易日比公布日收盤：Netflix −9.0%，Amazon +15.6%。收盤價取自 DappGo 已發布的價格歷史，未還原股利。</p>
-      </details>
-      <aside class="cta" aria-label="DappGo 美股 App"><p>想看別家公司的財報數字？DappGo 美股 App 免費下載、含廣告。不是投資建議。</p><p class="stores"><a data-store="ios" data-store-position="end" href="https://apps.apple.com/app/id6768116546?pt=128886683&amp;ct=web-learn-earnings-story-end&amp;mt=8" rel="noopener"><img src="/assets/store-badges/app-store-official.svg" alt="在 App Store 下載 DappGo 美股" width="132" height="44"></a><a data-store="android" data-store-position="end" href="https://play.google.com/store/apps/details?id=com.dappgo.usstocksapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlearn-earnings-story-end" rel="noopener"><img src="/assets/store-badges/google-play-official.svg" alt="在 Google Play 下載 DappGo 美股" width="149" height="44"></a></p></aside>
-      </div>
-      <p class="note">最後更新：2026-12-21。</p>
-      <nav class="lesson-pager" aria-label="接著讀"><b>接著讀</b><a href="/prototypes/teaching/zh/rsi.html">RSI 跌破 30，之後會反彈嗎？</a><a href="/prototypes/teaching/zh/institutions.html">外資賣超，股價就會跌嗎？認識三大法人</a><a href="/prototypes/teaching/zh/ma.html">20 日均線和 200 日均線，差在哪裡？</a><a href="/prototypes/teaching/zh/macd-kd.html">MACD 和 KD 為什麼有時候說法不一樣？</a><a href="/prototypes/teaching/zh/bollinger.html">布林通道跌破下緣，就是便宜嗎？</a></nav>
-      <style>
+  <style>
 .chart{margin:30px 0 8px;max-width:760px;--c-a:#257de0;--c-b:#d4571a;--c-c:#0a9a7b;--c-red:#d93a2b;--c-green:#0e9f6e}
 .chart[data-market="tw"]{--c-up:var(--c-red);--c-down:var(--c-green)}
 .chart[data-market="us"]{--c-up:var(--c-green);--c-down:var(--c-red)}
@@ -151,30 +72,151 @@ html[lang="zh-Hant"] .doc h1,html[lang="zh-Hant"] .doc h2,html[lang="zh-Hant"] .
 .app-links{margin-top:16px;margin-bottom:28px}.app-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:8px 0 0}.app-row span{font-weight:600;min-width:160px}
 .doc .lesson-pager{display:grid;gap:8px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
 @media (max-width:640px){.lesson-table.stack thead{display:none}.lesson-table.stack,.lesson-table.stack tbody,.lesson-table.stack tr,.lesson-table.stack th,.lesson-table.stack td{display:block;width:100%}.lesson-table.stack tr{padding:12px 0;border-bottom:1px solid var(--line,rgba(128,128,128,.3))}.lesson-table.stack th{font-size:15px;padding:0 0 6px}.lesson-table.stack td{padding:2px 0;font-size:14px}html[lang="en"] .lesson-table.stack td::before{content:attr(data-label) ": "}.lesson-table.stack td::before{content:attr(data-label) "：";color:var(--muted,#6b7280)}.lesson-table{font-size:13px}.lesson-table th,.lesson-table td{padding-right:6px}.app-row span{min-width:100%}}
-</style>
-      <p class="disclaimer">DappGo 發布的內容僅供研究與學習參考，不構成投資建議、推薦或任何證券的買賣要約。報價可能延遲或有誤，實際操作前請以券商或交易所資料為準。過去結果不代表未來表現。</p>
-    <style>.v2 svg{overflow:visible}.v2 text{font-size:13px}.v2 text.big{font-size:14px;font-weight:700}.v2 .sub{margin:-4px 0 10px;font-size:14px;line-height:1.5;color:var(--muted)}
+
+.v2 svg{overflow:visible}.v2 text{font-size:13px}.v2 text.big{font-size:14px;font-weight:700}.v2 .sub{margin:-4px 0 10px;font-size:14px;line-height:1.5;color:var(--muted)}
 .v2 .up{fill:var(--c-up)}.v2 .down{fill:var(--c-down)}.v2 .c1{fill:var(--c-a)}.v2 .dim{fill:var(--muted)}.v2 .tri{fill:var(--surface)}.v2 text.onfill{fill:#fff;font-weight:700}
 .v2 .box{fill:var(--surface-2);stroke:var(--line)}.v2 .grid{stroke:var(--line);stroke-width:1;fill:none}.v2 .axis{stroke:var(--muted);stroke-width:1.2}.v2 .arr{fill:none;stroke:var(--ink);stroke-width:1.6}
 .v2 .mark{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3}
 .lesson .ill-card:nth-child(n){border-left-color:var(--c-a)}
 .doc-head ul.answer{margin:22px 0 0;padding:0;list-style:none}.answer li{font-size:18px;line-height:1.6;margin:0 0 8px;padding-left:14px;border-left:4px solid var(--c-a,#257de0)}
 .lesson details.full{margin:28px 0;border:1px solid var(--line);border-radius:12px;padding:0 14px}.lesson details.full>summary{cursor:pointer;font-weight:700;padding:14px 0}
-.takeaway li{margin-bottom:8px}</style>
-<style>.words{margin:6px 0 10px;font-size:14px;line-height:1.55}.words div{display:flex;gap:8px}.words dt{flex:0 0 4.6em;font-weight:700}.words dd{margin:0}
-.bet{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;scroll-margin-top:76px}.bet p{margin:0}.bet .when{font-size:13px;color:var(--muted)}.bet .q{font-weight:700}.bet .nums{font-size:15px}.nums span{display:inline-block;margin-right:12px}.nums b{font-size:20px;font-variant-numeric:tabular-nums}
-.lesson .bet .pick{display:none;gap:10px;margin:8px 0}.pick .btn{flex:1}.lesson .btn{font:600 15px var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;justify-content:center}.lesson .btn[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.lesson .btn[aria-disabled="true"]{cursor:default}.lesson .btn[aria-disabled="true"][aria-pressed="false"]{opacity:.4}
+.takeaway li{margin-bottom:8px}.words{margin:6px 0 10px;font-size:14px;line-height:1.55}.words div{display:flex;gap:8px}.words dt{flex:0 0 4.6em;font-weight:700}.words dd{margin:0}
+.lesson+.note{margin-top:28px}.bet{scroll-margin-top:76px}.bet p{margin:0}.bet .when{font-size:13px;color:var(--muted)}.bet .q{font-weight:700}.bet .nums{font-size:15px}.nums span{display:inline-block;margin-right:12px}.nums b{font-size:20px;font-variant-numeric:tabular-nums}
+.lesson .bet .pick{display:none;gap:10px;margin:8px 0}.pick .btn{flex:1}.lesson .btn{font:700 15px var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;justify-content:center}.lesson .btn[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.lesson .btn[aria-disabled="true"]{cursor:default}.lesson .btn[aria-disabled="true"][aria-pressed="false"]{opacity:.4}
 .lesson .btn:focus-visible,.env>summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .env>summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;font-weight:600;list-style:none}.env>summary::-webkit-details-marker{display:none}
 .env .seal{width:48px;height:34px;flex:none;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;overflow:visible}.env .flap{transform-origin:24px 7px;transition:transform .35s}.env[open] .flap{transform:scaleY(-.7)}
 .env .letter{scroll-margin-block:76px 12px;border-top:1px dashed var(--line);padding-top:8px}.js .env .letter{animation:out .45s ease-out}@keyframes out{from{opacity:0;transform:translateY(-10px)}}
 .letter .move{font-size:16px;margin:4px 0}.letter .move b{font-size:34px;font-variant-numeric:tabular-nums}
-.letter svg{display:block;width:100%;height:auto}.letter svg text{font-size:12px;fill:var(--muted)}.letter svg path{fill:none;stroke:var(--ink);stroke-linejoin:round;stroke-linecap:round}.letter svg .px{stroke-width:2}.letter svg .jump{stroke-width:5}.letter svg .cut{stroke:var(--muted);stroke-dasharray:3 4}.letter svg circle{fill:var(--ink)}
+.letter svg{display:block;width:100%;max-width:480px;height:auto;margin-inline:auto}.letter svg text{font-size:13px;fill:var(--muted)}.letter svg path{fill:none;stroke:var(--ink);stroke-linejoin:round;stroke-linecap:round}.letter svg .px{stroke-width:2}.letter svg .jump{stroke:var(--accent-line);stroke-width:5}.letter svg .cut{stroke:var(--muted);stroke-dasharray:3 4}.letter svg circle{fill:var(--ink)}
 .bet .luck:empty{display:none}.bet .luck{font-size:15px;margin-bottom:4px}
 .js .bet .pick{display:flex}.rm .env *{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){.env *{animation:none!important;transition:none!important}}
-.cta{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:22px 0}.cta h3{margin:0 0 6px}.cta p{margin:0 0 8px;font-size:15px}.cta .stores{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 0}.cta .stores img{display:block;height:44px;width:auto}.os-ios .cta [data-store="android"],.os-android .cta [data-store="ios"]{display:none}</style>
-<script>(function(){
+.cta h3{margin:0 0 6px}.cta p{margin:0 0 8px;font-size:15px}.cta .stores{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 0}.cta .stores img{display:block;height:44px;width:auto}.os-ios .cta [data-store="android"],.os-android .cta [data-store="ios"]{display:none}
+html:root[lang="zh-Hant"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#F5EFE3;--ink:#0F1B3D;--muted:#4A5368;--line:#E7DFCF;--brand:#0F1B3D;--accent-soft:#F8E9CD;--accent-line:#A56C06;--zone:rgba(232,163,61,.26);--lift:0 1px 1px rgba(74,56,20,.05),0 10px 28px -10px rgba(74,56,20,.16);--cv-wall:#F3EBDB;--cv-glow:#FBF6EB;--cv-table:#E7DAC1;--cv-shade:#CDBD9E;--cv-ink:#1C2B55;--cv-ink2:#4A5C8F;--cv-amber:#E8A33D;--cv-amber2:#F6CF8C;--cv-paper:#FFFDF8;--s1:13px;--s2:15px;--s3:17px;--s4:20px;--s5:26px;--s6:34px;--r:20px;color-scheme:light}
+@media (prefers-color-scheme:dark){html:root[lang="zh-Hant"]{--page:#0D1530;--bg:#172145;--surface:#172145;--surface-2:#1F2B55;--ink:#F6F1E6;--muted:#B9C1D6;--line:#2D3965;--brand:#F0B75E;--accent-soft:#3A3550;--accent-line:#E8A33D;--zone:rgba(232,163,61,.2);--lift:0 1px 0 rgba(255,255,255,.04) inset,0 12px 28px -12px rgba(0,0,0,.55);--cv-wall:#1A2650;--cv-glow:#22305F;--cv-table:#131C3E;--cv-shade:#0C1330;--cv-ink:#EFE4CD;--cv-ink2:#BFB293;--cv-amber:#E8A33D;--cv-amber2:#F6CF8C;--cv-paper:#33426F;color-scheme:dark}}
+.cv .f-wall{fill:var(--cv-wall)}.cv .s-wall{fill:none;stroke:var(--cv-wall);stroke-linecap:round;stroke-linejoin:round}.cv .f-glow{fill:var(--cv-glow)}.cv .s-glow{fill:none;stroke:var(--cv-glow);stroke-linecap:round;stroke-linejoin:round}.cv .f-table{fill:var(--cv-table)}.cv .s-table{fill:none;stroke:var(--cv-table);stroke-linecap:round;stroke-linejoin:round}.cv .f-shade{fill:var(--cv-shade)}.cv .s-shade{fill:none;stroke:var(--cv-shade);stroke-linecap:round;stroke-linejoin:round}.cv .f-ink{fill:var(--cv-ink)}.cv .s-ink{fill:none;stroke:var(--cv-ink);stroke-linecap:round;stroke-linejoin:round}.cv .f-ink2{fill:var(--cv-ink2)}.cv .s-ink2{fill:none;stroke:var(--cv-ink2);stroke-linecap:round;stroke-linejoin:round}.cv .f-amber{fill:var(--cv-amber)}.cv .s-amber{fill:none;stroke:var(--cv-amber);stroke-linecap:round;stroke-linejoin:round}.cv .f-amber2{fill:var(--cv-amber2)}.cv .s-amber2{fill:none;stroke:var(--cv-amber2);stroke-linecap:round;stroke-linejoin:round}.cv .f-paper{fill:var(--cv-paper)}.cv .s-paper{fill:none;stroke:var(--cv-paper);stroke-linecap:round;stroke-linejoin:round}
+.cv{display:block;width:100%;height:auto}
+.lang,.doc-kicker,.doc-footer h2,.lesson .btn{font-weight:700}
+.doc .crumbs{margin-bottom:16px}.doc .crumbs ol{padding:0}.doc .crumbs li{margin:0;font-size:var(--s1);display:flex;align-items:center}
+.cover{margin:0 auto 24px;border-radius:var(--r);overflow:hidden;box-shadow:var(--lift)}
+.doc .doc-head{margin-bottom:24px}.doc h1{font-size:clamp(var(--s6),5vw,46px);line-height:1.28}.doc-lede{font-size:var(--s3);margin-top:12px}
+.doc h2{font-size:var(--s5);line-height:1.35;margin:60px 0 14px}.doc h3{font-size:var(--s4);line-height:1.45}
+.doc p,.doc li{line-height:1.8}
+.panel,.lesson .stage,.lesson .guess,.lesson .cta,.lesson details.full{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--lift)}
+.panel,.lesson .stage,.lesson .cta{padding:20px 18px;margin:28px 0}.lesson .guess{padding:18px;margin:0 0 28px}.lesson .guess .gs-q{font-size:var(--s3);line-height:1.7}
+.lesson details.full{padding:0 18px;margin:36px 0;box-shadow:none}
+.lesson .cta{background:var(--surface-2);box-shadow:none}.lesson .cta p{font-size:var(--s2);line-height:1.7}
+.st svg{display:block;width:100%;height:auto;overflow:visible}.st text{font-size:14px;fill:var(--ink)}.st text.t2{fill:var(--muted);font-size:13.5px}.st text.b{font-weight:700}
+.st path{fill:none;stroke-linejoin:round;stroke-linecap:round}.st path.zone{fill:var(--zone)}.st path.edge{stroke:var(--accent-line);stroke-width:1.6}.st path.mid{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 5}.st path.px{stroke:var(--ink);stroke-width:2.4}.st path.mark{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4}.st path.axis{stroke:var(--line)}.st .ring{fill:var(--accent-line);stroke:var(--surface);stroke-width:2.5}
+.st .rubber .band{fill:var(--zone);stroke:var(--accent-line);stroke-width:2;vector-effect:non-scaling-stroke;transform-origin:180px 20px}.st .rubber .ball{fill:var(--ink)}
+.now h2{margin:0 0 4px}.now p{margin:0;font-size:var(--s2)}.now .big{font-size:var(--s3);font-weight:700;margin:14px 0 6px}.now .asof{margin:0;font-size:var(--s1)}.now .fine{font-size:var(--s1);color:var(--muted);margin-top:14px}
+.now dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 16px}.now dl div{display:flex;flex-direction:column}.now dl div:nth-child(2){text-align:center}.now dl div:nth-child(3){text-align:right}.now dt{font-size:var(--s1);color:var(--muted)}.now dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.more{margin-top:64px}.more h2{margin:0 0 18px}.doc .more a{color:var(--ink);text-decoration:none}.doc .more p{margin:0}
+.more .next,.more .small,.more .row{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--lift);overflow:hidden}
+.more .txt{display:block;padding:18px}.more .tag{display:block;font-size:var(--s1);line-height:1.5;color:var(--muted)}.more .ask{display:block;font:700 var(--s4)/1.5 var(--display);margin:6px 0 10px;text-wrap:pretty}.more .ttl{display:block;font-size:var(--s2);line-height:1.65}.more .go{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--page);font-size:var(--s2);font-weight:700}
+.more .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.more .small .txt{padding:12px 14px 16px}.more .small .ttl{font-weight:700;margin-top:4px}
+.more .row{box-shadow:none;padding:16px 18px;margin-top:14px}.more .row b{display:block;font-size:var(--s3);line-height:1.5;margin:2px 0}
+.more a:focus-visible{outline:3px solid var(--accent-line);outline-offset:3px}
+.opened{margin-top:28px;font-size:var(--s1);color:var(--muted)}.doc .opened p{font-size:inherit;margin:0 0 8px}.doc .opened ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0}.doc .opened li{margin:0;padding:3px 11px;font-size:var(--s1);line-height:1.6;border:1px solid var(--line);border-radius:999px}.doc .opened li.on{background:var(--accent-soft);color:var(--ink);border-color:transparent}.opened li.on::before{content:"✓ "}
+.opened[hidden],.now[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.more .next,.more .small,.more .row{transition:transform .25s var(--ease)}.more a:hover{transform:translateY(-2px)}}
+@media (min-width:700px){.panel,.lesson .stage,.lesson .cta{padding:28px}.more .next{display:grid;grid-template-columns:1.1fr 1fr;align-items:center}.more .next .cv{height:100%}}</style>
+  </head>
+  <body class="doc-page">
+    <a class="skip" href="#main">跳至主要內容</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="https://dappgo.com/zh/" aria-label="DappGo 首頁">
+          <span class="brand-word" role="img" aria-label="DappGo"><span aria-hidden="true">Dapp</span><svg class="brand-pulse" viewBox="46 0 100 60" aria-hidden="true" focusable="false"><polyline points="46,32 56,32 74,10 96,52 118,4 136,32 146,32" /></svg><span aria-hidden="true">Go</span></span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="https://dappgo.com/zh/reports/">每日報告</a>
+          <a href="https://dappgo.com/zh/guides/">閱讀指南</a>
+          <a href="https://dappgo.com/zh/podcast/">播客</a>
+          <a href="https://dappgo.com/zh/#products">App</a>
+          <a href="https://dappgo.com/zh/about/">關於</a>
+        </nav>
+        <div class="topbar-tools">
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="doc">
+      <nav class="crumbs" aria-label="頁面路徑"><ol><li><a href="https://dappgo.com/zh/">首頁</a></li><li><a href="/prototypes/teaching/index.html">學習</a></li><li aria-current="page">Netflix 財報故事</li></ol></nav>
+      <div class="cover"><svg class="cv" viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice" role="img" aria-label="插畫：信封裡露出一張成績單。"><path class="f-wall" d="M0 0H1200V630H0Z"/><g class="f-glow"><path d="M120 0H420L214 630H-86Z"/><path d="M470 0H770L564 630H264Z"/></g><path class="f-table" d="M0 520H1200V630H0Z"/><g transform="rotate(-5 600 340)"><path class="f-shade" opacity=".55" d="M390 250H850V530H390Z"/><path class="f-paper" d="M420 110H780V400H420Z"/><path class="s-ink2" stroke-width="7" d="M460 160H600M460 192H560"/><path class="f-ink" d="M640 238H666V160H640ZM684 238H710V138H684ZM728 238H754V116H728Z"/><path class="f-ink" d="M370 230L600 390L830 230V510H370Z"/><path class="s-ink2" stroke-width="6" d="M382 502L545 356M818 502L655 356"/><circle class="f-amber" cx="600" cy="392" r="36"/><circle class="s-amber2" stroke-width="5" cx="600" cy="392" r="23"/></g><filter id="cv-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .32 0 0 0 0 .26 0 0 0 0 .16 0 0 0 .9 -.34"/></filter><path d="M0 0H1200V630H0Z" filter="url(#cv-grain)" opacity=".22"/></svg></div>
+      <header class="doc-head">
+        <p class="doc-kicker">學習 · 故事版</p>
+        <h1><span style="display:inline-block">Netflix 賺更多了，</span><span style="display:inline-block">明天一定漲？</span></h1>
+        <p class="doc-lede">朋友很興奮：「Netflix 成績比去年好！明天一定漲吧？」</p>
+      </header>
+      <div class="lesson">
+      <dl class="words">
+        <div><dt>財報</dt><dd>公司每三個月交的成績單</dd></div>
+        <div><dt>營收</dt><dd>賣東西收進來的錢</dd></div>
+        <div><dt>本業獲利</dt><dd>做本行生意，扣掉花費後剩下的錢</dd></div>
+        <div><dt>收盤價</dt><dd>股市當天最後的成交價</dd></div>
+      </dl>
+      <div class="bet panel" id="b1" role="group" aria-labelledby="b1-q">
+      <p class="when">Netflix・2026/10/20 收盤後公布財報</p>
+      <p class="nums">比一年前同一季：<span>營收 <b>+12%</b></span> <span>本業獲利 <b>+37%</b></span></p>
+      <p class="q" id="b1-q">生意和獲利都變多。隔天股價會漲嗎？猜猜看。</p>
+      <p class="pick"><button type="button" class="btn" data-up="1">會漲</button><button type="button" class="btn" data-up="0">會跌</button></p>
+      <p class="luck" role="status"></p>
+      <details class="env" open><summary><svg class="seal" viewBox="0 0 48 34" aria-hidden="true"><rect x="2" y="5" width="44" height="27" rx="3"/><path class="flap" d="M2 7L24 22L46 7"/></svg><span>Netflix 的信封：隔天結果</span></summary><div class="letter"><p class="move">隔天 <b>▼ 5.3%</b></p>
+        <div role="img" aria-label="Netflix 收盤價走勢。公布財報後第一天，收盤價明顯往下掉。"><svg viewBox="0 0 360 154" aria-hidden="true"><path class="cut" d="M196.8 6V132"/><path class="px" d="M12.0 75.8L45.6 75.3L79.2 66.3L112.8 75.5L146.4 78.5L180.0 83.6"/><path class="px" d="M213.6 99.7L247.2 90.8L280.8 96.1L314.4 104.7L348.0 110.8"/><path class="jump" d="M180.0 83.6L213.6 99.7"/><circle cx="180.0" cy="83.6" r="4.5"/><circle cx="213.6" cy="99.7" r="4.5"/><text x="12.0" y="148" text-anchor="start">10/13</text><text x="196.8" y="148" text-anchor="middle">｜公布</text><text x="348.0" y="148" text-anchor="end">10/27</text></svg></div>
+        <p>成績變好，股價還是跌。為什麼，我們不知道。</p></div></details>
+    </div>
+      <h2>換一家，再猜一次</h2>
+      <div class="bet panel" id="b2" role="group" aria-labelledby="b2-q">
+      <p class="when">Amazon・2026/7/30 收盤後公布財報</p>
+      <p class="nums">比一年前同一季：<span>營收 <b>+20%</b></span> <span>本業獲利 <b>+43%</b></span></p>
+      <p class="q" id="b2-q">營收和本業獲利也都變多。這次呢？</p>
+      <p class="pick"><button type="button" class="btn" data-up="1">會漲</button><button type="button" class="btn" data-up="0">會跌</button></p>
+      <p class="luck" role="status"></p>
+      <details class="env" open><summary><svg class="seal" viewBox="0 0 48 34" aria-hidden="true"><rect x="2" y="5" width="44" height="27" rx="3"/><path class="flap" d="M2 7L24 22L46 7"/></svg><span>Amazon 的信封：隔天結果</span></summary><div class="letter"><p class="move">隔天 <b>▲ 15.3%</b></p>
+        <div role="img" aria-label="Amazon 收盤價走勢。公布財報後第一天，收盤價明顯往上跳。"><svg viewBox="0 0 360 154" aria-hidden="true"><path class="cut" d="M196.8 6V132"/><path class="px" d="M12.0 86.0L45.6 88.0L79.2 88.9L112.8 89.6L146.4 95.0L180.0 83.6"/><path class="px" d="M213.6 37.2L247.2 21.3L280.8 29.7L314.4 35.9L348.0 36.4"/><path class="jump" d="M180.0 83.6L213.6 37.2"/><circle cx="180.0" cy="83.6" r="4.5"/><circle cx="213.6" cy="37.2" r="4.5"/><text x="12.0" y="148" text-anchor="start">7/23</text><text x="196.8" y="148" text-anchor="middle">｜公布</text><text x="348.0" y="148" text-anchor="end">8/6</text></svg></div>
+        <p>成績一樣變好，這次漲了。為什麼，我們也不知道。</p></div></details>
+    </div>
+      <aside class="cta" aria-labelledby="cta-h"><h3 id="cta-h">自己翻翻成績單</h3><p>DappGo 美股 App：個股頁 →「更多」→「財報和基本面」，有公司申報資料時，看得到近一年的營收、營收年增（比再前一年多幾成）和淨利（連稅等都扣掉後剩的錢，和上面的本業獲利不同）。</p><p>免費下載、含廣告，不是投資建議。</p><p class="stores"><a data-store="ios" data-store-position="mid" href="https://apps.apple.com/app/id6768116546?pt=128886683&amp;ct=web-learn-earnings-story-mid&amp;mt=8" rel="noopener"><img src="/assets/store-badges/app-store-official.svg" alt="在 App Store 下載 DappGo 美股" width="132" height="44"></a><a data-store="android" data-store-position="mid" href="https://play.google.com/store/apps/details?id=com.dappgo.usstocksapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlearn-earnings-story-mid" rel="noopener"><img src="/assets/store-badges/google-play-official.svg" alt="在 Google Play 下載 DappGo 美股" width="149" height="44"></a></p></aside>
+      <h2>成績變好，為什麼不一定漲？</h2>
+      <p>為什麼，我們不知道。這兩次只看得到：成績都變好，股價一跌一漲。</p>
+      <p>也別記成這幾句：</p>
+      <ul>
+        <li>「成績好就會跌」：不對，Amazon 漲了。</li>
+        <li>「財報沒用」：它告訴你公司生意做得怎樣，只是單看它猜不出明天。</li>
+        <li>「反正靠運氣，買股票就是賭博」：猜中一天的漲跌是運氣，這不代表認識一家公司沒有用。</li>
+      </ul>
+      <p>兩個例子也沒辦法告訴你該買還是該賣。</p>
+      <p>可以回朋友：「成績是成績，明天漲不漲，還不知道。」</p>
+      <p>這些是過去的紀錄，不是預測或買賣建議。</p>
+      <section class="panel now" aria-labelledby="now-h"><h2 id="now-h">現在呢？</h2>
+      <p class="asof">Netflix（NFLX），<time datetime="2026-12-21">2026/12/21</time> 收盤</p>
+      <p class="big">收盤 63.07 美元，比公布財報前低 8.2%。</p>
+      <dl><div><dt>10/20 收盤</dt><dd>68.69 美元</dd></div><div><dt>12/21 收盤</dt><dd>63.07 美元</dd></div><div><dt>相差</dt><dd>低 8.2%</dd></div></dl>
+      <p>10/20 收盤後才公布財報，所以從那天的收盤價算起。</p>
+      <p class="fine">中間會影響股價的事很多，不能都算在那份財報上。這不是預測或買賣建議。資料來自 DappGo 美股每日報告。</p></section>
+      <details class="full"><summary>詳細數據</summary>
+      <h3>成績單從哪來</h3>
+      <p>都是公司自己送交美國證管會（SEC）的文件，比較的是一年前同一季。「本業獲利」就是文件裡的營業利益。</p>
+      <ul><li>Netflix 2026 第三季：營收 115.1 → 128.74 億美元；營業利益 32.48 → 44.59 億美元；稀釋每股盈餘 0.59 → 0.87 美元。</li><li>Amazon 2026 第二季：營收 1,677.02 → 2,006.06 億美元；營業利益 191.71 → 274.61 億美元；稀釋每股盈餘 1.68 → 5.75 美元。</li></ul>
+      <p>Netflix：<a href="https://www.sec.gov/Archives/edgar/data/1065280/000106528026000290/ex991_q326.htm" rel="noopener">第三季股東信</a>，2026-10-20 美東 16:01 由 SEC 受理。Amazon：<a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000024/amzn-20260630xex991.htm" rel="noopener">第二季公告</a>，2026-07-30 美東 16:06 受理。股市美東 16:00 收盤，兩份都在收盤後。</p>
+      <p>Amazon 這一季的每股盈餘含大筆業外投資利益（主要來自 Anthropic），所以上面的卡片看營業利益。</p>
+      <h3>這兩個案例怎麼選</h3>
+      <p>Netflix 是開場故事的主角，用它 2026 年第三季的財報。Amazon 是刻意挑來當反方向的對照。兩個例子不代表常見情況，也不能用來算機率。</p>
+      <h3>「隔天」怎麼算</h3>
+      <p>用公布日收盤比下一個交易日收盤：Netflix 68.69 → 65.04 美元（−5.3%），Amazon 235.50 → 271.58 美元（+15.3%）。第 5 個交易日比公布日收盤：Netflix −9.0%，Amazon +15.6%。收盤價取自 DappGo 已發布的價格歷史，未還原股利。</p>
+      </details>
+      <aside class="cta" aria-label="DappGo 美股 App"><p>想看別家公司的財報數字？DappGo 美股 App 免費下載、含廣告。不是投資建議。</p><p class="stores"><a data-store="ios" data-store-position="end" href="https://apps.apple.com/app/id6768116546?pt=128886683&amp;ct=web-learn-earnings-story-end&amp;mt=8" rel="noopener"><img src="/assets/store-badges/app-store-official.svg" alt="在 App Store 下載 DappGo 美股" width="132" height="44"></a><a data-store="android" data-store-position="end" href="https://play.google.com/store/apps/details?id=com.dappgo.usstocksapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlearn-earnings-story-end" rel="noopener"><img src="/assets/store-badges/google-play-official.svg" alt="在 Google Play 下載 DappGo 美股" width="149" height="44"></a></p></aside>
+      <section class="more" aria-labelledby="more-h"><h2 id="more-h">延伸閱讀</h2>
+      <a class="next" href="/prototypes/teaching/zh/macd-kd-story.html"><svg class="cv" viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path class="f-wall" d="M0 0H1200V630H0Z"/><g class="f-glow"><path d="M120 0H420L214 630H-86Z"/><path d="M470 0H770L564 630H264Z"/></g><path class="f-table" d="M0 490H1200V630H0Z"/><ellipse class="f-shade" cx="330" cy="520" rx="90" ry="10" opacity=".6"/><ellipse class="f-shade" cx="870" cy="520" rx="90" ry="10" opacity=".6"/><g transform="translate(330 516) rotate(0) scale(1.35)"><path class="f-ink" d="M-44 0C-44-52-24-66-18-104H18C24-66 44-52 44 0Q0 14-44 0Z"/><circle class="f-ink" cy="-134" r="36"/><path class="s-ink2" stroke-width="7" d="M-20-146Q-14-158-2-160"/></g><g transform="translate(870 516) rotate(0) scale(1.35)"><path class="f-amber" d="M-44 0C-44-52-24-66-18-104H18C24-66 44-52 44 0Q0 14-44 0Z"/><circle class="f-amber" cy="-134" r="36"/><path class="s-amber2" stroke-width="7" d="M-20-146Q-14-158-2-160"/></g><path class="f-paper" d="M230 60H470Q500 60 500 90V210Q500 240 470 240H390L340 282L345 240H230Q200 240 200 210V90Q200 60 230 60ZM730 60H970Q1000 60 1000 90V210Q1000 240 970 240H855L860 282L810 240H730Q700 240 700 210V90Q700 60 730 60Z"/><path class="s-ink" stroke-width="14" d="M350 195V108M312 144L350 106L388 144"/><path class="s-amber" stroke-width="14" d="M850 106V192M812 156L850 194L888 156"/></svg><span class="txt"><span class="tag">下一篇・MACD／KD</span><span class="ask">成績單一季才一張。每天的圖上，兩個指標吵架時聽誰的？</span><span class="ttl">長榮：KD 說轉強，MACD 說還沒，聽誰的？</span><span class="go">讀下一篇</span></span></a>
+      <div class="pair"><a class="small" href="/prototypes/teaching/zh/bollinger-story.html"><svg class="cv" viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path class="f-wall" d="M0 0H1200V630H0Z"/><g class="f-glow"><path d="M120 0H420L214 630H-86Z"/><path d="M470 0H770L564 630H264Z"/></g><path class="f-table" d="M0 540H1200V630H0Z"/><ellipse class="f-shade" cx="640" cy="582" rx="120" ry="13" opacity=".6"/><g opacity=".5" transform="translate(20 26)"><path class="s-shade" stroke-width="15" d="M270 150H930A20 20 0 0 1 944 184L672 440Q600 488 528 440L256 184A20 20 0 0 1 270 150Z"/><path class="f-shade" d="M600 287C570 262 505 268 498 345C492 415 545 462 575 462C588 462 592 456 600 456C608 456 612 462 625 462C655 462 708 415 702 345C695 268 630 262 600 287Z"/><circle class="f-shade" cx="270" cy="168" r="17"/><circle class="f-shade" cx="930" cy="168" r="17"/></g><path class="s-ink2" stroke-width="4" stroke-dasharray="3 15" opacity=".75" d="M300 200H900"/><path class="s-amber" stroke-width="16" d="M270 150H930A20 20 0 0 1 944 184L672 440Q600 488 528 440L256 184A20 20 0 0 1 270 150Z"/><path class="s-amber2" stroke-width="4" d="M285 147H915M272 192L520 426M928 192L680 426"/><path class="f-ink" d="M600 287C570 262 505 268 498 345C492 415 545 462 575 462C588 462 592 456 600 456C608 456 612 462 625 462C655 462 708 415 702 345C695 268 630 262 600 287Z"/><path class="s-ink2" stroke-width="10" d="M524 372C518 335 528 308 552 298"/><path class="s-ink" stroke-width="9" d="M600 290C601 270 606 254 616 242"/><path class="f-ink2" d="M614 264C630 232 664 224 694 234C680 264 644 276 614 264Z"/><circle class="f-ink" cx="270" cy="168" r="18"/><circle class="f-ink2" cx="265" cy="162" r="6"/><circle class="f-ink" cx="930" cy="168" r="18"/><circle class="f-ink2" cx="925" cy="162" r="6"/></svg><span class="txt"><span class="tag">布林通道</span><span class="ttl">蘋果跌到「下軌」，很便宜了嗎？</span></span></a><a class="small" href="/prototypes/teaching/zh/rsi-story.html"><svg class="cv" viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path class="f-wall" d="M0 0H1200V630H0Z"/><g class="f-glow"><path d="M120 0H420L214 630H-86Z"/><path d="M470 0H770L564 630H264Z"/></g><path class="f-table" d="M0 470H1200V630H0Z"/><ellipse class="f-shade" cx="190" cy="500" rx="90" ry="10" opacity=".6"/><ellipse class="f-shade" cx="330" cy="500" rx="90" ry="10" opacity=".6"/><ellipse class="f-shade" cx="985" cy="500" rx="80" ry="9" opacity=".6"/><path class="s-ink2" stroke-width="5" stroke-dasharray="3 15" d="M600 170V455"/><g transform="translate(185 498) rotate(-14) scale(1.5)"><path class="f-ink" d="M-44 0C-44-52-24-66-18-104H18C24-66 44-52 44 0Q0 14-44 0Z"/><circle class="f-ink" cy="-134" r="36"/><path class="s-ink2" stroke-width="7" d="M-20-146Q-14-158-2-160"/></g><g transform="translate(325 498) rotate(-14) scale(1.5)"><path class="f-ink" d="M-44 0C-44-52-24-66-18-104H18C24-66 44-52 44 0Q0 14-44 0Z"/><circle class="f-ink" cy="-134" r="36"/><path class="s-ink2" stroke-width="7" d="M-20-146Q-14-158-2-160"/></g><g transform="translate(990 498) rotate(9) scale(1.2)"><path class="f-ink" d="M-44 0C-44-52-24-66-18-104H18C24-66 44-52 44 0Q0 14-44 0Z"/><circle class="f-ink" cy="-134" r="36"/><path class="s-ink2" stroke-width="7" d="M-20-146Q-14-158-2-160"/></g><path class="s-amber" stroke-width="20" d="M60 384Q600 400 1130 384"/><path class="s-amber2" stroke-width="5" stroke-dasharray="10 22" d="M62 381Q600 397 1128 381"/><path class="f-ink" d="M462 388H498V486L480 468L462 486Z"/></svg><span class="txt"><span class="tag">RSI</span><span class="ttl">台積電跌到「超賣」，可以撿便宜嗎？</span></span></a></div>
+      <a class="row" href="/zh/guides/glossary/#:~:text=%E4%BA%A4%E6%98%93%E6%97%A5"><span class="tag">名詞解釋</span><b>交易日</b><span class="ttl">交易所的一個營業日。檔案頁依交易日歸檔，而不是依報告產生的日期。</span></a><a class="row" href="/zh/reports/us/2026-12-21/"><span class="tag">每日報告・2026/12/21</span><b>Netflix 12/21 那一天</b><span class="ttl">當天的個股表裡有 NFLX 那一列。</span></a>
+      <div class="opened" id="opened" hidden><p></p><ul><li data-s="rsi">RSI</li><li data-s="ma">均線</li><li data-s="institutions">三大法人</li><li data-s="earnings">財報</li><li data-s="macd-kd">MACD／KD</li><li data-s="bollinger">布林通道</li></ul></div></section>
+      </div>
+      <p class="note">最後更新：2026-12-21。</p>
+      <p class="disclaimer">DappGo 發布的內容僅供研究與學習參考，不構成投資建議、推薦或任何證券的買賣要約。報價可能延遲或有誤，實際操作前請以券商或交易所資料為準。過去結果不代表未來表現。</p>
+    <script>(function(){
 var rm=document.documentElement.classList.contains("rm");
 [["b1",0],["b2",1]].forEach(function(c){var box=document.getElementById(c[0]),env=box.querySelector("details"),luck=box.querySelector(".luck"),picks=Array.prototype.slice.call(box.querySelectorAll("button")),done=false;
 env.open=false;
@@ -184,7 +226,10 @@ picks.forEach(function(b){b.onclick=function(){if(done)return;picks.forEach(func
 var hit=+b.getAttribute("data-up")===c[1];
 luck.textContent="隔天是"+(c[1]?"漲":"跌")+"。你猜「"+b.textContent+"」，"+(hit?"猜中了，這是運氣。":"沒猜中，很正常。");
 env.querySelector(".letter").scrollIntoView({behavior:rm?"auto":"smooth",block:"nearest"})}})})
-})()</script>
+})();
+(function(){try{var K="dappgo.stories.opened",a=JSON.parse(localStorage.getItem(K)||"[]"),b=document.getElementById("opened"),n=0;if(!Array.isArray(a))a=[];if(a.indexOf("earnings")<0)a.push("earnings");localStorage.setItem(K,JSON.stringify(a));
+Array.prototype.forEach.call(b.querySelectorAll("li"),function(l){if(a.indexOf(l.getAttribute("data-s"))>=0){l.className="on";n++}});b.querySelector("p").textContent="6 篇故事，你打開過 "+n+" 篇（只記在這台裝置上）";b.hidden=false}catch(e){}})();
+(function(c){var t=c&&c.querySelector("time");if(t&&Date.now()-Date.parse(t.getAttribute("datetime"))>7*864e5)c.hidden=true})(document.querySelector(".now"))</script>
 </main>
 
     <footer class="doc-footer">
