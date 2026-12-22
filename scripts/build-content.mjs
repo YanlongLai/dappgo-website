@@ -39,6 +39,9 @@ export function loadRecords(base = root) {
   return byMarket;
 }
 
+// A heading in set lines: a line breaks only between the listed words, never inside one.
+const headingLines = (lines, lang) => lines.map((words) => `<span style="display:block">${words.map((w) => `<span style="display:inline-block">${esc(w)}</span>`).join(lang === "zh" ? "" : " ")}</span>`).join("");
+
 function guidePage(lang, page) {
   const c = page[lang];
   const p = (target) => localPath(lang, target);
@@ -48,7 +51,7 @@ function guidePage(lang, page) {
     ? page.hub ? [home, { name: ui.guides }] : [home, { name: ui.guides, href: p("/guides/") }, { name: c.h1 }]
     : [home, { name: c.crumb || c.h1 }];
   const head = `      <header class="doc-head">
-${c.kicker ? `        <p class="doc-kicker">${esc(c.kicker)}</p>\n` : ""}        <h1>${esc(c.h1)}</h1>
+${c.kicker ? `        <p class="doc-kicker">${esc(c.kicker)}</p>\n` : ""}        <h1${c.h1Lines ? ' class="lines"' : ""}>${c.h1Lines ? headingLines(c.h1Lines, lang) : esc(c.h1)}</h1>
         <p class="doc-lede">${esc(c.lede)}</p>
       </header>`;
   const cards = c.cards && `      <ul class="learn-cards">

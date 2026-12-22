@@ -160,3 +160,11 @@ test("every options lesson says the most that can be lost, outside the folded de
     }
   }
 });
+
+test("learn index heading: real prices and simple examples, in two lines that only break between words", () => {
+  for (const [prefix, lines] of [["", ["Understand stock indicators", "with real prices and simple examples"]], ["/zh", ["用真實股價和簡單例子，", "看懂股票指標"]]]) {
+    const h1 = read(`${prefix}/learn/`).match(/<h1 class="lines">(.*?)<\/h1>/)[1];
+    assert.deepEqual(h1.split('<span style="display:block">').slice(1).map((l) => l.replace(/<[^>]+>/g, "")), lines);
+    assert.equal(h1.match(/display:inline-block/g).length, 5);
+  }
+});

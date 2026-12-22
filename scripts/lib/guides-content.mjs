@@ -242,7 +242,7 @@ export const NEXT_ASK = {
   "drawdown>limit": { en: "Falling takes time. How far can a price go in a single day?", zh: "下坡可以走很久。那一天之內，最多能走多遠？" },
   "limit>volume": { en: "At the limit you may not be able to trade. What does a very busy day say?", zh: "漲停時常常買不到。那成交特別熱鬧的一天，又代表什麼？" },
   "volume>breadth": { en: "One stock can be busy. When the index rises, are most stocks rising?", zh: "看完一檔股票的熱鬧。指數上漲時，大部分股票也在漲嗎？" },
-  "breadth>margin": { en: "Rising and falling stocks are counted. What if some were bought with borrowed money?", zh: "漲跌家數數完了。那借錢買股票的人變多，又代表什麼？" },
+  "breadth>margin": { en: "Rising and falling stocks are counted. What does it mean when more people borrow to buy?", zh: "漲跌家數數完了。那借錢買股票的人變多，又代表什麼？" },
   "margin>exdividend": { en: "That was borrowed money. Now a day the price drops because cash is paid out.", zh: "看完借來的錢。那發現金的那一天，價格為什麼掉？" },
   "exdividend>revenue": { en: "A dividend is money going out. What about the money a company takes in?", zh: "股利是錢發出去。那公司收進來的錢變多了呢？" },
   "revenue>insider": { en: "Sales are public. What if someone inside the company sells shares?", zh: "營收大家都看得到。那公司裡面的人賣股票呢？" },
@@ -251,7 +251,7 @@ export const NEXT_ASK = {
   "expected-move>iv-earnings": { en: "That estimate changes. Why does it often rise before earnings?", zh: "這個估計會變。為什麼財報前常常變大？" },
   "iv-earnings>sell-put": { en: "Buyers pay for the unknown. Is collecting that money a sure thing?", zh: "買的人為不知道付錢。那收錢的人是穩賺嗎？" },
   "sell-put>max-pain": { en: "That was one contract. What happens when you add them all up?", zh: "一口看完了。把所有合約加起來，會算出什麼？" },
-  "max-pain>rsi": { en: "The index is one number for many stocks. What can one number say about one stock?", zh: "指數是把很多公司算成一個數字。那一個數字能說出一檔股票什麼？" }
+  "max-pain>rsi": { en: "Max pain adds up everyone’s contracts. What can one number say about one stock?", zh: "最大痛點是把大家的合約加在一起。那一個數字能說出一檔股票什麼？" }
 };
 
 export const PAGES = [
@@ -734,19 +734,21 @@ export const PAGES = [
     hub: true,
     lastmod: "2026-12-23",
     en: {
-      title: "Stock indicators, with real prices | DappGo",
-      description: "Short lessons on stock indicators, most worked through with real closing prices. Educational material, not investment advice.",
+      title: "Understand stock indicators with real prices and simple examples | DappGo",
+      description: "Short lessons on stock indicators, using real closing prices and simple made-up examples. Educational material, not investment advice.",
       crumb: "Learn",
-      h1: "Stock indicators, with real prices",
+      h1: "Understand stock indicators with real prices and simple examples",
+      h1Lines: [["Understand", "stock", "indicators"], ["with real prices", "and simple examples"]],
       lede: "Short lessons, one question at a time, worked through day by day.",
       cards: LESSONS,
       after: (p) => `<p>For how to read DappGo's own reports, see the <a href="${p("/guides/")}">guides</a>.</p>`
     },
     zh: {
-      title: "用真實股價，看懂股票指標｜DappGo",
-      description: "用短篇課程一步一步看懂常見股票指標，多數用真實收盤價。內容僅供學習參考，不是投資建議。",
+      title: "用真實股價和簡單例子，看懂股票指標｜DappGo",
+      description: "用真實收盤價和簡單例子，一步一步看懂常見股票指標的短篇課程。內容僅供學習參考，不是投資建議。",
       crumb: "學習",
-      h1: "用真實股價，看懂股票指標",
+      h1: "用真實股價和簡單例子，看懂股票指標",
+      h1Lines: [["用", "真實股價", "和簡單例子，"], ["看懂", "股票指標"]],
       lede: "一篇回答一個問題，一天一天看指標怎麼變。",
       cards: LESSONS,
       after: (p) => `<p>想知道 DappGo 的報告怎麼讀，請看<a href="${p("/guides/")}">閱讀指南</a>。</p>`
