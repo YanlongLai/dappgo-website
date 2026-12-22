@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { esc, localPath, ORIGIN, renderPage, UI } from "./lib/content-shell.mjs";
 import { LESSONS, PAGES } from "./lib/guides-content.mjs";
+import { coverPath, renderStory } from "./lib/story-render.mjs";
 import { faqJsonLd } from "./lib/faq-content.mjs";
 import { renderLlmsFull } from "./lib/llms-full.mjs";
 import { renderDay, renderHub, renderMarketIndex } from "./lib/report-render.mjs";
@@ -50,7 +51,11 @@ function guidePage(lang, page) {
         <h1>${esc(c.h1)}</h1>
         <p class="doc-lede">${esc(c.lede)}</p>
       </header>`;
-  const main = page.hub
+  const cards = c.cards && `      <ul class="learn-cards">
+${c.cards.map((l) => `        <li><a href="${p(l.path)}"><img src="${coverPath(l.slug)}" alt="" width="1200" height="630"><span>${esc(l.tag[lang])}</span><h2>${esc(l[lang][0])}</h2></a><p>${esc(l[lang][1])}</p></li>`).join("\n")}
+      </ul>
+      ${c.after && c.after(p)}`;
+  const main = cards ? cards : page.hub
     ? `      <ul class="link-list wide">
 ${c.items.map(([href, name, text]) => `        <li><a href="${p(href)}">${esc(name)}</a><p>${esc(text)}</p></li>`).join("\n")}
       </ul>
@@ -64,7 +69,7 @@ ${c.items.map(([href, name, text]) => `        <li><a href="${p(href)}">${esc(na
     : page.path === "/about/"
       ? [{ "@context": "https://schema.org", "@type": "Organization", name: "DappGo", url: ORIGIN, logo: `${ORIGIN}/icons/icon-512.png`, email: "admin@dappgo.com", founder: { "@type": "Person", name: "Yenlung Lai" }, address: { "@type": "PostalAddress", addressRegion: "CA", addressCountry: "US" }, sameAs: ["https://www.facebook.com/dappgo", "https://www.instagram.com/dappgo/", "https://www.threads.com/@dappgo", "https://www.linkedin.com/company/dappgo/", "https://www.youtube.com/@DappGo", "https://www.youtube.com/@DappGoTW", "https://www.crunchbase.com/organization/dappgo", "https://rss.dappgo.com/en/", "https://rss.dappgo.com/zh/", "https://www.instagram.com/dappgo_tw/"] }]
       : [];
-  return renderPage({ lang, path: page.path, title: c.title, description: c.description, section: page.section, ads: page.ads, ogType: page.updated ? "article" : "website", crumbs, body: `${head}\n${main}${updated}`, jsonld, generator: "build-content.mjs" });
+  return renderPage({ lang, path: page.path, title: c.title, description: c.description, section: page.section, ads: page.ads, ogType: page.updated ? "article" : "website", crumbs, body: `${head}\n${main}${updated}`, jsonld, generator: "build-content.mjs", extraCss: c.cards ? ["/assets/content/learn.css"] : [] });
 }
 
 function sitemapEntry(enPath, lastmod, changefreq, priority) {
@@ -104,8 +109,10 @@ export function renderAll(byMarket = loadRecords(), media = loadMedia()) {
     for (const lang of LANGS) out.set(fileFor(lang, page.path), guidePage(lang, page));
     sitemap.push(sitemapEntry(page.path, page.updated || page.lastmod || "2026-11-18", "monthly", page.section === "guides" ? "0.7" : "0.5"));
   }
-  // Lesson pages are kept by hand, so only their sitemap entries are generated here.
-  for (const lesson of LESSONS) sitemap.push(sitemapEntry(lesson.path, lesson.updated, "monthly", "0.7"));
+  for (const lesson of LESSONS) {
+    for (const lang of LANGS) out.set(fileFor(lang, lesson.path), renderStory(lang, lesson));
+    sitemap.push(sitemapEntry(lesson.path, lesson.updated, "monthly", "0.7"));
+  }
   return { pages: out, sitemapBlock: `${SITEMAP_START}\n${sitemap.join("\n")}\n${SITEMAP_END}` };
 }
 

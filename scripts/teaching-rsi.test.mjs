@@ -27,7 +27,7 @@ test("data file is consistent with itself", () => {
 });
 
 test("player script embeds the same days", () => {
-  const rows = JSON.parse(html.match(/\}\)\((\[\[[\s\S]*?\]\])\)<\/script>/)[1]);
+  const rows = JSON.parse(html.match(/\}\)\((\[\[[\s\S]*?\]\])\)(?:;|\n|<\/script>)/)[1]);
   assert.deepEqual(rows, data.days.map((d) => [d.label, num(d.close), d.rsi, d.avgUp, d.avgDown, d.upShare, d.sentence]));
   for (const d of data.days) {
     const move = d.change < 0 ? "跌" : "漲";

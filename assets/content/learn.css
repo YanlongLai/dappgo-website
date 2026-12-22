@@ -1,0 +1,9 @@
+/* /learn/ index: one cover card per story. */
+.doc .learn-cards{list-style:none;padding:0;margin:28px 0;max-width:760px;display:grid;gap:28px 24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.doc .learn-cards li{margin:0;padding:0}
+.learn-cards a{display:block;text-decoration:none;color:inherit}
+.learn-cards img{display:block;width:100%;height:auto;border-radius:14px}
+.learn-cards span{display:block;margin-top:12px;font-size:13px;font-weight:700;color:var(--muted)}
+.learn-cards h2{margin:4px 0 0;font-size:20px;line-height:1.35}
+.learn-cards a:hover h2,.learn-cards a:focus-visible h2{text-decoration:underline}
+.learn-cards p{margin:6px 0 0}

@@ -45,6 +45,21 @@ export const GUIDE_LINKS = [
   { slug: "glossary", en: "Glossary", zh: "名詞解釋" }
 ];
 
+export const GA_SNIPPET = `    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "${GA_ID}");
+      window.addEventListener("load", function () {
+        var script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtag/js?id=${GA_ID}";
+        document.head.appendChild(script);
+      });
+    </script>`;
+
 function breadcrumbs(lang, crumbs) {
   const items = crumbs.map((c, i) => (i === crumbs.length - 1 ? `<li aria-current="page">${esc(c.name)}</li>` : `<li><a href="${c.href}">${esc(c.name)}</a></li>`)).join("");
   return `<nav class="crumbs" aria-label="${esc(UI[lang].crumbs)}"><ol>${items}</ol></nav>`;
@@ -123,20 +138,7 @@ ${alternates ? `    <meta property="og:locale:alternate" content="${ui.ogLocaleA
     <link rel="manifest" href="/site.webmanifest" />
     ${displayFontPreload(lang)}
     <link rel="preload" href="/assets/home/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />${adsHead}
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "${GA_ID}");
-      window.addEventListener("load", function () {
-        var script = document.createElement("script");
-        script.async = true;
-        script.src = "https://www.googletagmanager.com/gtag/js?id=${GA_ID}";
-        document.head.appendChild(script);
-      });
-    </script>
+${GA_SNIPPET}
 ${ld}
     <link rel="stylesheet" href="/assets/home/home.css?v=${ASSET_VERSION}" />
     <link rel="stylesheet" href="/assets/content/content.css?v=${ASSET_VERSION}" />

@@ -35,6 +35,15 @@ Public search, reading and citation are permitted. Model training is not permitt
 
 Cite the dated report page, with its session date, from the [daily report archive](https://dappgo.com/reports/) ([中文](https://dappgo.com/zh/reports/)). The [homepage pulse](https://dappgo.com/data/pulse.json) is a compact summary of the latest session with its report dates. Market data can be delayed or incomplete: state the report date, and never invent prices or company news.
 
+## Learn: stock indicators with real data
+
+Short stories worked through with real closing prices; educational, not investment advice. Index: [Learn](https://dappgo.com/learn/) ([中文](https://dappgo.com/zh/learn/)).
+
+- [TSMC is “oversold.” Is it a bargain?](https://dappgo.com/learn/rsi/) ([中文](https://dappgo.com/zh/learn/rsi/))
+- [Dad says Hon Hai broke its “yearly line”](https://dappgo.com/learn/ma/) ([中文](https://dappgo.com/zh/learn/ma/))
+- [Foreign investors are selling TSMC. Will it keep falling?](https://dappgo.com/learn/institutions/) ([中文](https://dappgo.com/zh/learn/institutions/))
+- [KD says up, MACD says not yet. Who’s right?](https://dappgo.com/learn/macd-kd/) ([中文](https://dappgo.com/zh/learn/macd-kd/))
+
 ## Apps and web pages
 
 - The checked-in [product catalog](https://dappgo.com/config/product-catalog.json) is the canonical map of public routes and store availability.
