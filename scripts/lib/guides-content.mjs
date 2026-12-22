@@ -7,6 +7,17 @@ import { COMPANY_FAQ } from "./faq-content.mjs";
 const esc = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const faqBody = (items) => items.map(([q, a]) => `\n      <h2>${esc(q)}</h2>\n      <p>${esc(a)}</p>`).join("");
 
+// Lessons shown on /learn/ and /zh/learn/. To publish another one, add its page at
+// learn/<slug>/ and zh/learn/<slug>/ and one entry here; the index and sitemap follow.
+export const LESSONS = [
+  {
+    path: "/learn/rsi/",
+    updated: "2026-12-21",
+    en: ["RSI fell below 30. Will the stock rebound?", "What the number measures, and what happened after 125 such readings in 100 Taiwan stocks."],
+    zh: ["台積電跌到「超賣」，可以撿便宜嗎？", "用台積電兩次 RSI 跌破 30 的真實收盤價，一天一天看這個數字在說什麼。"]
+  }
+];
+
 export const PAGES = [
   {
     path: "/guides/how-to-read-the-daily-stock-report/",
@@ -44,6 +55,7 @@ export const PAGES = [
 
       <h2>Momentum extremes</h2>
       <p>This section lists tickers whose 14-day RSI is at or below 30, or at or above 70, with the distance of the price from its 20-day average and its position inside the 52-week range. An RSI below 30 means selling has dominated the last fourteen sessions. It is often called oversold, which suggests a rebound is due. It is not due. In a persistent decline RSI can stay under 30 for weeks. Use the list to find where pressure is concentrated, then look at the 52-week position to see whether the stock is near the bottom of its range or simply cooling off near the top.</p>
+      <p>The lesson <a href="${p("/learn/rsi/")}">RSI fell below 30. Will the stock rebound?</a> works through this with real prices.</p>
 
       <h2>Mean-reversion screen</h2>
       <p>The screen names up to three tickers that meet all of four conditions at once: price below the 20-day average, RSI between 30 and 55, a first sign of momentum turning up, and volatility that is not high relative to the rest of the universe. It then ranks the matches by a score. The page prints the conditions each match met.</p>
@@ -89,6 +101,7 @@ export const PAGES = [
 
       <h2>動能極端值</h2>
       <p>這一段列出 14 日 RSI 在 30 以下或 70 以上的標的，並附上價格與 20 日均線的乖離，以及在 52 週區間中的位置。RSI 低於 30 代表過去十四個交易日賣壓居多，常被稱為「超賣」，聽起來像是該反彈了。其實未必。在持續下跌的走勢中，RSI 可以連續幾週低於 30。這份清單的用途是找出壓力集中在哪裡，再搭配 52 週位置，判斷股價是貼近區間底部，還是只是在高檔降溫。</p>
+      <p>想用真實股價看一次，請讀<a href="${p("/learn/rsi/")}">台積電跌到「超賣」，可以撿便宜嗎？</a></p>
 
       <h2>均值回歸篩選</h2>
       <p>篩選最多列出三檔同時符合四項條件的標的：價格低於 20 日均線、RSI 介於 30 至 55、動能出現轉強的初步跡象，以及波動相對於追蹤範圍不算高。符合者再依分數排序，頁面會列出每一檔符合的條件。</p>
@@ -435,7 +448,8 @@ export const PAGES = [
         ["/guides/how-dappgo-computes-signals/", "How DappGo computes its signals", "The exact rules and thresholds behind every label and score in the reports."],
         ["/guides/glossary/", "Glossary", "Plain definitions of the terms used across the reports."]
       ],
-      after: (p) => `<p>The guides describe the reports as they are built today. To see them applied, open any session in the <a href="${p("/reports/")}">report archive</a>.</p>`
+      after: (p) => `<p>The guides describe the reports as they are built today. To see them applied, open any session in the <a href="${p("/reports/")}">report archive</a>.</p>
+      <p>New to RSI? Start with the lesson <a href="${p("/learn/rsi/")}">RSI fell below 30. Will the stock rebound?</a></p>`
     },
     zh: {
       title: "DappGo 市場報告閱讀指南｜DappGo",
@@ -449,7 +463,33 @@ export const PAGES = [
         ["/guides/how-dappgo-computes-signals/", "DappGo 訊號怎麼算", "報告中每個標籤與分數背後的確切規則與門檻。"],
         ["/guides/glossary/", "名詞解釋", "以白話定義報告中用到的名詞。"]
       ],
-      after: (p) => `<p>這些指南描述的是報告目前的做法。想看實際套用的結果，請打開<a href="${p("/reports/")}">報告檔案庫</a>中的任一交易日。</p>`
+      after: (p) => `<p>這些指南描述的是報告目前的做法。想看實際套用的結果，請打開<a href="${p("/reports/")}">報告檔案庫</a>中的任一交易日。</p>
+      <p>不熟悉 RSI？先看這一課：<a href="${p("/learn/rsi/")}">台積電跌到「超賣」，可以撿便宜嗎？</a></p>`
+    }
+  },
+  {
+    path: "/learn/",
+    section: "learn",
+    ads: false,
+    hub: true,
+    lastmod: "2026-12-21",
+    en: {
+      title: "Learn: stock indicators with real data | DappGo",
+      description: "Short lessons on stock indicators, worked through with real closing prices. Educational material, not investment advice.",
+      kicker: "Learn",
+      h1: "Learn",
+      lede: "Stock indicators, worked through with real closing prices.",
+      items: LESSONS.map((lesson) => [lesson.path, ...lesson.en]),
+      after: (p) => `<p>For how to read DappGo's own reports, see the <a href="${p("/guides/")}">guides</a>.</p>`
+    },
+    zh: {
+      title: "學習：用真實數據看懂股票指標｜DappGo",
+      description: "用真實收盤價一步一步看懂常見股票指標的短篇課程。內容僅供學習參考，不是投資建議。",
+      kicker: "學習",
+      h1: "學習",
+      lede: "用真實收盤價，看懂常見的股票指標在說什麼。",
+      items: LESSONS.map((lesson) => [lesson.path, ...lesson.zh]),
+      after: (p) => `<p>想知道 DappGo 的報告怎麼讀，請看<a href="${p("/guides/")}">閱讀指南</a>。</p>`
     }
   },
   {

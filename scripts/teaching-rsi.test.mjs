@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 
 const read = (p) => fs.readFileSync(new URL(p, import.meta.url), "utf8");
-const html = read("../prototypes/teaching/zh/rsi.html");
+const html = read("../zh/learn/rsi/index.html");
 const data = JSON.parse(read("teaching-rsi.data.json"));
 const md = (iso) => `${+iso.slice(5, 7)}/${+iso.slice(8)}`;
 const long = (iso) => `${+iso.slice(5, 7)} 月 ${+iso.slice(8)} 日`;
@@ -71,8 +71,9 @@ test("tug of war and squares", () => {
   assert.equal(data.squares.higher + data.squares.notHigher, data.squares.total);
 });
 
-test("stays a draft, tags both store links, does not quote the app's momentum label", () => {
-  assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
+test("is indexable, tags both store links, does not quote the app's momentum label", () => {
+  assert.match(html, /<meta name="robots" content="index, follow"/);
+  assert.doesNotMatch(html, /href="[^"]*prototypes/);
   assert.doesNotMatch(html, /超賣反彈|技術反彈/);
   for (const at of ["mid", "end"]) {
     assert.ok(html.includes(`ct=web-learn-rsi-story-${at}&amp;mt=8`), at);

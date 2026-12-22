@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { esc, localPath, ORIGIN, renderPage, UI } from "./lib/content-shell.mjs";
-import { PAGES } from "./lib/guides-content.mjs";
+import { LESSONS, PAGES } from "./lib/guides-content.mjs";
 import { faqJsonLd } from "./lib/faq-content.mjs";
 import { renderLlmsFull } from "./lib/llms-full.mjs";
 import { renderDay, renderHub, renderMarketIndex } from "./lib/report-render.mjs";
@@ -102,8 +102,10 @@ export function renderAll(byMarket = loadRecords(), media = loadMedia()) {
   }
   for (const page of PAGES) {
     for (const lang of LANGS) out.set(fileFor(lang, page.path), guidePage(lang, page));
-    sitemap.push(sitemapEntry(page.path, page.updated || "2026-11-18", "monthly", page.section === "guides" ? "0.7" : "0.5"));
+    sitemap.push(sitemapEntry(page.path, page.updated || page.lastmod || "2026-11-18", "monthly", page.section === "guides" ? "0.7" : "0.5"));
   }
+  // Lesson pages are kept by hand, so only their sitemap entries are generated here.
+  for (const lesson of LESSONS) sitemap.push(sitemapEntry(lesson.path, lesson.updated, "monthly", "0.7"));
   return { pages: out, sitemapBlock: `${SITEMAP_START}\n${sitemap.join("\n")}\n${SITEMAP_END}` };
 }
 
