@@ -264,48 +264,6 @@
         "status": "complete"
       },
       "web_url": "https://dappgo.com/options/",
-      "ideas": [
-        {
-          "symbol": "SOXL",
-          "strategy": "sell_put",
-          "strike": 40,
-          "premium": 2.91,
-          "expiry": "2027-01-08",
-          "dte": 18,
-          "iv": 123.4,
-          "score": 59.3
-        },
-        {
-          "symbol": "SNDK",
-          "strategy": "sell_put",
-          "strike": 82.5,
-          "premium": 1.15,
-          "expiry": "2026-12-31",
-          "dte": 10,
-          "iv": 77.5,
-          "score": 52.5
-        },
-        {
-          "symbol": "NET",
-          "strategy": "sell_put",
-          "strike": 357.5,
-          "premium": 2.28,
-          "expiry": "2026-12-31",
-          "dte": 10,
-          "iv": 59,
-          "score": 52.4
-        },
-        {
-          "symbol": "MRVL",
-          "strategy": "sell_put",
-          "strike": 157.5,
-          "premium": 1.29,
-          "expiry": "2026-12-31",
-          "dte": 10,
-          "iv": 61.3,
-          "score": 51.9
-        }
-      ],
       "gainers": [
         {
           "symbol": "NET",

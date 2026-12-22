@@ -46,22 +46,12 @@ function equities(market, source) {
 function options(source) {
   const { payload } = source;
   const names = payload.ticker_metadata || {};
-  const ideas = [...(payload.strike_comparison || [])]
-    .filter((row) => Number.isFinite(row.cp) && row.dte >= 5)
-    .sort((a, b) => b.cp - a.cp)
-    .filter((row, index, rows) => rows.findIndex((r) => r.symbol === row.symbol) === index)
-    .slice(0, 4)
-    .map((row) => ({
-      symbol: row.symbol, strategy: row.strategy, strike: row.strike, premium: round(row.premium), expiry: row.expiry,
-      dte: row.dte, iv: round(row.iv, 1), score: round(row.cp, 1)
-    }));
   const prices = [...(payload.live_prices || [])].filter((p) => Number.isFinite(p.change_pct));
   prices.sort((a, b) => b.change_pct - a.change_pct);
   const move = (p) => ({ symbol: p.symbol, name: names[p.symbol]?.name || null, return_pct: round(p.change_pct), close: round(p.price) });
   return {
     ...identity(source),
     web_url: webUrl("options-explorer", "us"),
-    ideas,
     gainers: prices.slice(0, 4).map(move),
     losers: prices.slice(-4).reverse().map(move)
   };

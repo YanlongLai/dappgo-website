@@ -48,16 +48,16 @@ test("dictionary and English source changes invalidate Chinese output", () => {
 });
 
 // Owner 2026-12-22: the homepage shows no annualised return or win probability for options strategies.
-const OPTIONS_FIGURES = /annuali[sz]ed|\bann\.|\bPOP\b|win (rate|probability)|年化|獲利機率|勝率|class="ideas"/i;
+const OPTIONS_FIGURES = /annuali[sz]ed|\bann\.|\bPOP\b|win (rate|probability)|年化|獲利機率|勝率|class="ideas"|Top setup|最高分/i;
 
 test("neither homepage shows option strategy figures, even when the pulse carries them", () => {
   const stale = structuredClone(pulse);
-  for (const idea of stale.markets.options.ideas) Object.assign(idea, { pop: 77.7, annualized: 88.8 });
+  stale.markets.options.ideas = [{ symbol: "ZZZZ", strategy: "sell_put", strike: 1, dte: 10, score: 99, pop: 77.7, annualized: 88.8 }];
   for (const [lang, html, lesson] of [["en", en, "/guides/how-to-read-the-options-report/"], ["zh", zh, "/zh/guides/how-to-read-the-options-report/"]]) {
     assert.doesNotMatch(html, OPTIONS_FIGURES);
     const board = createPulseRenderer(stale, lang, {}).board();
     assert.doesNotMatch(board, OPTIONS_FIGURES);
-    assert.doesNotMatch(board, /77\.7|88\.8/);
+    assert.doesNotMatch(board, /77\.7|88\.8|ZZZZ/);
     assert.ok(html.includes(`href="${lesson}"`) && fs.existsSync(path.join(root, lesson, "index.html")));
   }
 });
@@ -150,7 +150,7 @@ test("canonical pulse build refreshes both pages and repairs HTML even on an unc
         report_one_liner: market.one_liner?.zh, report_one_liner_en: market.one_liner?.en,
         market_regime: { regime: market.regime, breadth_score: market.breadth_score, advance_decline_ratio: market.advance_decline_ratio },
         top_movers_5d: Object.fromEntries(["gainers", "losers"].map((side) => [side, market[side].map((r) => ({ ...r, current_close: r.close }))])),
-        strike_comparison: (market.ideas || []).map((i) => ({ ...i, cp: i.score, pop: 77.7, annualized: 88.8 })),
+        strike_comparison: key === "options" ? [{ symbol: "ZZZZ", strategy: "sell_put", strike: 1, dte: 10, cp: 99, pop: 77.7, annualized: 88.8 }] : undefined,
         summary: { total_trades: 10, win_rate: 90 },
         live_prices: [...market.gainers, ...market.losers].map((r) => ({ symbol: r.symbol, price: r.close, change_pct: r.return_pct })),
         ticker_metadata: Object.fromEntries([...market.gainers, ...market.losers].map((r) => [r.symbol, { name: r.name }]))
@@ -177,7 +177,7 @@ globalThis.fetch = async (url) => {
     const data = readBuilt("data/pulse.json");
     assert.deepEqual(JSON.parse(data).news.map((n) => n.url), ["https://example.com/us/press", "https://example.com/tw/press"], "forum stories never reach the homepage");
     const generated = readBuilt("index.html");
-    assert.doesNotMatch(data, /"(pop|annualized|backtest|win_rate)"/, "a refresh cannot bring the options figures back");
+    assert.doesNotMatch(data, /"(ideas|pop|annualized|backtest|win_rate)"|ZZZZ/, "a refresh cannot bring the options figures back");
     assert.doesNotMatch(generated + readBuilt("zh/index.html"), OPTIONS_FIGURES);
     assert.equal(renderPulseHtml(generated, JSON.parse(data), "en", catalog), generated);
     assert.equal(translateHome(generated, JSON.parse(data), catalog), readBuilt("zh/index.html"));
