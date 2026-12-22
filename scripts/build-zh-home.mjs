@@ -17,8 +17,10 @@ export const ZH_SOCIAL = [
   ["https://www.facebook.com/dappgo", "https://www.facebook.com/profile.php?id=61596203560036"],
   ["https://www.instagram.com/dappgo/", "https://www.instagram.com/dappgo_tw/"],
   ["https://www.threads.com/@dappgo", "https://www.threads.com/@dappgo.tw"],
+  ["https://www.youtube.com/@DappGo", "https://www.youtube.com/@DappGoTW"],
+  ["https://podcasts.apple.com/us/podcast/dappgo-us-stocks-podcast/id6836149096", "https://podcasts.apple.com/us/podcast/id6836148714"],
+  ["https://open.spotify.com/show/2iYrfZJ93IDUMTUwZDUCsS", "https://open.spotify.com/show/5qoipAJSyD0PS6WMmXWiIU"],
 ];
-const ZH_SOCIAL_ANCHOR = '<a href="https://www.threads.com/@dappgo.tw" target="_blank" rel="noopener noreferrer">Threads ↗</a>';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -58,7 +60,6 @@ export function translateHome(english, pulse, catalog) {
     .replace('property="og:locale:alternate" content="zh_TW"', 'property="og:locale:alternate" content="en_US"');
   // Owner 2026-12-04: the Chinese page links the Traditional Chinese accounts, not the English ones.
   for (const [from, to] of ZH_SOCIAL) html = swapOnce(html, `<a href="${from}" target="_blank"`, `<a href="${to}" target="_blank"`);
-  html = swapOnce(html, ZH_SOCIAL_ANCHOR, `${ZH_SOCIAL_ANCHOR}\n          <a href="https://www.youtube.com/@DappGoTW" target="_blank" rel="noopener noreferrer">YouTube ↗</a>`);
   html = html.replace(/(<a class="lang" )[^>]*>[\s\S]*?<\/a>/,
     `$1href="/" data-lang-toggle hreflang="en" lang="en" aria-label="${esc(t.switchLanguage)}">${esc(t.languageName)}</a>`);
   return renderPulseHtml(html, pulse, "zh", catalog);

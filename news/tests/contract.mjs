@@ -83,7 +83,7 @@ for (const route of readerRoutes) {
   assert.match(html, /data-language="en"/);
   assert.match(html, /data-i18n="stockIndex"/);
   assert.match(html, /data-i18n-placeholder="searchStock"/);
-  assert.match(html, /news\.js\?v=20261127-skeleton/);
+  assert.match(html, /news\.js\?v=20261209-titles/);
   assert.match(html, /news\.css\?v=20261127-dark/);
   assert.match(html, /news-data\.js\?v=20261028-contact/);
   assert.match(html, /data-i18n="navUs">US/);
@@ -122,8 +122,9 @@ for (const route of readerRoutes) {
   assert.ok(data.mainEntity.numberOfItems <= 10, `${route}: JSON-LD lists at most 10 stories`);
   const visibleUrls = [...prerender.matchAll(/<li><a rel="noopener" href="([^"]+)"/g)].map((match) => match[1].replaceAll("&amp;", "&"));
   assert.equal(data.mainEntity.numberOfItems, Math.min(10, visibleUrls.length), `${route}: JSON-LD covers the newest visible stories`);
-  assert.match(data.description, /\d{4}-\d{2}-\d{2} report: \d+ published stories/);
-  assert.match(data.description, /\d+ 則已發布新聞/);
+  // Search snippet: dated, in the market's reading language, within Google's display length.
+  assert.match(data.description, route.split("/")[0] === "us" ? /(?:news for|stock news for) [A-Z][a-z]{2} \d{1,2}, \d{4}/ : /\d{1,2}\/\d{1,2}|\d{4}\/\d{1,2}\/\d{1,2}/);
+  assert.ok(data.description.length <= 160, `${route}: description length ${data.description.length}`);
   const market = route.split("/")[0];
   const listedSymbols = html.match(/data-stock-pages="([^"]*)"/)[1].split(/\s+/).filter(Boolean);
   const generatedSymbols = stockRoutes.filter((stockRoute) => stockRoute.startsWith(`${market}/`)).map((stockRoute) => stockRoute.split("/")[1]).sort();
@@ -131,7 +132,10 @@ for (const route of readerRoutes) {
   if (stockRoutes.includes(route)) {
     assert.doesNotMatch(html, /(?:href|src)="\.\.\//);
     assert.ok(data.mainEntity.numberOfItems >= 3, `${route}: stock threshold`);
-    assert.match(html, /<title>[^<]+ news — DappGo News \/ [^<]+ 新聞<\/title>/);
+    const title = html.match(/<title>([^<]+)<\/title>/)[1].replace(/&amp;/g, "&");
+    assert.ok(title.length <= 70, `${route}: title length ${title.length}`);
+    assert.match(title, route.split("/")[0] === "us" ? /stock news today, [A-Z][a-z]{2} \d{1,2}.* \| DappGo$/ : /股票新聞：\d{1,2}\/\d{1,2}.*｜DappGo$/);
+    assert.match(html, /<p class="stock-summary" data-stock-summary>[^<]+<\/p>/);
   }
 }
 

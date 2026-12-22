@@ -211,12 +211,21 @@ html[lang="zh-Hant"] .hero-accent::after { bottom: -.12em; }
 .tape-item { display: inline-flex; align-items: baseline; gap: 10px; padding: 14px 28px; font: 500 14px var(--mono); white-space: nowrap; border-right: 1px solid var(--hero-line); text-decoration: none; color: var(--hero-ink); }
 .tape-item:hover { background: var(--hero-fill); }
 .tape-item em { font-style: normal; color: var(--hero-muted); font-size: 11px; }
-.tape .up { color: #34d399; }
-.tape .down { color: #ff7a6b; }
+.tape .up { color: var(--tape-up, #34d399); }
+.tape .down { color: var(--tape-down, #ff7a6b); }
+.tape [data-market="tw"] { --tape-up: #ff7a6b; --tape-down: #34d399; }
 @media (prefers-color-scheme: light) { html[lang="zh-Hant"] .tape .up { color: var(--up); } html[lang="zh-Hant"] .tape .down { color: var(--down); } }
 @keyframes tape { to { transform: translateX(-50%); } }
 .up { color: var(--up); }
 .down { color: var(--down); }
+
+/* Market colours: US and options show green up / red down (the default above); Taiwan shows red up / green down.
+   A scope marks its market with data-market="tw"; report pages are marked by their canonical URL. */
+[data-market="tw"], html:has(link[rel="canonical"][href*="/reports/tw/"]) { --up: #d93a2b; --down: #0e9f6e; --mood-up: #0e9f6e; --mood-down: #d93a2b; }
+/* --mood-*: the market-regime pills (bullish/bearish) keep green/red in every market; they are a label, not a price change. */
+@media (prefers-color-scheme: dark) {
+  [data-market="tw"], html:has(link[rel="canonical"][href*="/reports/tw/"]) { --up: #ff6b5b; --down: #34d399; --mood-up: #34d399; --mood-down: #ff6b5b; }
+}
 
 /* Sections */
 .section { padding-block: clamp(72px, 10vw, 128px); }
@@ -260,8 +269,8 @@ html:not(.js) .wire-tabs { display: none; }
 .card-date b { color: var(--ink); font-weight: 600; font-size: 13px; margin-right: 8px; }
 .pill { display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--label); padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em; }
 .pill-neutral { background: var(--brand-soft); color: var(--brand); }
-.pill-bull { background: color-mix(in srgb, var(--up) 14%, transparent); color: var(--up); }
-.pill-bear { background: color-mix(in srgb, var(--down) 14%, transparent); color: var(--down); }
+.pill-bull { background: color-mix(in srgb, var(--mood-up, var(--up)) 14%, transparent); color: var(--mood-up, var(--up)); }
+.pill-bear { background: color-mix(in srgb, var(--mood-down, var(--down)) 14%, transparent); color: var(--mood-down, var(--down)); }
 .pill-mixed, .pill-stale { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
 .regime-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .meter { flex: 1 1 140px; }
@@ -472,3 +481,48 @@ html:not(.js) .wire-tabs { display: none; }
 .hero-app-name span[aria-hidden] { opacity: .6; transition: transform .2s var(--ease); }
 .hero-app-name:hover { border-color: currentColor; }
 .hero-app-name:hover span[aria-hidden] { transform: translate(2px, -2px); }
+
+/* Listen & Watch (scripts/lib/media-render.mjs). Fixed aspect ratios: no layout shift. Video cards are our own
+   text covers, never YouTube frames (frames can carry third-party news photos). */
+.listen-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+.pod { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 24px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); transition: border-color .3s ease, box-shadow .3s ease; }
+.pod:hover { border-color: var(--amber); box-shadow: var(--shadow-hover); }
+.pod-cover img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 12px; background: var(--surface-2); }
+.pod-body { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0; }
+.pod-kicker { font: 500 12px var(--label); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+html[lang="zh-Hant"] .pod-kicker { text-transform: none; letter-spacing: .02em; }
+.pod-title { font: 700 clamp(22px, 2.2vw, 28px)/1.2 var(--display); letter-spacing: -0.02em; }
+.pod-title a { color: inherit; text-decoration: none; }
+.pod-title a:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--amber); }
+.pod-audio { width: 100%; height: 40px; }
+.pod-label { font: 500 12px var(--label); color: var(--muted); margin-top: 4px; }
+.pod-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font: 600 13px var(--body); color: var(--ink); text-decoration: none; transition: border-color .2s ease, color .2s ease, transform .2s var(--ease); }
+.chip:hover { border-color: var(--brand); color: var(--brand); transform: translateY(-1px); }
+.listen .open-link { font: 600 14px var(--body); color: var(--brand); text-decoration: none; }
+.vids { display: flex; flex-direction: column; gap: 16px; }
+.vid-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.vid { display: block; color: var(--ink); text-decoration: none; }
+.vid-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; aspect-ratio: 4 / 5; padding: 16px; border-radius: 12px; background: var(--navy); color: #fff; border: 1px solid var(--line); overflow: hidden; transition: transform .3s var(--ease), box-shadow .3s ease; }
+.vid-card::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 60px; height: 3px; background: var(--amber); transform-origin: left; transform: scaleX(.35); transition: transform .5s var(--ease); }
+.vid:hover .vid-card { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.vid:hover .vid-card::after { transform: scaleX(1); }
+.vid-card small { font: 600 11px var(--label); letter-spacing: .08em; text-transform: uppercase; color: var(--amber); font-variant-numeric: tabular-nums; }
+.vid-card b { font: 800 clamp(16px, 1.6vw, 21px)/1.25 var(--display); letter-spacing: -0.01em; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.vid-card i { font-style: normal; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--amber); color: var(--navy); font-size: 12px; }
+.vids-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+@media (prefers-reduced-motion: reduce) { .vid-card, .vid-card::after, .chip { transition: none; } }
+@media (max-width: 900px) { .listen-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .pod { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 18px; }
+  .pod-body { display: contents; }
+  .pod-cover { grid-row: span 2; }
+  .pod-audio, .pod-label, .pod .pod-links, .pod .open-link { grid-column: 1 / -1; }
+  /* Phone: one row per video, so titles stay readable. */
+  .vid-row { grid-template-columns: 1fr; gap: 10px; }
+  .vid-card { aspect-ratio: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; padding: 14px 16px; }
+  .vid-card small { grid-column: 1; }
+  .vid-card b { grid-column: 1; font-size: 16px; -webkit-line-clamp: 2; }
+  .vid-card i { grid-column: 2; grid-row: 1 / span 2; }
+  .vid-card::after { display: none; }
+}

@@ -1,7 +1,7 @@
 name: Site Lint
 
 # Lints the static site on every push and once a week:
-#   - lychee: finds broken links (internal + external)
+#   - lychee: finds broken links (internal everywhere; external outside news/)
 #   - htmlhint: catches malformed HTML / invalid attributes
 #
 # Weekly runs catch external links that rot after release.
@@ -47,19 +47,20 @@ jobs:
           #   not internal routes; keep them in the manual smoke-test checklist.
           #   https://dappgo.com/zh/ — absolute canonical/hreflang URL of a page that
           #   only exists after deploy; the local file is checked by home.test.cjs.
-          #   https://dappgo.com/(zh/)reports|guides|about|… — absolute canonical, hreflang and
+          #   https://dappgo.com/(zh/)reports|guides|about|podcast|videos|… — absolute canonical, hreflang and
           #   JSON-LD URLs of generated reading pages. A new session page exists in the
           #   repository before GitHub Pages serves it, so its own URL 404s for a moment on
           #   every archive commit. Root-relative links between these pages are still checked
           #   here as files, and scripts/content-pages.test.mjs checks them in the quality gate.
-          # --accept 403/429: the pulse snapshot links today's publisher articles,
-          #   and several publishers block automated probes; 404 still fails.
+          # --accept 401/402/403/429: the pulse snapshot links today's publisher articles,
+          #   and several publishers refuse automated probes (bot walls, paywalls) while
+          #   opening normally in a browser; 404 still fails.
           args: >-
             --root-dir ${{ github.workspace }}
             --max-concurrency 3
             --cache
             --cache-exclude-status '429'
-            --accept '200..=299,403,429'
+            --accept '200..=299,401,402,403,429'
             --no-progress
             --exclude-path node_modules
             --exclude-path '(^|/)news/'
@@ -69,7 +70,7 @@ jobs:
             --exclude 'www.instagram.com/dappgo(_tw)?/'
             --exclude '\.woff2$'
             --exclude 'file:.*/(options|privacy|terms|support)$'
-            --exclude '^https://dappgo\.com/(zh/)?(reports|guides|about|editorial-policy|ai-disclosure|contact)/'
+            --exclude '^https://dappgo\.com/(zh/)?(reports|guides|about|editorial-policy|ai-disclosure|contact|podcast|videos)/'
             --exclude '^https://dappgo\.com/zh/$'
             './**/*.html'
           fail: true
@@ -78,9 +79,12 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # News has its own public root; preserve checks for all country routes.
+          # --offline: check our own files only. These pages link third-party publisher
+          # articles that change every day and often refuse automated probes, so
+          # external links here are not checked.
           args: >-
+            --offline
             --root-dir ${{ github.workspace }}/news
-            --max-concurrency 3
             --no-progress
             --exclude '^mailto:'
             './news/**/*.html'

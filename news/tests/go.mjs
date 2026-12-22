@@ -75,9 +75,10 @@ test("the location never carries raw input", () => {
   assert.ok(new URL(loc).searchParams.get("utm_campaign").match(/^[a-z0-9-]+$/));
 });
 
-test("Android-only apps: Android goes to Play with utm, iOS and desktop go to the web destination", () => {
+test("News: Android goes to Play with utm, iOS to the App Store, desktop to the web destination; Number Merge is Android-only", () => {
   assert.equal(targetFor("news", "android", "threads-tw-20261119"), "https://play.google.com/store/apps/details?id=com.dappgo.newsapp&referrer=utm_source%3Dthreads%26utm_medium%3Dsocial%26utm_campaign%3Dthreads-tw-20261119");
-  assert.equal(targetFor("news", "ios", "threads-tw-20261119"), "https://news.dappgo.com/?utm_source=threads&utm_medium=social&utm_campaign=threads-tw-20261119");
+  assert.equal(targetFor("news", "ios", "threads-tw-20261119", "123456"), "https://apps.apple.com/app/id6824590051?pt=123456&ct=threads-tw-20261119&mt=8");
+  assert.equal(targetFor("news", "web", "threads-tw-20261119"), "https://news.dappgo.com/?utm_source=threads&utm_medium=social&utm_campaign=threads-tw-20261119");
   assert.equal(targetFor("number-merge", "android", "ig-reel-20261119"), "https://play.google.com/store/apps/details?id=com.dappgo.numbermerge&referrer=utm_source%3Dig%26utm_medium%3Dsocial%26utm_campaign%3Dig-reel-20261119");
   assert.match(targetFor("number-merge", "web", "direct"), /^https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.dappgo\.numbermerge&utm_source=link/);
 });

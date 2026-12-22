@@ -473,7 +473,7 @@ export const PAGES = [
       <h2>What is built on it</h2>
       <ul>
         <li><a href="${p("/us-stocks/")}">US Stocks</a>, <a href="${p("/tw-stocks/")}">TW Stocks</a> and <a href="${p("/options/")}">Options Explorer</a> on iOS and Android.</li>
-        <li><a href="https://play.google.com/store/apps/details?id=com.dappgo.newsapp">News Markets</a> on Android and <a href="https://news.dappgo.com/">DappGo News</a> on the web.</li>
+        <li>News Markets on <a href="https://apps.apple.com/app/id6824590051">iOS</a> and <a href="https://play.google.com/store/apps/details?id=com.dappgo.newsapp">Android</a>, and <a href="https://news.dappgo.com/">DappGo News</a> on the web.</li>
         <li>The DappGo podcasts, in <a href="https://rss.dappgo.com/en/">English</a> and <a href="https://rss.dappgo.com/zh/">Chinese</a>.</li>
         <li>Our YouTube channels, <a href="https://www.youtube.com/@DappGo">@DappGo</a> and <a href="https://www.youtube.com/@DappGoTW">@DappGoTW</a>.</li>
       </ul>
@@ -498,7 +498,7 @@ export const PAGES = [
       <h2>建立在其上的產品</h2>
       <ul>
         <li><a href="${p("/us-stocks/")}">US Stocks</a>、<a href="${p("/tw-stocks/")}">TW Stocks</a> 與 <a href="${p("/options/")}">Options Explorer</a>，提供 iOS 與 Android 版。</li>
-        <li>Android 版的 <a href="https://play.google.com/store/apps/details?id=com.dappgo.newsapp">News Markets</a>，以及網頁版新聞 <a href="https://news.dappgo.com/">DappGo News</a>。</li>
+        <li>iOS 與 Android 版的 News Markets（<a href="https://apps.apple.com/app/id6824590051">App Store</a>、<a href="https://play.google.com/store/apps/details?id=com.dappgo.newsapp">Google Play</a>），以及網頁版新聞 <a href="https://news.dappgo.com/">DappGo News</a>。</li>
         <li>DappGo Podcast，分<a href="https://rss.dappgo.com/zh/">中文</a>與<a href="https://rss.dappgo.com/en/">英文</a>節目。</li>
         <li>YouTube 頻道 <a href="https://www.youtube.com/@DappGoTW">@DappGoTW</a> 與 <a href="https://www.youtube.com/@DappGo">@DappGo</a>。</li>
       </ul>
@@ -820,7 +820,7 @@ export const PAGES = [
     path: "/delete-data/",
     section: "about",
     ads: false,
-    updated: "2026-11-21",
+    updated: "2026-12-15",
     en: {
       title: "Delete your data in DappGo apps | DappGo",
       description: "How to delete the data that Options Explorer, US Stocks and TW Stocks by DappGo keep on our servers, what is deleted, and what is kept.",
@@ -829,29 +829,36 @@ export const PAGES = [
       lede: "For Options Explorer, US Stocks and TW Stocks by DappGo. None of these apps has an account, so there is nothing to close: deletion removes the records linked to the anonymous ID on your device.",
       body: (p) => `
       <h2>What we keep on our servers</h2>
-      <p>Only when you turn on push notifications does the app create an anonymous Firebase ID and store, under that ID, your push token (Apple APNs or Google FCM), platform, app, subscribed markets, language, time zone and notification settings. Options Explorer also keeps any feedback you send from the app. Older app versions may have left anonymous event records. We also keep a log of push delivery attempts (ID, market, result, time). None of these contain your name, email or Apple / Google account.</p>
+      <p>After you turn notifications on in the app, whether or not you have answered the privacy form, it creates an anonymous ID and stores under that ID your push token (Apple APNs or Google FCM), platform, app, market, language, time zone and notification settings. Turning on an alert counts too. Versions before 2.1.0 did this as soon as the phone allowed notifications. Android 12 and earlier allow them by default, so it may have happened the first time you opened the app; that record stays, and is kept current, until you delete it. We also keep a log of push delivery attempts (ID, market, result, time). Older versions may have left feedback you sent from Options Explorer, or anonymous event records. None of these contain your name, email or Apple / Google account.</p>
 
-      <h2>Options Explorer: delete in the app</h2>
+      <h2>Delete in the app</h2>
+      <p>All three apps have this button. If you do not see it, update the app first.</p>
       <ol>
-        <li>Open Options Explorer and go to <b>Settings</b>.</li>
-        <li>Tap <b>Delete my data</b> and confirm with <b>Delete</b>.</li>
-        <li>Restart the app when it asks you to.</li>
+        <li>Open the app and go to <b>Settings</b>.</li>
+        <li>Under <b>Privacy</b>, tap <b>Delete my data</b> and confirm with <b>Delete</b>.</li>
+        <li>In Options Explorer, restart the app when it asks you to.</li>
       </ol>
-      <p>This immediately deletes your <code>users</code> record (push token and notification settings), your feedback, and any legacy event records on our servers, signs out the anonymous ID so a new one is created next time, and clears the app's data on the device.</p>
+      <p>You need an internet connection. If the app says the deletion failed, try again later.</p>
 
-      <h2>US Stocks and TW Stocks</h2>
-      <p>These apps do not have the in-app button yet. Until they do:</p>
-      <ol>
-        <li>Turn off notifications for the app in your phone's settings (or with the signal-change switch in the app's notification settings). We stop sending immediately.</li>
-        <li>Uninstall the app if you want the push token gone. The next time we try to send, Apple or Google reports the token as invalid and our server deletes it automatically. What remains is the anonymous ID and your notification settings, which can no longer be linked to your device.</li>
-        <li>Questions or other requests: email <a href="mailto:admin@dappgo.com?subject=Delete%20my%20data">admin@dappgo.com</a> with the app name and platform. Because there are no accounts, we cannot look up your records by your email address.</li>
-      </ol>
+      <h2>What is deleted</h2>
+      <ul>
+        <li><b>On our servers, in all three apps:</b> your push registration (push token and notification settings), any feedback sent from the app, and records left by older versions. Push notifications stay off until you turn them on again. The anonymous ID is removed too, and a new one is created only if you turn push on again.</li>
+        <li><b>On your phone, in US Stocks and TW Stocks:</b> search and viewing history, saved filters and daily progress. Your watchlist, alerts and display settings stay. Remove the app to clear them.</li>
+        <li><b>On your phone, in Options Explorer:</b> the app's stored data, including your watchlist, alerts and settings. From version 2.1.0, your choices for usage analytics and crash reports are kept, so that a refusal stays a refusal.</li>
+      </ul>
+
+      <h2>If you want to remove the app</h2>
+      <p>Delete your data in the app first. Removing the app stops notifications, but it does not delete the record on our servers. If you have already removed it, email <a href="mailto:admin@dappgo.com?subject=Delete%20my%20data">admin@dappgo.com</a> with the app name and platform. Because there are no accounts, we cannot look up your records by your name or email address, so we may not be able to find them.</p>
 
       <h2>What is kept</h2>
       <ul>
-        <li><b>Push delivery logs</b> (anonymous ID, market, result, time) are not removed by the button; they are kept for debugging as described in the <a href="/privacy">privacy policy</a>. Email us to have them removed.</li>
-        <li><b>Purchases and subscriptions</b> stay with Apple or Google and with RevenueCat, linked only to an anonymous purchase ID, because the stores need them for restores, refunds and tax records. Manage or cancel them in your App Store or Google Play account.</li>
-        <li><b>Analytics and crash reports</b> sent to Google Firebase are kept under Google's retention settings (up to 14 months for Analytics) and are not linked to the anonymous Firebase ID above. Turn off <b>Optional detailed usage analytics</b> in Settings to stop sending them.</li>
+        <li><b>Push delivery logs</b> (anonymous ID, market, result, time) are not removed by the button. They are deleted automatically after about 7 days.</li>
+        <li><b>The deletion request</b>: we keep the anonymous ID and the time of the request, so that the deletion can be completed.</li>
+        <li><b>Backups</b>: copies in our backups remain until those backups are replaced.</li>
+        <li><b>Purchases and subscriptions</b> stay with Apple or Google and with RevenueCat, linked only to an anonymous purchase ID, because the stores need them for restores, refunds and tax records. Deleting your data does not cancel a subscription. Manage or cancel it in your App Store or Google Play account.</li>
+        <li><b>The valuation trial pass</b> stays on your phone, so the 7-day trial does not start again. It contains no device or personal identifier.</li>
+        <li><b>Usage analytics and crash reports</b> already sent to Google are kept under Google's retention settings (up to 14 months for analytics) and are not linked to the anonymous ID above. To stop sending them, turn off <b>Usage analytics</b> and <b>Send crash reports</b> in Settings. Versions before 2.1.0 have one switch for both, <b>Optional detailed usage analytics</b>.</li>
+        <li><b>The Google installation ID</b> of the app is not removed by the button.</li>
         <li><b>Advertising data</b> is handled by Google AdMob under its own policies; use the ad privacy choices in Settings and your device's ad settings.</li>
       </ul>
       <p class="note">Developer: DappGo (Yenlung Lai, sole proprietor), California, USA. Full details are in the <a href="/privacy">privacy policy</a>. Number RPG has its own <a href="/number-rpg/delete-account/">account deletion page</a>.</p>`
@@ -864,29 +871,36 @@ export const PAGES = [
       lede: "適用 DappGo 的 Options Explorer、US Stocks 與 TW Stocks。這些 App 沒有帳號，因此不需要關閉帳號：刪除會移除與你裝置上匿名 ID 相關的紀錄。",
       body: (p) => `
       <h2>我們在伺服器上保存什麼</h2>
-      <p>只有在你開啟推播時，App 才會建立一組匿名 Firebase ID，並在這個 ID 下保存推播 token（Apple APNs 或 Google FCM）、平台、App、訂閱市場、語言、時區與通知設定。Options Explorer 也會保存你從 App 送出的意見回饋。舊版 App 可能留下匿名事件紀錄。我們另有推播發送紀錄（ID、市場、結果、時間）。以上都不含你的姓名、email 或 Apple／Google 帳號。</p>
+      <p>你在 App 內打開通知後（不論是否回答隱私表單），App 會建立一組匿名 ID，並在這個 ID 下保存推播 token（Apple APNs 或 Google FCM）、平台、App、市場、語言、時區與通知設定；打開任一警示也算。2.1.0 以前的版本在手機允許通知時就會登記。Android 12 及更早版本預設允許通知，因此可能在首次開啟 App 時就已登記，紀錄會保留並保持更新，直到你刪除為止。我們另有推播發送紀錄（ID、市場、結果、時間）。舊版 App 可能留下你從 Options Explorer 送出的意見回饋，或匿名事件紀錄。以上都不含你的姓名、email 或 Apple／Google 帳號。</p>
 
-      <h2>Options Explorer：在 App 內刪除</h2>
+      <h2>在 App 內刪除</h2>
+      <p>三款 App 都有這個按鈕。如果沒看到，請先更新 App。</p>
       <ol>
-        <li>開啟 Options Explorer，進入<b>設定</b>。</li>
-        <li>點選<b>刪除我的資料</b>，再按<b>刪除</b>確認。</li>
-        <li>依提示重新啟動 App。</li>
+        <li>開啟 App，進入<b>設定</b>。</li>
+        <li>在<b>隱私</b>中點選<b>刪除我的資料</b>，再按<b>刪除</b>確認。</li>
+        <li>Options Explorer 會請你重新啟動 App，請依提示操作。</li>
       </ol>
-      <p>這會立即刪除伺服器上的 <code>users</code> 紀錄（推播 token 與通知設定）、你的意見回饋與舊版事件紀錄，登出匿名 ID（下次會產生新的 ID），並清除裝置上的 App 資料。</p>
+      <p>刪除時需要網路連線。如果 App 顯示刪除失敗，請稍後再試。</p>
 
-      <h2>US Stocks 與 TW Stocks</h2>
-      <p>這兩款 App 目前還沒有 App 內刪除按鈕。在加入之前：</p>
-      <ol>
-        <li>在手機設定中關閉這個 App 的通知（或關閉 App 通知設定裡的訊號變化推播），我們會立即停止發送。</li>
-        <li>若要移除推播 token，請刪除 App。下次發送時 Apple 或 Google 會回報 token 已失效，我們的伺服器會自動刪除它。剩下的只有匿名 ID 與通知設定，無法再連結到你的裝置。</li>
-        <li>其他問題或請求，請來信 <a href="mailto:admin@dappgo.com?subject=Delete%20my%20data">admin@dappgo.com</a>，註明 App 名稱與平台。由於沒有帳號，我們無法用你的 email 找到你的紀錄。</li>
-      </ol>
+      <h2>會刪除的資料</h2>
+      <ul>
+        <li><b>伺服器上（三款 App 相同）：</b>推播登記（推播 token 與通知設定）、從 App 送出的意見回饋，以及舊版留下的紀錄。推播會保持關閉，直到你再次開啟。匿名 ID 也會移除，只有再次開啟推播時才會產生新的。</li>
+        <li><b>手機上（US Stocks 與 TW Stocks）：</b>搜尋與瀏覽紀錄、儲存的篩選條件與每日進度。自選清單、警示與顯示設定會保留；移除 App 即可清除。</li>
+        <li><b>手機上（Options Explorer）：</b>App 儲存的資料，包括自選清單、警示與設定。2.1.0 版起，使用分析與當機報告的選擇會保留，讓你的拒絕繼續有效。</li>
+      </ul>
+
+      <h2>如果你想移除 App</h2>
+      <p>請先在 App 內刪除資料。移除 App 會停止通知，但不會刪除我們伺服器上的紀錄。如果已經移除，請來信 <a href="mailto:admin@dappgo.com?subject=Delete%20my%20data">admin@dappgo.com</a>，註明 App 名稱與平台。由於沒有帳號，我們無法用姓名或 email 查詢，因此可能找不到你的紀錄。</p>
 
       <h2>會保留的資料</h2>
       <ul>
-        <li><b>推播發送紀錄</b>（匿名 ID、市場、結果、時間）不會被按鈕刪除，依<a href="/privacy">隱私權政策</a>保留供除錯使用；如需刪除請來信。</li>
-        <li><b>購買與訂閱</b>由 Apple 或 Google 及 RevenueCat 保存，只連結匿名的購買 ID，商店需要它處理恢復購買、退款與稅務紀錄。請在 App Store 或 Google Play 帳號中管理或取消。</li>
-        <li><b>使用分析與當機報告</b>送到 Google Firebase，依 Google 的保留設定保存（使用分析最長 14 個月），且不與上述匿名 Firebase ID 連結。在設定中關閉<b>選擇性詳細使用分析</b>即可停止傳送。</li>
+        <li><b>推播發送紀錄</b>（匿名 ID、市場、結果、時間）不會被按鈕刪除，約 7 天後自動刪除。</li>
+        <li><b>刪除請求</b>：我們會保留匿名 ID 與請求時間，以便完成刪除。</li>
+        <li><b>備份</b>：備份中的副本會保留到該備份被取代為止。</li>
+        <li><b>購買與訂閱</b>由 Apple 或 Google 及 RevenueCat 保存，只連結匿名的購買 ID，商店需要它處理恢復購買、退款與稅務紀錄。刪除資料不會取消訂閱，請在 App Store 或 Google Play 帳號中管理或取消。</li>
+        <li><b>估值試用憑證</b>會留在手機上，因此 7 天試用不會重新開始。憑證不含裝置或個人識別碼。</li>
+        <li><b>使用分析與當機報告</b>已送到 Google 的部分，依 Google 的保留設定保存（使用分析最長 14 個月），且不與上述匿名 ID 連結。若要停止傳送，請在設定中關閉<b>使用分析</b>與<b>傳送當機報告</b>。2.1.0 以前的版本只有一個開關控制兩者：<b>選擇性詳細使用分析</b>。</li>
+        <li><b>Google 安裝編號</b>不會被按鈕移除。</li>
         <li><b>廣告資料</b>由 Google AdMob 依其政策處理；請使用設定中的廣告隱私選項與裝置的廣告設定。</li>
       </ul>
       <p class="note">開發者：DappGo（Yenlung Lai，個人營業者），美國加州。完整說明見<a href="/privacy">隱私權政策</a>。Number RPG 另有<a href="/number-rpg/delete-account/">帳號刪除頁面</a>。</p>`

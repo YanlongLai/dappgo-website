@@ -12,7 +12,7 @@
       ogImageAlt: "DappGo market research and automation",
       expImageAlt: "Market claim verifier comparing a finance post with an SEC filing",
       coverage: "Coverage", reportDates: "Report dates", researchNote: "Research and education only; not investment advice.",
-      navPulse: "Today", navReports: "Reports", navGuides: "Guides", footReports: "Daily report archive", footGuides: "Guides and methodology", footAbout: "About DappGo", footEditorial: "Editorial policy", footContact: "Contact", navProducts: "Products", navNews: "News", navBusiness: "For business",
+      navPulse: "Today", navReports: "Reports", navGuides: "Guides", footReports: "Daily report archive", footGuides: "Guides and methodology", footAbout: "About DappGo", footEditorial: "Editorial policy", footContact: "Contact", navProducts: "Products", navNews: "News", navPodcast: "Podcast", footPodcast: "Podcast episodes", navBusiness: "For business",
       kicker: "US stocks · Taiwan stocks · Options", heroA: "Your daily", heroB: "market brief.",
       heroLede: "Three reports every trading day: US stocks, Taiwan stocks and US options. Each one is checked, then published to the apps below. Today’s results are on this page.",
       agoMin: "{n} min ago", agoHour: "{n} h ago", updated: "updated {t}",
@@ -23,6 +23,7 @@
       newsTitle: "On the wire", newsLede: "The latest headlines our engines picked up, one market at a time, linked to their source and to the stock in DappGo News.",
       newsUs: "United States newsroom", newsTw: "Taiwan newsroom", tabUs: "United States", tabTw: "Taiwan",
       wireEmpty: "No new headlines for this market yet.",
+      listenTitle: "Listen & Watch", listenLede: "A 7-minute podcast every Monday and Thursday, and short videos on the day’s movers. The same checked numbers as the reports.",
       productsTitle: "Where the research lands", productsLede: "See what each app does, then take it with you.",
       experimentsTitle: "Labs & experiments", experimentsLede: "Small projects we build to test a useful idea in public.",
       expLabel: "Hackathon experiment", expTitle: "Market claim verifier",
@@ -75,7 +76,7 @@
       ogImageAlt: "DappGo 市場研究與自動化",
       expImageAlt: "Market claim verifier 對照財經貼文與 SEC 申報文件",
       coverage: "分析範圍", reportDates: "報告日期", researchNote: "僅供研究與學習參考，不構成投資建議。",
-      navPulse: "今日報告", navReports: "報告檔案", navGuides: "閱讀指南", footReports: "每日報告檔案庫", footGuides: "閱讀指南與方法", footAbout: "關於 DappGo", footEditorial: "編輯政策", footContact: "聯絡我們", navProducts: "產品", navNews: "新聞", navBusiness: "企業服務",
+      navPulse: "今日報告", navReports: "報告檔案", navGuides: "閱讀指南", footReports: "每日報告檔案庫", footGuides: "閱讀指南與方法", footAbout: "關於 DappGo", footEditorial: "編輯政策", footContact: "聯絡我們", navProducts: "產品", navNews: "新聞", navPodcast: "播客", footPodcast: "播客節目", navBusiness: "企業服務",
       kicker: "台股・美股・選擇權", heroA: "每天 5 分鐘，", heroB: "看懂市場。",
       heroLede: "每個交易日三份報告：美股、台股、美股選擇權。資料檢查無誤後才發布到下方的 App，這一頁就是今天的結果。",
       agoMin: "{n} 分鐘前", agoHour: "{n} 小時前", updated: "{t}更新",
@@ -86,6 +87,7 @@
       newsTitle: "最新新聞", newsLede: "系統剛抓到的財經新聞，美股、台股分開看。可以點進原文，也能到 DappGo News 看同一檔股票的所有新聞。",
       newsUs: "美股新聞", newsTw: "台股新聞", tabUs: "美股", tabTw: "台股",
       wireEmpty: "這個市場目前還沒有新的新聞。",
+      listenTitle: "收聽與觀看", listenLede: "每週一、四約 7 分鐘的台股播客，加上每天的個股短影音。數字和每日報告同一套核對。",
       productsTitle: "我們的產品", productsLede: "直接用網頁開，或下載 App 隨時看。",
       experimentsTitle: "Labs 與實驗專案", experimentsLede: "用小型專案，把有用的想法公開做出來。",
       expLabel: "Hackathon 實驗專案", expTitle: "Market claim verifier",
@@ -169,7 +171,7 @@
       const reg = m.regime || "neutral";
       const breadth = Math.round((m.breadth_score ?? 0) * 100);
       const line = lang === "zh" ? m.one_liner.zh || m.one_liner.en : m.one_liner.en || m.one_liner.zh;
-      return `<article class="card spot">${cardHead(label, name, m, productId)}
+      return `<article class="card spot" data-market="${key}">${cardHead(label, name, m, productId)}
         <div class="regime-row"><span class="pill ${regimeClass(reg)}">${esc(t().regime[reg] || reg)}</span>
           <div class="meter"><div class="meter-label"><span>${esc(t().breadth)}</span><span>${breadth}% · ${esc(t().adv)} ${esc(m.advance_decline_ratio ?? "—")}</span></div><div class="meter-bar"><i style="--w:${Math.min(100, Math.max(0, breadth))}%"></i></div></div></div>
         ${line ? `<p class="one-liner">${esc(line)}</p>` : ""}
@@ -183,7 +185,7 @@
       const name = t().nOpt;
       const ideas = m.ideas.map((i) => `<li><b>${esc(i.symbol)}</b><span>${esc(i.strategy === "sell_call" ? t().sellCall : t().sellPut)} $${esc(i.strike)} · ${esc(i.dte)}d</span><span class="score">${esc(i.score)}</span>
         <small>${esc(t().exp)} ${esc(i.expiry)} · ${esc(t().pop)} ${esc(i.pop)}% · ${esc(t().iv)} ${esc(i.iv)}% · ${esc(t().ann)} ${esc(i.annualized)}%</small></li>`).join("");
-      return `<article class="card spot">${cardHead(t().mOpt, name, m, "options-explorer")}
+      return `<article class="card spot" data-market="options">${cardHead(t().mOpt, name, m, "options-explorer")}
         <div><div class="movers"><div><h3>${esc(t().ideas)}</h3></div></div><ul class="ideas">${ideas}</ul></div>
         <div class="movers">${moverList(t().today, m.gainers.slice(0, 3))}${moverList(t().todayDown, m.losers.slice(0, 3))}</div>
         <div class="card-actions"><a class="open-link" href="${esc(appUrl(m.web_url, lang))}">${esc(fill(t().open, { name }))} <span aria-hidden="true">↗</span></a>${storeLinks("options-explorer")}</div>
@@ -286,8 +288,8 @@
     countTo($("[data-stat-verified]"), `${markets.length}/${markets.length}`);
     $("[data-pulse-source]").textContent = fill(t().sourceLine, { built: pulse.built_at_utc.replace("T", " ").replace("Z", "") });
 
-    const tape = [[t().tabUs, pulse.markets.us], [t().tabTw, pulse.markets.tw], [t().mOptShort, pulse.markets.options]].flatMap(([tag, m]) =>
-      [...m.gainers, ...m.losers].map((r) => `<a class="tape-item" href="${esc(appUrl(m.web_url, lang))}"><em>${esc(tag)}</em>${esc(r.symbol)} <span class="${tone(r.return_pct)}">${pct(r.return_pct)}</span></a>`));
+    const tape = [[t().tabUs, "us", pulse.markets.us], [t().tabTw, "tw", pulse.markets.tw], [t().mOptShort, "options", pulse.markets.options]].flatMap(([tag, market, m]) =>
+      [...m.gainers, ...m.losers].map((r) => `<a class="tape-item" data-market="${market}" href="${esc(appUrl(m.web_url, lang))}"><em>${esc(tag)}</em>${esc(r.symbol)} <span class="${tone(r.return_pct)}">${pct(r.return_pct)}</span></a>`));
     $("[data-tape]").innerHTML = tape.join("") + tape.join("").replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ');
 
     renderBrief();
@@ -355,7 +357,7 @@
       const kind = { bullish: "bull", risk_on: "bull", bearish: "bear", risk_off: "bear", mixed: "mixed" }[m.regime] || "neutral";
       const share = m.breadth_score == null ? null : Math.round(m.breadth_score * 100);
       const breadth = share == null ? "" : `<i class="brief-meter" style="--w:${Math.min(100, Math.max(0, share))}%" aria-hidden="true"></i>${esc(t().breadth)} ${share}%`;
-      return `<li style="--i:${i}"><a href="${esc(appUrl(m.web_url, lang))}"><span class="brief-market">${esc(name)}<time datetime="${esc(m.report_date)}">${esc(m.report_date)}</time></span>`
+      return `<li style="--i:${i}" data-market="${key}"><a href="${esc(appUrl(m.web_url, lang))}"><span class="brief-market">${esc(name)}<time datetime="${esc(m.report_date)}">${esc(m.report_date)}</time></span>`
         + `<span class="pill pill-${kind}">${esc(t().regime[m.regime] || m.regime || "—")}</span><span class="brief-fact">${breadth}</span><span class="brief-move">${move(m.gainers[0])}</span></a></li>`;
     });
     const o = pulse.markets.options;
