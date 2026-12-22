@@ -114,6 +114,9 @@ export function renderStory(lang, lesson) {
   const nav = html.match(/<nav class="nav"[\s\S]*?<\/nav>/)?.[0];
   if (!nav || !guides.test(nav)) throw new Error(`story page ${path}: guides link not found in the header nav`);
   html = html.replace(nav, () => nav.replace(guides, (a) => `${a}\n          <a href="${localPath(lang, "/learn/")}" aria-current="page">${TEXT[lang].learn}</a>`));
+  // Phones have no header menu: the footer's guides column is the way back to the lessons.
+  html = swap(html, new RegExp(`<nav aria-label="${ui.footGuides}">`), `<nav aria-label="${ui.footGuides}">
+            <a href="${localPath(lang, "/learn/")}">${ui.learn}</a>`, "footer guides column");
   // Story styles come inline from the source; the site's own overrides load after them.
   html = swap(html, /<\/head>/, `    <link rel="stylesheet" href="/assets/content/learn.css?v=${ASSET_VERSION}" />\n  </head>`, "head end");
   if (/\/prototypes\//.test(html)) throw new Error(`story page ${path}: still links to a prototype`);
