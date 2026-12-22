@@ -47,6 +47,8 @@ jobs:
           #   not internal routes; keep them in the manual smoke-test checklist.
           #   https://dappgo.com/zh/ — absolute canonical/hreflang URL of a page that
           #   only exists after deploy; the local file is checked by home.test.cjs.
+          #   https://dappgo.com/(zh/)factcheck/… is remapped to the local files: a new day's
+          #   page has no live URL before deploy, and it must still exist in the repository.
           #   https://dappgo.com/(zh/)reports|guides|about|podcast|videos|… — absolute canonical, hreflang and
           #   JSON-LD URLs of generated reading pages. A new session page exists in the
           #   repository before GitHub Pages serves it, so its own URL 404s for a moment on
@@ -62,6 +64,7 @@ jobs:
             --cache-exclude-status '429'
             --accept '200..=299,401,402,403,429'
             --no-progress
+            --remap '^https://dappgo\.com/((zh/)?factcheck/.*)$ file://${{ github.workspace }}/$1'
             --exclude-path node_modules
             --exclude-path '(^|/)news/'
             --exclude '^mailto:'

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-21",
+  "items": [
+    {
+      "id": "4e70b71679e4",
+      "written_at": "2026-12-21T22:52:26+00:00",
+      "platform": "x",
+      "category": "economy",
+      "claim_type": "wrong_number",
+      "tickers": [],
+      "related_tickers": [],
+      "title_zh": "納斯達克100指數基金於12月18日買入Anthropic股份",
+      "title_en": "Nasdaq-100 index funds bought Anthropic shares on December 18.",
+      "claim_zh": "貼文稱401(k)和指數基金被迫在12月21日買入Anthropic股份，導致股票下跌後虧損。",
+      "claim_en": "Posts claimed that 401(k)s and index funds were forced to buy Anthropic shares on December 21, leading to losses after the stock dropped.",
+      "fact_zh": "納斯達克100指數基金在12月18日收盤時買入Anthropic股份，以迎接12月21日的納入，而非12月21日。",
+      "fact_en": "Nasdaq-100 index funds bought Anthropic shares at the Dec. 18 close ahead of its Dec. 21 inclusion, not on Dec. 21.",
+      "sources": [
+        "fool.com"
+      ],
+      "checked_by": "support"
+    }
+  ]
+}

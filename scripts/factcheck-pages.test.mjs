@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { root, loadDays, renderAll, importExport, cleanItem, applySitemap, upgradeData } from "./build-factchecks.mjs";
+import { root, loadDays, renderAll, importExport, cleanItem, applySitemap, upgradeData, loadSelection } from "./build-factchecks.mjs";
 import { appFor } from "./lib/factcheck-render.mjs";
 
 const fixtures = path.join(root, "scripts/fixtures/factchecks");
@@ -96,4 +96,35 @@ test("an older data file is rewritten, not a build error; an emptied day replace
   fs.writeFileSync(path.join(src, "2026-12-13.json"), JSON.stringify({ date: "2026-12-13", items: [] }));
   assert.deepEqual(importExport(src, base), ["2026-12-13"]);
   assert.equal(loadDays(base).length, 0);
+});
+
+test("the committed days hold exactly the selected items, with the corrected wording", () => {
+  const selection = loadSelection();
+  const stored = new Map(loadDays().map((d) => [d.date, d.items]));
+  for (const [date, fixes] of Object.entries(selection)) {
+    const items = stored.get(date) || [];
+    assert.deepEqual(items.map((i) => i.id).sort(), Object.keys(fixes).sort(), date);
+    for (const item of items) for (const [field, text] of Object.entries(fixes[item.id])) assert.deepEqual(item[field], text, `${item.id} ${field}`);
+  }
+});
+
+test("a later import of the full export neither restores dropped items nor the old wording", () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "fc-sel-"));
+  const src = fs.mkdtempSync(path.join(os.tmpdir(), "fc-full-"));
+  const item = (id, fact) => ({ id, category: "world", title_zh: "a", title_en: "a", claim_zh: "a", claim_en: "a", fact_zh: fact, fact_en: fact, sources: ["reuters.com", "unopened.example.com"] });
+  const writeExport = (day, items) => fs.writeFileSync(path.join(src, `${day}.json`), JSON.stringify({ date: day, items }));
+  fs.mkdirSync(path.join(base, "data"), { recursive: true });
+  const select = (days) => fs.writeFileSync(path.join(base, "data/factchecks-selection.json"), JSON.stringify({ days }));
+  select({ "2026-12-12": { aaaaaaaaaaaa: { fact_en: "corrected", sources: ["reuters.com"] } }, "2026-12-13": {} });
+  writeExport("2026-12-12", [item("aaaaaaaaaaaa", "original"), item("bbbbbbbbbbbb", "unchecked")]);
+  writeExport("2026-12-13", [item("cccccccccccc", "unchecked")]);
+  writeExport("2026-12-14", [item("dddddddddddd", "a day not reviewed")]);
+  assert.deepEqual(importExport(src, base), ["2026-12-12", "2026-12-14"]);
+  const [first, later] = loadDays(base);
+  assert.deepEqual(first.items.map((i) => [i.id, i.fact_en, i.fact_zh]), [["aaaaaaaaaaaa", "corrected", "original"]]);
+  assert.deepEqual(first.items[0].sources, ["reuters.com"]);
+  assert.equal(later.items[0].id, "dddddddddddd");
+  assert.deepEqual(importExport(src, base), []);
+  select({ "2026-12-12": { aaaaaaaaaaaa: { fact_en: "x".repeat(401) } } });
+  assert.throws(() => importExport(src, base), /bad correction/);
 });

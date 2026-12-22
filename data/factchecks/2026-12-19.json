@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-19",
+  "items": [
+    {
+      "id": "eb2e3e9cea14",
+      "written_at": "2026-12-19T11:15:01+00:00",
+      "platform": "x",
+      "category": "politics",
+      "claim_type": "missing_context",
+      "tickers": [],
+      "related_tickers": [],
+      "title_zh": "英國君主無權單方面解散國會或召開大選",
+      "title_en": "UK monarch lacks power to dissolve Parliament or call elections",
+      "claim_zh": "貼文宣稱國王查爾斯可能因安迪·伯納姆的首相任期而立即解散國會或召開大選。",
+      "claim_en": "Posts claimed King Charles may dissolve Parliament or call a general election immediately regarding Andy Burnham's premiership.",
+      "fact_zh": "英國君主無單方面權力解散國會或召開大選；這些行動需根據首相建議執行。",
+      "fact_en": "The UK monarch has no unilateral power to dissolve Parliament or call a general election; these actions are taken on the advice of the Prime Minister.",
+      "sources": [
+        "instituteforgovernment.org.uk"
+      ],
+      "checked_by": "support"
+    },
+    {
+      "id": "05eb2f339d7c",
+      "written_at": "2026-12-19T18:40:10+00:00",
+      "platform": "x",
+      "category": "politics",
+      "claim_type": "missing_context",
+      "tickers": [],
+      "related_tickers": [],
+      "title_zh": "伊利諾伊州房東仍可收取押金和入住費",
+      "title_en": "Illinois landlords can still require security deposits and move-in fees.",
+      "claim_zh": "網傳伊利諾伊州自1月1日起房東不得收取押金和入住費。",
+      "claim_en": "Posts claimed no security deposit and no move-in fee for landlords in Illinois starting January 1.",
+      "fact_zh": "伊利諾伊州新法要求費用揭露並禁止某些垃圾費用，但押金和入住費仍屬合法。",
+      "fact_en": "Security deposits and move-in fees remain legal for Illinois landlords after January 1, 2027; the new law requires disclosure of fees and bans certain junk fees but does not prohibit deposits or move-in fees.",
+      "sources": [
+        "illinoisrealtors.org",
+        "illinoislegalaid.org"
+      ],
+      "checked_by": "support"
+    },
+    {
+      "id": "b539150c8046",
+      "written_at": "2026-12-20T03:38:01+00:00",
+      "platform": "x",
+      "category": "science_tech",
+      "claim_type": "false_event",
+      "tickers": [],
+      "related_tickers": [],
+      "title_zh": "毅力號在火星發現的是大分子碳，研究未提及DMT",
+      "title_en": "Perseverance found complex carbon on Mars; the research reports no DMT",
+      "claim_zh": "網傳NASA毅力號探測車在火星耶澤羅隕石坑土壤樣本中檢測到二甲基色胺。",
+      "claim_en": "Posts claimed NASA's Perseverance rover detected dimethyltryptamine (DMT) in soil samples from Jezero Crater on Mars.",
+      "fact_zh": "毅力號探測車在耶澤羅隕石坑岩石中檢測到大分子碳；相關研究報導並未提到二甲基色胺（DMT）。",
+      "fact_en": "Perseverance rover detected macromolecular carbon in Jezero Crater rocks. The reporting on that research mentions no dimethyltryptamine (DMT).",
+      "sources": [
+        "sci.news"
+      ],
+      "checked_by": "support"
+    },
+    {
+      "id": "4a52edf00c07",
+      "written_at": "2026-12-20T07:02:17+00:00",
+      "platform": "x",
+      "category": "science_tech",
+      "claim_type": "ai_or_edited_media",
+      "tickers": [],
+      "related_tickers": [],
+      "title_zh": "沒有可信證據支持中國妊娠機器人說法",
+      "title_en": "No credible evidence supports claims of a Chinese pregnancy robot",
+      "claim_zh": "網傳中國將推出全球首個能誕下活嬰的妊娠機器人。",
+      "claim_en": "Posts claimed China is going to launch the world's first pregnancy robot capable of giving birth to a live baby.",
+      "fact_zh": "沒有可信證據支持中國「妊娠機器人」能讓人類胎兒足月並誕生的說法。沒有任何中國大學、醫院、生技公司或政府機關宣布過這種裝置。",
+      "fact_en": "No credible evidence supports claims of a Chinese pregnancy robot capable of carrying a human fetus to term and giving birth. No Chinese university, hospital, biotech company or government authority has announced such a device.",
+      "sources": [
+        "factcrescendo.com"
+      ],
+      "checked_by": "support"
+    }
+  ]
+}

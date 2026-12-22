@@ -1,0 +1,58 @@
+{
+  "note": "Hand-checked items (FACTCHECK-20261221). A listed day imports only these ids, with this wording; \"sources\" keeps only the sites that were opened.",
+  "days": {
+    "2026-12-12": {},
+    "2026-12-13": {},
+    "2026-12-14": {
+      "feef6deb43dd": {
+        "fact_zh": "2026年12月14日美國並未實施全國停飛，只有奧蘭多、邁阿密、坦帕、紐約地區及華府等個別機場因天候暫停起降。最近一次全國停飛是11月13日，原因是通訊故障。",
+        "fact_en": "There was no nationwide U.S. ground stop on December 14, 2026, only weather stops at individual airports including Orlando, Miami, Tampa, and the New York and Washington areas. The last nationwide stop was on November 13, after a communications failure."
+      },
+      "84037014eff2": {
+        "fact_en": "According to Brazil's Ministry of Health and the WHO, mpox transmits through close skin-to-skin contact, including non-sexual, contaminated objects or infected animals."
+      }
+    },
+    "2026-12-15": {
+      "143b2d819b5f": {
+        "sources": ["leadstories.com"],
+        "title_zh": "哈利王子皇家晚宴驚悚影片疑為AI生成",
+        "title_en": "Video of Prince Harry at frightening royal dinner appears to be AI-generated",
+        "fact_zh": "查無可信新聞媒體報導過這起皇家晚宴事件，影片看起來是AI生成。",
+        "fact_en": "Fact-checkers found no established news reports of any such royal dinner incident, and the video appears to be AI-generated."
+      }
+    },
+    "2026-12-16": {},
+    "2026-12-17": {
+      "604630bd463e": {
+        "fact_zh": "影片出自巴黎的 Galerie Bertrand Grimont 藝廊，該藝廊於2026年9月25日發布；科尼亞開設接吻課程的說法是捏造的",
+        "fact_en": "The video comes from Galerie Bertrand Grimont in Paris, which posted it on September 25, 2026. The story of a kissing course opening in Konya is made up"
+      },
+      "6edeb4a3059e": {}
+    },
+    "2026-12-18": {},
+    "2026-12-19": {
+      "eb2e3e9cea14": {
+        "sources": ["instituteforgovernment.org.uk"]
+      },
+      "05eb2f339d7c": {},
+      "b539150c8046": {
+        "title_zh": "毅力號在火星發現的是大分子碳，研究未提及DMT",
+        "title_en": "Perseverance found complex carbon on Mars; the research reports no DMT",
+        "fact_zh": "毅力號探測車在耶澤羅隕石坑岩石中檢測到大分子碳；相關研究報導並未提到二甲基色胺（DMT）。",
+        "fact_en": "Perseverance rover detected macromolecular carbon in Jezero Crater rocks. The reporting on that research mentions no dimethyltryptamine (DMT).",
+        "sources": ["sci.news"]
+      },
+      "4a52edf00c07": {
+        "fact_zh": "沒有可信證據支持中國「妊娠機器人」能讓人類胎兒足月並誕生的說法。沒有任何中國大學、醫院、生技公司或政府機關宣布過這種裝置。",
+        "fact_en": "No credible evidence supports claims of a Chinese pregnancy robot capable of carrying a human fetus to term and giving birth. No Chinese university, hospital, biotech company or government authority has announced such a device.",
+        "sources": ["factcrescendo.com"]
+      }
+    },
+    "2026-12-20": {},
+    "2026-12-21": {
+      "4e70b71679e4": {
+        "sources": ["fool.com"]
+      }
+    }
+  }
+}
