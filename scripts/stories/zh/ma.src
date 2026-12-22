@@ -103,7 +103,8 @@ html:root[lang="zh-Hant"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surfac
 .doc h2{font-size:var(--s5);line-height:1.35;margin:60px 0 14px}.doc h3{font-size:var(--s4);line-height:1.45}
 .doc p,.doc li{line-height:1.8}
 .panel,.lesson .stage,.lesson .guess,.lesson .cta,.lesson details.full{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--lift)}
-.panel,.lesson .stage,.lesson .cta{padding:20px 18px;margin:28px 0}.lesson .guess{padding:18px;margin:0 0 28px}.lesson .guess .gs-q{font-size:var(--s3);line-height:1.7}
+.panel,.lesson .stage,.lesson .cta{padding:20px 18px;margin:28px 0}.lesson .guess{padding:18px;margin:0 0 28px}
+.lesson p+.guess{margin-top:14px}.lesson .guess .gs-q{font-size:var(--s3);line-height:1.7}
 .lesson details.full{padding:0 18px;margin:36px 0;box-shadow:none}
 .lesson .cta{background:var(--surface-2);box-shadow:none}.lesson .cta p{font-size:var(--s2);line-height:1.7}
 .st svg{display:block;width:100%;height:auto;overflow:visible}.st text{font-size:14px;fill:var(--ink)}.st text.t2{fill:var(--muted);font-size:13.5px}.st text.b{font-weight:700}

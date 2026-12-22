@@ -2,6 +2,7 @@
 // Every sentence below is assembled from fields of the record; when a field is missing the sentence or
 // section is dropped. Nothing is forecast and no number is rounded beyond display precision.
 import { esc, localPath, ORIGIN, renderPage, UI } from "./content-shell.mjs";
+import { LEARN_URLS, LESSONS } from "./guides-content.mjs";
 import { reportMediaSection } from "./media-render.mjs";
 
 const GENERATOR = "build-content.mjs";
@@ -306,6 +307,10 @@ function equityAnalysis(lang, record, prev) {
   return out;
 }
 
+// Lesson links, on the newest session only so that older pages do not change. The institutions lesson is Taiwan data.
+const lessonLinks = (lang, market) => `      <p>${L(lang, "Lessons on these indicators: ", "看懂這些指標：")}${LESSONS.filter((l) => market === "tw" || l.slug !== "institutions")
+  .map((l) => `<a href="${LEARN_URLS[l.slug][lang]}">${esc(l.tag[lang])}</a>`).join(L(lang, ", ", "、"))}</p>\n`;
+
 export function renderEquityDay(lang, record, prev, next, media = null) {
   const market = record.market;
   const m = MARKETS[market];
@@ -402,7 +407,7 @@ ${extra}
       <h2>${L(lang, `All ${b.n} tracked tickers`, `全部 ${b.n} 檔追蹤標的`)}</h2>
 ${paras([L(lang, `Grouped by sector, in the order of the sector table above; each sector is sorted by one-day move. Tap a sector to open it. “Signals” means a ticker that appears in the mean-reversion screen or the momentum extremes above. The 5-day and 30-day columns are the price changes carried in the report.`, `依類股分組，順序同上方類股表，各類股內依單日漲跌幅排序。點一下類股即可展開。「有訊號」指出現在上方均值回歸篩選或動能極端值的標的。5 日與 30 日欄位為報告所載的價格變動。`)])}
 ${tickerList(lang, market, record, sorted, new Set([...record.screen.map((x) => x.s), ...extremes.map((x) => x.s)]), priceHead)}
-${reportMediaSection(media, lang, market, record.session_date, record.tickers.map((r) => r.s))}${aboutSection(lang, record)}
+${reportMediaSection(media, lang, market, record.session_date, record.tickers.map((r) => r.s))}${next ? "" : lessonLinks(lang, market)}${aboutSection(lang, record)}
 ${pager(lang, market, prev, next)}`;
 
   return renderPage({ lang, path: dayPath(market, record.session_date), title, description, section: "reports", crumbs: crumbsFor(lang, market, record.session_date), body, ...dayIndexing(next), jsonld: [article(lang, record, title.replace(/ \| DappGo$|｜DappGo$/, ""), description)], generator: GENERATOR });

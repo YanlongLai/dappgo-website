@@ -184,6 +184,7 @@ ${body}
         <div>
           <h2>${esc(ui.footGuides)}</h2>
           <nav aria-label="${esc(ui.footGuides)}">
+            <a href="${p("/learn/")}">${esc(ui.learn)}</a>
             ${GUIDE_LINKS.map((g) => `<a href="${p(`/guides/${g.slug}/`)}">${esc(g[lang])}</a>`).join("\n            ")}
           </nav>
         </div>

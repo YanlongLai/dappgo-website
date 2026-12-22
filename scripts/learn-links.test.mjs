@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { LESSONS } from "./lib/guides-content.mjs";
+import { learnConfig, learnLinks, LESSONS } from "./lib/guides-content.mjs";
+import { renderAll } from "./build-content.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LANGS = { en: "", zh: "/zh" };
@@ -62,3 +63,33 @@ for (const [lang, prefix] of Object.entries(LANGS)) {
     }
   });
 }
+
+test("no dead internal link on any generated page, and no earnings or Bollinger lesson link", () => {
+  for (const file of renderAll().pages.keys()) {
+    const html = fs.readFileSync(file, "utf8");
+    assert.doesNotMatch(html, /\]\(learn:/, file);
+    assert.doesNotMatch(html, /href="[^"]*\/learn\/(earnings|bollinger)/, file);
+    for (const link of internal(html)) assert.ok(served(link), `${file} -> ${link}`);
+  }
+});
+
+test("learn: markup links published lessons and leaves the rest as text", () => {
+  assert.equal(learnLinks("zh", "看[均線](learn:ma)和[財報](learn:earnings)"), '看<a href="/zh/learn/ma/">均線</a>和財報');
+  assert.equal(learnLinks("en", "<script>'[a](learn:ma)'</script>"), "<script>'[a](learn:ma)'</script>");
+});
+
+test("each story ends with two next cards, and the glossary links every lesson", () => {
+  for (const prefix of Object.values(LANGS)) {
+    const glossary = read(`${prefix}/guides/glossary/`);
+    for (const { path: enPath } of LESSONS) {
+      assert.equal(read(prefix + enPath).match(/<a class="next"/g)?.length, 2, prefix + enPath);
+      assert.ok(glossary.includes(`href="${prefix}${enPath}"`), `glossary -> ${prefix}${enPath}`);
+    }
+  }
+});
+
+test("app config lists exactly the published lessons", () => {
+  const config = JSON.parse(fs.readFileSync(path.join(root, "assets/learn/learn.json"), "utf8"));
+  assert.deepEqual(config, learnConfig());
+  assert.deepEqual(Object.keys(config), LESSONS.map((l) => l.slug));
+});

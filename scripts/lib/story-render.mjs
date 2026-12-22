@@ -6,7 +6,7 @@
 // llms.txt lines, then run node scripts/build-content.mjs.
 import fs from "node:fs";
 import { ASSET_VERSION, esc, GA_SNIPPET, localPath, ORIGIN, UI } from "./content-shell.mjs";
-import { LESSONS, NEXT_ASK } from "./guides-content.mjs";
+import { learnLinks, LESSONS, NEXT_ASK } from "./guides-content.mjs";
 
 const read = (lang, slug) => fs.readFileSync(new URL(`../stories/${lang}/${slug}.src`, import.meta.url), "utf8");
 export const coverPath = (slug) => `/assets/learn/${slug}-cover.png`;
@@ -46,10 +46,9 @@ function card(lang, lesson) {
   return { svg, title: titleOf(html), href: localPath(lang, lesson.path), tag: lesson.tag[lang] };
 }
 
-// The next story in reading order gets the large card, the two after it the small ones.
+// Two cards: the next story in reading order (large, with its question) and the one after it.
 function related(lang, index) {
-  const after = [1, 2, 3].map((i) => LESSONS[(index + i) % LESSONS.length]).filter((l, i, all) => l !== LESSONS[index] && all.indexOf(l) === i);
-  const [next, ...rest] = after;
+  const [next, after] = [1, 2].map((i) => LESSONS[(index + i) % LESSONS.length]).filter((l) => l !== LESSONS[index]);
   if (!next) return "";
   const key = `${LESSONS[index].slug}>${next.slug}`;
   const ask = NEXT_ASK[key]?.[lang];
@@ -58,9 +57,9 @@ function related(lang, index) {
   const n = card(lang, next);
   const tag = lang === "zh" ? `${t.next}・${n.tag}` : `${t.next} · ${n.tag}`;
   const big = `<a class="next" href="${n.href}">${n.svg}<span class="txt"><span class="tag">${esc(tag)}</span><span class="ask">${esc(ask)}</span><span class="ttl">${n.title}</span><span class="go">${t.go}</span></span></a>`;
-  if (!rest.length) return big;
-  const small = rest.map((l) => card(lang, l)).map((c) => `<a class="small" href="${c.href}">${c.svg}<span class="txt"><span class="tag">${esc(c.tag)}</span><span class="ttl">${c.title}</span></span></a>`);
-  return `${big}\n      <div class="pair">${small.join("")}</div>`;
+  if (!after || after === next) return big;
+  const c = card(lang, after);
+  return `${big}\n      <a class="next" style="margin-top:14px" href="${c.href}">${c.svg}<span class="txt"><span class="tag">${esc(c.tag)}</span><span class="ttl">${c.title}</span></span></a>`;
 }
 
 export function renderStory(lang, lesson) {
@@ -115,8 +114,11 @@ export function renderStory(lang, lesson) {
   const nav = html.match(/<nav class="nav"[\s\S]*?<\/nav>/)?.[0];
   if (!nav || !guides.test(nav)) throw new Error(`story page ${path}: guides link not found in the header nav`);
   html = html.replace(nav, () => nav.replace(guides, (a) => `${a}\n          <a href="${localPath(lang, "/learn/")}" aria-current="page">${TEXT[lang].learn}</a>`));
+  // Phones have no header menu: the footer's guides column is the way back to the lessons.
+  html = swap(html, new RegExp(`<nav aria-label="${ui.footGuides}">`), `<nav aria-label="${ui.footGuides}">
+            <a href="${localPath(lang, "/learn/")}">${ui.learn}</a>`, "footer guides column");
   // Story styles come inline from the source; the site's own overrides load after them.
   html = swap(html, /<\/head>/, `    <link rel="stylesheet" href="/assets/content/learn.css?v=${ASSET_VERSION}" />\n  </head>`, "head end");
   if (/\/prototypes\//.test(html)) throw new Error(`story page ${path}: still links to a prototype`);
-  return html;
+  return learnLinks(lang, html);
 }
