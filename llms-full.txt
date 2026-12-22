@@ -20,7 +20,7 @@ Automated checks and monitoring run alongside production, and a person reviews a
 
 - US Stocks (https://dappgo.com/us-stocks/), TW Stocks (https://dappgo.com/tw-stocks/) and Options Explorer (https://dappgo.com/options/) on iOS and Android.
 
-- News Markets (https://play.google.com/store/apps/details?id=com.dappgo.newsapp) on Android and DappGo News (https://news.dappgo.com/) on the web.
+- News Markets on iOS (https://apps.apple.com/app/id6824590051) and Android (https://play.google.com/store/apps/details?id=com.dappgo.newsapp), and DappGo News (https://news.dappgo.com/) on the web.
 
 - The DappGo podcasts, in English (https://rss.dappgo.com/en/) and Chinese (https://rss.dappgo.com/zh/).
 
