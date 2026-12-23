@@ -35,14 +35,8 @@
         })();
     </script>
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C9K7KCERPP"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-C9K7KCERPP');
-    </script>
+    <!-- Google Analytics, only through the gate in /assets/analytics.js -->
+    <script src="/assets/analytics.js?v=20261223" defer></script>
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta name="description" content="DappGo 隱私政策 — 我們收集什麼資料、如何使用、如何停用。DappGo privacy policy.">
@@ -652,9 +646,9 @@
             這些資料透過 Google Forms 處理，儲存於我們的 Google Workspace 帳號，只用於回覆您的提交與改善產品，不會用來行銷，也不會轉售給第三方。我們會保留到您要求刪除為止，請來信 <a href="mailto:admin@dappgo.com">admin@dappgo.com</a> 提出。
         </p>
 
-        <h3>網站 analytics</h3>
+        <h3 id="website-analytics">網站 analytics</h3>
         <p>
-            本網站使用 Google Analytics 4，並自動將 IP 位址匿名化。Google Analytics 本身不用於跨網站追蹤；首頁、每日報告與指南頁的 Google AdSense 廣告 Cookie 另見上方「dappgo.com 的廣告與 Cookie」。如不希望被追蹤，請使用瀏覽器隱私模式、廣告攔截器或 Do Not Track。
+            本網站使用 Google Analytics 4，並自動將 IP 位址匿名化。Google Analytics 本身不用於跨網站追蹤；首頁、每日報告與指南頁的 Google AdSense 廣告 Cookie 另見上方「dappgo.com 的廣告與 Cookie」。在歐洲經濟區、英國與瑞士，您按「允許」前不會載入 Google Analytics；其他地區預設載入。瀏覽器開啟「不追蹤」（Do Not Track）或 Global Privacy Control 時，任何地區都不載入。也可以使用廣告攔截器。<a href="#website-analytics" data-analytics-choice>歐洲訪客：變更我的選擇</a>
         </p>
     </div>
     <div class="lang-en">
@@ -689,9 +683,9 @@
             Form data is processed by Google Forms and stored in our Google Workspace account. We use it only to reply to you and improve the product, not for marketing, and we do not resell it. We keep it until you ask us to delete it; email <a href="mailto:admin@dappgo.com">admin@dappgo.com</a> to ask.
         </p>
 
-        <h3>Website analytics</h3>
+        <h3 id="website-analytics-en">Website analytics</h3>
         <p>
-            The site uses Google Analytics 4 with automatic IP anonymization. Google Analytics itself is not used for cross-site tracking; Google AdSense advertising cookies on the homepage, daily reports and guides are described under "Advertising and cookies on dappgo.com" above. Use private browsing, an ad blocker, or DNT to opt out.
+            The site uses Google Analytics 4 with automatic IP anonymization. Google Analytics itself is not used for cross-site tracking; Google AdSense advertising cookies on the homepage, daily reports and guides are described under "Advertising and cookies on dappgo.com" above. In the EEA, the UK and Switzerland, Google Analytics is not loaded until you press Allow; elsewhere it is on by default. It is not loaded anywhere when your browser sends "Do Not Track" or Global Privacy Control. An ad blocker also works. <a href="#website-analytics-en" data-analytics-choice>Visitors in Europe: change my choice</a>
         </p>
     </div>
 
@@ -896,7 +890,7 @@
             <li><strong>購買驗證與訂閱確認（RevenueCat、DappGo 資料服務）</strong>：GDPR 第 6(1)(b) 條 — 履行您購買的服務。</li>
             <li><strong>自願填寫的意見 / 聯絡表單提交</strong>：GDPR 第 6(1)(a) 條（明確同意）或第 6(1)(b) 條（提交內容涉及業務洽詢時適用，即契約前措施）。您可隨時發 email 至 <a href="mailto:admin@dappgo.com">admin@dappgo.com</a> 要求刪除任何已提交資料，以撤回同意。</li>
             <li><strong>Email 電子報訂閱</strong>（功能上線時）：GDPR 第 6(1)(a) 條 — 明確的主動訂閱同意。每封郵件均附有退訂連結。</li>
-            <li><strong>透過 Google Analytics 4 的網站 analytics</strong>：GDPR 第 6(1)(f) 條 — 為衡量網站效能的合法利益。您可透過瀏覽器的「不追蹤」設定或封鎖 GA cookie 來退出。</li>
+            <li><strong>透過 Google Analytics 4 的網站 analytics</strong>：GDPR 第 6(1)(a) 條 — 歐洲經濟區、英國與瑞士訪客的同意。可隨時在上方「網站 analytics」變更；瀏覽器的「不追蹤」設定同樣有效。</li>
         </ul>
     </div>
     <div class="lang-en">
@@ -907,7 +901,7 @@
             <li><strong>Purchase validation and subscription checks (RevenueCat, DappGo data service)</strong>: Article 6(1)(b) — performing the service you bought.</li>
             <li><strong>Voluntary feedback / contact form submissions</strong>: Article 6(1)(a) (explicit consent) or Article 6(1)(b) GDPR where the submission relates to a business inquiry (pre-contractual steps). You may withdraw consent at any time by emailing <a href="mailto:admin@dappgo.com">admin@dappgo.com</a> requesting deletion of any submitted information.</li>
             <li><strong>Email newsletter subscription</strong> (when implemented): Article 6(1)(a) — explicit opt-in. Unsubscribe link in every email.</li>
-            <li><strong>Website analytics via Google Analytics 4</strong>: Article 6(1)(f) — legitimate interests in website performance. You can opt out via your browser's "do not track" settings or by blocking GA cookies.</li>
+            <li><strong>Website analytics via Google Analytics 4</strong>: Article 6(1)(a) — consent, for visitors in the EEA, the UK and Switzerland. You can change it under "Website analytics" above; your browser's "do not track" setting also works.</li>
         </ul>
     </div>
 

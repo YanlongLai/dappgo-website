@@ -15,7 +15,7 @@ const escape = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 test("production homepage is indexable and keeps the public metadata contract", () => {
   assert.match(production, /<meta name="robots" content="index, follow"/);
   assert.match(production, /<link rel="canonical" href="https:\/\/dappgo\.com\//);
-  assert.match(production, /googletagmanager\.com\/gtag\/js\?id=G-C9K7KCERPP/);
+  assert.match(production, /<script src="\/assets\/analytics\.js\?v=\d+" defer><\/script>/);
   assert.match(production, /og-brand-en\.png/);
   assert.match(production, /"@type": "Organization"/);
   assert.doesNotMatch(production, /noindex/);
