@@ -1,0 +1,110 @@
+// The site's own traffic stays out of Google Analytics: one loader, and the rules it applies.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+
+const source = readFileSync("assets/analytics.js", "utf8");
+
+test("no page loads Google Analytics on its own", () => {
+  const files = execFileSync("git", ["ls-files", "*.html"], { encoding: "utf8" }).split("\n").filter(Boolean);
+  const direct = files.filter((file) => /googletagmanager\.com\/gtag|gtag\(\s*["']config["']/.test(readFileSync(file, "utf8")));
+  assert.deepEqual(direct, []);
+});
+
+function run({ host = "dappgo.com", search = "", country = "US", ua = "Mozilla/5.0 Chrome/141", webdriver = false, dnt = null, gpc = false, stored = {}, trace } = {}) {
+  const storage = new Map(Object.entries(stored));
+  const sent = [];
+  const cookies = [];
+  const element = () => ({ style: {}, setAttribute() {}, appendChild() {}, addEventListener() {}, remove() {} });
+  const window = {
+    location: { hostname: host, search, reload() {} },
+    localStorage: {
+      getItem: (key) => (storage.has(key) ? storage.get(key) : null),
+      setItem: (key, value) => storage.set(key, value),
+      removeItem: (key) => storage.delete(key),
+    },
+    addEventListener() {},
+  };
+  let asked = false;
+  const document = {
+    readyState: "complete",
+    head: { appendChild: (node) => sent.push(node.src) },
+    body: { appendChild: () => { asked = true; } },
+    documentElement: { lang: "en", getAttribute: () => null },
+    createElement: element,
+    getElementById: () => null,
+    addEventListener() {},
+    get cookie() { return "_ga=GA1.1.1; _ga_C9K7KCERPP=GS1.1; theme=dark"; },
+    set cookie(value) { cookies.push(value); },
+  };
+  const context = {
+    window, document, URLSearchParams,
+    navigator: { userAgent: ua, webdriver, doNotTrack: dnt, globalPrivacyControl: gpc },
+    fetch: trace || (() => Promise.resolve({ ok: true, text: () => Promise.resolve(`h=${host}\nloc=${country}\n`) })),
+  };
+  vm.runInNewContext(source, context);
+  return new Promise((resolve) => setImmediate(() => resolve({ sent, storage, cookies, asked: () => asked, api: window.dappgoAnalytics })));
+}
+
+const loads = (result) => result.sent.length === 1 && result.sent[0].includes("googletagmanager.com/gtag/js?id=G-C9K7KCERPP");
+
+test("a normal visitor outside Europe is counted, without a question", async () => {
+  for (const host of ["dappgo.com", "www.dappgo.com"]) {
+    const result = await run({ host });
+    assert.ok(loads(result), host);
+    assert.equal(result.asked(), false);
+  }
+});
+
+test("our own and automated traffic sends nothing", async () => {
+  const cases = {
+    localhost: { host: "localhost" },
+    preview: { host: "dappgo-preview.pages.dev" },
+    subdomain: { host: "stocks.dappgo.com" },
+    webdriver: { webdriver: true },
+    headless: { ua: "Mozilla/5.0 HeadlessChrome/141.0" },
+    markedNow: { search: "?internal=1" },
+    markedBefore: { stored: { dappgo_internal: "1" } },
+    doNotTrack: { dnt: "1" },
+    globalPrivacyControl: { gpc: true },
+    inApp: { search: "?in=app" },
+  };
+  for (const [name, options] of Object.entries(cases)) {
+    const result = await run(options);
+    assert.deepEqual(result.sent, [], name);
+    assert.equal(result.asked(), false, name);
+    assert.match(result.api.state, /^off: /, name);
+  }
+});
+
+test("?internal=1 is remembered and ?internal=0 clears it", async () => {
+  assert.equal((await run({ search: "?internal=1" })).storage.get("dappgo_internal"), "1");
+  const cleared = await run({ search: "?internal=0", stored: { dappgo_internal: "1" } });
+  assert.equal(cleared.storage.has("dappgo_internal"), false);
+  assert.ok(loads(cleared));
+});
+
+test("Europe and an unknown country wait for Allow", async () => {
+  for (const country of ["DE", "IS", "GB", "CH", "XX"]) {
+    const result = await run({ country });
+    assert.deepEqual(result.sent, [], country);
+    assert.equal(result.asked(), true, country);
+  }
+  const noAnswer = await run({ trace: () => Promise.reject(new Error("offline")) });
+  assert.deepEqual(noAnswer.sent, []);
+  assert.equal(noAnswer.asked(), true);
+});
+
+test("Allow loads, a stored answer is kept, and refusing removes the old cookies", async () => {
+  const result = await run({ country: "FR" });
+  result.api.choose("yes");
+  assert.ok(loads(result));
+  assert.ok(loads(await run({ country: "FR", stored: { dappgo_analytics_consent: "yes" } })));
+  const no = await run({ country: "FR", stored: { dappgo_analytics_consent: "no" } });
+  assert.deepEqual(no.sent, []);
+  assert.equal(no.asked(), false);
+  assert.ok(no.cookies.some((c) => c.startsWith("_ga=; Max-Age=0")));
+  assert.ok(!no.cookies.some((c) => c.startsWith("theme=")));
+});

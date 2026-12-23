@@ -72,22 +72,7 @@
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-C9K7KCERPP");
-      // Analytics loads after the page so it doesn't compete with first paint on mobile; gtag
-      // queues events in dataLayer until then.
-      window.addEventListener("load", function () {
-        var script = document.createElement("script");
-        script.async = true;
-        script.src = "https://www.googletagmanager.com/gtag/js?id=G-C9K7KCERPP";
-        document.head.appendChild(script);
-      });
-    </script>
+    <script src="/assets/analytics.js?v=20261223" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

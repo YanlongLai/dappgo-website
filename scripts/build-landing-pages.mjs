@@ -15,7 +15,6 @@ import { APP_FAQ, faqJsonLd } from "./lib/faq-content.mjs";
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = "https://dappgo.com";
-const GA_ID = "G-C9K7KCERPP";
 
 export const pagePath = (app, lang) => (lang === "zh" ? `/zh/${app.slug}/` : `/${app.slug}/`);
 export const pageFile = (app, lang) => path.join(root, pagePath(app, lang).slice(1), "index.html");
@@ -168,20 +167,7 @@ export function renderLanding(app, lang) {
     <link rel="manifest" href="/site.webmanifest" />
     ${displayFontPreload(lang)}
     <link rel="preload" href="/assets/home/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "${GA_ID}");
-      window.addEventListener("load", function () {
-        var script = document.createElement("script");
-        script.async = true;
-        script.src = "https://www.googletagmanager.com/gtag/js?id=${GA_ID}";
-        document.head.appendChild(script);
-      });
-    </script>
+    <script src="/assets/analytics.js?v=20261223" defer></script>
     <script type="application/ld+json">
 ${jsonld}
     </script>
