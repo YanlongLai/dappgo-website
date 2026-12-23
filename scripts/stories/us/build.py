@@ -269,9 +269,9 @@ def ma(lang):
         check='看之前先確認是幾日線，再看附近有沒有除息。',
         asof='蘋果（AAPL），<time datetime="2026-12-22">2026/12/22</time> 收盤', big=f'收盤 {money(now["close"])} 美元，在 20 日線下面。',
         dl=[('收盤價', f'{money(now["close"])} 美元'), ('20 日線', f'{money(L20[-1])} 美元'), ('收盤比線', f'低 {-pct(now["ma20"], now["close"]):.2f}%')],
-        cta_p='在 DappGo 美股 App 打開任一檔股票，看價格走勢圖裡的 20 日均線。',
+        cta_p='在 DappGo 美股 App 打開一檔股票，看它離均線多遠。',
         t_h='蘋果逐日數字', t_head=['日期（2026）', '收盤價（美元）', '20 日均線（美元）'],
-        how='20 日均線由每日報告的收盤價和「離 20 日均線的百分比」換算；12/15 起的值另用 20 天收盤價核對過，相差不到 0.03 美元。5 日和 10 日線用報告的收盤價計算。'),
+        how='20 日均線是每日報告公布的數字；12/15 起的值另用 20 天收盤價核對過，相差不到 0.03 美元。5 日和 10 日線用報告的收盤價計算。'),
       en=dict(
         title='Dad says Apple broke its “20‑day line”', h1a='Dad says Apple broke ', h1b='its “20‑day line”', crumb='Apple moving average story',
         desc='Apple closed below its 20-day average on Nov 20, 2026 and was 2% higher ten trading days later. After Dec 2 it was 7% lower. Real closes, one line.',
@@ -292,9 +292,9 @@ def ma(lang):
         check='Before you read it, check how many days the line uses, and whether there was a dividend date nearby.',
         asof='Apple (AAPL), close on <time datetime="2026-12-22">Dec 22, 2026</time>', big=f'It closed at ${money(now["close"])}, below the 20-day average.',
         dl=[('Close', f'${money(now["close"])}'), ('20-day line', f'${money(L20[-1])}'), ('Close vs. line', f'{-pct(now["ma20"], now["close"]):.2f}% lower')],
-        cta_p='Open any stock in the DappGo US stocks app and look for the 20-day average on the price chart.',
+        cta_p='Open a stock in the DappGo US stocks app and see how far it is from its average.',
         t_h='Apple, day by day', t_head=['Date (2026)', 'Close (US$)', '20-day average (US$)'],
-        how='The 20-day average is worked out from the close and the “gap to 20-day average” in our daily report; from Dec 15 we also recomputed it from 20 closes, within $0.03. The 5- and 10-day lines use the report’s closes.'))[lang]
+        how='The 20-day average is the figure in our daily report; from Dec 15 we also recomputed it from 20 closes, within $0.03. The 5- and 10-day lines use the report’s closes.'))[lang]
     t.update(T)
     slider_svg = ma_svg(start, end, L20, end, t, line_id=' id="ms-l"', ylo=ylo, yhi=yhi)
     # the slider chart has no marked day: drop the guide line and the big dot

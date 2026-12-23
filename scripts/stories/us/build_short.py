@@ -37,9 +37,9 @@ def quiz(q, options):
 def story(lang, slug, cover_from, t):
     shell = src(lang, 'margin'); cover = re.search(r'<div class="cover">.*?</svg></div>', src(lang, cover_from), re.S).group(0)
     com = B.common(lang); zh = lang == 'zh'
-    parts = [f'<p>{t["story"]}</p>', quiz(t['q'], t['options'])] + t['body']
+    parts = [f'<p>{t["lede"]}</p>', f'<p>{t["story"]}</p>', quiz(t['q'], t['options'])] + t['body']
     if t.get('fiction'):
-        parts.insert(1, '<p class="rule">' + ('這一篇的公司和數字都是假設的，不是真的股票。' if zh else 'The company and numbers in this story are made up. It is not a real stock.') + '</p>')
+        parts.insert(3, '<p class="rule">' + ('這一篇的公司和數字都是假設的，不是真的股票。' if zh else 'The company and numbers in this story are made up. It is not a real stock.') + '</p>')
     parts.append(f'<div class="take"><p class="h">{"帶走一句話" if zh else "One habit to keep"}</p><p class="t">{t["take"]}</p></div>')
     com.update(cta_p='打開 DappGo 美股 App，看你認識的股票。' if zh else 'Open the DappGo US stocks app and look up a stock you know.')
     parts.append(B.app_block(com, slug, lang))
@@ -50,8 +50,12 @@ def story(lang, slug, cover_from, t):
     disclaimer = shell[d:shell.index('</p>', d) + 4]
     page = shell[:a] + body + '\n      ' + disclaimer + '\n    ' + shell[m:]
     page = B.head(page, lang, slug, t)
+    B.must(t['lede'] in page, f'{lang}-{slug}: opening line missing')
+    if cover_from == 'macd-kd':
+        cover = cover.replace('viewBox="0 0 1200 630"', 'viewBox="0 40 1200 500"')
     page = re.sub(r'<div class="cover">.*?</svg></div>', lambda x: cover, page, count=1, flags=re.S)
-    return page.replace('</head>', STYLE + '\n  </head>', 1)
+    whole = '<style>.cover .cv{height:auto}</style>' if cover_from == 'macd-kd' else ''
+    return page.replace('</head>', STYLE + whole + '\n  </head>', 1)
 
 # ---------- daily move ----------
 def daily_move(lang):
@@ -217,7 +221,7 @@ def volume(lang):
     else:
         t = dict(fiction=1, title='Heavy trading. What does it mean? (made-up example)', h1a='Heavy trading. ', h1b='What does it mean?', crumb='Volume story',
             desc='Two made-up companies: heavy volume can come with a rise or a fall. It only says many shares changed hands.', lede='The bakery has a long line today. A new flavor, or a closing sale?',
-            story='“Volume” is the number of shares that changed hands. Heavy volume means a busy day.', q=f'Made up: {a} and {b} both trade over 3 times their usual volume. What did the prices do?',
+            story='“Volume” means shares traded. High means busy.', q=f'Made up: {a} and {b} trade over 3 times their usual volume. Prices?',
             options=[('Both rose', f'{a} rose 4%, but {b} fell 5%.'), ('Both fell', f'{b} fell 5%, but {a} rose 4%.'), ('It can go either way', 'Yes. Equally busy, one up 4% and one down 5%.')],
             body=['<h2>Either way</h2>', f'<p>{a} rose 4%. {b} fell 5%. Both were busy.</p>', fig, '<p>“Usual” is the average of the 20 trading days (days the market was open) before.</p>', '<h2>Not just buyers in line</h2>',
                   '<p>Everyone in a bakery line came to buy. In stocks, every trade has a buyer and a seller.</p>', '<p>Volume does not say who traded, or why.</p>'],
@@ -250,16 +254,16 @@ def macd_kd(lang):
               '10 個交易日後：走法一高 5%，走法二低 5%。' if zh else 'Ten trading days later: path one is 5% higher, path two 5% lower.')
     if zh:
         t = dict(fiction=1, title='KD 說轉強，MACD 說還沒，聽誰的？（假設例子）', h1a='KD 說轉強，MACD 說還沒，', h1b='聽誰的？', crumb='MACD／KD 故事',
-            desc='用虛構公司說明：KD 反應快、MACD 反應慢，同一天可能說法不同。兩個都不能告訴你之後會怎樣。', lede='阿明皺眉：「一個指標說轉強，一個說還沒。我到底聽誰的？」',
-            story='指標是用股價算的參考數字。KD 反應快，MACD 反應慢。', q='假設紙船公司某天：KD 往上穿過去了，MACD 柱子還在 0 下面。10 天後會漲嗎？',
+            desc='用虛構公司說明：KD 反應快、MACD 反應慢，同一天可能說法不同。兩個都不能告訴你之後會怎樣。', lede='阿明皺眉：「一個說轉強，一個說還沒。聽誰的？」',
+            story='指標是股價算出的數字。KD 快，MACD 慢。', q='假設紙船公司某天：KD 往上穿過去了，MACD 柱子還在 0 下面。10 天後會漲嗎？',
             options=[('會漲', '不知道。同一個起點，後面可以漲，也可以跌。'), ('會跌', '也不知道。兩個指標都只看已經發生的價格。'), ('看不出來', '對。指標說的是最近的走勢，不是之後。')],
             body=['<h2>看不出來</h2>', fig, '<p><b>KD</b> 看收盤價在最近高低價間的位置，主要看 9 天。</p>', '<p><b>MACD</b> 比 12 天和 26 天的平均，走得比較慢。</p>',
                   '<p>所以同一天，一個可以說轉強，一個說還沒。轉強是說最近走勢變有力，不是「一定要漲」。</p>', two],
             take='「轉強不等於要漲。先分清楚它看幾天。」', full=['紙船公司和股價是虛構的。KD 用 9 天、每次三分之一平滑，高低價只用收盤價；MACD 用 12、26、9 天。不同看盤軟體的算法可能不一樣。'])
     else:
         t = dict(fiction=1, title='KD says up, MACD says not yet. Who’s right? (made-up example)', h1a='KD says up, MACD says not yet. ', h1b='Who’s right?', crumb='MACD and KD story',
-            desc='A made-up company: KD reacts fast and MACD slowly, so they can disagree on the same day. Neither tells you what comes next.', lede='Ming frowns. “One indicator says it turned up. The other says not yet. Who do I listen to?”',
-            story='An indicator is a number worked out from past prices. KD reacts fast. MACD reacts slowly.', q='Made up: one day Paper Boat’s KD has crossed up, and the MACD bar is still below zero. Will it rise in 10 days?',
+            desc='A made-up company: KD reacts fast and MACD slowly, so they can disagree on the same day. Neither tells you what comes next.', lede='Ming frowns. “One says up, one says not yet. Which?”',
+            story='An indicator is math on past prices. KD is fast, MACD slow.', q='Made up: Paper Boat’s KD crossed up. MACD is still below zero. Higher in 10 days?',
             options=[('It will rise', 'Unknown. From the same start, a price can rise or fall.'), ('It will fall', 'Also unknown. Both only look at prices that already happened.'), ('Can’t tell', 'Yes. Indicators describe lately, not later.')],
             body=['<h2>Can’t tell</h2>', fig, '<p><b>KD</b> asks where the close sits between recent highs and lows, mostly over 9 days.</p>', '<p><b>MACD</b> compares 12-day and 26-day averages, so it moves more slowly.</p>',
                   '<p>So on one day, one can say “turning up” and the other “not yet.” That describes recent strength, not a promise.</p>', two],
@@ -274,8 +278,8 @@ def exdividend(lang):
               '和扣掉後的 49.00 比，那天高了 0.20。' if zh else 'Against 49.00, the day was up 0.20.')
     if zh:
         t = dict(fiction=1, title='除息那天，股價為什麼會掉？（假設例子）', h1a='除息那天，', h1b='股價為什麼會掉？', crumb='除息故事',
-            desc='用虛構基金說明：除息日價格通常先反映發出去的現金。看起來的下跌，要扣掉股利再比。', lede='小琪手上的基金一天少了 1.6%，新聞卻沒有壞消息。她虧了嗎？',
-            story='假設楓葉收益基金每一股要發 1 美元現金給原本持有的人。', q='前一天收 50 美元，除息日收 49.20 美元。價格掉的，比 1 美元多還是少？',
+            desc='用虛構基金說明：除息日價格通常先反映發出去的現金。看起來的下跌，要扣掉股利再比。', lede='小琪的基金一天少 1.6%，沒有壞消息。虧了嗎？',
+            story='假設楓葉收益基金每股發 1 美元現金。', q='前一天收 50 美元，除息日收 49.20 美元。價格掉的，比 1 美元多還是少？',
             options=[('掉得比較多', '50 減 49.20，只掉 0.80 美元。'), ('掉得比較少', '對。只掉 0.80 美元，比發出的 1 美元少。')],
             body=['<h2>只掉了 0.80 美元</h2>', '<p>像從存錢筒拿 1 元出來發給你，筒子本來就會變輕。錢換了地方。</p>', '<h2>先扣掉，再比</h2>',
                   '<p>這叫<b>除息</b>，發的現金叫股利。從<b>除息日</b>起才買的人，拿不到這次的錢。</p>', '<p>所以那天的價格，通常從扣掉股利的水準附近開始。</p>', fig,
@@ -283,8 +287,8 @@ def exdividend(lang):
             take='「看到除息日大跌，先問一句：錢扣掉了沒有？」', full=['基金和數字是虛構的。50 − 49.20 = 0.80；49.20 ÷ 50 − 1 = −1.6%。稅和手續費沒有算在內。'])
     else:
         t = dict(fiction=1, title='Why the ex-dividend price drop? (made-up example)', h1a='Why the ex-', h1b='dividend price drop?', crumb='Ex-dividend story',
-            desc='A made-up fund: on the ex-dividend date the price usually reflects the cash being paid out. Take it off before comparing.', lede='Qi’s fund fell 1.6% in a day with no bad news. Did she lose money?',
-            story='Say the made-up Maple Income Fund pays holders $1 in cash per share.', q='It closed at $50 the day before and $49.20 on the ex-dividend date. Did it drop more or less than $1?',
+            desc='A made-up fund: on the ex-dividend date the price usually reflects the cash being paid out. Take it off before comparing.', lede='Qi’s fund fell 1.6% with no bad news. A loss?',
+            story='Say the made-up Maple Fund pays $1 cash a share.', q='It closed at $50 the day before and $49.20 on the ex-dividend date. Did it drop more or less than $1?',
             options=[('More', '$50 minus $49.20 is only $0.80.'), ('Less', 'Yes. It dropped $0.80, less than the $1 paid out.')],
             body=['<h2>It fell only $0.80</h2>', '<p>Take $1 out of a piggy bank and hand it to you: the bank gets lighter. The money moved.</p>', '<h2>Subtract first, then compare</h2>',
                   '<p>This is “<b>going ex-dividend</b>,” and the cash is the dividend. Buyers from the <b>ex-dividend date</b> on do not get this payment.</p>', '<p>So that day the price usually starts near the old price less the dividend.</p>', fig,
