@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "about": "The only place that names link sources. A link code is <source> or <source>.<content>: the source is a key below and never changes or gets reused; the content is a short id of a post, episode or page. Store groups (ct on Apple, utm_source on Play) are at most 8: to split one finer later, add a group and point sources at it; old clicks keep their code and can be regrouped.",
+  "groups": ["web", "social-en", "social-zh", "video", "podcast", "app", "other"],
+  "sources": {
+    "web": { "group": "web", "channel": "web", "account": "dappgo.com", "language": "all", "content": "page" },
+    "ig-en": { "group": "social-en", "channel": "instagram", "account": "dappgo", "language": "en", "content": "social" },
+    "ig-zh": { "group": "social-zh", "channel": "instagram", "account": "dappgo_tw", "language": "zh", "content": "social" },
+    "fb-en": { "group": "social-en", "channel": "facebook", "account": "dappgo", "language": "en", "content": "social" },
+    "fb-zh": { "group": "social-zh", "channel": "facebook", "account": "dappgo-zh", "language": "zh", "content": "social" },
+    "th-en": { "group": "social-en", "channel": "threads", "account": "dappgo", "language": "en", "content": "social" },
+    "th-zh": { "group": "social-zh", "channel": "threads", "account": "dappgo.tw", "language": "zh", "content": "social" },
+    "li-en": { "group": "social-en", "channel": "linkedin", "account": "dappgo", "language": "en", "content": "social" },
+    "li-zh": { "group": "social-zh", "channel": "linkedin", "account": "dappgo-zh", "language": "zh", "content": "social" },
+    "x-en": { "group": "social-en", "channel": "x", "account": "dappgo", "language": "en", "content": "social" },
+    "yt-en": { "group": "video", "channel": "youtube", "account": "DappGo", "language": "en", "content": "video" },
+    "yt-zh": { "group": "video", "channel": "youtube", "account": "DappGoTW", "language": "zh", "content": "video" },
+    "tt": { "group": "video", "channel": "tiktok", "account": "dappgo", "language": "en", "content": "video" },
+    "pod-en": { "group": "podcast", "channel": "podcast", "account": "dappgo", "language": "en", "content": "episode" },
+    "pod-zh": { "group": "podcast", "channel": "podcast", "account": "dappgo", "language": "zh", "content": "episode" },
+    "app": { "group": "app", "channel": "app", "account": "dappgo-apps", "language": "all", "content": "share" },
+    "other": { "group": "other", "channel": "other", "account": "none", "language": "all", "content": "none" }
+  }
+}
