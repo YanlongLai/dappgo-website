@@ -14,9 +14,10 @@ test("no page loads Google Analytics on its own", () => {
   assert.deepEqual(direct, []);
 });
 
-function run({ host = "dappgo.com", search = "", country = "US", ua = "Mozilla/5.0 Chrome/141", webdriver = false, dnt = null, gpc = false, stored = {}, trace } = {}) {
+function run({ host = "dappgo.com", search = "", country = "US", ua = "Mozilla/5.0 Chrome/141", webdriver = false, dnt = null, gpc = false, stored = {}, trace, injected = false, googleOff = false } = {}) {
   const storage = new Map(Object.entries(stored));
   const sent = [];
+  const beacons = [];
   const cookies = [];
   const element = () => ({ style: {}, setAttribute() {}, appendChild() {}, addEventListener() {}, remove() {} });
   const window = {
@@ -31,6 +32,7 @@ function run({ host = "dappgo.com", search = "", country = "US", ua = "Mozilla/5
   let asked = false;
   const document = {
     readyState: "complete",
+    currentScript: { getAttribute: (name) => (name === "data-google" && googleOff ? "off" : null) },
     head: {
       appendChild: (node) => {
         // The shared gate is our own file: run it, as the browser would. Anything else is a request out.
@@ -39,7 +41,8 @@ function run({ host = "dappgo.com", search = "", country = "US", ua = "Mozilla/5
     },
     body: { appendChild: () => { asked = true; } },
     documentElement: { lang: "en", getAttribute: () => null },
-    createElement: element,
+    createElement: () => { const attributes = {}; return { ...element(), attributes, setAttribute: (name, value) => { attributes[name] = value; if (name === "data-cf-beacon") beacons.push(value); } }; },
+    querySelector: (selector) => (selector.includes("cloudflareinsights") && (injected || sent.some((src) => src.includes("cloudflareinsights"))) ? {} : null),
     getElementById: () => null,
     addEventListener() {},
     get cookie() { return "_ga=GA1.1.1; _ga_C9K7KCERPP=GS1.1; theme=dark"; },
@@ -53,10 +56,14 @@ function run({ host = "dappgo.com", search = "", country = "US", ua = "Mozilla/5
   Object.assign(window, { document, navigator: context.navigator });
   vm.createContext(context);
   vm.runInContext(source, context);
-  return new Promise((resolve) => setImmediate(() => resolve({ sent, storage, cookies, asked: () => asked, api: window.dappgoAnalytics })));
+  return new Promise((resolve) => setImmediate(() => resolve({ sent, beacons, storage, cookies, asked: () => asked, api: window.dappgoAnalytics })));
 }
 
-const loads = (result) => result.sent.length === 1 && result.sent[0].includes("googletagmanager.com/gtag/js?id=G-C9K7KCERPP");
+const gtag = "googletagmanager.com/gtag/js?id=G-C9K7KCERPP";
+const beacon = "https://static.cloudflareinsights.com/beacon.min.js";
+// Counted outside Europe: Google Analytics and Cloudflare's counter, one each. In Europe: Google Analytics only.
+const loads = (result) => result.sent.length === 2 && result.sent.some((src) => src.includes(gtag)) && result.sent.includes(beacon);
+const loadsGoogleOnly = (result) => result.sent.length === 1 && result.sent[0].includes(gtag);
 
 test("a normal visitor outside Europe is counted, without a question", async () => {
   for (const host of ["dappgo.com", "www.dappgo.com"]) {
@@ -113,11 +120,60 @@ test("an unknown region stays off and asks nothing", async () => {
 test("Allow loads, a stored answer is kept, and refusing removes the old cookies", async () => {
   const result = await run({ country: "FR" });
   result.api.choose("yes");
-  assert.ok(loads(result));
-  assert.ok(loads(await run({ country: "FR", stored: { dappgo_analytics_consent: "yes" } })));
+  assert.ok(loadsGoogleOnly(result));
+  assert.ok(loadsGoogleOnly(await run({ country: "FR", stored: { dappgo_analytics_consent: "yes" } })));
   const no = await run({ country: "FR", stored: { dappgo_analytics_consent: "no" } });
   assert.deepEqual(no.sent, []);
   assert.equal(no.asked(), false);
   assert.ok(no.cookies.some((c) => c.startsWith("_ga=; Max-Age=0")));
   assert.ok(!no.cookies.some((c) => c.startsWith("theme=")));
+});
+
+test("Cloudflare's counter is loaded with the site token, and never beside the one Cloudflare injects", async () => {
+  const own = await run();
+  assert.deepEqual(own.beacons, [JSON.stringify({ token: "29bfa5b199cc41bbae2bd3c051c09890" })]);
+  const injected = await run({ injected: true });
+  assert.deepEqual(injected.sent.filter((src) => src.includes("cloudflare")), []);
+  assert.equal(injected.sent.length, 1);
+  for (const country of ["US", "TW"]) assert.equal((await run({ country })).sent.filter((src) => src === beacon).length, 1, country);
+});
+
+test("Cloudflare's counter is never loaded in Europe or where the region is unknown, whatever the answer", async () => {
+  for (const googleOff of [false, true]) {
+    for (const country of ["DE", "GB", "CH", "XX"]) {
+      const result = await run({ country, googleOff, stored: { dappgo_analytics_consent: "yes" } });
+      result.api.choose("yes");
+      assert.ok(!result.sent.includes(beacon), `${country} googleOff=${googleOff}`);
+    }
+  }
+});
+
+test("data-google=off pages, News included, get Cloudflare's counter only and no question", async () => {
+  for (const host of ["dappgo.com", "www.dappgo.com", "news.dappgo.com"]) {
+    for (const country of ["US", "TW"]) {
+      const result = await run({ host, country, googleOff: true });
+      assert.deepEqual(result.sent, [beacon], `${host} ${country}`);
+      assert.equal(result.asked(), false);
+    }
+  }
+  const nothing = {
+    europe: { country: "FR" }, unknown: { country: "XX" }, webdriver: { webdriver: true }, headless: { ua: "HeadlessChrome/141" },
+    marked: { search: "?internal=1" }, inApp: { search: "?in=app" }, doNotTrack: { dnt: "1" }, refused: { stored: { dappgo_analytics_consent: "no" } },
+    otherHost: { host: "stocks.dappgo.com" }, preview: { host: "dappgo-news.pages.dev" }, injected: { injected: true },
+  };
+  for (const [name, options] of Object.entries(nothing)) {
+    const result = await run({ host: "news.dappgo.com", googleOff: true, ...options });
+    assert.deepEqual(result.sent, [], name);
+    assert.equal(result.asked(), false, name);
+  }
+  // Without the attribute News gets nothing: Google Analytics is not for that host.
+  assert.deepEqual((await run({ host: "news.dappgo.com" })).sent, []);
+});
+
+test("News carries the same loader files, and every page Cloudflare counted loads one of them", () => {
+  for (const name of ["analytics.js", "analytics-gate.js"]) assert.equal(readFileSync(`news/assets/${name}`, "utf8"), readFileSync(`assets/${name}`, "utf8"), name);
+  const pages = execFileSync("git", ["ls-files", "*.html"], { encoding: "utf8" }).split("\n")
+    // go/ only forwards; prototypes/ and artifacts/ are not part of the site.
+    .filter((page) => page && !/^(go|prototypes|artifacts)\//.test(page));
+  assert.deepEqual(pages.filter((page) => !readFileSync(page, "utf8").includes("/assets/analytics.js?v=")), []);
 });
