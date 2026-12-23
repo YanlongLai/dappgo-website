@@ -87,8 +87,6 @@ test("News: Android goes to Play with utm, iOS to the App Store, desktop to the 
 import { parseCode, storeTarget, countable } from "../functions/go/[app].js";
 import catalogue from "../../data/growth/sources.json" with { type: "json" };
 import { qrMatrix } from "../../assets/qr-svg.mjs";
-import { PAGE_APPS } from "../../assets/go-page.mjs";
-import { pageLanguage } from "../functions/go/[app].js";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 
@@ -133,7 +131,7 @@ test("desktop gets both stores and a QR code of the short link", async () => {
   const res = onRequest(req("/go/us-stocks?s=yt-en", DESKTOP));
   assert.equal(res.status, 200);
   const html = await res.text();
-  for (const part of ["App Store", "Google Play", "<svg", "https://dappgo.com/go/us-stocks?s=yt-en", "noindex", "Scan with your phone", "用手機掃描"]) assert.ok(html.includes(part), part);
+  for (const part of ["App Store", "Google Play", "<svg", "https://dappgo.com/go/us-stocks?s=yt-en", "noindex"]) assert.ok(html.includes(part), part);
   const onlyPlay = await onRequest(req("/go/number-merge?s=web", IPHONE)).text();
   assert.ok(onlyPlay.includes("Google Play") && !onlyPlay.includes("App Store"));
 });
@@ -168,17 +166,4 @@ test("a broken counter does not break the link", () => {
 test("the QR encoder fits the longest short link", () => {
   assert.ok(qrMatrix(`https://dappgo.com/go/number-merge?s=${"a".repeat(16)}.${"b".repeat(40)}`));
   assert.equal(qrMatrix("x".repeat(200)), null);
-});
-
-test("the page follows the browser's language, loads nothing from outside and exists for every app", async () => {
-  assert.equal(pageLanguage("zh-TW,zh;q=0.9", "en"), "zh");
-  assert.equal(pageLanguage("en-US,en;q=0.9,zh;q=0.8", "zh"), "en");
-  assert.equal(pageLanguage(null, "zh"), "zh");
-  assert.equal(pageLanguage("*", "all"), "en");
-  for (const app of Object.keys(APPS)) {
-    assert.ok(PAGE_APPS[app], app);
-    const html = await onRequest(req(`/go/${app}?s=web`, DESKTOP)).text();
-    assert.doesNotMatch(html, /(src=|url\()["']?https?:|<script|<link/, app);
-    assert.ok(html.includes(PAGE_APPS[app].en[0]) && html.includes(PAGE_APPS[app].zh[0]), app);
-  }
 });

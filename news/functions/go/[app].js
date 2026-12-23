@@ -10,7 +10,7 @@
 // assets/store-links.js, the single source of truth for store links on dappgo.com.
 import storeLinks from "../../../assets/store-links.js";
 import catalogue from "../../../data/growth/sources.json" with { type: "json" };
-import { goPage } from "../../../assets/go-page.mjs";
+import { qrSvg } from "../../../assets/qr-svg.mjs";
 
 const { APPS: STORE_APPS, APPLE_PROVIDER_TOKEN, normalizeCampaign, normalizeSource } = storeLinks;
 
@@ -72,6 +72,7 @@ export function targetFor(app, platform, campaign, providerToken = APPLE_PROVIDE
   return url.href;
 }
 
+const NAMES = { "us-stocks": "US Stocks", "tw-stocks": "TW Stocks", options: "Options Explorer", "number-rpg": "Number RPG", news: "DappGo News", "number-merge": "Number Merge" };
 const AUTOMATED = /bot\b|bot\/|crawl|spider|slurp|preview|facebookexternalhit|meta-externalagent|whatsapp|telegram|discord|headless|lighthouse|curl\/|wget|python|node-fetch|axios|okhttp|go-http/i;
 
 /** `<source>` or `<source>.<content>`. A source that is not in the catalogue is counted as "other". */
@@ -110,27 +111,29 @@ export function storeTarget(app, platform, parsed, via, providerToken = APPLE_PR
   return null;
 }
 
-// The page follows the browser's language; without one, the language of the source.
-export function pageLanguage(header, fallback) {
-  const preferred = String(header ?? "").trim().split(",")[0].toLowerCase();
-  if (preferred.startsWith("zh")) return "zh";
-  if (preferred && preferred !== "*") return "en";
-  return fallback === "zh" ? "zh" : "en";
-}
-
 function storePage(app, parsed, via, request) {
-  const stores = ["ios", "android"].map((platform) => [platform, storeTarget(app, platform, parsed, via)]).filter(([, href]) => href);
-  const body = goPage({
-    app, stores,
-    language: pageLanguage(request.headers.get("accept-language"), parsed.source.language),
-    link: `https://dappgo.com/go/${app}?s=${parsed.code}`,
-    web: APPS[app].web,
-  });
+  const zh = parsed.source.language === "zh" || /^zh/i.test(request.headers.get("accept-language") ?? "");
+  const name = NAMES[app];
+  const esc = (value) => value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const link = `https://dappgo.com/go/${app}?s=${parsed.code}`;
+  const buttons = [["ios", "App Store"], ["android", "Google Play"]]
+    .map(([platform, label]) => [storeTarget(app, platform, parsed, via), label])
+    .filter(([href]) => href)
+    .map(([href, label]) => `<a class="store" href="${esc(href)}">${label}</a>`)
+    .join("");
+  const body = `<!doctype html>
+<html lang="${zh ? "zh-Hant" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>${name} · DappGo</title>
+<style>body{margin:0;font:16px/1.6 system-ui,-apple-system,sans-serif;background:#0f1b3d;color:#fff;text-align:center;padding:48px 20px}
+.store{display:inline-block;margin:8px;padding:12px 26px;border-radius:999px;background:#fff;color:#0f1b3d;font-weight:600;text-decoration:none}
+svg{display:block;margin:28px auto 8px;border-radius:12px;max-width:100%}a.home{color:#cfd6ea}</style></head>
+<body><h1>${name}</h1><p>${zh ? "用手機掃描 QR Code，或選擇商店。" : "Scan the code with your phone, or choose a store."}</p>
+<div>${buttons}</div>${qrSvg(link, `QR code: ${link}`)}<p><a class="home" href="${esc(APPS[app].web)}">${zh ? "了解更多" : "Learn more"}</a></p></body></html>`;
   return new Response(body, {
     status: 200,
     headers: {
       "content-type": "text/html; charset=utf-8", "cache-control": "no-store", vary: "User-Agent, Accept-Language",
-      "x-robots-tag": "noindex", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:",
+      "x-robots-tag": "noindex", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'",
     },
   });
 }
