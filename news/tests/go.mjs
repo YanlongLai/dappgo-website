@@ -82,3 +82,88 @@ test("News: Android goes to Play with utm, iOS to the App Store, desktop to the 
   assert.equal(targetFor("number-merge", "android", "ig-reel-20261119"), "https://play.google.com/store/apps/details?id=com.dappgo.numbermerge&referrer=utm_source%3Dig%26utm_medium%3Dsocial%26utm_campaign%3Dig-reel-20261119");
   assert.match(targetFor("number-merge", "web", "direct"), /^https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.dappgo\.numbermerge&utm_source=link/);
 });
+
+// ---- ?s=<code>: the source catalogue, the desktop page and the counter ----
+import { parseCode, storeTarget, countable } from "../functions/go/[app].js";
+import catalogue from "../../data/growth/sources.json" with { type: "json" };
+import { qrMatrix } from "../../assets/qr-svg.mjs";
+import { readFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+
+function counter() {
+  const db = new DatabaseSync(":memory:");
+  db.exec(readFileSync(new URL("../migrations/0003_link_clicks.sql", import.meta.url), "utf8"));
+  const pending = [];
+  return {
+    env: { NEWS_ENGAGEMENT: { prepare: (sql) => ({ bind: (...values) => ({ run: async () => db.prepare(sql).run(...values) }) }) } },
+    waitUntil: (promise) => pending.push(promise),
+    rows: async () => { await Promise.all(pending); return db.prepare("SELECT code, app, platform, country, via, clicks FROM link_clicks ORDER BY code").all(); },
+  };
+}
+
+test("the catalogue: at most 8 store groups, every source in one, codes short", () => {
+  assert.ok(catalogue.groups.length <= 8);
+  for (const [id, source] of Object.entries(catalogue.sources)) {
+    assert.match(id, /^[a-z0-9-]{1,16}$/);
+    assert.ok(catalogue.groups.includes(source.group), id);
+    for (const field of ["channel", "account", "language", "content"]) assert.ok(source[field], `${id}.${field}`);
+  }
+});
+
+test("codes: known sources keep their content id, everything else is 'other'", () => {
+  assert.equal(parseCode("yt-zh.ep012").code, "yt-zh.ep012");
+  assert.equal(parseCode("IG-EN").code, "ig-en");
+  for (const bad of ["nope", "<x>", "", null, "yt-zh." + "a".repeat(41), "__proto__"]) assert.equal(parseCode(bad).code, "other", String(bad));
+});
+
+test("?s= sends each device to its store with the group and the code", () => {
+  const ios = onRequest(req("/go/us-stocks?s=yt-zh.ep012", IPHONE));
+  assert.equal(ios.headers.get("location"), "https://apps.apple.com/app/id6768116546?pt=128886683&ct=video&mt=8");
+  const play = new URL(onRequest(req("/go/options?s=th-zh.p7", ANDROID)).headers.get("location"));
+  assert.deepEqual(Object.fromEntries(new URLSearchParams(play.searchParams.get("referrer"))),
+    { utm_source: "social-zh", utm_medium: "threads", utm_campaign: "th-zh", utm_content: "th-zh.p7" });
+  // A site button names its store; a visitor who came from Threads keeps that group.
+  assert.match(onRequest(req("/go/tw-stocks?s=web.tw-hero&p=ios&via=threads", DESKTOP)).headers.get("location"), /ct=social-en/);
+  assert.match(onRequest(req("/go/tw-stocks?s=web.tw-hero&p=ios", DESKTOP)).headers.get("location"), /ct=web/);
+});
+
+test("desktop gets both stores and a QR code of the short link", async () => {
+  const res = onRequest(req("/go/us-stocks?s=yt-en", DESKTOP));
+  assert.equal(res.status, 200);
+  const html = await res.text();
+  for (const part of ["App Store", "Google Play", "<svg", "https://dappgo.com/go/us-stocks?s=yt-en", "noindex"]) assert.ok(html.includes(part), part);
+  const onlyPlay = await onRequest(req("/go/number-merge?s=web", IPHONE)).text();
+  assert.ok(onlyPlay.includes("Google Play") && !onlyPlay.includes("App Store"));
+});
+
+test("clicks are counted by code, app, platform, country and day; nothing else is stored", async () => {
+  const d1 = counter();
+  const hit = (path, ua, extra = {}) => onRequest({ ...req(path, ua), env: d1.env, waitUntil: d1.waitUntil, ...extra });
+  hit("/go/us-stocks?s=ig-en", IPHONE);
+  hit("/go/us-stocks?s=ig-en", IPHONE);
+  hit("/go/options?c=threads-tw-1", ANDROID);
+  assert.deepEqual((await d1.rows()).map((r) => ({ ...r })), [
+    { code: "ig-en", app: "us-stocks", platform: "ios", country: "XX", via: "", clicks: 2 },
+    { code: "legacy.threads-tw-1", app: "options", platform: "android", country: "XX", via: "", clicks: 1 },
+  ]);
+});
+
+test("bots, headless browsers, our own browsers and HEAD are not counted", () => {
+  const ask = (ua, headers = {}, path = "/go/us-stocks?s=ig-en", method = "GET") =>
+    countable(new Request(`https://news.dappgo.com${path}`, { method, headers: { "user-agent": ua, ...headers } }));
+  assert.equal(ask(IPHONE), true);
+  for (const ua of ["facebookexternalhit/1.1", "Twitterbot/1.0", "Mozilla/5.0 HeadlessChrome/141", "curl/8.7.1", ""]) assert.equal(ask(ua), false, ua);
+  assert.equal(ask(IPHONE, { cookie: "a=1; dappgo_internal=1" }), false);
+  assert.equal(ask(IPHONE, {}, "/go/us-stocks?s=ig-en&internal=1"), false);
+  assert.equal(ask(IPHONE, {}, undefined, "HEAD"), false);
+});
+
+test("a broken counter does not break the link", () => {
+  const env = { NEWS_ENGAGEMENT: { prepare: () => { throw new Error("no such table"); } } };
+  assert.equal(onRequest({ ...req("/go/us-stocks?s=ig-en", IPHONE), env }).status, 302);
+});
+
+test("the QR encoder fits the longest short link", () => {
+  assert.ok(qrMatrix(`https://dappgo.com/go/number-merge?s=${"a".repeat(16)}.${"b".repeat(40)}`));
+  assert.equal(qrMatrix("x".repeat(200)), null);
+});
