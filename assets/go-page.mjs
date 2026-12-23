@@ -38,13 +38,15 @@ input{position:absolute;opacity:0;pointer-events:none}
 h1{font-family:Manrope,system-ui,"PingFang TC","Noto Sans TC",sans-serif;font-weight:800;font-size:24px;line-height:1.3;margin:16px 0 6px;text-wrap:balance}
 p{margin:0;color:var(--muted);text-wrap:balance}
 .stores{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:24px 0}
-.stores a{display:block;border-radius:8px}.stores img{display:block;height:44px;width:auto}
+.stores a{display:flex;align-items:center;height:44px;border-radius:8px}.stores img{display:block;height:44px;width:auto}
+/* Google's Chinese PNG carries its own clear space (the badge is 77% of the file's height). */
+.stores img[src^="data:image/png"]{height:57px}
 .scan{border-top:1px solid var(--line);padding-top:20px}
 .scan svg{display:block;width:148px;height:148px;margin:0 auto 8px;border-radius:12px;border:1px solid var(--line)}
 .scan p{font-size:14px}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .more{display:inline-block;margin-top:14px;font-size:14px;color:var(--muted)}
-@media (max-width:420px){main{padding:16px 12px 28px}.stores{gap:8px}.stores img{height:40px}}`;
+@media (max-width:420px){main{padding:16px 12px 28px}.stores{gap:8px}.stores a{height:40px}.stores img{height:40px}.stores img[src^="data:image/png"]{height:52px}}`;
 
 /** options: app, language ("en" or "zh"), link (the short link), web (the app's page), stores ([["ios", url], ...]). */
 export function goPage({ app, language, link, web, stores }) {
