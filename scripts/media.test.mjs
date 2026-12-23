@@ -70,6 +70,9 @@ test("long video card: own thumbnail, plain link until clicked, only for a langu
   assert.match(renderListen({ ...media, longform: { en: [v] } }, "en"), /aria-label="Play: /);
   assert.ok(fs.existsSync(new URL(`../media/video/${v.id}.webp`, import.meta.url)), "thumbnail is committed");
   assert.doesNotMatch(renderListen({ ...media, longform: {} }, "zh"), /data-play/);
+  const evening = { ...v, published_utc: "2026-12-23T02:25:40Z" };
+  assert.match(renderListen({ ...media, longform: { en: [evening] } }, "en"), /Latest story video · 12\/22 · /);
+  for (const x of media.longform.en) assert.ok(fs.existsSync(new URL(`../media/video/${x.id}.webp`, import.meta.url)), "English thumbnail is committed");
   assert.throws(() => renderListen({ ...media, longform: { zh: [{ ...v, id: "bad" }] } }, "zh"), /bad id/);
 });
 

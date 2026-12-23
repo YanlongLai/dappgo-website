@@ -55,6 +55,9 @@ function chips(show) {
           </div>`;
 }
 
+// English readers see the US date; an evening upload is already the next day in UTC.
+const videoDay = (lang, utc) => lang === "en" ? new Date(utc).toLocaleDateString("en-CA", { timeZone: "America/New_York" }) : utc.slice(0, 10);
+
 // The newest long video. The link works without JavaScript; home.js swaps in the player only after a click,
 // so nothing is requested from YouTube before that (the thumbnail is our own copy).
 function longVideo(media, lang) {
@@ -68,7 +71,7 @@ function longVideo(media, lang) {
                 <img src="/media/video/${v.id}.webp" width="1280" height="720" loading="lazy" decoding="async" alt="" />
                 <i aria-hidden="true">▶</i>
               </a>
-              <p class="pod-kicker">${esc(t.longVideo)} · ${shortDate(v.published_utc.slice(0, 10))} · ${mmss(v.duration_s)}</p>
+              <p class="pod-kicker">${esc(t.longVideo)} · ${shortDate(videoDay(lang, v.published_utc))} · ${mmss(v.duration_s)}</p>
               <h3 class="pod-title">${esc(v.title)}</h3>
               <p class="feature-note">${esc(t.playNote)}</p>
             </div>`;
