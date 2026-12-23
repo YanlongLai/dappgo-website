@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { esc, localPath, ORIGIN, renderPage, UI } from "./lib/content-shell.mjs";
 import { learnConfig, learnLinks, LESSONS, PAGES } from "./lib/guides-content.mjs";
-import { coverPath, renderHomeLearn, renderStory } from "./lib/story-render.mjs";
+import { coverPath, IN_APP_SCRIPT, renderHomeLearn, renderStory } from "./lib/story-render.mjs";
 import { replaceRegion } from "./lib/home-html.mjs";
 import { faqJsonLd } from "./lib/faq-content.mjs";
 import { renderLlmsFull } from "./lib/llms-full.mjs";
@@ -39,6 +39,9 @@ export function loadRecords(base = root) {
   return byMarket;
 }
 
+// A heading in set lines: a line breaks only between the listed words, never inside one.
+const headingLines = (lines, lang) => lines.map((words) => `<span style="display:block">${words.map((w) => `<span style="display:inline-block">${esc(w)}</span>`).join(lang === "zh" ? "" : " ")}</span>`).join("");
+
 function guidePage(lang, page) {
   const c = page[lang];
   const p = (target) => localPath(lang, target);
@@ -48,7 +51,7 @@ function guidePage(lang, page) {
     ? page.hub ? [home, { name: ui.guides }] : [home, { name: ui.guides, href: p("/guides/") }, { name: c.h1 }]
     : [home, { name: c.crumb || c.h1 }];
   const head = `      <header class="doc-head">
-${c.kicker ? `        <p class="doc-kicker">${esc(c.kicker)}</p>\n` : ""}        <h1>${esc(c.h1)}</h1>
+${c.kicker ? `        <p class="doc-kicker">${esc(c.kicker)}</p>\n` : ""}        <h1${c.h1Lines ? ' class="lines"' : ""}>${c.h1Lines ? headingLines(c.h1Lines, lang) : esc(c.h1)}</h1>
         <p class="doc-lede">${esc(c.lede)}</p>
       </header>`;
   const cards = c.cards && `      <ul class="learn-cards">
@@ -69,7 +72,8 @@ ${c.items.map(([href, name, text]) => `        <li><a href="${p(href)}">${esc(na
     : page.path === "/about/"
       ? [{ "@context": "https://schema.org", "@type": "Organization", name: "DappGo", url: ORIGIN, logo: `${ORIGIN}/icons/icon-512.png`, email: "admin@dappgo.com", founder: { "@type": "Person", name: "Yenlung Lai" }, address: { "@type": "PostalAddress", addressRegion: "CA", addressCountry: "US" }, sameAs: ["https://www.facebook.com/dappgo", "https://www.instagram.com/dappgo/", "https://www.threads.com/@dappgo", "https://www.linkedin.com/company/dappgo/", "https://www.youtube.com/@DappGo", "https://www.youtube.com/@DappGoTW", "https://www.crunchbase.com/organization/dappgo", "https://rss.dappgo.com/en/", "https://rss.dappgo.com/zh/", "https://www.instagram.com/dappgo_tw/"] }]
       : [];
-  return renderPage({ lang, path: page.path, title: c.title, description: c.description, section: page.section, ads: page.ads, ogType: page.updated ? "article" : "website", crumbs, body: `${head}\n${learnLinks(lang, main)}${updated}`, jsonld, generator: "build-content.mjs", extraCss: c.cards ? ["/assets/content/learn.css"] : [] });
+  const html = renderPage({ lang, path: page.path, title: c.title, description: c.description, section: page.section, ads: page.ads, ogType: page.updated ? "article" : "website", crumbs, body: `${head}\n${learnLinks(lang, main)}${updated}`, jsonld, generator: "build-content.mjs", extraCss: c.cards ? ["/assets/content/learn.css"] : [] });
+  return c.cards ? html.replace("</head>", `  ${IN_APP_SCRIPT}\n  </head>`) : html;
 }
 
 function sitemapEntry(enPath, lastmod, changefreq, priority) {

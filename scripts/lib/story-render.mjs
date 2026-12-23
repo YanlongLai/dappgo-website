@@ -10,6 +10,7 @@ import { learnLinks, LESSONS, NEXT_ASK } from "./guides-content.mjs";
 
 const read = (lang, slug) => fs.readFileSync(new URL(`../stories/${lang}/${slug}.src`, import.meta.url), "utf8");
 export const coverPath = (slug) => `/assets/learn/${slug}-cover.png`;
+export const IN_APP_SCRIPT = `<script src="/assets/content/in-app.js?v=${ASSET_VERSION}"></script>`;
 
 // The homepage block: the three newest lessons (same date: the later one in LESSONS first).
 export function renderHomeLearn(lang) {
@@ -100,7 +101,7 @@ export function renderStory(lang, lesson) {
     <meta property="og:image" content="${image}" />`, "og:image");
   html = swap(html, /<meta property="og:locale" content="[^"]*" \/>/, `<meta property="og:locale" content="${ui.ogLocale}" />
     <meta property="og:locale:alternate" content="${ui.ogLocaleAlt}" />`, "og:locale");
-  html = swap(html, /<\/head>/, `${GA_SNIPPET}\n${ld}\n  </head>`, "head end");
+  html = swap(html, /<\/head>/, `    ${IN_APP_SCRIPT}\n${GA_SNIPPET}\n${ld}\n  </head>`, "head end");
   html = html.replace(/(\/assets\/(?:home|content)\/[a-z]+\.css)\?v=[\w-]+/g, `$1?v=${ASSET_VERSION}`);
 
   // Story links move to their public addresses.

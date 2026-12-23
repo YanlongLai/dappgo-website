@@ -703,6 +703,168 @@
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
+    <url>
+        <loc>https://dappgo.com/learn/margin/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/margin/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/margin/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/margin/" />
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/zh/learn/margin/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/margin/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/margin/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/margin/" />
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/learn/exdividend/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/exdividend/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/exdividend/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/exdividend/" />
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/zh/learn/exdividend/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/exdividend/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/exdividend/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/exdividend/" />
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/learn/revenue/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/revenue/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/revenue/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/revenue/" />
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/zh/learn/revenue/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/revenue/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/revenue/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/revenue/" />
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/learn/insider/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/insider/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/insider/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/insider/" />
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/zh/learn/insider/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/insider/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/insider/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/insider/" />
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/learn/valuation/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/valuation/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/valuation/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/valuation/" />
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/zh/learn/valuation/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/valuation/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/valuation/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/valuation/" />
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/learn/expected-move/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/expected-move/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/expected-move/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/expected-move/" />
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/zh/learn/expected-move/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/expected-move/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/expected-move/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/expected-move/" />
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/learn/iv-earnings/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/iv-earnings/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/iv-earnings/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/iv-earnings/" />
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/zh/learn/iv-earnings/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/iv-earnings/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/iv-earnings/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/iv-earnings/" />
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/learn/sell-put/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/sell-put/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/sell-put/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/sell-put/" />
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/zh/learn/sell-put/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/sell-put/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/sell-put/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/sell-put/" />
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/learn/max-pain/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/max-pain/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/max-pain/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/max-pain/" />
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://dappgo.com/zh/learn/max-pain/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dappgo.com/learn/max-pain/" />
+        <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dappgo.com/zh/learn/max-pain/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/max-pain/" />
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
     <!-- content:end -->
     <!-- media:start (generated by scripts/build-media.mjs) -->
     <url>
