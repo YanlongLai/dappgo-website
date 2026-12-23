@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const source = readFileSync("assets/analytics.js", "utf8");
+const gate = readFileSync("assets/analytics-gate.js", "utf8");
 
 test("no page loads Google Analytics on its own", () => {
   const files = execFileSync("git", ["ls-files", "*.html"], { encoding: "utf8" }).split("\n").filter(Boolean);
@@ -30,7 +31,12 @@ function run({ host = "dappgo.com", search = "", country = "US", ua = "Mozilla/5
   let asked = false;
   const document = {
     readyState: "complete",
-    head: { appendChild: (node) => sent.push(node.src) },
+    head: {
+      appendChild: (node) => {
+        // The shared gate is our own file: run it, as the browser would. Anything else is a request out.
+        if (node.src.startsWith("/assets/analytics-gate.js")) { vm.runInContext(gate, context); node.onload(); } else sent.push(node.src);
+      },
+    },
     body: { appendChild: () => { asked = true; } },
     documentElement: { lang: "en", getAttribute: () => null },
     createElement: element,
@@ -44,7 +50,9 @@ function run({ host = "dappgo.com", search = "", country = "US", ua = "Mozilla/5
     navigator: { userAgent: ua, webdriver, doNotTrack: dnt, globalPrivacyControl: gpc },
     fetch: trace || (() => Promise.resolve({ ok: true, text: () => Promise.resolve(`h=${host}\nloc=${country}\n`) })),
   };
-  vm.runInNewContext(source, context);
+  Object.assign(window, { document, navigator: context.navigator });
+  vm.createContext(context);
+  vm.runInContext(source, context);
   return new Promise((resolve) => setImmediate(() => resolve({ sent, storage, cookies, asked: () => asked, api: window.dappgoAnalytics })));
 }
 
@@ -86,15 +94,20 @@ test("?internal=1 is remembered and ?internal=0 clears it", async () => {
   assert.ok(loads(cleared));
 });
 
-test("Europe and an unknown country wait for Allow", async () => {
-  for (const country of ["DE", "IS", "GB", "CH", "XX"]) {
+test("Europe waits for Allow", async () => {
+  for (const country of ["DE", "IS", "GB", "CH", "RE"]) {
     const result = await run({ country });
     assert.deepEqual(result.sent, [], country);
     assert.equal(result.asked(), true, country);
   }
-  const noAnswer = await run({ trace: () => Promise.reject(new Error("offline")) });
-  assert.deepEqual(noAnswer.sent, []);
-  assert.equal(noAnswer.asked(), true);
+});
+
+test("an unknown region stays off and asks nothing", async () => {
+  for (const options of [{ country: "XX" }, { country: "T1" }, { trace: () => Promise.reject(new Error("offline")) }]) {
+    const result = await run({ ...options, stored: { dappgo_analytics_consent: "yes" } });
+    assert.deepEqual(result.sent, []);
+    assert.equal(result.asked(), false);
+  }
 });
 
 test("Allow loads, a stored answer is kept, and refusing removes the old cookies", async () => {

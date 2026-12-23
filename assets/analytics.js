@@ -1,26 +1,23 @@
 /*
- * The one place that loads Google Analytics on dappgo.com.
- *
- * Nothing is sent unless every rule passes:
- *   - the host is exactly dappgo.com or www.dappgo.com (no localhost, no preview address)
- *   - the browser is not automated (navigator.webdriver, HeadlessChrome)
- *   - the browser is not marked as ours (?internal=1 marks it, ?internal=0 clears the mark)
- *   - "Do Not Track" and Global Privacy Control are off
- *   - the page is not the in-app view (?in=app); the apps count those with their own consent
- *   - in the EEA, the UK and Switzerland the visitor pressed "Allow"
+ * The one place that starts Google Analytics on dappgo.com. Who is counted is decided by the shared rule in
+ * analytics-gate.js (@dappgo/web-analytics-gate, copied unchanged): the real host only, no automated browser,
+ * no ?internal=1 browser, and Europe only after "Allow". This file supplies what the rule asks for:
+ *   - region: from Cloudflare's /cdn-cgi/trace on our own host. No answer: unknown, Analytics stays off.
+ *   - answer: the stored choice. "Do Not Track", Global Privacy Control and the in-app view (?in=app, counted
+ *     by the apps with their own consent) count as refused.
  * The reason is kept in window.dappgoAnalytics.state, so it can be checked in the console.
  */
 (function () {
   "use strict";
 
   var ID = "G-C9K7KCERPP";
-  var HOSTS = ["dappgo.com", "www.dappgo.com"];
-  var MARK = "dappgo_internal";
+  var GATE = "/assets/analytics-gate.js?v=20261223";
   var CHOICE = "dappgo_analytics_consent";
-  // EEA, United Kingdom, Switzerland. XX (unknown) and T1 (Tor) are asked too.
-  var ASK = (
+  // The GDPR area, as Google's consent form in the apps treats it: EEA, United Kingdom, Switzerland, with the
+  // EU territories that have their own country code.
+  var EUROPE = (
     "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE " +
-    "IS LI NO GB CH XX T1"
+    "IS LI NO GB CH AX GF GP MQ RE YT MF"
   ).split(" ");
 
   var api = (window.dappgoAnalytics = { state: "checking", choose: choose, ask: ask });
@@ -36,36 +33,40 @@
   }
 
   var query = new URLSearchParams(window.location.search);
-  if (query.get("internal") === "1") write(MARK, "1");
-  if (query.get("internal") === "0") write(MARK, null);
+  var region = "unknown";
+  var loaded = false;
 
-  function blocked() {
-    if (HOSTS.indexOf(window.location.hostname) === -1) return "off: not dappgo.com";
-    if (navigator.webdriver || /HeadlessChrome/.test(navigator.userAgent)) return "off: automated browser";
-    if (read(MARK) === "1" || query.get("internal") === "1") return "off: internal mark";
-    if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return "off: do not track";
-    if (query.get("in") === "app") return "off: in-app view";
-    return null;
+  function answer() {
+    if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return "refused";
+    if (query.get("in") === "app") return "refused";
+    var stored = read(CHOICE);
+    return stored === "yes" ? "allowed" : stored === "no" ? "refused" : "none";
   }
 
-  var loaded = false;
-  function load() {
-    if (loaded) return;
-    loaded = true;
-    api.state = "on";
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    window.gtag("config", ID);
-    function inject() {
-      var script = document.createElement("script");
-      script.async = true;
-      script.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
-      document.head.appendChild(script);
+  // Would this browser be counted if it said yes? Then, and only then, it is worth asking.
+  function countable() {
+    var gate = window.DappGoAnalyticsGate;
+    return gate.shouldLoadAnalytics({
+      hostname: window.location.hostname,
+      webdriver: navigator.webdriver,
+      userAgent: navigator.userAgent,
+      internalMark: gate.applyInternalMark(window),
+      consent: { region: "required", answer: "allowed" }
+    });
+  }
+
+  function apply() {
+    var consent = { region: region, answer: answer() };
+    if (window.DappGoAnalyticsGate.loadGoogleAnalytics({ measurementId: ID, consent: consent })) {
+      loaded = true;
+      api.state = "on";
+      return;
     }
-    // After the page, so it does not compete with first paint.
-    if (document.readyState === "complete") inject();
-    else window.addEventListener("load", inject);
+    if (!countable()) api.state = "off: not a counted browser";
+    else if (consent.answer === "refused") api.state = "off: refused";
+    else if (region === "unknown") api.state = "off: region unknown";
+    else { api.state = "off: waiting for consent"; ask(); }
+    if (region === "required" && consent.answer !== "allowed") dropCookies();
   }
 
   function dropCookies() {
@@ -83,11 +84,12 @@
     write(CHOICE, value);
     var bar = document.getElementById("dappgo-consent");
     if (bar) bar.remove();
-    if (value === "yes") { load(); return; }
-    api.state = "off: not allowed";
-    dropCookies();
-    // Analytics already running on this page stops with a reload.
-    if (loaded) window.location.reload();
+    if (value !== "yes") {
+      dropCookies();
+      // The gate does not unload a running script; a reload does.
+      if (loaded) { window.location.reload(); return; }
+    }
+    apply();
   }
 
   function ask() {
@@ -136,22 +138,25 @@
     if (button) { event.preventDefault(); ask(); }
   });
 
-  var reason = blocked();
-  if (reason) { api.state = reason; return; }
+  function start() {
+    // Cloudflare answers on our own host with the visitor's country. No other request, nothing stored.
+    fetch("/cdn-cgi/trace", { cache: "no-store" })
+      .then(function (response) { return response.ok ? response.text() : ""; })
+      .catch(function () { return ""; })
+      .then(function (body) {
+        var found = /^loc=([A-Z]{2})$/m.exec(body);
+        if (found && found[1] !== "XX") region = EUROPE.indexOf(found[1]) === -1 ? "not-required" : "required";
+        apply();
+      });
+  }
 
-  // Cloudflare answers on our own host with the visitor's country. No answer: ask.
-  fetch("/cdn-cgi/trace", { cache: "no-store" })
-    .then(function (response) { return response.ok ? response.text() : ""; })
-    .catch(function () { return ""; })
-    .then(function (body) {
-      var found = /^loc=([A-Z0-9]{2})$/m.exec(body);
-      var country = found ? found[1] : "XX";
-      if (ASK.indexOf(country) === -1) { load(); return; }
-      var stored = read(CHOICE);
-      if (stored === "yes") { load(); return; }
-      dropCookies();
-      if (stored === "no") { api.state = "off: not allowed"; return; }
-      api.state = "off: waiting for consent";
-      ask();
-    });
+  // The gate after the page, so it does not compete with first paint.
+  function inject() {
+    var script = document.createElement("script");
+    script.src = GATE;
+    script.onload = start;
+    document.head.appendChild(script);
+  }
+  if (document.readyState === "complete") inject();
+  else window.addEventListener("load", inject);
 })();
