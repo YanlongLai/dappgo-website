@@ -1596,6 +1596,18 @@
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
         {
+          "id": "yvQ9zJPcC9k",
+          "title": "欣興庫藏股完成，股價為何收黑？",
+          "published_utc": "2026-12-23T15:35:30Z",
+          "kind": "short"
+        },
+        {
+          "id": "_wNxjyPIROQ",
+          "title": "智邦澄清列管爭議，股價卻重挫",
+          "published_utc": "2026-12-23T13:45:37Z",
+          "kind": "short"
+        },
+        {
           "id": "k5vhuiVnrjA",
           "title": "國巨遇資安事件，股價為何收黑？",
           "published_utc": "2026-12-23T02:15:38Z",
@@ -1671,18 +1683,6 @@
           "id": "VeDYVW5hpIM",
           "title": "鴻海旗下公司下市，股民為何不走？",
           "published_utc": "2026-12-20T13:45:44Z",
-          "kind": "short"
-        },
-        {
-          "id": "wPv3XERNqK8",
-          "title": "葉培城回應轉運風波，技嘉受關注",
-          "published_utc": "2026-12-20T10:45:26Z",
-          "kind": "short"
-        },
-        {
-          "id": "ZUcNbIiG7ik",
-          "title": "華南金：資金回流，股價在等什麼？",
-          "published_utc": "2026-12-19T10:45:34Z",
           "kind": "short"
         }
       ]
@@ -1950,6 +1950,18 @@
       }
     ],
     "zh": [
+      {
+        "id": "yvQ9zJPcC9k",
+        "title": "欣興庫藏股完成，股價為何收黑？",
+        "published_utc": "2026-12-23T15:35:30Z",
+        "kind": "short"
+      },
+      {
+        "id": "_wNxjyPIROQ",
+        "title": "智邦澄清列管爭議，股價卻重挫",
+        "published_utc": "2026-12-23T13:45:37Z",
+        "kind": "short"
+      },
       {
         "id": "k5vhuiVnrjA",
         "title": "國巨遇資安事件，股價為何收黑？",
