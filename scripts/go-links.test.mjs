@@ -26,3 +26,11 @@ test("every store link on the site can be turned into a short link", async () =>
   const missed = found.split("\n").filter(Boolean).map((line) => line.slice(6, -1).replace(/&amp;/g, "&")).filter((href) => !go(href));
   assert.deepEqual([...new Set(missed)], []);
 });
+
+test("every page with a store button loads go-links.js", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const pages = execFileSync("git", ["grep", "-lE", 'href="https://(apps\\.apple\\.com|play\\.google\\.com/store/apps/details)', "--", "*.html"], { encoding: "utf8" });
+  // go/ pages only forward; prototypes/ are not part of the site.
+  const missing = pages.split("\n").filter((page) => page && !/^(go|prototypes)\//.test(page) && !readFileSync(page, "utf8").includes("/assets/go-links.js"));
+  assert.deepEqual(missing, []);
+});
