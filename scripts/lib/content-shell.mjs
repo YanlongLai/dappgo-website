@@ -45,7 +45,8 @@ export const GUIDE_LINKS = [
 ];
 
 // The only analytics tag on the site; /assets/analytics.js decides whether anything is sent.
-export const GA_SNIPPET = `    <script src="/assets/analytics.js?v=20261223" defer></script>`;
+export const GA_SNIPPET = `    <script src="/assets/analytics.js?v=20261223" defer></script>
+    <script src="/assets/go-links.js?v=20261223" defer></script>`;
 
 function breadcrumbs(lang, crumbs) {
   const items = crumbs.map((c, i) => (i === crumbs.length - 1 ? `<li aria-current="page">${esc(c.name)}</li>` : `<li><a href="${c.href}">${esc(c.name)}</a></li>`)).join("");
