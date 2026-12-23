@@ -118,12 +118,17 @@ export function pageLanguage(header, fallback) {
   return fallback === "zh" ? "zh" : "en";
 }
 
+// The store buttons come back through this function, so that the chosen store is counted.
 function storePage(app, parsed, via, request) {
-  const stores = ["ios", "android"].map((platform) => [platform, storeTarget(app, platform, parsed, via)]).filter(([, href]) => href);
+  const query = new URL(request.url).searchParams;
+  const keep = { s: parsed.code, r: cameFrom(request, via), ...(via && { via }), ...(query.get("internal") === "1" && { internal: "1" }) };
+  const stores = ["ios", "android"]
+    .filter((platform) => storeTarget(app, platform, parsed, via))
+    .map((platform) => [platform, `?${new URLSearchParams({ ...keep, p: platform })}`]);
   const body = goPage({
     app, stores,
     language: pageLanguage(request.headers.get("accept-language"), parsed.source.language),
-    link: `https://dappgo.com/go/${app}?s=${parsed.code}`,
+    link: `https://dappgo.com/go/${app}?s=${parsed.code}&q=1`, // q=1: counted as a scan
     web: APPS[app].web,
   });
   return new Response(body, {
@@ -144,16 +149,63 @@ export function countable(request) {
   return new URL(request.url).searchParams.get("internal") !== "1";
 }
 
+export function deviceOf(userAgent) {
+  const ua = String(userAgent ?? "");
+  if (/iPad/.test(ua)) return "ipad";
+  if (/iPhone|iPod/.test(ua)) return "iphone";
+  return /Android/i.test(ua) ? "android" : "desktop";
+}
+
+export function langOf(header) {
+  const first = String(header ?? "").split(",")[0].split(";")[0].trim().toLowerCase();
+  if (/^zh\b/.test(first)) return /hant|-tw|-hk|-mo/.test(first) ? "zh-Hant" : "zh-Hans";
+  const base = first.split("-")[0];
+  return ["en", "ja", "ko"].includes(base) ? base : "other";
+}
+
+const SITES = {
+  google: /(^|\.)google(\.com?)?\.[a-z]{2,3}$/, bing: /(^|\.)bing\.com$/, facebook: /(^|\.)(facebook\.com|fb\.com|fb\.me)$/,
+  instagram: /(^|\.)instagram\.com$/, threads: /(^|\.)threads\.(net|com)$/, linkedin: /(^|\.)(linkedin\.com|lnkd\.in)$/,
+  x: /(^|\.)(x\.com|twitter\.com|t\.co)$/, youtube: /(^|\.)(youtube\.com|youtu\.be)$/, tiktok: /(^|\.)tiktok\.com$/,
+  chatgpt: /(^|\.)(chatgpt\.com|chat\.openai\.com)$/, perplexity: /(^|\.)perplexity\.ai$/, dappgo: /(^|\.)dappgo\.com$/,
+};
+
+/** Takes a host name, a full address or a name from the list; only a name from the list ever comes out. */
+export function refOf(value) {
+  const text = String(value ?? "").trim().toLowerCase();
+  if (!text) return "direct";
+  if (Object.hasOwn(SITES, text) || text === "direct") return text;
+  let host = text;
+  try { host = new URL(text.includes("://") ? text : `https://${text}`).hostname; } catch { return "other"; }
+  return Object.keys(SITES).find((name) => SITES[name].test(host)) ?? "other";
+}
+
+// Where the visitor came from. dappgo.com/go/<app>/ forwards it as ?r=, because the hop would hide it.
+// A site button knows better (?via=): the channel the visitor first arrived from.
+function cameFrom(request, via) {
+  if (via) return refOf({ ig: "instagram", fb: "facebook", li: "linkedin", yt: "youtube" }[via] ?? via);
+  const query = new URL(request.url).searchParams;
+  return refOf(query.has("r") ? query.get("r") : request.headers.get("referer"));
+}
+
 // The redirect never waits for the counter and never fails because of it.
-function count(context, row) {
+// With Do Not Track or Global Privacy Control the click still counts, without language and referring site.
+function count(context, { code, app, choice, via = "" }) {
   try {
     const db = context.env?.NEWS_ENGAGEMENT;
-    if (!db || !countable(context.request)) return;
+    const { request } = context;
+    if (!db || !countable(request)) return;
+    const quiet = request.headers.get("dnt") === "1" || request.headers.get("sec-gpc") === "1";
+    const now = new Date();
     const write = db.prepare(
-      "INSERT INTO link_clicks (day, code, app, platform, country, via, clicks) VALUES (?, ?, ?, ?, ?, ?, 1) " +
-      "ON CONFLICT (day, code, app, platform, country, via) DO UPDATE SET clicks = clicks + 1",
-    ).bind(new Date().toISOString().slice(0, 10), row.code, row.app, row.platform,
-      context.request.cf?.country ?? "XX", row.via).run().catch(() => undefined);
+      "INSERT INTO link_clicks (day, hour, code, app, device, country, lang, ref, choice, clicks) " +
+      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1) " +
+      "ON CONFLICT (day, hour, code, app, device, country, lang, ref, choice) DO UPDATE SET clicks = clicks + 1",
+    ).bind(
+      now.toISOString().slice(0, 10), now.getUTCHours(), code, app, deviceOf(request.headers.get("user-agent")),
+      request.cf?.country ?? "XX", quiet ? "withheld" : langOf(request.headers.get("accept-language")),
+      quiet ? "withheld" : cameFrom(request, via), choice,
+    ).run().catch(() => undefined);
     context.waitUntil?.(write);
   } catch {
     // No table, no database: the link still works.
@@ -176,14 +228,17 @@ export function onRequest(context) {
 
   if (!query.has("s")) {
     const campaign = sanitizeCampaign(query.get("c"));
-    count(context, { code: `legacy.${campaign}`, app, platform: device, via: "" });
+    count(context, { code: `legacy.${campaign}`, app, choice: device === "web" ? "page" : "auto" });
     return redirect(targetFor(app, device, campaign));
   }
 
   const parsed = parseCode(query.get("s"));
   const via = normalizeSource(query.get("via") ?? "") ?? "";
   const asked = query.get("p");
-  count(context, { code: parsed.code, app, platform: device, via });
-  const target = storeTarget(app, asked === "ios" || asked === "android" ? asked : device, parsed, via);
+  const picked = asked === "ios" || asked === "android" ? asked : null;
+  const target = storeTarget(app, picked ?? device, parsed, via);
+  const choice = picked ? (picked === "ios" ? "appstore" : "play")
+    : query.get("q") === "1" ? "qr" : target ? "auto" : "page";
+  count(context, { code: parsed.code, app, choice, via });
   return target ? redirect(target) : storePage(app, parsed, via, request);
 }

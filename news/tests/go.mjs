@@ -88,7 +88,7 @@ import { parseCode, storeTarget, countable } from "../functions/go/[app].js";
 import catalogue from "../../data/growth/sources.json" with { type: "json" };
 import { qrMatrix } from "../../assets/qr-svg.mjs";
 import { PAGE_APPS } from "../../assets/go-page.mjs";
-import { pageLanguage } from "../functions/go/[app].js";
+import { pageLanguage, deviceOf, langOf, refOf } from "../functions/go/[app].js";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 
@@ -99,7 +99,8 @@ function counter() {
   return {
     env: { NEWS_ENGAGEMENT: { prepare: (sql) => ({ bind: (...values) => ({ run: async () => db.prepare(sql).run(...values) }) }) } },
     waitUntil: (promise) => pending.push(promise),
-    rows: async () => { await Promise.all(pending); return db.prepare("SELECT code, app, platform, country, via, clicks FROM link_clicks ORDER BY code").all(); },
+    rows: async () => { await Promise.all(pending); return db.prepare(`SELECT ${COLUMNS} FROM link_clicks ORDER BY code`).all(); },
+    all: async (sql) => { await Promise.all(pending); return db.prepare(sql).all(); },
   };
 }
 
@@ -133,21 +134,83 @@ test("desktop gets both stores and a QR code of the short link", async () => {
   const res = onRequest(req("/go/us-stocks?s=yt-en", DESKTOP));
   assert.equal(res.status, 200);
   const html = await res.text();
-  for (const part of ["App Store", "Google Play", "<svg", "https://dappgo.com/go/us-stocks?s=yt-en", "noindex", "Scan with your phone", "用手機掃描"]) assert.ok(html.includes(part), part);
+  for (const part of ["App Store", "Google Play", "<svg", "https://dappgo.com/go/us-stocks?s=yt-en&#38;q=1", "noindex", "Scan with your phone", "用手機掃描"]) assert.ok(html.includes(part), part);
   const onlyPlay = await onRequest(req("/go/number-merge?s=web", IPHONE)).text();
   assert.ok(onlyPlay.includes("Google Play") && !onlyPlay.includes("App Store"));
 });
 
-test("clicks are counted by code, app, platform, country and day; nothing else is stored", async () => {
+const COLUMNS = "code, app, device, country, lang, ref, choice, clicks";
+const hit = (d1, path, ua, headers = {}, cf) => {
+  const context = req(path, ua);
+  const request = new Request(context.request.url, { headers: { ...(ua && { "user-agent": ua }), ...headers } });
+  if (cf) Object.defineProperty(request, "cf", { value: cf });
+  return onRequest({ ...context, request, env: d1.env, waitUntil: d1.waitUntil });
+};
+
+test("clicks add up in one row; every column holds only its short value", async () => {
   const d1 = counter();
-  const hit = (path, ua, extra = {}) => onRequest({ ...req(path, ua), env: d1.env, waitUntil: d1.waitUntil, ...extra });
-  hit("/go/us-stocks?s=ig-en", IPHONE);
-  hit("/go/us-stocks?s=ig-en", IPHONE);
-  hit("/go/options?c=threads-tw-1", ANDROID);
-  assert.deepEqual((await d1.rows()).map((r) => ({ ...r })), [
-    { code: "ig-en", app: "us-stocks", platform: "ios", country: "XX", via: "", clicks: 2 },
-    { code: "legacy.threads-tw-1", app: "options", platform: "android", country: "XX", via: "", clicks: 1 },
+  const headers = { "accept-language": "zh-TW,zh;q=0.9", referer: "https://l.instagram.com/?u=secret-address" };
+  hit(d1, "/go/us-stocks?s=ig-en", IPHONE, headers, { country: "TW" });
+  hit(d1, "/go/us-stocks?s=ig-en", IPHONE, headers, { country: "TW" });
+  const rows = await d1.rows();
+  assert.deepEqual(rows.map((r) => ({ ...r })), [
+    { code: "ig-en", app: "us-stocks", device: "iphone", country: "TW", lang: "zh-Hant", ref: "instagram", choice: "auto", clicks: 2 },
   ]);
+  const [time] = await d1.all("SELECT day, hour FROM link_clicks");
+  assert.match(time.day, /^\d{4}-\d\d-\d\d$/);
+  assert.ok(time.hour >= 0 && time.hour <= 23);
+  assert.doesNotMatch(JSON.stringify(await d1.all("SELECT * FROM link_clicks")), /secret|instagram\.com/);
+});
+
+test("choice: page, store button, scan, phone redirect; the desktop buttons keep where the visitor came from", async () => {
+  const d1 = counter();
+  const page = await hit(d1, "/go/us-stocks?s=yt-en&r=www.youtube.com", DESKTOP).text();
+  assert.ok(page.includes("?s=yt-en&amp;r=youtube&amp;p=ios") && page.includes("?s=yt-en&amp;r=youtube&amp;p=android"));
+  hit(d1, "/go/us-stocks?s=yt-en&r=youtube&p=ios", DESKTOP, { referer: "https://news.dappgo.com/go/us-stocks" });
+  hit(d1, "/go/us-stocks?s=yt-en&r=youtube&p=android", DESKTOP);
+  hit(d1, "/go/us-stocks?s=yt-en&q=1&r=", ANDROID);
+  hit(d1, "/go/tw-stocks?s=web.tw-hero&p=ios&via=threads&r=dappgo.com", IPHONE);
+  const rows = (await d1.rows()).map((r) => `${r.code} ${r.device} ${r.choice} ${r.ref}`).sort();
+  assert.deepEqual(rows, [
+    "web.tw-hero iphone appstore threads",
+    "yt-en android qr direct",
+    "yt-en desktop appstore youtube",
+    "yt-en desktop page youtube",
+    "yt-en desktop play youtube",
+  ]);
+});
+
+test("Do Not Track and Global Privacy Control still redirect; counted without language and referring site", async () => {
+  const d1 = counter();
+  for (const header of [{ dnt: "1" }, { "sec-gpc": "1" }]) {
+    const res = hit(d1, "/go/options?s=th-en", ANDROID, { ...header, "accept-language": "ja", referer: "https://www.threads.net/x" });
+    assert.equal(res.status, 302);
+  }
+  const rows = await d1.rows();
+  assert.equal(rows.length, 1);
+  assert.deepEqual([rows[0].lang, rows[0].ref, rows[0].clicks], ["withheld", "withheld", 2]);
+});
+
+test("device, language and referring site: known values and unknown ones", () => {
+  assert.deepEqual([IPHONE, "Mozilla/5.0 (iPad; CPU OS 17_0)", ANDROID, DESKTOP, "", undefined].map(deviceOf),
+    ["iphone", "ipad", "android", "desktop", "desktop", "desktop"]);
+  assert.deepEqual(["zh-TW", "zh-Hant-HK", "zh-CN", "zh", "en-GB,en;q=0.9", "ja", "ko-KR", "fr-FR", "<x>", null].map(langOf),
+    ["zh-Hant", "zh-Hant", "zh-Hans", "zh-Hans", "en", "ja", "ko", "other", "other", "other"]);
+  const sites = {
+    "www.google.com.tw": "google", "www.bing.com": "bing", "l.facebook.com": "facebook", "l.instagram.com": "instagram",
+    "www.threads.com": "threads", "lnkd.in": "linkedin", "t.co": "x", "youtu.be": "youtube", "www.tiktok.com": "tiktok",
+    "chatgpt.com": "chatgpt", "www.perplexity.ai": "perplexity", "dappgo.com": "dappgo", "evil-google.com": "other",
+    "google.evil.example": "other", "https://someone.example/private?q=1": "other", "": "direct",
+  };
+  for (const [value, name] of Object.entries(sites)) assert.equal(refOf(value), name, value);
+  assert.equal(refOf(null), "direct");
+});
+
+test("every dappgo.com forwarder passes on the host of the linking page, and nothing more", () => {
+  for (const app of Object.keys(APPS)) {
+    const html = readFileSync(new URL(`../../go/${app}/index.html`, import.meta.url), "utf8");
+    assert.ok(html.includes("new URL(document.referrer).hostname") && html.includes(`/go/${app}" + query`), app);
+  }
 });
 
 test("bots, headless browsers, our own browsers and HEAD are not counted", () => {
@@ -166,7 +229,7 @@ test("a broken counter does not break the link", () => {
 });
 
 test("the QR encoder fits the longest short link", () => {
-  assert.ok(qrMatrix(`https://dappgo.com/go/number-merge?s=${"a".repeat(16)}.${"b".repeat(40)}`));
+  assert.ok(qrMatrix(`https://dappgo.com/go/number-merge?s=${"a".repeat(16)}.${"b".repeat(40)}&q=1`));
   assert.equal(qrMatrix("x".repeat(200)), null);
 });
 
