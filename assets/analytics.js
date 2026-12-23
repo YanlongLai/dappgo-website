@@ -1,10 +1,11 @@
 /*
- * The one place that starts Google Analytics on dappgo.com. Who is counted is decided by the shared rule in
+ * The one place that starts visit statistics on dappgo.com: Google Analytics, and Cloudflare Web Analytics. Who is counted is decided by the shared rule in
  * analytics-gate.js (@dappgo/web-analytics-gate, copied unchanged): the real host only, no automated browser,
  * no ?internal=1 browser, and Europe only after "Allow". This file supplies what the rule asks for:
  *   - region: from Cloudflare's /cdn-cgi/trace on our own host. No answer: unknown, Analytics stays off.
  *   - answer: the stored choice. "Do Not Track", Global Privacy Control and the in-app view (?in=app, counted
  *     by the apps with their own consent) count as refused.
+ * Cloudflare's counter follows the same decision. While Cloudflare still injects it by itself, we leave it alone.
  * The reason is kept in window.dappgoAnalytics.state, so it can be checked in the console.
  */
 (function () {
@@ -13,6 +14,8 @@
   var ID = "G-C9K7KCERPP";
   var GATE = "/assets/analytics-gate.js?v=20261223";
   var CHOICE = "dappgo_analytics_consent";
+  var BEACON = "https://static.cloudflareinsights.com/beacon.min.js";
+  var BEACON_TOKEN = "29bfa5b199cc41bbae2bd3c051c09890"; // public: it is in every page Cloudflare serves
   // The GDPR area, as Google's consent form in the apps treats it: EEA, United Kingdom, Switzerland, with the
   // EU territories that have their own country code.
   var EUROPE = (
@@ -60,6 +63,7 @@
     if (window.DappGoAnalyticsGate.loadGoogleAnalytics({ measurementId: ID, consent: consent })) {
       loaded = true;
       api.state = "on";
+      countWithCloudflare();
       return;
     }
     if (!countable()) api.state = "off: not a counted browser";
@@ -67,6 +71,16 @@
     else if (region === "unknown") api.state = "off: region unknown";
     else { api.state = "off: waiting for consent"; ask(); }
     if (region === "required" && consent.answer !== "allowed") dropCookies();
+  }
+
+  // Never twice: not beside the script Cloudflare injects, and not on a second call.
+  function countWithCloudflare() {
+    if (document.querySelector('script[src*="static.cloudflareinsights.com/beacon"]')) return;
+    var script = document.createElement("script");
+    script.defer = true;
+    script.src = BEACON;
+    script.setAttribute("data-cf-beacon", JSON.stringify({ token: BEACON_TOKEN }));
+    document.head.appendChild(script);
   }
 
   function dropCookies() {

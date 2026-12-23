@@ -14,9 +14,10 @@ test("no page loads Google Analytics on its own", () => {
   assert.deepEqual(direct, []);
 });
 
-function run({ host = "dappgo.com", search = "", country = "US", ua = "Mozilla/5.0 Chrome/141", webdriver = false, dnt = null, gpc = false, stored = {}, trace } = {}) {
+function run({ host = "dappgo.com", search = "", country = "US", ua = "Mozilla/5.0 Chrome/141", webdriver = false, dnt = null, gpc = false, stored = {}, trace, injected = false } = {}) {
   const storage = new Map(Object.entries(stored));
   const sent = [];
+  const beacons = [];
   const cookies = [];
   const element = () => ({ style: {}, setAttribute() {}, appendChild() {}, addEventListener() {}, remove() {} });
   const window = {
@@ -39,7 +40,8 @@ function run({ host = "dappgo.com", search = "", country = "US", ua = "Mozilla/5
     },
     body: { appendChild: () => { asked = true; } },
     documentElement: { lang: "en", getAttribute: () => null },
-    createElement: element,
+    createElement: () => { const attributes = {}; return { ...element(), attributes, setAttribute: (name, value) => { attributes[name] = value; if (name === "data-cf-beacon") beacons.push(value); } }; },
+    querySelector: (selector) => (selector.includes("cloudflareinsights") && (injected || sent.some((src) => src.includes("cloudflareinsights"))) ? {} : null),
     getElementById: () => null,
     addEventListener() {},
     get cookie() { return "_ga=GA1.1.1; _ga_C9K7KCERPP=GS1.1; theme=dark"; },
@@ -53,10 +55,13 @@ function run({ host = "dappgo.com", search = "", country = "US", ua = "Mozilla/5
   Object.assign(window, { document, navigator: context.navigator });
   vm.createContext(context);
   vm.runInContext(source, context);
-  return new Promise((resolve) => setImmediate(() => resolve({ sent, storage, cookies, asked: () => asked, api: window.dappgoAnalytics })));
+  return new Promise((resolve) => setImmediate(() => resolve({ sent, beacons, storage, cookies, asked: () => asked, api: window.dappgoAnalytics })));
 }
 
-const loads = (result) => result.sent.length === 1 && result.sent[0].includes("googletagmanager.com/gtag/js?id=G-C9K7KCERPP");
+const gtag = "googletagmanager.com/gtag/js?id=G-C9K7KCERPP";
+const beacon = "https://static.cloudflareinsights.com/beacon.min.js";
+// Counted: Google Analytics and Cloudflare's counter, one each.
+const loads = (result) => result.sent.length === 2 && result.sent.some((src) => src.includes(gtag)) && result.sent.includes(beacon);
 
 test("a normal visitor outside Europe is counted, without a question", async () => {
   for (const host of ["dappgo.com", "www.dappgo.com"]) {
@@ -120,4 +125,16 @@ test("Allow loads, a stored answer is kept, and refusing removes the old cookies
   assert.equal(no.asked(), false);
   assert.ok(no.cookies.some((c) => c.startsWith("_ga=; Max-Age=0")));
   assert.ok(!no.cookies.some((c) => c.startsWith("theme=")));
+});
+
+test("Cloudflare's counter is loaded with the site token, and never beside the one Cloudflare injects", async () => {
+  const own = await run();
+  assert.deepEqual(own.beacons, [JSON.stringify({ token: "29bfa5b199cc41bbae2bd3c051c09890" })]);
+  const injected = await run({ injected: true });
+  assert.deepEqual(injected.sent.filter((src) => src.includes("cloudflare")), []);
+  assert.equal(injected.sent.length, 1);
+  const europe = await run({ country: "FR" });
+  europe.api.choose("yes");
+  europe.api.choose("yes");
+  assert.equal(europe.sent.filter((src) => src === beacon).length, 1);
 });
