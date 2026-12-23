@@ -37,7 +37,7 @@ Cite the dated report page, with its session date, from the [daily report archiv
 
 ## Learn: stock indicators with real data
 
-Short stories worked through with real closing prices; educational, not investment advice. Index: [Learn](https://dappgo.com/learn/) ([中文](https://dappgo.com/zh/learn/)).
+Short stories, most worked through with real closing prices, the rest with made-up examples; educational, not investment advice. Index: [Learn](https://dappgo.com/learn/) ([中文](https://dappgo.com/zh/learn/)).
 
 - [TSMC is “oversold.” Is it a bargain?](https://dappgo.com/learn/rsi/) ([中文](https://dappgo.com/zh/learn/rsi/))
 - [Dad says Hon Hai broke its “yearly line”](https://dappgo.com/learn/ma/) ([中文](https://dappgo.com/zh/learn/ma/))
@@ -47,9 +47,18 @@ Short stories worked through with real closing prices; educational, not investme
 - [MediaTek hit the “lower band.” Cheap now?](https://dappgo.com/learn/bollinger/) ([中文](https://dappgo.com/zh/learn/bollinger/))
 - [Is today’s move a big one?](https://dappgo.com/learn/daily-move/) ([中文](https://dappgo.com/zh/learn/daily-move/))
 - [33% below the high. What does that mean?](https://dappgo.com/learn/drawdown/) ([中文](https://dappgo.com/zh/learn/drawdown/))
-- [What are limit-up and limit-down?](https://dappgo.com/learn/limit/) ([中文](https://dappgo.com/zh/learn/limit/))
+- [What are limit‑up and limit‑down?](https://dappgo.com/learn/limit/) ([中文](https://dappgo.com/zh/learn/limit/))
 - [Heavy trading. What does it mean?](https://dappgo.com/learn/volume/) ([中文](https://dappgo.com/zh/learn/volume/))
 - [The index rose. Why didn’t my stock?](https://dappgo.com/learn/breadth/) ([中文](https://dappgo.com/zh/learn/breadth/))
+- [More margin buying: good or bad?](https://dappgo.com/learn/margin/) ([中文](https://dappgo.com/zh/learn/margin/))
+- [Why the ex-dividend price drop?](https://dappgo.com/learn/exdividend/) ([中文](https://dappgo.com/zh/learn/exdividend/))
+- [Record revenue. Will the price rise?](https://dappgo.com/learn/revenue/) ([中文](https://dappgo.com/zh/learn/revenue/))
+- [An insider sold shares. Should you worry?](https://dappgo.com/learn/insider/) ([中文](https://dappgo.com/zh/learn/insider/))
+- [One company: cheap or expensive?](https://dappgo.com/learn/valuation/) ([中文](https://dappgo.com/zh/learn/valuation/))
+- [What does “expected move ±8%” mean?](https://dappgo.com/learn/expected-move/) ([中文](https://dappgo.com/zh/learn/expected-move/))
+- [Why do options cost more before earnings?](https://dappgo.com/learn/iv-earnings/) ([中文](https://dappgo.com/zh/learn/iv-earnings/))
+- [Selling puts for “rent”: is it really a sure thing?](https://dappgo.com/learn/sell-put/) ([中文](https://dappgo.com/zh/learn/sell-put/))
+- [How is “max pain” worked out?](https://dappgo.com/learn/max-pain/) ([中文](https://dappgo.com/zh/learn/max-pain/))
 
 ## Apps and web pages
 
