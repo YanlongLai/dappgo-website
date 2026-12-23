@@ -23,7 +23,9 @@
     <script>
         (function () {
             try {
-                var saved = localStorage.getItem('dappgo-locale') || localStorage.getItem('dappgo-lang') || localStorage.getItem('dappgo-language');
+                // ?lang=zh or ?lang=en (the apps use it) wins over the saved choice.
+                var asked = (/[?&]lang=(zh|en)/i.exec(location.search) || [])[1];
+                var saved = (asked && asked.toLowerCase()) || localStorage.getItem('dappgo-locale') || localStorage.getItem('dappgo-lang') || localStorage.getItem('dappgo-language');
                 // Default to 'en' when no preference saved
                 var lang = (saved === 'zh-Hant' || saved === 'zh') ? 'zh' : 'en';
                 document.documentElement.dataset.lang = lang;
@@ -685,13 +687,7 @@
 <script>
     (function () {
         'use strict';
-        var currentLang = (function () {
-            try {
-                var saved = localStorage.getItem('dappgo-locale') || localStorage.getItem('dappgo-lang') || localStorage.getItem('dappgo-language');
-                if (saved === 'zh-Hant' || saved === 'zh') return 'zh';
-            } catch (_) {}
-            return 'en';
-        })();
+        var currentLang = document.documentElement.dataset.lang;
         var languageButton = document.getElementById('language-toggle');
         var themeButton = document.getElementById('theme-toggle');
         var menuButton = document.getElementById('menu-toggle');
