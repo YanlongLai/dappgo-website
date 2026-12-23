@@ -7,7 +7,7 @@ import vm from "node:vm";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { learnConfig, learnLinks, LESSONS } from "./lib/guides-content.mjs";
+import { learnConfig, learnLinks, LESSONS, US_LESSONS } from "./lib/guides-content.mjs";
 import { renderAll } from "./build-content.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -166,5 +166,66 @@ test("learn index heading: real prices and simple examples, in two lines that on
     const h1 = read(`${prefix}/learn/`).match(/<h1 class="lines">(.*?)<\/h1>/)[1];
     assert.deepEqual(h1.split('<span style="display:block">').slice(1).map((l) => l.replace(/<[^>]+>/g, "")), lines);
     assert.equal(h1.match(/display:inline-block/g).length, 5);
+  }
+});
+
+test("US stories: indexable pairs, in the sitemap, linked from and back to the Taiwan story, no Taiwan example left", () => {
+  const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
+  assert.equal(US_LESSONS.length, 9);
+  for (const [lang, prefix] of Object.entries(LANGS)) {
+    for (const lesson of US_LESSONS) {
+      const page = prefix + lesson.path;
+      const html = read(page);
+      assert.match(html, /<meta name="robots" content="index, follow" \/>/, page);
+      assert.ok(html.includes(`<link rel="canonical" href="https://dappgo.com${page}" />`), page);
+      assert.ok(html.includes(`hreflang="zh-Hant" href="https://dappgo.com/zh${lesson.path}"`), page);
+      assert.ok(sitemap.includes(`<loc>https://dappgo.com${page}</loc>`), page);
+      assert.ok(html.includes(`href="${prefix}${lesson.twPath}"`), `${page} -> Taiwan`);
+      const tw = read(prefix + lesson.twPath);
+      assert.ok(tw.includes(`href="${page}"`), `${page} <- Taiwan`);
+      assert.ok(tw.indexOf(`<meta name="dappgo:us" content="${page}" />`) > -1 && tw.indexOf('name="dappgo:us"') < tw.indexOf("/assets/content/in-app.js"), page);
+      assert.doesNotMatch(html.replace(/<footer[\s\S]*?<\/footer>/, ""), /台積電|鴻海|TSMC|Hon Hai|NT\$|com\.dappgo\.twstocksapp/, page);
+      for (const link of internal(html)) assert.ok(served(link), `${page} -> ${link}`);
+    }
+  }
+});
+
+test("in=app: the US and options apps go to the US story; the Taiwan app and the web stay", () => {
+  const run = (address, twin) => {
+    let went = null;
+    const at = new URL(address);
+    const document = { documentElement: { classList: { add() {} } }, addEventListener() {}, querySelectorAll: () => [], querySelector: () => twin && { getAttribute: () => twin } };
+    vm.runInNewContext(fs.readFileSync(path.join(root, "assets/content/in-app.js"), "utf8"),
+      { location: { href: at.href, search: at.search, hash: at.hash, replace: (u) => { went = u; } }, document, URL, URLSearchParams });
+    return went;
+  };
+  const twin = "/zh/learn/rsi/us/";
+  for (const app of ["us", "options"]) {
+    const query = `?utm_source=app&utm_campaign=${app}&in=app`;
+    assert.equal(run(`https://dappgo.com/zh/learn/rsi/${query}`, twin), twin + query);
+  }
+  assert.equal(run("https://dappgo.com/zh/learn/rsi/?utm_campaign=tw&in=app", twin), null);
+  assert.equal(run("https://dappgo.com/zh/learn/rsi/?utm_campaign=us", twin), null);
+  assert.equal(run("https://dappgo.com/zh/learn/margin/?utm_campaign=us&in=app", null), null);
+});
+
+test("US stories: every real number in the one data file is in our published reports, and real pages say source and date", () => {
+  const data = JSON.parse(fs.readFileSync(path.join(root, "data/learn/us-closes.json"), "utf8")).tickers;
+  for (const [symbol, days] of Object.entries(data)) {
+    for (const [day, v] of Object.entries(days)) {
+      const row = JSON.parse(fs.readFileSync(path.join(root, `data/reports/us/${day}.json`), "utf8")).tickers.find((x) => x.s === symbol);
+      assert.deepEqual(v, { close: row.c, d1: row.d1, rsi: row.rsi, ma20: row.ma20 }, `${symbol} ${day}`);
+    }
+  }
+  const made = ["volume", "macd-kd", "exdividend"];
+  for (const lesson of US_LESSONS) {
+    const zh = read(`/zh${lesson.path}`), en = read(lesson.path);
+    if (made.includes(lesson.slug)) {
+      assert.match(zh, /假設的/);
+      assert.match(en, /made up/);
+    } else {
+      assert.match(zh, /資料日期：2026-\d\d-\d\d[^<]*資料取自 DappGo 美股每日報告/, lesson.path);
+      assert.match(en, /Data dates?: [^<]*Data from the DappGo US stocks daily report/, lesson.path);
+    }
   }
 });
