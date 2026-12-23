@@ -292,7 +292,7 @@ def ma(lang):
         check='Before you read it, check how many days the line uses, and whether there was a dividend date nearby.',
         asof='Apple (AAPL), close on <time datetime="2026-12-22">Dec 22, 2026</time>', big=f'It closed at ${money(now["close"])}, below the 20-day average.',
         dl=[('Close', f'${money(now["close"])}'), ('20-day line', f'${money(L20[-1])}'), ('Close vs. line', f'{-pct(now["ma20"], now["close"]):.2f}% lower')],
-        cta_p='Open a stock in the DappGo US stocks app and see how far it is from its average.',
+        cta_p='Open a stock in the DappGo US stocks app and see how far it is from its averages.',
         t_h='Apple, day by day', t_head=['Date (2026)', 'Close (US$)', '20-day average (US$)'],
         how='The 20-day average is the figure in our daily report; from Dec 15 we also recomputed it from 20 closes, within $0.03. The 5- and 10-day lines use the report’s closes.'))[lang]
     t.update(T)

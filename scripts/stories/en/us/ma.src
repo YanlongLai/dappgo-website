@@ -195,7 +195,7 @@ h1,h2,h3,.btn,.ask,.ch-title,.gs-q,.big{text-wrap:balance}.ttl,summary,dt{text-w
       <p class="fine">Prices and indicators come from the DappGo US stocks daily report (end-of-day data).</p></section>
       <aside class="cta app" aria-labelledby="cta-h">
         <h3 id="cta-h">Look up one yourself</h3>
-        <p>Open a stock in the DappGo US stocks app and see how far it is from its average.</p>
+        <p>Open a stock in the DappGo US stocks app and see how far it is from its averages.</p>
         <p class="stores"><a data-store="ios" data-store-position="end" href="https://apps.apple.com/app/id6768116546?pt=128886683&amp;ct=web-learn-ma-us-story-en-end&amp;mt=8" rel="noopener"><img src="/assets/store-badges/app-store-official.svg" alt="Download DappGo US stocks on the App Store" width="132" height="44"></a><a data-store="android" data-store-position="end" href="https://play.google.com/store/apps/details?id=com.dappgo.usstocksapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlearn-ma-us-story-en-end" rel="noopener"><img src="/assets/store-badges/google-play-official.svg" alt="Get DappGo US stocks on Google Play" width="149" height="44"></a></p>
         <p class="fine">Free to download, with ads. End-of-day data, not live quotes.</p>
       </aside>
