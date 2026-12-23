@@ -212,6 +212,12 @@ export const LESSONS = [
   }
 ];
 
+// Stories that also have a US-stocks version at /learn/<slug>/us/ (scripts/stories/<lang>/us/). Same order as LESSONS.
+// The US app's readers are sent there by assets/content/in-app.js; learn.json keeps one address per lesson.
+const US_SLUGS = ["rsi", "ma", "bollinger", "macd-kd", "daily-move", "drawdown", "volume", "breadth", "exdividend"];
+export const US_LESSONS = LESSONS.filter((l) => US_SLUGS.includes(l.slug))
+  .map((l) => ({ ...l, path: `${l.path}us/`, twPath: l.path, us: true }));
+
 // Lesson code (the slug) to its address in each language: published lessons only.
 export const LEARN_URLS = Object.fromEntries(LESSONS.map((l) => [l.slug, { en: l.path, zh: `/zh${l.path}` }]));
 

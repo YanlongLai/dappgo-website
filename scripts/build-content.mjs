@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { esc, localPath, ORIGIN, renderPage, UI } from "./lib/content-shell.mjs";
-import { learnConfig, learnLinks, LESSONS, PAGES } from "./lib/guides-content.mjs";
+import { learnConfig, learnLinks, LESSONS, PAGES, US_LESSONS } from "./lib/guides-content.mjs";
 import { coverPath, IN_APP_SCRIPT, renderHomeLearn, renderStory } from "./lib/story-render.mjs";
 import { replaceRegion } from "./lib/home-html.mjs";
 import { faqJsonLd } from "./lib/faq-content.mjs";
@@ -113,7 +113,7 @@ export function renderAll(byMarket = loadRecords(), media = loadMedia()) {
     for (const lang of LANGS) out.set(fileFor(lang, page.path), guidePage(lang, page));
     sitemap.push(sitemapEntry(page.path, page.updated || page.lastmod || "2026-11-18", "monthly", page.section === "guides" ? "0.7" : "0.5"));
   }
-  for (const lesson of LESSONS) {
+  for (const lesson of [...LESSONS, ...US_LESSONS]) {
     for (const lang of LANGS) out.set(fileFor(lang, lesson.path), renderStory(lang, lesson));
     sitemap.push(sitemapEntry(lesson.path, lesson.updated, "monthly", "0.7"));
   }

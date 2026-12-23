@@ -4,7 +4,11 @@
 // the page is the normal one; the canonical address never carries it.
 (function () {
   "use strict";
-  if (new URLSearchParams(location.search).get("in") !== "app") return;
+  var params = new URLSearchParams(location.search);
+  if (params.get("in") !== "app") return;
+  // The US stocks and options apps read the US version of a story, where the page names one above this script.
+  var us = /^(us|options)$/.test(params.get("utm_campaign") || "") && document.querySelector('meta[name="dappgo:us"]');
+  if (us) { location.replace(us.getAttribute("content") + location.search + location.hash); return; }
   document.documentElement.classList.add("in-app");
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("a[href]").forEach(function (a) {
