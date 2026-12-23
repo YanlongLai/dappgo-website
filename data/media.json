@@ -1499,6 +1499,12 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "GjX0UCiw41Y",
+          "title": "Tech down 5%, so what is dragging it?",
+          "published_utc": "2026-12-22T20:30:32Z",
+          "kind": "short"
+        },
+        {
           "id": "XD-WPI_quZY",
           "title": "Nvidia falls as Congress passes chip law",
           "published_utc": "2026-12-22T17:00:33Z",
@@ -1580,12 +1586,6 @@
           "id": "3H7NF2qrx0g",
           "title": "Microsoft rebounds, yet doubts linger",
           "published_utc": "2026-12-18T14:30:19Z",
-          "kind": "short"
-        },
-        {
-          "id": "BcLsXPNz5KQ",
-          "title": "Oracle: build-out funded, shares climb",
-          "published_utc": "2026-12-18T02:30:28Z",
           "kind": "short"
         }
       ]
@@ -1690,6 +1690,12 @@
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "GjX0UCiw41Y",
+        "title": "Tech down 5%, so what is dragging it?",
+        "published_utc": "2026-12-22T20:30:32Z",
+        "kind": "short"
+      },
       {
         "id": "XD-WPI_quZY",
         "title": "Nvidia falls as Congress passes chip law",
