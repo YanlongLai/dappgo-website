@@ -208,3 +208,24 @@ test("in=app: the US and options apps go to the US story; the Taiwan app and the
   assert.equal(run("https://dappgo.com/zh/learn/rsi/?utm_campaign=us", twin), null);
   assert.equal(run("https://dappgo.com/zh/learn/margin/?utm_campaign=us&in=app", null), null);
 });
+
+test("US stories: every real number in the one data file is in our published reports, and real pages say source and date", () => {
+  const data = JSON.parse(fs.readFileSync(path.join(root, "data/learn/us-closes.json"), "utf8")).tickers;
+  for (const [symbol, days] of Object.entries(data)) {
+    for (const [day, v] of Object.entries(days)) {
+      const row = JSON.parse(fs.readFileSync(path.join(root, `data/reports/us/${day}.json`), "utf8")).tickers.find((x) => x.s === symbol);
+      assert.deepEqual(v, { close: row.c, d1: row.d1, rsi: row.rsi, ma20: row.ma20 }, `${symbol} ${day}`);
+    }
+  }
+  const made = ["volume", "macd-kd", "exdividend"];
+  for (const lesson of US_LESSONS) {
+    const zh = read(`/zh${lesson.path}`), en = read(lesson.path);
+    if (made.includes(lesson.slug)) {
+      assert.match(zh, /假設的/);
+      assert.match(en, /made up/);
+    } else {
+      assert.match(zh, /資料日期：2026-\d\d-\d\d[^<]*資料取自 DappGo 美股每日報告/, lesson.path);
+      assert.match(en, /Data dates?: [^<]*Data from the DappGo US stocks daily report/, lesson.path);
+    }
+  }
+});

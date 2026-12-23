@@ -210,7 +210,7 @@ h1,h2,h3,.btn,.ask,.ch-title,.gs-q,.big{text-wrap:balance}.ttl,summary,dt{text-w
       <!--related-->
       </section>
       </div>
-      <p class="note">Last updated Dec 22, 2026.</p>
+      <p class="note">Data dates: Nov 5, 2026 to Dec 22, 2026. Data from the DappGo US stocks daily report. Last updated Dec 22, 2026.</p>
       <p class="disclaimer">DappGo publishes research and educational material only. Nothing on this page is investment advice, a recommendation, or an offer to buy or sell any security. Prices can be delayed and may contain errors; check them against your broker or the exchange before acting. Past results do not predict future results.</p>
 <script>(function(D){
 var $=function(i){return document.getElementById(i)},rm=document.documentElement.classList.contains("rm");
