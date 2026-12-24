@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net; connect-src 'self' https://cdn.jsdelivr.net https://formsubmit.co https://api.github.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net; connect-src 'self' https://cdn.jsdelivr.net https://data.dappgo.com https://formsubmit.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Options Daily Report | Market research | DappGo</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -280,7 +280,9 @@
             padding: 1px 6px;
             border-radius: 4px;
             font-weight: 600;
-            white-space: nowrap;
+            overflow-wrap: anywhere;
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
             display: inline;
         }
         .hl-pos  { background: rgba(16,185,129,.15); color: #065f46; }
@@ -501,7 +503,7 @@
         <span id="report-badge-text" data-i18n="badge.loading">Loading latest commentary...</span>
     </span>
     <nav class="status-links" aria-label="Report links">
-        <a href="https://github.com/YanlongLai/options-daily-report/tree/main/reports" target="_blank" rel="noopener" data-i18n="links.history">All reports →</a>
+        <a id="all-reports" href="https://dappgo.com/reports/" target="_blank" rel="noopener" data-i18n="links.history">All reports →</a>
     </nav>
 </div>
 
@@ -550,7 +552,7 @@
             </div>
             <div class="context-card">
                 <h3 data-i18n="context.c4.title">Auto-refreshing</h3>
-                <p data-i18n="context.c4.desc">While the tab is open, the page re-checks the public CDN every 10 minutes. No manual reload needed.</p>
+                <p data-i18n="context.c4.desc">While the tab is open, the page checks for a new commentary every 10 minutes. No manual reload needed.</p>
             </div>
         </div>
     </div>
@@ -611,10 +613,10 @@ const translations = {
         'context.c3.title': 'Bilingual in one run',
         'context.c3.desc': 'The pipeline publishes Traditional Chinese and English against the same data contract. Toggle above to switch.',
         'context.c4.title': 'Auto-refreshing',
-        'context.c4.desc': 'While the tab is open, the page re-checks the public CDN every 10 minutes. No manual reload needed.',
+        'context.c4.desc': 'While the tab is open, the page checks for a new commentary every 10 minutes. No manual reload needed.',
         'footer.cta': 'Want something like this for your own use case? <a href="/#contact">Get in touch.</a>',
         'footer.disclaimer': 'Reports are educational / informational only. They do not constitute investment advice or a recommendation to buy or sell any security. Options trading carries substantial risk of loss.',
-        'error.markdown': 'We couldn\'t render the commentary. <a href="https://github.com/YanlongLai/options-daily-report/tree/main/reports" target="_blank" rel="noopener">Open on GitHub →</a>',
+        'error.markdown': 'We couldn\'t render the commentary. <a href="https://dappgo.com/reports/" target="_blank" rel="noopener">All reports →</a>',
     },
     zh: {
         'skip': '跳至主要內容',
@@ -642,10 +644,10 @@ const translations = {
         'context.c3.title': '中英文同步產出',
         'context.c3.desc': '繁體中文與英文版本來自同一份資料，同時發布。可以用上方按鈕切換語言。',
         'context.c4.title': '自動更新',
-        'context.c4.desc': '只要頁面開著，每 10 分鐘就會自動檢查有沒有新資料，不用手動重新整理。',
+        'context.c4.desc': '只要頁面開著，每 10 分鐘就會自動檢查有沒有新的解讀，不用手動重新整理。',
         'footer.cta': '也想為自己的需求打造類似的自動化？<a href="/#contact">歡迎跟我們聊聊。</a>',
         'footer.disclaimer': '報告僅供學習與參考，不構成投資建議，也不是買賣任何證券的推薦。選擇權交易可能造成重大虧損。',
-        'error.markdown': '這份解讀暫時無法顯示。<a href="https://github.com/YanlongLai/options-daily-report/tree/main/reports" target="_blank" rel="noopener">直接在 GitHub 上打開 →</a>',
+        'error.markdown': '這份解讀暫時無法顯示。<a href="https://dappgo.com/zh/reports/" target="_blank" rel="noopener">查看所有報告 →</a>',
     }
 };
 
@@ -668,6 +670,7 @@ function t(key) {
 function applyStaticI18n() {
     document.documentElement.lang = currentLang === 'zh' ? 'zh-Hant' : 'en';
     document.documentElement.dataset.lang = currentLang;
+    document.getElementById('all-reports').href = currentLang === 'zh' ? 'https://dappgo.com/zh/reports/' : 'https://dappgo.com/reports/';
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         const val = t(key);
@@ -684,13 +687,9 @@ function applyStaticI18n() {
 /* ════════════════════════════════════════════
    Fetch + render AI commentary
    ════════════════════════════════════════════ */
-const GH_OWNER = 'YanlongLai';
-const GH_REPO  = 'options-daily-report';
-// Use jsDelivr CDN (no anonymous rate-limit, serves raw content). Keep GitHub
-// API as a last-ditch fallback for directory listing only.
-const CDN_BASE   = `https://cdn.jsdelivr.net/gh/${GH_OWNER}/${GH_REPO}@main`;
-const LATEST_URL = `${CDN_BASE}/dashboard/ai_commentary/latest.json`;
-const LIST_URL   = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/dashboard/ai_commentary`;
+// The commentary alone, from the DappGo data gateway: this page needs none of the
+// option data, and the report repository is not a public source for the web.
+const DATA_URL = 'https://data.dappgo.com/v1/markets/options/dashboard/commentary.json';
 
 const badgeEl    = document.getElementById('report-badge');
 const badgeText  = document.getElementById('report-badge-text');
@@ -730,29 +729,10 @@ function getLocalizedCommentary(payload) {
 }
 
 async function fetchLatestPayload() {
-    // Try the stable latest.json pointer first
-    try {
-        const resp = await fetch(LATEST_URL, { cache: 'no-store' });
-        if (resp.ok) return await resp.json();
-    } catch (_) {}
-
-    // Fallback: list the directory via GitHub API (rate-limited, only hit if
-    // latest.json is missing) and fetch the newest file via jsDelivr CDN.
-    const listResp = await fetch(LIST_URL, {
-        headers: { 'Accept': 'application/vnd.github.v3+json' },
-    });
-    if (!listResp.ok) throw new Error(`GitHub API ${listResp.status}`);
-    const items = await listResp.json();
-    const dates = items
-        .map(f => (f.name.match(/^(\d{4}-\d{2}-\d{2})\.json$/) || [])[1])
-        .filter(Boolean)
-        .sort()
-        .reverse();
-    if (!dates.length) throw new Error('No commentary files found');
-    const pick = dates[0];
-    const raw = await fetch(`${CDN_BASE}/dashboard/ai_commentary/${pick}.json`);
-    if (!raw.ok) throw new Error(`cdn ${pick}.json → ${raw.status}`);
-    return await raw.json();
+    const resp = await fetch(DATA_URL, { cache: 'no-store' });
+    if (!resp.ok) throw new Error(`commentary.json → ${resp.status}`);
+    const data = await resp.json();
+    return { date: data.last_updated, zh: data.ai_commentary, en: data.ai_commentary_en };
 }
 
 function renderContent(payload) {
