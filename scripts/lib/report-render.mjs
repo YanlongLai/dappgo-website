@@ -129,6 +129,16 @@ function pager(lang, market, prev, next) {
   return `      <nav class="pager" aria-label="${esc(L(lang, "Other sessions", "其他交易日"))}">${older}${all}${newer}</nav>`;
 }
 
+// Attribution the open-data licence asks for on pages that use the TAIEX history (data.gov.tw/dataset/11755).
+// The Chinese statement stays word for word on both languages.
+const LICENSE_URL = "https://data.gov.tw/license";
+const taiexAttribution = (lang) => `      <div class="note">${lang === "zh" ? "" : `
+        <p>Taiwan weighted index (TAIEX) history: open data from the Securities and Futures Bureau, used under Taiwan's Open Government Data License.</p>`}
+        <p lang="zh-Hant">金融監督管理委員會證券期貨局 2026 發行量加權股價指數歷史資料<br />
+        此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。<br />
+        政府資料開放授權條款：<a href="${LICENSE_URL}" rel="license">${LICENSE_URL}</a></p>
+      </div>`;
+
 function aboutSection(lang, record) {
   const m = MARKETS[record.market];
   const p = (target) => localPath(lang, target);
@@ -145,7 +155,7 @@ ${paras([
     `Read <a href="${p(`/guides/${guide}/`)}">how to read this report</a>, <a href="${p("/guides/how-dappgo-computes-signals/")}">how the signals are computed</a> and the <a href="${p("/guides/glossary/")}">glossary</a>. The live report, with charts and per-ticker detail, is in the <a href="${p(m.app)}">app</a>. Found an error? See the <a href="${p("/editorial-policy/")}">corrections policy</a>.`,
     `延伸閱讀：<a href="${p(`/guides/${guide}/`)}">如何閱讀這份報告</a>、<a href="${p("/guides/how-dappgo-computes-signals/")}">訊號計算方式</a>與<a href="${p("/guides/glossary/")}">名詞解釋</a>。含圖表與個股細節的即時報告可在 <a href="${p(m.app)}">App</a> 閱讀。發現錯誤？請見<a href="${p("/editorial-policy/")}">更正政策</a>。`
   )
-])}`;
+])}${record.market === "tw" ? `\n${taiexAttribution(lang)}` : ""}`;
 }
 
 function article(lang, record, headline, description) {
@@ -619,7 +629,7 @@ export function renderMarketIndex(lang, market, records) {
 ${paras(MARKET_INTRO[market][lang].map(esc))}
 ${paras([L(lang, `New to the report? Start with <a href="${p(`/guides/${guide}/`)}">how to read it</a> and <a href="${p("/guides/how-dappgo-computes-signals/")}">how the signals are computed</a>.`, `第一次閱讀？先看<a href="${p(`/guides/${guide}/`)}">如何閱讀這份報告</a>與<a href="${p("/guides/how-dappgo-computes-signals/")}">訊號計算方式</a>。`)])}
       <h2>${L(lang, "Sessions", "交易日列表")}</h2>
-${table(null, head, rows)}`;
+${table(null, head, rows)}${market === "tw" ? `\n${taiexAttribution(lang)}` : ""}`;
   return renderPage({ lang, path: `/reports/${market}/`, title, description, section: "reports", ogType: "website", crumbs: crumbsFor(lang, market), body, generator: GENERATOR });
 }
 
