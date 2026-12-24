@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "built_at_utc": "2026-12-24T20:15:47Z",
+  "built_at_utc": "2026-12-24T22:45:45Z",
   "source": "https://dappgo.com/reports/",
   "markets": {
     "us": {
       "report_date": "2026-12-24",
-      "generated_at_utc": "2026-12-24T19:23:01Z",
+      "generated_at_utc": "2026-12-24T21:45:08Z",
       "schema_version": "1.2.0",
-      "data_hash": "617603645a42a4278aeba5170510cc213ddb96609d727821cc53eecec299a673",
+      "data_hash": "37cc19f370733e19c30b5b9a9ec5f0addb71ff82309a2183d0c6d598d07bccd4",
       "coverage": {
         "covered": 44,
         "expected": 44,
@@ -238,9 +238,9 @@
     },
     "options": {
       "report_date": "2026-12-24",
-      "generated_at_utc": "2026-12-24T19:45:34Z",
+      "generated_at_utc": "2026-12-24T21:25:56Z",
       "schema_version": "1.4.0",
-      "data_hash": "099bd921894cfbf031d6867ab640e24e53d58e350c4d182ab9e0b87f54cd32c2",
+      "data_hash": "5d9c97e506b9d209e2f92cd9035add04842e068e5abb8b5487b2317ec4afc682",
       "coverage": {
         "covered": 36,
         "expected": 36,
@@ -304,67 +304,59 @@
   "news": [
     {
       "market": "us",
+      "symbol": "ANT",
+      "name": "Anthropic",
+      "source": "MarketBeat Instant Alerts",
+      "url": "https://www.marketbeat.com/instant-alerts/list-promising-value-stocks-to-follow-today-december-24th-2026-12-24/",
+      "published_at_utc": "2026-12-24T20:11:50Z",
+      "title": {
+        "original": "Promising Value Stocks To Follow Today - December 24th",
+        "en": "Promising Value Stocks To Follow Today - December 24th"
+      },
+      "image": null,
+      "news_url": "https://news.dappgo.com/us/?stock=ANT"
+    },
+    {
+      "market": "us",
+      "symbol": "META",
+      "name": "Meta Platforms, Inc.",
+      "source": "WSMV",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQV0s3cTdTYXZvZXIxY0lySENCbnRyOTRfc0RSVHZEbjhsd0ZpVHBUWDRCNmVBSFZ6TWxBUXgwa0ZhUklVSXpIMU5ZaTlUanVvb2pEMFpZNWJXR2pYUnlySEZSNnNGOEd3VFVFdjhDc0NnOF9aWTRZN3Y1dHh1TjgwVFBzbFBNNXliOFd1MXlB?oc=5",
+      "published_at_utc": "2026-12-24T20:08:00Z",
+      "title": {
+        "original": "Meta to add teen safeguards on Instagram, Facebook in February",
+        "en": "Meta to add teen safeguards on Instagram, Facebook in February"
+      },
+      "image": null,
+      "news_url": "https://news.dappgo.com/us/?stock=META"
+    },
+    {
+      "market": "us",
       "symbol": "AAPL",
       "name": "Apple Inc.",
-      "source": "MovieWeb",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFA1amY5cjBnWFA4azNjWGRFcjJKZ2wwTXBKdDBRVWFxQTloMnZNZDZDWWJPc1RhUTZmOVBGak1XMkg1T2RsSExoT3drQUUzZmxKT2xJRlJSeG5CaTdCLUN4d1M5MjdKUnQ2OE01R0ViTQ?oc=5",
-      "published_at_utc": "2026-12-24T18:19:44Z",
+      "source": "MacRumors",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE81aUZoOEVQR05YSzFtWkdJQUJob0VfaHJKaVJDSlpIWkZWN2tmcWZSVmgxSE42TXpibmtEOUV6UFBQMC1Pa0k3YUgyNWNwMklUQ1hjWlBzYlYtOFhOOGpsYXhJcnBINXpQdUZkdWxDMA?oc=5",
+      "published_at_utc": "2026-12-24T19:27:39Z",
       "title": {
-        "original": "Netflix, Apple & Amazon Quietly Cancel 10 Major TV Shows Ahead of 2027",
-        "en": "Netflix, Apple & Amazon Quietly Cancel 10 Major TV Shows Ahead of 2027"
+        "original": "Apple TV Quietly Cancels 8 Shows, Including Sugar and Dark Matter",
+        "en": "Apple TV Quietly Cancels 8 Shows, Including Sugar and Dark Matter"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/us/?stock=AAPL"
     },
     {
       "market": "us",
-      "symbol": "ANT",
-      "name": "Anthropic",
-      "source": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=74cc863ce8fd5f5085cbe6f01c7129cdcbee9b9aab987b27b38cac3f27d72112",
-      "published_at_utc": "2026-12-24T17:56:02Z",
-      "title": {
-        "original": "Here's How Much Alphabet's Stake in SpaceX and Anthropic Is Worth Now (Hint: It's a Significant Part of Its Market Cap)",
-        "en": "Here's How Much Alphabet's Stake in SpaceX and Anthropic Is Worth Now (Hint: It's a Significant Part of Its Market Cap)"
-      },
-      "image": {
-        "url": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2Fe3aa46b0f1ac3ccaa6a13c5654c860c96859c286-2000x1200.jpg&w=1200&op=resize",
-        "width": 1200,
-        "height": 630
-      },
-      "news_url": "https://news.dappgo.com/us/?stock=ANT"
-    },
-    {
-      "market": "us",
-      "symbol": "SPCX",
-      "name": "Space Exploration Technologies Corp. (SpaceX)",
-      "source": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=74cc863ce8fd5f5085cbe6f01c7129cdcbee9b9aab987b27b38cac3f27d72112",
-      "published_at_utc": "2026-12-24T17:56:02Z",
-      "title": {
-        "original": "Here's How Much Alphabet's Stake in SpaceX and Anthropic Is Worth Now (Hint: It's a Significant Part of Its Market Cap)",
-        "en": null
-      },
-      "image": {
-        "url": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2Fe3aa46b0f1ac3ccaa6a13c5654c860c96859c286-2000x1200.jpg&w=1200&op=resize",
-        "width": 1200,
-        "height": 630
-      },
-      "news_url": "https://news.dappgo.com/us/?stock=SPCX"
-    },
-    {
-      "market": "us",
       "symbol": "NVDA",
       "name": "NVIDIA Corporation",
       "source": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=9eae0433e25ca921c176412beece29f4009fdcd82e76056affad177207a7bb75",
-      "published_at_utc": "2026-12-24T17:45:02Z",
+      "url": "https://finnhub.io/api/news?id=657fb61a7ad5ff287f776a558f3bddc329f998ea9150392fb8d205fe70452a55",
+      "published_at_utc": "2026-12-24T19:05:02Z",
       "title": {
-        "original": "Nvidia Stock Soared 33% in January 2023. Did the Rally Last All Year?",
+        "original": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now",
         "en": null
       },
       "image": {
-        "url": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2F2addbb5ca1fc2054ed7515a647f07d8d7bff2687-1290x860.jpg&w=1200&op=resize",
+        "url": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2Ff7161e8831537aa3fe8a3f9a1187f00cce1eca28-1290x860.jpg&w=1200&op=resize",
         "width": 1200,
         "height": 630
       },
@@ -375,32 +367,36 @@
       "symbol": "AMZN",
       "name": "Amazon.com Inc.",
       "source": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=ed442f39c197d9aa251c1e16ede3dcf8ac006051aeecb928c3500ca095e6a696",
-      "published_at_utc": "2026-12-24T17:35:04Z",
+      "url": "https://finnhub.io/api/news?id=a0453fbd82db0e837ec51aac1e351818f1f7e9220a8eafe7e26691d2a42d5b8c",
+      "published_at_utc": "2026-12-24T18:39:02Z",
       "title": {
-        "original": "Own Amazon For Anthropic? Its Stock Has Paid Little",
+        "original": "If You Invest $1,000 in Amazon Stock Right Now, Here's What It Could Be Worth in 2036.",
         "en": null
       },
       "image": {
-        "url": "https://s3.amazonaws.com/wp-uploads-trefis/articles/wp-content/uploads/2025/05/30002247/technology-7488861_1920.jpg",
-        "width": null,
-        "height": null
+        "url": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2Fd9b0bca8da4d23607586262d2f4efa38dd47d555-1672x941.png&w=1200&op=resize",
+        "width": 1200,
+        "height": 630
       },
       "news_url": "https://news.dappgo.com/us/?stock=AMZN"
     },
     {
       "market": "us",
-      "symbol": "META",
-      "name": "Meta Platforms, Inc.",
-      "source": "Al Jazeera",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMUFTR2Njci1LOWZLMEp5eWRuOFpPR1JSTFhIOWJkWUhnbmxJNE1kWkJVdG9vek9UdElwaTNuSTFqdjdXR1UtTU5JbGZ6dE1HNC13R3dUdGlCMnU3QUFmZnc2ZmFWUklrZkZCcG9ibktlcEQ4YlpvRW1FMFR0dXlkVkNHcm9UeW1oY0xvMm9jTDNTakZaMGpqUTZTSWN1U0VMZTAySzctV0lzYmg2YUNBelJVX29HQdIBuwFBVV95cUxQUzFkdVBFUGRBUEVWTjBheFc4MGJMeHdLVXhkdE9wTXFrdW1nOENvdkxTcHJiSEhheVhoSDBiOWJERU1PYklrZUdZemVvdVpnLWNLY2JCbnVMazlLVm1vSkF3aGFWRTZ1MEl5bkNUakRvOWgzWUtxbnVDcDVBN1BQMmFCaDdsTi1zMUxadXdrWXRYNE5RX25Wdmdoc1VuMHJpdTE3TFZzWm16U1Y0NTN3WEVQQkhadmtLUE9V?oc=5",
-      "published_at_utc": "2026-12-24T17:03:50Z",
+      "symbol": "SPCX",
+      "name": "Space Exploration Technologies Corp. (SpaceX)",
+      "source": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=d1036de2814c11a1fda5da3ca2b0fcf0c7828f3ea94bcd3959e7b6b7a0decfe8",
+      "published_at_utc": "2026-12-24T18:06:23Z",
       "title": {
-        "original": "Dutch court orders Meta to halt sales of smart glasses over privacy fears",
-        "en": "Dutch court orders Meta to halt sales of smart glasses over privacy fears"
+        "original": "Forget Nvidia: Super Micro Has More Riding on SpaceX’s $250 Billion Chip Plan",
+        "en": null
       },
-      "image": null,
-      "news_url": "https://news.dappgo.com/us/?stock=META"
+      "image": {
+        "url": "https://res.cloudinary.com/tikr/images/f_webp,q_auto/v1796755836/images/elon-musk-onstage-data-center/elon-musk-onstage-data-center.png?_i=AA",
+        "width": 1200,
+        "height": 630
+      },
+      "news_url": "https://news.dappgo.com/us/?stock=SPCX"
     },
     {
       "market": "tw",
