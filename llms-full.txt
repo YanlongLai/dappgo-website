@@ -106,6 +106,21 @@ No. It is research and educational material. DappGo is not a broker or an invest
 #### How do I remove ads?
 The apps are free with ads. A one-time Remove Ads purchase removes ads permanently in the app you buy it in. DappGo Pro is an optional auto-renewing subscription that unlocks the full valuation pages and removes ads: US$4.99 per month or US$29.99 per year, with a 1-week free trial for eligible new subscribers. Prices vary by country and are shown in the app before you buy.
 
+### News Markets
+
+Page: https://dappgo.com/news-app/
+
+Short AI summaries of US and Taiwan stock news, each with a trend chart and the name of the source. Information only.
+
+#### Where do the stories come from?
+Each card names its source. The summaries are written with AI.
+
+#### Is it free?
+Yes, with ads.
+
+#### Will it send me notifications?
+Alerts are off by default. You decide.
+
 ## Frequently asked questions
 
 Source: https://dappgo.com/faq/
