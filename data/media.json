@@ -11,6 +11,63 @@
       "cover": "https://rss.dappgo.com/en/cover.png",
       "episodes": [
         {
+          "slug": "2026-12-24",
+          "number": 11,
+          "title": "Ep 11 · Stories versus prices: who leads?",
+          "short_title": "Stories versus prices: who leads?",
+          "description": "Episode 11, covering Dec 21 (Mon) to Dec 23 (Wed). Stories versus prices: who leads? 4 stories: “Does a top-picks list move a stock?”, “Why do story and price disagree?”, “Can a loud warning and a bounce coexist?”, “Does an analyst note change much?”. Next time we check: For Meta Platforms, we will watch whether it closes below its 20-day average of $665.73. For Oracle, we will watch whether it closes below its 20-day average of $107.25. For Duke Energy, we will watch whether it closes above its 20-day average of $128.76. For information only, not investment advice. New episodes every Monday and Thursday: follow to hear how these levels turn out.",
+          "lede": "Vistra climbed +5.9% over the period, while the Direxion Daily Semiconductor Bull fund fell -11.5%. Meanwhile Meta Platforms gained +2.5% and Oracle slipped -2.2%.",
+          "covers": "Covers Mon Dec 21 to Wed Dec 23",
+          "published_utc": "2026-12-24T13:02:46Z",
+          "duration_s": 402,
+          "audio": "https://rss.dappgo.com/en/episodes/2026-12-24.mp3",
+          "audio_bytes": 6427838,
+          "cover": "https://rss.dappgo.com/en/episodes/2026-12-24.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "Opening"
+            },
+            {
+              "t": "01:26",
+              "s": 86,
+              "name": "Does a top-picks list move a stock?"
+            },
+            {
+              "t": "02:20",
+              "s": 140,
+              "name": "Why do story and price disagree?"
+            },
+            {
+              "t": "03:14",
+              "s": 194,
+              "name": "Can a loud warning and a bounce coexist?"
+            },
+            {
+              "t": "04:04",
+              "s": 244,
+              "name": "Does an analyst note change much?"
+            },
+            {
+              "t": "04:52",
+              "s": 292,
+              "name": "Where stories and prices part ways"
+            }
+          ],
+          "checks": {
+            "last": null,
+            "next": {
+              "head": "Next time we check (Mon Dec 28)",
+              "items": [
+                "For Meta Platforms, we will watch whether it closes below its 20-day average of $665.73.",
+                "For Oracle, we will watch whether it closes below its 20-day average of $107.25.",
+                "For Duke Energy, we will watch whether it closes above its 20-day average of $128.76."
+              ]
+            }
+          }
+        },
+        {
           "slug": "2026-12-17",
           "number": 10,
           "title": "Ep 10 · Cloud gains vs AI jitters?",
@@ -794,6 +851,73 @@
       "cover": "https://rss.dappgo.com/zh/cover.png",
       "episodes": [
         {
+          "slug": "2026-12-24",
+          "number": 12,
+          "title": "第 12 集｜消息偏多，價格為何不跟？",
+          "short_title": "消息偏多，價格為何不跟？",
+          "description": "第 12 集，涵蓋 12 月 21 日（週一）到 12 月 23 日（週三）。消息偏多，價格為何不跟？5 則新聞：「藥華藥的授權，漲勢有底氣？」、「欣興買回庫藏股，下跌停得住嗎？」、「題材很美，股價跟上了嗎？」、「好消息之後，為何還是負的？」、「機器人商機，研華漲勢有底嗎？」。下次要對答案的事：欣興要看收盤能不能站回 20 日均線 665.45 元。台達電則看收盤能不能站回 20 日均線 1,070.25 元。研華則看收盤會不會跌破 20 日均線 676.75 元。內容僅供參考，非投資建議。每週一、四更新，訂閱就能在下一集開頭一起對答案。",
+          "lede": "這幾天的股價很分歧，有的漲得很兇，有的跌得很重。真的假的，舉個例子吧？",
+          "covers": "涵蓋 12/21（一）到 12/23（三）",
+          "published_utc": "2026-12-24T12:00:16Z",
+          "duration_s": 392,
+          "audio": "https://rss.dappgo.com/zh/episodes/2026-12-24.mp3",
+          "audio_bytes": 6276119,
+          "cover": "https://rss.dappgo.com/zh/episodes/2026-12-24.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "開場"
+            },
+            {
+              "t": "01:04",
+              "s": 64,
+              "name": "上次的答案"
+            },
+            {
+              "t": "01:36",
+              "s": 96,
+              "name": "藥華藥的授權，漲勢有底氣？"
+            },
+            {
+              "t": "02:03",
+              "s": 123,
+              "name": "欣興買回庫藏股，下跌停得住嗎？"
+            },
+            {
+              "t": "02:45",
+              "s": 165,
+              "name": "題材很美，股價跟上了嗎？"
+            },
+            {
+              "t": "03:24",
+              "s": 204,
+              "name": "好消息之後，為何還是負的？"
+            },
+            {
+              "t": "04:05",
+              "s": 245,
+              "name": "機器人商機，研華漲勢有底嗎？"
+            },
+            {
+              "t": "04:45",
+              "s": 285,
+              "name": "這幾天的重點整理"
+            }
+          ],
+          "checks": {
+            "last": null,
+            "next": {
+              "head": "下一集要對答案（12/28 週一）",
+              "items": [
+                "欣興要看收盤能不能站回 20 日均線 665.45 元。",
+                "台達電則看收盤能不能站回 20 日均線 1,070.25 元。",
+                "研華則看收盤會不會跌破 20 日均線 676.75 元。"
+              ]
+            }
+          }
+        },
+        {
           "slug": "2026-12-21",
           "number": 11,
           "title": "第 11 集｜永續與題材：誰的漲勢是真的？",
@@ -1499,6 +1623,12 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "yi4kBmcobCg",
+          "title": "Ep 11 · Stories versus prices: who leads?",
+          "published_utc": "2026-12-24T13:10:56Z",
+          "kind": "video"
+        },
+        {
           "id": "Yo6_dTx4Gs0",
           "title": "Citi picks Meta, yet shares dipped",
           "published_utc": "2026-12-24T02:30:26Z",
@@ -1581,12 +1711,6 @@
           "title": "What is behind Intel's chip slide?",
           "published_utc": "2026-12-19T02:30:37Z",
           "kind": "short"
-        },
-        {
-          "id": "mjh5PFx01Q8",
-          "title": "Oracle's cloud boom meets a cash burn",
-          "published_utc": "2026-12-18T23:30:38Z",
-          "kind": "short"
         }
       ]
     },
@@ -1595,6 +1719,18 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "zJ0yOi7Q1w4",
+          "title": "第 12 集｜消息偏多，價格為何不跟？",
+          "published_utc": "2026-12-24T13:09:15Z",
+          "kind": "video"
+        },
+        {
+          "id": "DAPOpIYo8Zc",
+          "title": "載板產值上修，金像電受惠了嗎？",
+          "published_utc": "2026-12-24T10:45:30Z",
+          "kind": "short"
+        },
         {
           "id": "7ETwKJYhKE8",
           "title": "中華電助醫院節能，股價仍走弱",
@@ -1671,18 +1807,6 @@
           "id": "bs9YU-hoW8M",
           "title": "研華衝歷史新高，題材在哪？",
           "published_utc": "2026-12-21T13:45:36Z",
-          "kind": "short"
-        },
-        {
-          "id": "PNtsz5Ler3o",
-          "title": "台股震盪，台灣50人氣不減",
-          "published_utc": "2026-12-21T10:45:32Z",
-          "kind": "short"
-        },
-        {
-          "id": "BrdJC8ZCXsY",
-          "title": "華碩轉單歐美，這週漲多少？",
-          "published_utc": "2026-12-21T02:15:27Z",
           "kind": "short"
         }
       ]
@@ -1956,6 +2080,12 @@
       }
     ],
     "zh": [
+      {
+        "id": "DAPOpIYo8Zc",
+        "title": "載板產值上修，金像電受惠了嗎？",
+        "published_utc": "2026-12-24T10:45:30Z",
+        "kind": "short"
+      },
       {
         "id": "7ETwKJYhKE8",
         "title": "中華電助醫院節能，股價仍走弱",
