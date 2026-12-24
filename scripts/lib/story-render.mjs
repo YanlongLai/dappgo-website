@@ -6,10 +6,11 @@
 // llms.txt lines, then run node scripts/build-content.mjs.
 import fs from "node:fs";
 import { ASSET_VERSION, esc, GA_SNIPPET, localPath, ORIGIN, UI } from "./content-shell.mjs";
-import { learnLinks, LESSONS, NEXT_ASK } from "./guides-content.mjs";
+import { learnLinks, LESSONS, NEXT_ASK, US_LESSONS } from "./guides-content.mjs";
 
-const read = (lang, slug) => fs.readFileSync(new URL(`../stories/${lang}/${slug}.src`, import.meta.url), "utf8");
+const read = (lang, slug, us) => fs.readFileSync(new URL(`../stories/${lang}/${us ? "us/" : ""}${slug}.src`, import.meta.url), "utf8");
 export const coverPath = (slug) => `/assets/learn/${slug}-cover.png`;
+export const IN_APP_SCRIPT = `<script src="/assets/content/in-app.js?v=${ASSET_VERSION}"></script>`;
 
 // The homepage block: the three newest lessons (same date: the later one in LESSONS first).
 export function renderHomeLearn(lang) {
@@ -27,8 +28,8 @@ ${items}
       </section>`;
 }
 const TEXT = {
-  en: { next: "Next story", go: "Read the next story", learn: "Learn" },
-  zh: { next: "下一篇", go: "讀下一篇", learn: "學習" }
+  en: { next: "Next story", go: "Read the next story", learn: "Learn", tw: "See the Taiwan example →", us: "See the US example →" },
+  zh: { next: "下一篇", go: "讀下一篇", learn: "學習", tw: "看台股的例子 →", us: "看美股的例子 →" }
 };
 
 function swap(html, pattern, value, what) {
@@ -39,7 +40,7 @@ function swap(html, pattern, value, what) {
 const titleOf = (html) => html.match(/<title>(.*?) \| DappGo<\/title>/)[1];
 
 function card(lang, lesson) {
-  const html = read(lang, lesson.slug);
+  const html = read(lang, lesson.slug, lesson.us);
   const svg = html.match(/<div class="cover">(<svg[\s\S]*?<\/svg>)<\/div>/)[1]
     .replace(/<filter[\s\S]*?<\/filter>/g, "").replace(/<path [^>]*filter="url\([^>]*\/>/g, "")
     .replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true" focusable="false"');
@@ -62,15 +63,26 @@ function related(lang, index) {
   return `${big}\n      <a class="next" style="margin-top:14px" href="${c.href}">${c.svg}<span class="txt"><span class="tag">${esc(c.tag)}</span><span class="ttl">${c.title}</span></span></a>`;
 }
 
+// A US story ends with the next US story and the way back to the Taiwan example.
+function relatedUs(lang, lesson) {
+  const at = US_LESSONS.indexOf(lesson);
+  const n = card(lang, US_LESSONS[(at + 1) % US_LESSONS.length]);
+  const t = TEXT[lang];
+  const tag = lang === "zh" ? `${t.next}・${n.tag}` : `${t.next} · ${n.tag}`;
+  return `<a class="next" href="${n.href}">${n.svg}<span class="txt"><span class="tag">${esc(tag)}</span><span class="ttl">${n.title}</span><span class="go">${t.go}</span></span></a>
+      <p style="margin-top:18px"><a href="${localPath(lang, lesson.twPath)}">${t.tw}</a></p>`;
+}
+
 export function renderStory(lang, lesson) {
   const index = LESSONS.indexOf(lesson);
+  const usTwin = lesson.us ? null : US_LESSONS.find((l) => l.slug === lesson.slug);
   const other = lang === "zh" ? "en" : "zh";
   const ui = UI[lang];
   const path = localPath(lang, lesson.path);
   const url = ORIGIN + path;
   const enUrl = ORIGIN + lesson.path;
   const image = ORIGIN + coverPath(lesson.slug);
-  let html = read(lang, lesson.slug);
+  let html = read(lang, lesson.slug, lesson.us);
   const title = titleOf(html);
   const description = html.match(/<meta name="description" content="([^"]*)"/)[1];
   const crumbName = html.match(/<li aria-current="page">([^<]*)<\/li>/)[1];
@@ -100,7 +112,7 @@ export function renderStory(lang, lesson) {
     <meta property="og:image" content="${image}" />`, "og:image");
   html = swap(html, /<meta property="og:locale" content="[^"]*" \/>/, `<meta property="og:locale" content="${ui.ogLocale}" />
     <meta property="og:locale:alternate" content="${ui.ogLocaleAlt}" />`, "og:locale");
-  html = swap(html, /<\/head>/, `${GA_SNIPPET}\n${ld}\n  </head>`, "head end");
+  html = swap(html, /<\/head>/, `    ${usTwin ? `<meta name="dappgo:us" content="${localPath(lang, usTwin.path)}" />\n    ` : ""}${IN_APP_SCRIPT}\n${GA_SNIPPET}\n${ld}\n  </head>`, "head end");
   html = html.replace(/(\/assets\/(?:home|content)\/[a-z]+\.css)\?v=[\w-]+/g, `$1?v=${ASSET_VERSION}`);
 
   // Story links move to their public addresses.
@@ -108,7 +120,8 @@ export function renderStory(lang, lesson) {
   html = swap(html, /<a href="\/prototypes\/teaching\/index\.html">/, `<a href="${localPath(lang, "/learn/")}">`, "learn breadcrumb");
   html = html.replace(/(<a\b[^>]*?\shref=")https:\/\/dappgo\.com\//g, "$1/");
 
-  const cards = related(lang, index);
+  const cards = lesson.us ? relatedUs(lang, lesson)
+    : (usTwin ? `<p><a href="${localPath(lang, usTwin.path)}">${TEXT[lang].us}</a></p>\n      ` : "") + related(lang, index);
   html = swap(html, /<!--related-->/, cards, "further reading");
   const guides = new RegExp(`<a href="(?:https://dappgo\\.com)?${localPath(lang, "/guides/")}"[^>]*>[^<]*</a>`);
   const nav = html.match(/<nav class="nav"[\s\S]*?<\/nav>/)?.[0];

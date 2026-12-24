@@ -7,7 +7,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://rss.dappgo.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://cloudflareinsights.com; font-src 'self'; media-src 'self' https://rss.dappgo.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0F1B3D" />
-    <meta name="description" content="Short lessons on stock indicators, worked through with real closing prices. Educational material, not investment advice." />
+    <meta name="description" content="Short lessons on stock indicators, using real closing prices and simple made-up examples. Educational material, not investment advice." />
     <meta name="author" content="DappGo" />
     <link rel="canonical" href="https://dappgo.com/learn/" />
     <link rel="alternate" hreflang="en" href="https://dappgo.com/learn/" />
@@ -15,38 +15,27 @@
     <link rel="alternate" hreflang="x-default" href="https://dappgo.com/learn/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://dappgo.com/learn/" />
-    <meta property="og:title" content="Stock indicators, with real prices | DappGo" />
-    <meta property="og:description" content="Short lessons on stock indicators, worked through with real closing prices. Educational material, not investment advice." />
+    <meta property="og:title" content="Understand stock indicators with real prices and simple examples | DappGo" />
+    <meta property="og:description" content="Short lessons on stock indicators, using real closing prices and simple made-up examples. Educational material, not investment advice." />
     <meta property="og:image" content="https://dappgo.com/og-brand-en.png" />
     <meta property="og:site_name" content="DappGo" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="zh_TW" />
     <meta name="twitter:card" content="summary_large_image" />
-    <title>Stock indicators, with real prices | DappGo</title>
+    <title>Understand stock indicators with real prices and simple examples | DappGo</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" href="/assets/home/fonts/manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/home/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-C9K7KCERPP");
-      window.addEventListener("load", function () {
-        var script = document.createElement("script");
-        script.async = true;
-        script.src = "https://www.googletagmanager.com/gtag/js?id=G-C9K7KCERPP";
-        document.head.appendChild(script);
-      });
-    </script>
+    <script src="/assets/analytics.js?v=20261223" defer></script>
+    <script src="/assets/go-links.js?v=20261223" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dappgo.com/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://dappgo.com/learn/"}]}</script>
     <link rel="stylesheet" href="/assets/home/home.css?v=20261210-links" />
     <link rel="stylesheet" href="/assets/content/content.css?v=20261210-links" />
     <link rel="stylesheet" href="/assets/content/learn.css?v=20261210-links" />
+    <script src="/assets/content/in-app.js?v=20261210-links"></script>
   </head>
   <body class="doc-page">
     <a class="skip" href="#main">Skip to content</a>
@@ -72,7 +61,7 @@
     <main id="main" class="doc">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Learn</li></ol></nav>
       <header class="doc-head">
-        <h1>Stock indicators, with real prices</h1>
+        <h1 class="lines"><span style="display:block"><span style="display:inline-block">Understand</span> <span style="display:inline-block">stock</span> <span style="display:inline-block">indicators</span></span><span style="display:block"><span style="display:inline-block">with real prices</span> <span style="display:inline-block">and simple examples</span></span></h1>
         <p class="doc-lede">Short lessons, one question at a time, worked through day by day.</p>
       </header>
       <ul class="learn-cards">
@@ -84,9 +73,18 @@
         <li><a href="/learn/bollinger/"><img src="/assets/learn/bollinger-cover.png" alt="" width="1200" height="630"><span>Bollinger Bands</span><h2>MediaTek hit the “lower band.” Cheap now?</h2></a><p>Twice, MediaTek closed below its lower Bollinger Band. 20 trading days later it was 8.9% lower once and 8.4% higher once. Drag to watch the band.</p></li>
         <li><a href="/learn/daily-move/"><img src="/assets/learn/daily-move-cover.png" alt="" width="1200" height="630"><span>Daily move</span><h2>Is today’s move a big one?</h2></a><p>Two Taiwan stocks rose about the same on one day. Which day was rarer? Compare each with its own usual.</p></li>
         <li><a href="/learn/drawdown/"><img src="/assets/learn/drawdown-cover.png" alt="" width="1200" height="630"><span>Fall from a high</span><h2>33% below the high. What does that mean?</h2></a><p>After a 33% fall, how much must a price rise to get back? A UMC example.</p></li>
-        <li><a href="/learn/limit/"><img src="/assets/learn/limit-cover.png" alt="" width="1200" height="630"><span>Price limits</span><h2>What are limit-up and limit-down?</h2></a><p>How far can a Taiwan stock move in a day, and why does limit-up show 9.96% instead of 10%?</p></li>
+        <li><a href="/learn/limit/"><img src="/assets/learn/limit-cover.png" alt="" width="1200" height="630"><span>Price limits</span><h2>What are limit‑up and limit‑down?</h2></a><p>How far can a Taiwan stock move in a day, and why does limit-up show 9.96% instead of 10%?</p></li>
         <li><a href="/learn/volume/"><img src="/assets/learn/volume-cover.png" alt="" width="1200" height="630"><span>Volume</span><h2>Heavy trading. What does it mean?</h2></a><p>Quanta and TSMC both traded far more than usual. One rose, one fell. Volume only says the day was busy.</p></li>
         <li><a href="/learn/breadth/"><img src="/assets/learn/breadth-cover.png" alt="" width="1200" height="630"><span>Breadth</span><h2>The index rose. Why didn’t my stock?</h2></a><p>Taiwan’s index rose while more of 100 tracked stocks fell. Big companies weigh more in an index.</p></li>
+        <li><a href="/learn/margin/"><img src="/assets/learn/margin-cover.png" alt="" width="1200" height="630"><span>Margin buying</span><h2>More margin buying: good or bad?</h2></a><p>Margin buying means borrowing from a broker to buy shares. Did stocks with more of it rise more often?</p></li>
+        <li><a href="/learn/exdividend/"><img src="/assets/learn/exdividend-cover.png" alt="" width="1200" height="630"><span>Ex-dividend</span><h2>Why the ex-dividend price drop?</h2></a><p>Down 4.39% in a day with no bad news. An ex-dividend example from a Taiwan fund.</p></li>
+        <li><a href="/learn/revenue/"><img src="/assets/learn/revenue-cover.png" alt="" width="1200" height="630"><span>Revenue</span><h2>Record revenue. Will the price rise?</h2></a><p>After revenue grew, how often did the price rise? 365 cases in Taiwan.</p></li>
+        <li><a href="/learn/insider/"><img src="/assets/learn/insider-cover.png" alt="" width="1200" height="630"><span>Insider trades</span><h2>An insider sold shares. Should you worry?</h2></a><p>An executive sold company stock. There is more than one possible reason. Three questions to ask.</p></li>
+        <li><a href="/learn/valuation/"><img src="/assets/learn/valuation-cover.png" alt="" width="1200" height="630"><span>Valuation</span><h2>One company: cheap or expensive?</h2></a><p>Cheap or expensive depends on what you compare with. Two yardsticks can disagree.</p></li>
+        <li><a href="/learn/expected-move/"><img src="/assets/learn/expected-move-cover.png" alt="" width="1200" height="630"><span>Expected move</span><h2>What does “expected move ±8%” mean?</h2></a><p>Like a chance of rain: an estimate, not a promise, and it gives no direction. A made-up example.</p></li>
+        <li><a href="/learn/iv-earnings/"><img src="/assets/learn/iv-earnings-cover.png" alt="" width="1200" height="630"><span>Implied volatility</span><h2>Why do options cost more before earnings?</h2></a><p>Like insurance before a typhoon: you pay for what is still unknown. A made-up example of implied volatility.</p></li>
+        <li><a href="/learn/sell-put/"><img src="/assets/learn/sell-put-cover.png" alt="" width="1200" height="630"><span>Selling puts</span><h2>Selling puts for “rent”: is it really a sure thing?</h2></a><p>No. In a made-up example you collect $150 and can lose up to $4,850. It is more like selling insurance.</p></li>
+        <li><a href="/learn/max-pain/"><img src="/assets/learn/max-pain-cover.png" alt="" width="1200" height="630"><span>Max pain</span><h2>How is “max pain” worked out?</h2></a><p>Try every price and pick the one where option buyers together get the least. It is not a forecast.</p></li>
       </ul>
       <p>For how to read DappGo's own reports, see the <a href="/guides/">guides</a>.</p>
       <p class="disclaimer">DappGo publishes research and educational material only. Nothing on this page is investment advice, a recommendation, or an offer to buy or sell any security. Prices can be delayed and may contain errors; check them against your broker or the exchange before acting. Past results do not predict future results.</p>

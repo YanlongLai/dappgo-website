@@ -4,7 +4,6 @@
 import { BRAND_HTML, displayFontPreload, themeColorMeta } from "./brand.mjs";
 
 export const ORIGIN = "https://dappgo.com";
-const GA_ID = "G-C9K7KCERPP";
 const ADS_CLIENT = "ca-pub-7851819017318644";
 export const ASSET_VERSION = "20261210-links";
 
@@ -45,20 +44,9 @@ export const GUIDE_LINKS = [
   { slug: "glossary", en: "Glossary", zh: "名詞解釋" }
 ];
 
-export const GA_SNIPPET = `    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "${GA_ID}");
-      window.addEventListener("load", function () {
-        var script = document.createElement("script");
-        script.async = true;
-        script.src = "https://www.googletagmanager.com/gtag/js?id=${GA_ID}";
-        document.head.appendChild(script);
-      });
-    </script>`;
+// The only analytics tag on the site; /assets/analytics.js decides whether anything is sent.
+export const GA_SNIPPET = `    <script src="/assets/analytics.js?v=20261223" defer></script>
+    <script src="/assets/go-links.js?v=20261223" defer></script>`;
 
 function breadcrumbs(lang, crumbs) {
   const items = crumbs.map((c, i) => (i === crumbs.length - 1 ? `<li aria-current="page">${esc(c.name)}</li>` : `<li><a href="${c.href}">${esc(c.name)}</a></li>`)).join("");

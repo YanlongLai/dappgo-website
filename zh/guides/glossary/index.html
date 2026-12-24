@@ -32,20 +32,8 @@
     <link rel="preload" href="/assets/home/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="google-adsense-account" content="ca-pub-7851819017318644" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7851819017318644" crossorigin="anonymous"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-C9K7KCERPP");
-      window.addEventListener("load", function () {
-        var script = document.createElement("script");
-        script.async = true;
-        script.src = "https://www.googletagmanager.com/gtag/js?id=G-C9K7KCERPP";
-        document.head.appendChild(script);
-      });
-    </script>
+    <script src="/assets/analytics.js?v=20261223" defer></script>
+    <script src="/assets/go-links.js?v=20261223" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://dappgo.com/zh/"},{"@type":"ListItem","position":2,"name":"閱讀指南","item":"https://dappgo.com/zh/guides/"},{"@type":"ListItem","position":3,"name":"名詞解釋","item":"https://dappgo.com/zh/guides/glossary/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"名詞解釋","description":"以白話定義 DappGo 股票與選擇權報告中的名詞，從漲跌家數比、市場廣度到隱含波動率、Theta 與獲利因子。","inLanguage":"zh-Hant","dateModified":"2026-11-18","datePublished":"2026-11-18","mainEntityOfPage":"https://dappgo.com/zh/guides/glossary/","author":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com/zh/about/"},"publisher":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com"}}</script>
     <link rel="stylesheet" href="/assets/home/home.css?v=20261210-links" />
@@ -87,6 +75,13 @@
         <dt>MACD</dt><dd>指數平滑異同移動平均線：12 日指數均線減 26 日指數均線，再與自身的 9 日平均比較，兩者之差即柱狀體。</dd>
         <dt><a href="/zh/learn/rsi/">RSI</a></dt><dd>相對強弱指標，報告採 14 日。數值介於 0 到 100，比較近期的漲幅與跌幅。慣例上 30 以下稱超賣，70 以上稱過熱。</dd>
         <dt>Theta</dt><dd>其他條件不變時，選擇權每天因時間流逝而減少的價值。</dd>
+        <dt><a href="/zh/learn/margin/">融資餘額</a></dt><dd>向券商借錢買進、還沒還的股票總量。台股以張計算，一張為 1,000 股。</dd>
+        <dt><a href="/zh/learn/exdividend/">除息</a></dt><dd>從這天起新買的人拿不到這次的股利，交易所把參考價扣掉股利金額。</dd>
+        <dt><a href="/zh/learn/revenue/">營收</a></dt><dd>公司賣東西收進來的錢，還沒扣成本。台灣上市公司每月公布一次。</dd>
+        <dt><a href="/zh/learn/insider/">內部人交易</a></dt><dd>董事、高階主管和大股東買賣自家公司股票；在美國用 Form 4 申報。</dd>
+        <dt><a href="/zh/learn/expected-move/">預期波動</a></dt><dd>市場從選擇權價格反推，估計一段期間內股價大概會動多少。沒說往哪邊，也不保證。</dd>
+        <dt><a href="/zh/learn/max-pain/">最大痛點（Max Pain）</a></dt><dd>照目前的選擇權合約，讓買方到期合計拿到最少的那個股價。它是加總，不是預測。</dd>
+        <dt><a href="/zh/learn/valuation/">估值</a></dt><dd>估計價格貴或便宜。要先說跟誰比：公司自己的過去、同業，或同一套規則。</dd>
         <dt><a href="/zh/learn/institutions/">三大法人</a></dt><dd>外資、投信、自營商。台灣的交易所每日公布三者的買賣超。投信是國內基金公司，自營商是以自有資金交易的證券商。</dd>
         <dt>中位數漲跌幅</dt><dd>追蹤標的單日漲跌幅的中間值：一半高於它，一半低於它。</dd>
         <dt><a href="/zh/learn/breadth/">市場廣度</a></dt><dd>一波走勢有多少標的共同參與。DappGo 的主要廣度數字，是價格高於自身 20 日均線的追蹤標的比例。</dd>
@@ -104,7 +99,7 @@
         <dt>涵蓋範圍</dt><dd>某一版報告中，預期標的實際有資料的檔數。</dd>
         <dt>追蹤範圍</dt><dd>報告固定追蹤的標的清單。</dd>
         <dt>張</dt><dd>台股的交易單位，一張為 1,000 股。法人買賣超以張為單位。</dd>
-        <dt>現金擔保賣權</dt><dd>賣出賣權，同時保留足夠現金，被履約時以履約價買進股票。</dd>
+        <dt><a href="/zh/learn/sell-put/">現金擔保賣權</a></dt><dd>賣出賣權，同時保留足夠現金，被履約時以履約價買進股票。</dd>
         <dt>被履約</dt><dd>選擇權買方執行權利時發生的事。賣權賣方被履約時須以履約價買進股票，買權賣方則須賣出。</dd>
         <dt>勝率</dt><dd>一組交易中獲利交易所占的比例。它不反映賺賠的大小，須與獲利因子一起看。</dd>
         <dt>掩護性買權</dt><dd>針對已持有的股票賣出買權。</dd>
@@ -116,7 +111,7 @@
         <dt>漲跌家數比</dt><dd>當日上漲的追蹤標的檔數除以下跌檔數。大於 1 代表上漲多於下跌。</dd>
         <dt>歷史波動率</dt><dd>股票過去一段期間日報酬的年化標準差，DappGo 報告採 20 個交易日。</dd>
         <dt>獲利因子</dt><dd>一組交易的總獲利除以總虧損。低於 1 代表整體虧損。</dd>
-        <dt>隱含波動率（IV）</dt><dd>讓選擇權定價模型算出的價格等於市價的那個波動率。它反映市場願意替不確定性付多少錢，而不是實際會發生什麼。</dd>
+        <dt><a href="/zh/learn/iv-earnings/">隱含波動率（IV）</a></dt><dd>讓選擇權定價模型算出的價格等於市價的那個波動率。它反映市場願意替不確定性付多少錢，而不是實際會發生什麼。</dd>
         <dt>綜合分數</dt><dd>選擇權報告用來替同一天的合約排序的 0 至 100 分，綜合報酬、價外距離、Delta 與時間價值流失。見<a href="/zh/guides/how-dappgo-computes-signals/">方法說明</a>。</dd>
         <dt>權利金</dt><dd>選擇權的價格，以每股報價。一口美股選擇權合約為 100 股。</dd>
         <dt>類股離散度</dt><dd>當日各類股平均漲跌的標準差。數字越高，類股走勢越不同步。</dd>

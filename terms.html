@@ -23,7 +23,9 @@
     <script>
         (function () {
             try {
-                var saved = localStorage.getItem('dappgo-locale') || localStorage.getItem('dappgo-lang') || localStorage.getItem('dappgo-language');
+                // ?lang=zh or ?lang=en (the apps use it) wins over the saved choice.
+                var asked = (/[?&]lang=(zh|en)/i.exec(location.search) || [])[1];
+                var saved = (asked && asked.toLowerCase()) || localStorage.getItem('dappgo-locale') || localStorage.getItem('dappgo-lang') || localStorage.getItem('dappgo-language');
                 // Default to 'en' when no preference saved
                 var lang = (saved === 'zh-Hant' || saved === 'zh') ? 'zh' : 'en';
                 document.documentElement.dataset.lang = lang;
@@ -34,14 +36,9 @@
         })();
     </script>
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C9K7KCERPP"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-C9K7KCERPP');
-    </script>
+    <!-- Google Analytics, only through the gate in /assets/analytics.js -->
+    <script src="/assets/analytics.js?v=20261223" defer></script>
+    <script src="/assets/go-links.js?v=20261223" defer></script>
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta name="description" content="DappGo 服務條款 — 使用本 App 與網站的條件、免責聲明、責任限制。DappGo terms of service.">
@@ -378,7 +375,7 @@
         <span class="lang-en">Terms of Service</span>
         <span class="lang-zh">服務條款</span>
     </h1>
-    <p class="updated"><span class="lang-en">Last updated: 2026-05-17</span><span class="lang-zh">最後更新：2026-05-17</span></p>
+    <p class="updated"><span class="lang-en">Last updated: 2026-12-23</span><span class="lang-zh">最後更新：2026-12-23</span></p>
     </div>
 
     <div class="legal-content">
@@ -425,7 +422,7 @@
     <div class="lang-zh">
         <h2>3. 非投資建議</h2>
         <p>
-            DappGo <strong>非</strong>持牌投資顧問、券商、銀行或金融機構，亦<strong>不提供任何形式之交易執行（trade execution）、下單路由、保管或經紀服務</strong>。App 與網站僅為<strong>純資訊（informational only）</strong>產品。App 內所有內容（AI 報告、訊號、回測、報告 email）僅供教育與資訊參考，<strong>不</strong>構成針對個人情況的投資建議。我們不知道您的財務狀況、投資目標或風險承受度。
+            DappGo <strong>非</strong>持牌投資顧問、券商、銀行或金融機構，亦<strong>不提供任何形式之交易執行（trade execution）、下單路由、保管或經紀服務</strong>。App 與網站僅為<strong>純資訊（informational only）</strong>產品。所有內容（AI 報告、訊號、回測、報告 email）僅供教育與資訊參考，<strong>不</strong>構成針對個人情況的投資建議。我們不知道您的財務狀況、投資目標或風險承受度。
         </p>
     </div>
     <div class="lang-en">
@@ -462,7 +459,7 @@
             <li>您自行為交易決策負責。</li>
             <li>請<strong>不要</strong>僅憑 App 訊號做買賣，請自行驗證並考量自身狀況。</li>
             <li>本 App 不適合<strong>專業交易、高頻交易、或系統自動下單</strong>使用。</li>
-            <li>不得逆向工程、爬取大量資料、或將 App 內容轉為商業服務。</li>
+            <li>不得逆向工程、爬取大量資料、或商業轉售 App 內容。</li>
         </ul>
     </div>
     <div class="lang-en">
@@ -479,22 +476,22 @@
     <div class="lang-zh">
         <h2>6. 訂閱條款</h2>
         <p>
-            目前 App 與每日 email 報告為<strong>免費 Beta</strong>。未來可能推出付費方案；屆時：
+            App 與每日 email 報告的<strong>核心內容免費使用</strong>。App 提供選購的「去除廣告」，股票與選擇權研究 App 另提供包含估值頁的訂閱：
         </p>
         <ul>
-            <li>付費方案的價格、計費週期、退款政策將於 App Store 內購頁面與本條款明確揭示。</li>
-            <li>透過 Apple App Store 訂閱者，續訂、取消、退款依 Apple 政策處理。</li>
+            <li>價格與計費週期於購買頁面顯示，退款依該商店的政策處理。</li>
+            <li>透過 Apple App Store 或 Google Play 訂閱者，續訂、取消、退款依該商店政策處理。</li>
             <li>每日 email 訂閱可隨時退訂（回覆 <code>unsubscribe</code>）。</li>
         </ul>
     </div>
     <div class="lang-en">
         <h2>6. Subscription</h2>
         <p>
-            The app and daily email report are currently <strong>free during Beta</strong>. A paid tier may launch; when it does:
+            The core content of the app and daily email report is <strong>free</strong>. The apps offer an optional “Remove ads” purchase, and the stock and options research apps offer a subscription that includes the valuation pages:
         </p>
         <ul>
-            <li>Pricing, billing cycle, and refund policy will be disclosed in the App Store IAP page and these Terms.</li>
-            <li>App Store subscribers: renewal/cancellation/refunds follow Apple's policy.</li>
+            <li>Prices and billing periods are shown on the purchase screen, and refunds follow the policy of the store you buy from.</li>
+            <li>App Store and Google Play subscribers: renewal, cancellation and refunds follow that store's policy.</li>
             <li>Email subscription can be cancelled anytime by replying <code>unsubscribe</code>.</li>
         </ul>
     </div>
@@ -503,13 +500,13 @@
     <div class="lang-zh">
         <h2>7. 終止</h2>
         <p>
-            您可隨時停止使用、刪除 App、退訂 email。我們有權在違反本條款、濫用、或法律要求時終止您的存取，並合理範圍內通知您。Beta 期間付費若有，依 Apple 政策退款。
+            您可隨時停止使用、刪除 App。我們有權在違反本條款、濫用，或基於法律原因時終止您的存取，並在可行時給予合理通知。付費購買的退款依您購買時使用的商店（Apple 或 Google）政策處理。
         </p>
     </div>
     <div class="lang-en">
         <h2>7. Termination</h2>
         <p>
-            You may stop using and uninstall at any time. We may terminate your access for breach, abuse, or legal reasons, with reasonable notice when feasible. During Beta, any paid charges follow Apple's refund policy.
+            You may stop using and uninstall at any time. We may terminate your access for breach, abuse, or legal reasons, with reasonable notice when feasible. Refunds for paid purchases follow the policy of the store you bought from (Apple or Google).
         </p>
     </div>
 
@@ -517,13 +514,13 @@
     <div class="lang-zh">
         <h2>8. 責任限制</h2>
         <p>
-            在法律允許的最大範圍內，DappGo 與作者<strong>不對</strong>任何直接、間接、附帶、衍生性損失（含交易損失、利潤損失、資料遺失、設備損壞）負責，<strong>無論</strong>該損失是否因使用或無法使用本服務、依 App 內容做交易、或第三方服務（Sentry、Firebase、jsDelivr、GitHub、FormSubmit）造成。
+            在法律允許的最大範圍內，DappGo 與作者<strong>不對</strong>任何直接、間接、附帶、衍生性損失（含交易損失、利潤損失、資料遺失、設備損壞）負責，<strong>無論</strong>該損失係因使用或無法使用本服務、依 App 內容做交易、或第三方服務（Sentry、Firebase、jsDelivr、GitHub、Google Forms）造成。
         </p>
     </div>
     <div class="lang-en">
         <h2>8. Limitation of liability</h2>
         <p>
-            To the maximum extent permitted by law, DappGo and its author are <strong>NOT</strong> liable for any direct, indirect, incidental, or consequential damages (including trading losses, lost profits, data loss, device damage), whether arising from use or inability to use the service, from trades made based on app content, or from third-party services (Sentry, Firebase, jsDelivr, GitHub, FormSubmit).
+            To the maximum extent permitted by law, DappGo and its author are <strong>NOT</strong> liable for any direct, indirect, incidental, or consequential damages (including trading losses, lost profits, data loss, device damage), whether arising from use or inability to use the service, from trades made based on app content, or from third-party services (Sentry, Firebase, jsDelivr, GitHub, Google Forms).
         </p>
     </div>
 
@@ -531,7 +528,7 @@
     <div class="lang-zh">
         <h2>9. 智慧財產</h2>
         <p>
-            App 程式碼、設計、文字、圖示為 DappGo 所有。市場數據版權屬原始交易所或資料提供者。您可個人使用 App 內容，但不可重新散布或商業利用。
+            App 程式碼、設計、文字、圖示為 DappGo 所有。市場數據版權屬原始交易所或資料提供者。您僅可為個人目的使用內容，但不可重新散布或商業利用。
         </p>
     </div>
     <div class="lang-en">
@@ -577,7 +574,7 @@
             <strong>11.1 個別仲裁。</strong>任何因本條款、App、網站或服務所生或相關之爭議、請求或主張（contract、侵權、法定或衡平法上之請求皆然），雙方同意以<strong>具拘束力之個別仲裁</strong>方式最終解決，仲裁由<strong>美國仲裁協會（American Arbitration Association, AAA）</strong>依其當時有效之《Commercial Arbitration Rules》（消費者爭議併同適用 AAA《Consumer Arbitration Rules》）進行。仲裁地為美國加州聖塔克拉拉郡，仲裁語言為英文，仲裁人之裁決為終局並可由任何具管轄權之法院執行。
         </p>
         <p>
-            <strong>11.2 集體訴訟放棄。</strong>雙方同意爭議僅以<strong>個別身份</strong>提出，<strong>不得</strong>作為原告或集體成員加入任何集體訴訟、團體訴訟、合併訴訟或代表訴訟。仲裁人<strong>不得</strong>合併多人之請求或主持任何形式之集體仲裁。若本集體訴訟放棄條款被裁定為不可執行，則仲裁條款其餘部分仍應與整節之集體爭議分離後執行。
+            <strong>11.2 集體訴訟放棄。</strong>雙方同意爭議僅以<strong>個別身份</strong>提出，<strong>不得</strong>作為原告或集體成員加入任何集體訴訟、團體訴訟、合併訴訟或代表訴訟。仲裁人<strong>不得</strong>合併多人之請求或主持任何形式之集體仲裁。若本集體訴訟放棄條款被裁定為不可執行，則本節其餘部分應與該集體爭議分離，並仍可執行。
         </p>
         <p>
             <strong>11.3 陪審權放棄。</strong>在法律允許之最大範圍內，雙方<strong>不可撤回地放棄</strong>由陪審團審理任何因本條款或服務所生爭議之權利。
@@ -586,7 +583,7 @@
             <strong>11.4 小額求償。</strong>無論前述，任何一方均得就符合管轄要件之主張，於聖塔克拉拉郡之 small claims court 提起訴訟，無須仲裁。
         </p>
         <p>
-            <strong>11.5 30 天退出權。</strong>新使用者自首次接受本條款起 30 天內，得以書面寄至 <a href="mailto:admin@dappgo.com">admin@dappgo.com</a>（主旨 "Arbitration Opt-Out"）退出本節之仲裁與集體訴訟放棄條款。退出後，雙方仍受 §10 準據法與管轄拘束。
+            <strong>11.5 30 天退出權。</strong>新使用者自首次接受本條款起 30 天內，得寄 email 至 <a href="mailto:admin@dappgo.com">admin@dappgo.com</a>（主旨 "Arbitration Opt-Out"）退出本節之仲裁與集體訴訟放棄條款。退出後，雙方仍受 §10 準據法與管轄拘束。
         </p>
     </div>
     <div class="lang-en">
@@ -618,11 +615,11 @@
             若您因本條款或服務之相關事項與 DappGo 達成任何和解或解除，您明確<strong>放棄</strong>加州民法第 1542 條之保障，該條原文略譯為：
         </p>
         <p style="margin-left:1rem;font-style:italic;">
-            「概括性解除不及於債權人或解除人於執行解除時所不知或不疑有其存在、且若知悉將會實質影響其與債務人或被解除人和解之請求。」
+            「概括性解除不及於債權人或解除人於執行解除時所不知或不疑其存在（於其有利者）、且若知悉將會實質影響其與債務人或被解除人和解之請求。」
             （"A general release does not extend to claims that the creditor or releasing party does not know or suspect to exist in his or her favor at the time of executing the release and that, if known by him or her, would have materially affected his or her settlement with the debtor or released party.")
         </p>
         <p>
-            您理解並同意，本放棄涵蓋當下已知與當下尚未知曉之所有請求，且於任何和解或解除中均屬有效。
+            您理解並同意，本放棄涵蓋和解或解除當時所有已知與未知之請求。
         </p>
     </div>
     <div class="lang-en">
@@ -685,13 +682,7 @@
 <script>
     (function () {
         'use strict';
-        var currentLang = (function () {
-            try {
-                var saved = localStorage.getItem('dappgo-locale') || localStorage.getItem('dappgo-lang') || localStorage.getItem('dappgo-language');
-                if (saved === 'zh-Hant' || saved === 'zh') return 'zh';
-            } catch (_) {}
-            return 'en';
-        })();
+        var currentLang = document.documentElement.dataset.lang;
         var languageButton = document.getElementById('language-toggle');
         var themeButton = document.getElementById('theme-toggle');
         var menuButton = document.getElementById('menu-toggle');
