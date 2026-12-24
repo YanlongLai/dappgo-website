@@ -1,0 +1,12 @@
+.nr-screens{padding:32px 56px 48px}
+/* The page switches language in the browser: Traditional Chinese gets the Chinese pictures, every other language the English ones. */
+.nr-screens-zh,html[lang="zh-Hant"] .nr-screens-en{display:none}
+html[lang="zh-Hant"] .nr-screens-zh{display:block}
+.nr-screens h2{margin:0 0 20px;font-size:28px;line-height:1.2}
+.nr-row{display:flex;gap:16px;align-items:stretch;--h:360px}
+.nr-phone{margin:0;box-sizing:border-box;height:var(--h);border-radius:28px;padding:7px;background:#0F1B3D;flex:none}
+.nr-phone img{display:block;height:100%;width:auto;border-radius:22px}
+.nr-screens ul{list-style:none;margin:0;padding:0;display:flex;gap:14px;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory}
+.nr-screens li{flex:none;scroll-snap-align:start}
+.nr-screens li img{display:block;height:var(--h);width:auto;border-radius:18px}
+@media (max-width:860px){.nr-screens{padding:24px}.nr-row{flex-direction:column;--h:420px}.nr-phone{align-self:flex-start}}

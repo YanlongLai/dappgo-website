@@ -90,7 +90,7 @@ test("browser wiring persists attribution, rewrites anchors, and tolerates block
   assert.equal(noStorage.anchors[1].href, StoreLinks.withSource(play, "threads"));
 });
 
-test("six landing pages exist, are current, and carry both store links with campaign parameters", () => {
+test("the landing pages exist, are current, and carry both store links with campaign parameters", () => {
   for (const [file, html] of renderAll()) assert.equal(read(file), html, `${path.relative(root, file)} out of date`);
   for (const app of Object.values(APPS)) for (const lang of ["en", "zh"]) {
     const html = read(pageFile(app, lang));
@@ -107,7 +107,7 @@ test("six landing pages exist, are current, and carry both store links with camp
     assert.equal((html.match(new RegExp(`${app.shots}-${lang}-\\d\\.webp`, "g")) || []).length, 4, `${app.slug}/${lang} screenshots`);
     for (const m of html.matchAll(new RegExp(`${app.shots}-${lang}-\\d\\.webp`, "g"))) assert.ok(fs.existsSync(path.join(root, m[0])), m[0]);
     const report = latestReport(app, lang);
-    assert.ok(html.includes(`href="${report.path}"`) && fs.existsSync(path.join(root, report.path, "index.html")), `${app.slug}/${lang} latest report link`);
+    if (app.market) assert.ok(html.includes(`href="${report.path}"`) && fs.existsSync(path.join(root, report.path, "index.html")), `${app.slug}/${lang} latest report link`);
     assert.match(html, /not personalized investment advice|不構成個人投資建議/);
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
   }
@@ -130,8 +130,8 @@ test("hreflang is reciprocal, titles and descriptions are unique, and the sitema
     }
     for (const lang of ["en", "zh"]) assert.ok(sitemap.includes(`<loc>https://dappgo.com${pagePath(app, lang)}</loc>`), `${app.slug}/${lang} missing from sitemap`);
   }
-  assert.equal(titles.size, 6);
-  assert.equal(descriptions.size, 6);
+  assert.equal(titles.size, Object.keys(APPS).length * 2);
+  assert.equal(descriptions.size, Object.keys(APPS).length * 2);
 });
 
 test("every store link on the site is generated: tracked, and never hand-typed", () => {

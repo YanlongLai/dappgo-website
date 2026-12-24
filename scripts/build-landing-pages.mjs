@@ -89,7 +89,7 @@ function faqSection(app, lang) {
       <section class="section" id="faq" aria-labelledby="faq-title">
         <div class="wrap">
           <header class="section-head" data-reveal>
-            <span class="index">04</span>
+            <span class="index">0${app.market ? 4 : 3}</span>
             <h2 id="faq-title">${lang === "zh" ? "常見問題" : "Questions"}</h2>
             <p><a href="${lang === "zh" ? "/zh" : ""}/data-and-ai/">${lang === "zh" ? "資料來源與 AI 使用政策" : "Data sources and AI use policy"}</a></p>
           </header>
@@ -116,7 +116,7 @@ export function renderLanding(app, lang) {
     description: c.description,
     url,
     inLanguage: lang === "zh" ? "zh-Hant" : "en",
-    applicationCategory: "FinanceApplication",
+    applicationCategory: app.category ?? "FinanceApplication",
     operatingSystem: ["iOS", "Android"],
     installUrl: installUrls,
     publisher: { "@type": "Organization", name: "DappGo", url: ORIGIN }
@@ -174,7 +174,7 @@ ${jsonld}
     </script>
     <script type="application/ld+json">${JSON.stringify(faqJsonLd(APP_FAQ[app.slug][lang], url, lang)).replace(/</g, "\\u003c")}</script>
     <link rel="stylesheet" href="/assets/home/home.css?v=20261126-brand" />
-    <link rel="stylesheet" href="/assets/home/landing.css?v=20261203-faq" />
+    <link rel="stylesheet" href="/assets/home/landing.css?v=20261224-footer" />
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body class="landing">
@@ -224,13 +224,13 @@ ${jsonld}
           <header class="section-head" data-reveal>
             <span class="index">01</span>
             <h2 id="features-title">${esc(ui.featuresTitle)}</h2>
-            <p>${esc(ui.featuresLede)}</p>
+            <p>${esc(c.featuresLede ?? ui.featuresLede)}</p>
           </header>
           <ol class="feature-grid">${features}
           </ol>
           <h3 class="about-title" data-reveal>${esc(ui.aboutTitle)}</h3>
-          <p class="about-text" data-reveal>${esc(c.about)}</p>
-          <p class="updated" data-reveal><span class="updated-dot" aria-hidden="true"></span><b>${esc(ui.updatedTitle)}</b> ${esc(ui.updatedBody)}</p>
+          <p class="about-text" data-reveal>${esc(c.about)}</p>${app.market ? `
+          <p class="updated" data-reveal><span class="updated-dot" aria-hidden="true"></span><b>${esc(ui.updatedTitle)}</b> ${esc(ui.updatedBody)}</p>` : ""}
         </div>
       </section>
 
@@ -249,9 +249,9 @@ ${reportSection(app, lang)}${faqSection(app, lang)}
       <section class="section" id="more" aria-labelledby="more-title">
         <div class="wrap">
           <header class="section-head" data-reveal>
-            <span class="index">05</span>
+            <span class="index">0${app.market ? 5 : 4}</span>
             <h2 id="more-title">${esc(ui.moreTitle)}</h2>
-            <p>${esc(ui.moreLede)}</p>
+            <p>${esc(c.moreLede ?? ui.moreLede)}</p>
           </header>
           ${otherApps(app, lang)}
         </div>
@@ -260,7 +260,7 @@ ${reportSection(app, lang)}${faqSection(app, lang)}
       <section class="section landing-cta" id="get" aria-labelledby="get-title">
         <div class="wrap" data-reveal>
           <h2 id="get-title">${esc(ui.ctaTitle.replace("{brand}", c.brand))}</h2>
-          <p>${esc(ui.ctaLede)}</p>
+          <p>${esc(c.ctaLede ?? ui.ctaLede)}</p>
           ${badges(app, lang, "footer")}
           <p class="fineprint"><b>${esc(ui.disclaimerLabel)}.</b> ${esc(DISCLAIMER[lang])}</p>
         </div>
