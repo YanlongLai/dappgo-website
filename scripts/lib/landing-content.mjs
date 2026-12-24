@@ -12,14 +12,14 @@ export const APPS = {
     store: "tw-stocks",
     slug: "tw-stocks",
     market: "tw",
-    shots: "/assets/screenshots/tw-stocks/store",
+    shots: "/assets/screenshots/tw-stocks/22/store",
     page: "tw",
     icon: "/assets/app-icons/tw-stocks-icon-128.webp?v=20261028",
     iconLarge: "/assets/app-icons/tw-stocks-icon.png",
     appId: "6768116538",
     ogImage: { en: "https://dappgo.com/og-brand-en.png", zh: "https://dappgo.com/og-brand-zh.png" },
     ogImageAlt: { en: "DappGo market research and automation", zh: "DappGo 市場研究與自動化" },
-    phone: { src: "/assets/screenshots/tw-stocks/dashboard-{lang}.jpg", width: 432, height: 960 },
+    phone: { srcset: "/assets/screenshots/tw-stocks/22/screen-{lang}", width: 660, height: 1434 },
     en: {
       brand: "TW Stocks",
       descriptor: "Taiwan Stock Market",
@@ -33,7 +33,7 @@ export const APPS = {
         ["Sector rotation and institutional flows", "A sector rotation map and institutional flows after the close."],
         ["Announcements and AI summary", "Company announcements and AI summary next to the data. Not real-time."]
       ],
-      shots: ["Today’s Taiwan market at a glance", "The trend in one chart", "Where prices sit", "Stock search with industry chips"]
+      shots: ["Changes in your watchlist come first", "Key levels on the price chart", "Is it in its usual range?", "Compare sectors over 5 days"]
     },
     zh: {
       brand: "TW Stocks",
@@ -48,21 +48,21 @@ export const APPS = {
         ["類股輪動與三大法人", "盤後查看類股輪動與三大法人籌碼。"],
         ["公開公告與 AI summary", "公開公告與 AI summary 和數據放在一起。非即時報價。"]
       ],
-      shots: ["台股今天一眼看懂", "走勢一張圖看完", "股價在估值區間的位置", "用產業標籤找股票"]
+      shots: ["自選有變化，排在最前", "價格圖上看關鍵價位", "估值在平常範圍嗎？", "近 5 天產業比一比"]
     }
   },
   "us-stocks": {
     store: "us-stocks",
     slug: "us-stocks",
     market: "us",
-    shots: "/assets/screenshots/us-stocks/store",
+    shots: "/assets/screenshots/us-stocks/22/store",
     page: "us",
     icon: "/assets/app-icons/us-stocks-icon-128.webp?v=20261028",
     iconLarge: "/assets/app-icons/us-stocks-icon.png",
     appId: "6768116546",
     ogImage: { en: "https://dappgo.com/og-brand-en.png", zh: "https://dappgo.com/og-brand-zh.png" },
     ogImageAlt: { en: "DappGo market research and automation", zh: "DappGo 市場研究與自動化" },
-    phone: { src: "/assets/screenshots/us-stocks/dashboard-{lang}.jpg", width: 432, height: 960 },
+    phone: { srcset: "/assets/screenshots/us-stocks/22/screen-{lang}", width: 660, height: 1434 },
     en: {
       brand: "US Stocks",
       descriptor: "AI Stock Signals",
@@ -76,7 +76,7 @@ export const APPS = {
         ["Sectors, holdings and filings", "An 11-sector heat map, institutional holdings, insider filings and options activity."],
         ["AI summary commentary", "Plain-language commentary next to daily closing data. Not real-time."]
       ],
-      shots: ["Today’s market at a glance", "The trend in one chart", "Where prices sit against the model range", "Stock search with industry chips"]
+      shots: ["Changes in your watchlist come first", "Key levels on the price chart", "Is it in its usual range?", "Compare sectors over 5 days"]
     },
     zh: {
       brand: "US Stocks",
@@ -91,21 +91,21 @@ export const APPS = {
         ["類股、持股與申報", "11 大類股熱圖、機構持股、內部人申報與選擇權動向。"],
         ["AI summary 解析", "以每日收盤資料為基礎的文字解析，非即時報價。"]
       ],
-      shots: ["今日市場一眼看懂", "走勢一張圖看完", "股價相對模型區間的位置", "用產業標籤找股票"]
+      shots: ["自選有變化，排在最前", "價格圖上看關鍵價位", "估值在平常範圍嗎？", "近 5 天產業比一比"]
     }
   },
   options: {
     store: "options-explorer",
     slug: "options",
     market: "options",
-    shots: "/assets/screenshots/options/store",
+    shots: "/assets/screenshots/options/22/store",
     page: "options",
     icon: "/assets/app-icons/options-icon-128.webp?v=20261028",
     iconLarge: "/assets/app-icons/options-icon.png",
     appId: "6768116720",
     ogImage: { en: "https://dappgo.com/og-options.png", zh: "https://dappgo.com/og-options.png" },
     ogImageAlt: { en: "Options Explorer by DappGo", zh: "DappGo Options Explorer" },
-    phone: { srcset: "/assets/screenshots/options/dashboard", width: 660, height: 1434 },
+    phone: { srcset: "/assets/screenshots/options/22/screen-{lang}", width: 660, height: 1434 },
     en: {
       brand: "Options Explorer",
       descriptor: "Option Chain",
@@ -119,7 +119,7 @@ export const APPS = {
         ["Greeks and implied volatility", "Delta, Theta and implied volatility next to each contract."],
         ["Model-ranked research", "Model-ranked research with AI-assisted notes. Read-only, no broker connection. Options carry substantial risk."]
       ],
-      shots: ["Options research, ready each day", "Ranked sell-put and sell-call research", "A chart for every ticker", "Put and call activity heat map"]
+      shots: ["Changes in your watchlist come first", "Key levels on the price chart", "Is it in its usual range?", "Puts, calls and expected moves"]
     },
     zh: {
       brand: "Options Explorer",
@@ -134,7 +134,7 @@ export const APPS = {
         ["希臘值與隱含波動率", "每個合約附 Delta、Theta 與隱含波動率。"],
         ["模型排名研究", "模型排名與 AI 輔助解讀。唯讀研究，不連接券商。選擇權風險高。"]
       ],
-      shots: ["每日選擇權研究", "賣出賣權／買權排行", "每檔標的都有走勢圖", "賣權與買權熱度"]
+      shots: ["自選有變化，排在最前", "價格圖上看關鍵價位", "估值在平常範圍嗎？", "Put、Call 和預期波動"]
     }
   }
 };
