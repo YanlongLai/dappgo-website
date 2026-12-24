@@ -175,7 +175,7 @@ ${jsonld}
     </script>
     <script type="application/ld+json">${JSON.stringify(faqJsonLd(APP_FAQ[app.slug][lang], url, lang)).replace(/</g, "\\u003c")}</script>
     <link rel="stylesheet" href="/assets/home/home.css?v=20261126-brand" />
-    <link rel="stylesheet" href="/assets/home/landing.css?v=20261203-faq" />
+    <link rel="stylesheet" href="/assets/home/landing.css?v=20261224-footer" />
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body class="landing">

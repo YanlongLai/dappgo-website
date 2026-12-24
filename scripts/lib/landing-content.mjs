@@ -38,7 +38,7 @@ export const APPS = {
     zh: {
       brand: "TW Stocks",
       descriptor: "台股訊號・盤後籌碼",
-      subtitle: "三大法人、類股輪動、AI 摘要，每日更新",
+      subtitle: "三大法人、產業強弱、AI 摘要，每日更新",
       kicker: "台股 · iOS 與 Android",
       title: "TW Stocks：台股訊號・盤後籌碼｜DappGo",
       description: "TW Stocks：100 檔台股與 5 檔 ETF 的盤後研究，含每日訊號、走勢圖、產業強弱、三大法人籌碼與 AI summary。非即時報價，僅供研究參考。",
@@ -66,7 +66,7 @@ export const APPS = {
     en: {
       brand: "US Stocks",
       descriptor: "AI Stock Signals",
-      subtitle: "Insider, 13F & sector rotation",
+      subtitle: "Insider, 13F & sector strength",
       kicker: "US stocks · iOS & Android",
       title: "US Stocks: AI Stock Signals, Insider & 13F | DappGo",
       description: "US Stocks: daily research on 44 reviewed US stocks and ETFs, with technical readings, charts, sector strength, holdings, insider filings and AI summary commentary.",
@@ -81,7 +81,7 @@ export const APPS = {
     zh: {
       brand: "US Stocks",
       descriptor: "美股訊號・AI 分析",
-      subtitle: "機構持股、內部人交易、產業輪動，每日更新",
+      subtitle: "機構持股、內部人交易、產業強弱，每日更新",
       kicker: "美股 · iOS 與 Android",
       title: "US Stocks：美股訊號・AI 分析｜DappGo",
       description: "US Stocks：44 檔精選美股與 ETF的每日研究，含技術面解讀、股價圖表、產業強弱、機構持股、內部人申報與 AI summary 解析。非即時報價，僅供研究參考。",
