@@ -87,6 +87,18 @@ export const APP_FAQ = {
       ["這是投資建議嗎？", `${ADVICE_ZH}選擇權風險高；排名、機率與年化報酬是模型估計，不是預測。`],
       ["怎麼移除廣告？", ADS_ZH]
     ]
+  },
+  "news-app": {
+    en: [
+      ["Where do the stories come from?", "Each card names its source. The summaries are written with AI."],
+      ["Is it free?", "Yes, with ads. A one-time purchase removes them."],
+      ["Will it send me notifications?", "Alerts are off by default. You decide."]
+    ],
+    zh: [
+      ["新聞從哪裡來？", "每張卡都標來源。摘要由 AI 整理。"],
+      ["要付費嗎？", "免費使用，含廣告；一次性購買即可移除廣告。"],
+      ["會一直跳通知嗎？", "通知預設關閉，要不要開由你決定。"]
+    ]
   }
 };
 

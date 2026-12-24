@@ -136,6 +136,55 @@ export const APPS = {
       ],
       shots: ["自選有變化，排在最前", "價格圖上看關鍵價位", "估值在平常範圍嗎？", "Put、Call 和預期波動"]
     }
+  },
+  "news-app": {
+    store: "news",
+    slug: "news-app",
+    page: "news",
+    category: "NewsApplication",
+    shots: "/assets/screenshots/news/20/store",
+    icon: "/assets/app-icons/news-icon-128.webp",
+    iconLarge: "/assets/app-icons/news-icon.png",
+    appId: "6824590051",
+    ogImage: { en: "https://dappgo.com/og-brand-en.png", zh: "https://dappgo.com/og-brand-zh.png" },
+    ogImageAlt: { en: "DappGo market research and automation", zh: "DappGo 市場研究與自動化" },
+    phone: { src: "/assets/screenshots/news/20/screen-{lang}-660.webp", width: 660, height: 1434 },
+    en: {
+      brand: "News Markets",
+      descriptor: "Stock news, one card at a time",
+      subtitle: "US and Taiwan stock news in short cards",
+      kicker: "News · iOS & Android",
+      title: "News Markets: US and Taiwan stock news in short cards | DappGo",
+      description: "News Markets shows US and Taiwan stock news as short cards with a trend chart and the name of the source.",
+      about: "Short AI summaries of US and Taiwan stock news, each with a trend chart and the name of the source. Information only.",
+      features: [
+        ["One card, one stock", "A short summary, the source and a trend chart. Swipe right to like, left to pass."],
+        ["US and Taiwan", "Switch between US and Taiwan stock news."],
+        ["Your week", "The stories you liked, together in one place."]
+      ],
+      shots: ["One card, one stock", "US and Taiwan stocks", "Flip for the trend", "Your week, sorted"],
+      featuresLede: "Cards, two markets and your week.",
+      moreLede: "Our research apps, one per market.",
+      ctaLede: "Free on iOS and Android, with ads."
+    },
+    zh: {
+      brand: "News Markets 新聞卡",
+      descriptor: "一次看一檔股票",
+      subtitle: "美股、台股新聞，短卡片看重點",
+      kicker: "新聞 · iOS 與 Android",
+      title: "News Markets 新聞卡：美股、台股新聞短卡片｜DappGo",
+      description: "News Markets 新聞卡用短卡片呈現美股與台股新聞，附走勢圖與來源名稱。",
+      about: "美股、台股新聞的 AI 短摘要，每張附走勢圖和來源名稱。僅供資訊參考。",
+      features: [
+        ["一張卡，一檔股票", "短摘要、來源和走勢圖在同一張卡上。右滑喜歡，左滑跳過。"],
+        ["美股與台股", "美股、台股新聞隨時切換。"],
+        ["我的一週", "按過喜歡的新聞收在一起。"]
+      ],
+      shots: ["一張卡，一檔股票", "美股與台股新聞", "翻面看走勢", "整理好的一週"],
+      featuresLede: "卡片、兩個市場，和你的一週。",
+      moreLede: "研究類 App，一個市場一個。",
+      ctaLede: "iOS 與 Android 免費下載，含廣告。"
+    }
   }
 };
 
