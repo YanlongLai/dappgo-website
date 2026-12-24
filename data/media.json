@@ -1720,6 +1720,12 @@
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
         {
+          "id": "hmDgxbuXTok",
+          "title": "台積電上漲，是美股反彈帶動嗎？",
+          "published_utc": "2026-12-24T13:45:28Z",
+          "kind": "short"
+        },
+        {
           "id": "zJ0yOi7Q1w4",
           "title": "第 12 集｜消息偏多，價格為何不跟？",
           "published_utc": "2026-12-24T13:09:15Z",
@@ -1802,12 +1808,6 @@
           "title": "第 11 集｜永續與題材：誰的漲勢是真的？",
           "published_utc": "2026-12-21T23:13:07Z",
           "kind": "video"
-        },
-        {
-          "id": "bs9YU-hoW8M",
-          "title": "研華衝歷史新高，題材在哪？",
-          "published_utc": "2026-12-21T13:45:36Z",
-          "kind": "short"
         }
       ]
     }
@@ -2080,6 +2080,12 @@
       }
     ],
     "zh": [
+      {
+        "id": "hmDgxbuXTok",
+        "title": "台積電上漲，是美股反彈帶動嗎？",
+        "published_utc": "2026-12-24T13:45:28Z",
+        "kind": "short"
+      },
       {
         "id": "DAPOpIYo8Zc",
         "title": "載板產值上修，金像電受惠了嗎？",
