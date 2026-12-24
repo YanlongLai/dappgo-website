@@ -7,12 +7,12 @@
       pageTitle: "DappGo — Daily US & Taiwan stock and options research",
       pageDescription: "Free daily research reports on US stocks, Taiwan stocks and US options. Read on the web or in DappGo’s iOS and Android apps, with news and market context.",
       skip: "Skip to content", homeLabel: "DappGo home", mainNav: "Main", socialNav: "Social", legalNav: "Legal and support",
-      briefLabel: "Today’s brief", briefFoot: "{n}/{n} reports verified · {h} headlines", topSetup: "Top setup", tapeLabel: "Five-day movers across markets", marketLabel: "Market",
+      briefLabel: "Today’s brief", briefFoot: "{n}/{n} reports verified · {h} headlines", tapeLabel: "Five-day movers across markets", marketLabel: "Market",
       switchLanguage: "切換至繁體中文", languageName: "中文",
       ogImageAlt: "DappGo market research and automation",
       expImageAlt: "Market claim verifier comparing a finance post with an SEC filing",
       coverage: "Coverage", reportDates: "Report dates", researchNote: "Research and education only; not investment advice.",
-      navPulse: "Today", navReports: "Reports", navGuides: "Guides", footReports: "Daily report archive", footGuides: "Guides and methodology", footAbout: "About DappGo", footEditorial: "Editorial policy", footContact: "Contact", navProducts: "Products", navNews: "News", navPodcast: "Podcast", footPodcast: "Podcast episodes", navBusiness: "For business",
+      navPulse: "Today", navReports: "Reports", navGuides: "Guides", navLearn: "Learn", footReports: "Daily report archive", footGuides: "Guides and methodology", footLearn: "Learn", footAbout: "About DappGo", footEditorial: "Editorial policy", footContact: "Contact", navProducts: "Products", navNews: "News", navPodcast: "Podcast", footPodcast: "Podcast episodes", navBusiness: "For business",
       kicker: "US stocks · Taiwan stocks · Options", heroA: "Your daily", heroB: "market brief.",
       heroLede: "Three reports every trading day: US stocks, Taiwan stocks and US options. Each one is checked, then published to the apps below. Today’s results are on this page.",
       agoMin: "{n} min ago", agoHour: "{n} h ago", updated: "updated {t}",
@@ -46,8 +46,7 @@
       mUs: "United States", mTw: "Taiwan", mOpt: "US options",
       nUs: "US Stocks", nTw: "Taiwan Stocks", nOpt: "Options Explorer",
       published: "Published", breadth: "Breadth", adv: "Adv/Dec", gainers: "5D leaders", losers: "5D laggards",
-      today: "Today’s leaders", todayDown: "Today’s laggards", ideas: "Top-scored setups",
-      sellPut: "Sell put", sellCall: "Sell call", exp: "exp", pop: "POP", ann: "ann.", iv: "IV",
+      today: "Today’s leaders", todayDown: "Today’s laggards", optLesson: "How to read the options report",
       open: "Open {name}", unavailable: "Today’s pulse could not be loaded. The apps below still have the latest report.",
       regime: { neutral: "Neutral", mixed: "Mixed", bullish: "Bullish", bearish: "Bearish", risk_on: "Risk-on", risk_off: "Risk-off" },
       ago: { m: "{n}m ago", h: "{n}h ago", d: "{n}d ago" }, moreOn: "{s} in News →", source: "Source",
@@ -64,19 +63,19 @@
       fTw1: "Taiwan market coverage", fTw2: "Local news and context", fTw3: "A daily research perspective",
       fNews1: "United States and Taiwan newsrooms", fNews2: "A clear timeline for each stock", fNews3: "Linked to the source and each stock",
       fMerge1: "Drop a number", fMerge2: "Combine to climb", fMerge3: "Find your next move",
-      liveEq: "{n} tickers · {regime}", liveOpt: "Top setup · {sym} {score}", liveNews: "{n} new headlines today", liveMerge: "On Google Play",
+      liveEq: "{n} tickers · {regime}", liveOpt: "{n} tickers today", liveNews: "{n} new headlines today", liveMerge: "On Google Play",
       sourceLine: "Pulse built {built} UTC from data.dappgo.com"
     },
     zh: {
       pageTitle: "DappGo｜每日美股、台股與美股選擇權研究",
       pageDescription: "DappGo 每日整理美股、台股與美股選擇權研究報告，提供市場概況、個股漲跌、選擇權策略與新聞來源連結。可透過網頁或 iOS、Android App 免費閱讀，內容僅供研究與學習參考，不構成投資建議。",
       skip: "跳至主要內容", homeLabel: "DappGo 首頁", mainNav: "主要導覽", socialNav: "社群", legalNav: "法律與支援",
-      briefLabel: "今日重點", briefFoot: "{n}/{n} 份報告已驗證 · {h} 則新聞", topSetup: "最高分策略", tapeLabel: "各市場五日漲跌", marketLabel: "市場",
+      briefLabel: "今日重點", briefFoot: "{n}/{n} 份報告已驗證 · {h} 則新聞", tapeLabel: "各市場五日漲跌", marketLabel: "市場",
       switchLanguage: "Switch to English", languageName: "EN",
       ogImageAlt: "DappGo 市場研究與自動化",
       expImageAlt: "Market claim verifier 對照財經貼文與 SEC 申報文件",
       coverage: "分析範圍", reportDates: "報告日期", researchNote: "僅供研究與學習參考，不構成投資建議。",
-      navPulse: "今日報告", navReports: "報告檔案", navGuides: "閱讀指南", footReports: "每日報告檔案庫", footGuides: "閱讀指南與方法", footAbout: "關於 DappGo", footEditorial: "編輯政策", footContact: "聯絡我們", navProducts: "產品", navNews: "新聞", navPodcast: "播客", footPodcast: "播客節目", navBusiness: "企業服務",
+      navPulse: "今日報告", navReports: "報告檔案", navGuides: "閱讀指南", navLearn: "學習", footReports: "每日報告檔案庫", footGuides: "閱讀指南與方法", footLearn: "學習", footAbout: "關於 DappGo", footEditorial: "編輯政策", footContact: "聯絡我們", navProducts: "產品", navNews: "新聞", navPodcast: "播客", footPodcast: "播客節目", navBusiness: "企業服務",
       kicker: "台股・美股・選擇權", heroA: "每天 5 分鐘，", heroB: "看懂市場。",
       heroLede: "每個交易日三份報告：美股、台股、美股選擇權。資料檢查無誤後才發布到下方的 App，這一頁就是今天的結果。",
       agoMin: "{n} 分鐘前", agoHour: "{n} 小時前", updated: "{t}更新",
@@ -110,8 +109,7 @@
       mUs: "美股", mTw: "台股", mOpt: "美股選擇權",
       nUs: "US Stocks", nTw: "Taiwan Stocks", nOpt: "Options Explorer",
       published: "發布於", breadth: "市場廣度", adv: "漲跌家數比", gainers: "5 日漲最多", losers: "5 日跌最多",
-      today: "今日漲最多", todayDown: "今日跌最多", ideas: "評分最高的策略",
-      sellPut: "賣出 Put", sellCall: "賣出 Call", exp: "到期", pop: "獲利機率", ann: "年化報酬", iv: "IV",
+      today: "今日漲最多", todayDown: "今日跌最多", optLesson: "如何閱讀選擇權報告",
       open: "打開 {name}", unavailable: "今天的報告暫時載入不了，下方 App 裡仍有最新內容。",
       regime: { neutral: "中性", mixed: "多空分歧", bullish: "偏多", bearish: "偏空", risk_on: "資金偏積極", risk_off: "避險情緒" },
       ago: { m: "{n} 分鐘前", h: "{n} 小時前", d: "{n} 天前" }, moreOn: "{s} 相關新聞 →", source: "來源",
@@ -128,7 +126,7 @@
       fTw1: "每天追蹤台股", fTw2: "在地新聞與市場脈絡", fTw3: "每天一份研究觀點",
       fNews1: "美股、台股新聞分開看", fNews2: "每檔股票的新聞時間軸", fNews3: "直接連到原文與個股頁",
       fMerge1: "放下數字", fMerge2: "合併、不斷升級", fMerge3: "想好下一步",
-      liveEq: "今日 {n} 檔 · {regime}", liveOpt: "今日最高分 · {sym} {score}", liveNews: "今天 {n} 則新新聞", liveMerge: "已在 Google Play 上架",
+      liveEq: "今日 {n} 檔 · {regime}", liveOpt: "今日 {n} 檔", liveNews: "今天 {n} 則新新聞", liveMerge: "已在 Google Play 上架",
       sourceLine: "資料更新於 {built} UTC · 來源 data.dappgo.com"
     }
   };
@@ -183,23 +181,26 @@
     function optionsCard() {
       const m = pulse.markets.options;
       const name = t().nOpt;
-      const ideas = m.ideas.map((i) => `<li><b>${esc(i.symbol)}</b><span>${esc(i.strategy === "sell_call" ? t().sellCall : t().sellPut)} $${esc(i.strike)} · ${esc(i.dte)}d</span><span class="score">${esc(i.score)}</span>
-        <small>${esc(t().exp)} ${esc(i.expiry)} · ${esc(t().pop)} ${esc(i.pop)}% · ${esc(t().iv)} ${esc(i.iv)}% · ${esc(t().ann)} ${esc(i.annualized)}%</small></li>`).join("");
+      // No strategy figures on the homepage (annualised return, win probability): a public lesson instead.
+      const lesson = `${lang === "zh" ? "/zh" : ""}/guides/how-to-read-the-options-report/`;
       return `<article class="card spot" data-market="options">${cardHead(t().mOpt, name, m, "options-explorer")}
-        <div><div class="movers"><div><h3>${esc(t().ideas)}</h3></div></div><ul class="ideas">${ideas}</ul></div>
+        <p class="one-liner"><a class="open-link" href="${lesson}">${esc(t().optLesson)} <span aria-hidden="true">→</span></a></p>
         <div class="movers">${moverList(t().today, m.gainers.slice(0, 3))}${moverList(t().todayDown, m.losers.slice(0, 3))}</div>
         <div class="card-actions"><a class="open-link" href="${esc(appUrl(m.web_url, lang))}">${esc(fill(t().open, { name }))} <span aria-hidden="true">↗</span></a>${storeLinks("options-explorer")}</div>
       </article>`;
     }
 
     function wireItem(n, i) {
-      const title = lang === "en" ? n.title.en || n.title.original : n.title.original;
+      // Owner 2026-12-22: Taiwan headlines keep their original Chinese on the English page (the machine translations read badly).
+      const keepOriginal = lang === "en" && n.market === "tw";
+      const title = lang === "en" && !keepOriginal ? n.title.en || n.title.original : n.title.original;
+      const titleLang = keepOriginal && /\p{Script=Han}/u.test(title) ? ' lang="zh-Hant"' : "";
       const label = /^\d+$/.test(n.symbol) && n.name && n.name !== n.symbol ? `${n.name} ${n.symbol}` : n.symbol;
       const media = n.image
         ? `<a class="wire-media" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="${esc(n.image.url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-symbol="${esc(n.symbol)}" data-label="${esc(label)}" /></a>`
         : `<div class="wire-media ph" aria-hidden="true"><b>${esc(label)}</b><em>${esc(n.source)}</em></div>`;
       return `<li class="spot${i === 0 && n.image ? " feature" : ""}" style="--i:${i}">${media}<div class="wire-body"><div class="wire-meta"><span class="wire-tag">${esc(n.symbol)}</span><span>${esc(n.name && n.name !== n.symbol ? n.name : "")}</span><span>·</span><time datetime="${esc(n.published_at_utc)}">${esc(fmtTime(n.published_at_utc))}</time></div>
-          <a class="wire-title" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>
+          <a class="wire-title"${titleLang} href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>
           <div class="wire-foot"><span>${esc(n.source)}</span><a href="${esc(n.news_url)}">${esc(fill(t().moreOn, { s: n.symbol }))}</a></div></div></li>`;
     }
 
@@ -360,11 +361,6 @@
       return `<li style="--i:${i}" data-market="${key}"><a href="${esc(appUrl(m.web_url, lang))}"><span class="brief-market">${esc(name)}<time datetime="${esc(m.report_date)}">${esc(m.report_date)}</time></span>`
         + `<span class="pill pill-${kind}">${esc(t().regime[m.regime] || m.regime || "—")}</span><span class="brief-fact">${breadth}</span><span class="brief-move">${move(m.gainers[0])}</span></a></li>`;
     });
-    const o = pulse.markets.options;
-    const best = o.ideas[0];
-    rows.push(`<li style="--i:2"><a href="${esc(appUrl(o.web_url, lang))}"><span class="brief-market">${esc(t().mOpt)}<time datetime="${esc(o.report_date)}">${esc(o.report_date)}</time></span>`
-      + `<span class="pill pill-neutral">${esc(t().topSetup)}</span><span class="brief-fact">${best ? `${esc(best.strategy === "sell_call" ? t().sellCall : t().sellPut)} $${esc(best.strike)} · ${esc(best.dte)}d` : ""}</span>`
-      + `<span class="brief-move">${best ? `<b>${esc(best.symbol)}</b> <span class="score">${esc(best.score)}</span>` : ""}</span></a></li>`);
     return rows;
   }
 
@@ -383,8 +379,8 @@
       const m = pulse.markets[key];
       set(key, fill(t().liveEq, { n: m.coverage?.covered ?? "—", regime: t().regime[m.regime] || m.regime || "—" }));
     }
-    const best = pulse.markets.options.ideas[0];
-    if (best) set("options", fill(t().liveOpt, { sym: best.symbol, score: best.score }));
+    // No strategy pick on the homepage: the options line says how many tickers were covered.
+    set("options", fill(t().liveOpt, { n: pulse.markets.options.coverage?.covered ?? "—" }));
     set("news", fill(t().liveNews, { n: pulse.news.length }));
   }
 
@@ -409,6 +405,20 @@
     selectMarket(market === "us" ? "tw" : "us", true);
   });
   document.addEventListener("error", imageFallback, true);
+  // Long video: build the player on the first click only; a modified click still opens YouTube.
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest?.("a[data-play]");
+    if (!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const frame = document.createElement("iframe");
+    frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(link.dataset.play)}?autoplay=1&rel=0`;
+    frame.title = link.dataset.title;
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allowFullscreen = true;
+    link.replaceWith(frame);
+    frame.focus();
+  });
   window.addEventListener("resize", moveInk);
   document.fonts?.ready.then(moveInk);
 

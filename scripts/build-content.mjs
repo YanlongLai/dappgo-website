@@ -8,7 +8,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { esc, localPath, ORIGIN, renderPage, UI } from "./lib/content-shell.mjs";
-import { PAGES } from "./lib/guides-content.mjs";
+import { learnConfig, learnLinks, LESSONS, PAGES, US_LESSONS } from "./lib/guides-content.mjs";
+import { coverPath, IN_APP_SCRIPT, renderHomeLearn, renderStory } from "./lib/story-render.mjs";
+import { replaceRegion } from "./lib/home-html.mjs";
 import { faqJsonLd } from "./lib/faq-content.mjs";
 import { renderLlmsFull } from "./lib/llms-full.mjs";
 import { renderDay, renderHub, renderMarketIndex } from "./lib/report-render.mjs";
@@ -37,6 +39,9 @@ export function loadRecords(base = root) {
   return byMarket;
 }
 
+// A heading in set lines: a line breaks only between the listed words, never inside one.
+const headingLines = (lines, lang) => lines.map((words) => `<span style="display:block">${words.map((w) => `<span style="display:inline-block">${esc(w)}</span>`).join(lang === "zh" ? "" : " ")}</span>`).join("");
+
 function guidePage(lang, page) {
   const c = page[lang];
   const p = (target) => localPath(lang, target);
@@ -44,13 +49,16 @@ function guidePage(lang, page) {
   const home = { name: ui.home, href: p("/") };
   const crumbs = page.section === "guides"
     ? page.hub ? [home, { name: ui.guides }] : [home, { name: ui.guides, href: p("/guides/") }, { name: c.h1 }]
-    : [home, { name: c.h1 }];
+    : [home, { name: c.crumb || c.h1 }];
   const head = `      <header class="doc-head">
-        <p class="doc-kicker">${esc(c.kicker)}</p>
-        <h1>${esc(c.h1)}</h1>
+${c.kicker ? `        <p class="doc-kicker">${esc(c.kicker)}</p>\n` : ""}        <h1${c.h1Lines ? ' class="lines"' : ""}>${c.h1Lines ? headingLines(c.h1Lines, lang) : esc(c.h1)}</h1>
         <p class="doc-lede">${esc(c.lede)}</p>
       </header>`;
-  const main = page.hub
+  const cards = c.cards && `      <ul class="learn-cards">
+${c.cards.map((l) => `        <li><a href="${p(l.path)}"><img src="${coverPath(l.slug)}" alt="" width="1200" height="630"><span>${esc(l.tag[lang])}</span><h2>${esc(l[lang][0])}</h2></a><p>${esc(l[lang][1])}</p></li>`).join("\n")}
+      </ul>
+      ${c.after && c.after(p)}`;
+  const main = cards ? cards : page.hub
     ? `      <ul class="link-list wide">
 ${c.items.map(([href, name, text]) => `        <li><a href="${p(href)}">${esc(name)}</a><p>${esc(text)}</p></li>`).join("\n")}
       </ul>
@@ -64,7 +72,8 @@ ${c.items.map(([href, name, text]) => `        <li><a href="${p(href)}">${esc(na
     : page.path === "/about/"
       ? [{ "@context": "https://schema.org", "@type": "Organization", name: "DappGo", url: ORIGIN, logo: `${ORIGIN}/icons/icon-512.png`, email: "admin@dappgo.com", founder: { "@type": "Person", name: "Yenlung Lai" }, address: { "@type": "PostalAddress", addressRegion: "CA", addressCountry: "US" }, sameAs: ["https://www.facebook.com/dappgo", "https://www.instagram.com/dappgo/", "https://www.threads.com/@dappgo", "https://www.linkedin.com/company/dappgo/", "https://www.youtube.com/@DappGo", "https://www.youtube.com/@DappGoTW", "https://www.crunchbase.com/organization/dappgo", "https://rss.dappgo.com/en/", "https://rss.dappgo.com/zh/", "https://www.instagram.com/dappgo_tw/"] }]
       : [];
-  return renderPage({ lang, path: page.path, title: c.title, description: c.description, section: page.section, ads: page.ads, ogType: page.updated ? "article" : "website", crumbs, body: `${head}\n${main}${updated}`, jsonld, generator: "build-content.mjs" });
+  const html = renderPage({ lang, path: page.path, title: c.title, description: c.description, section: page.section, ads: page.ads, ogType: page.updated ? "article" : "website", crumbs, body: `${head}\n${learnLinks(lang, main)}${updated}`, jsonld, generator: "build-content.mjs", extraCss: c.cards ? ["/assets/content/learn.css"] : [] });
+  return c.cards ? html.replace("</head>", `  ${IN_APP_SCRIPT}\n  </head>`) : html;
 }
 
 function sitemapEntry(enPath, lastmod, changefreq, priority) {
@@ -96,12 +105,17 @@ export function renderAll(byMarket = loadRecords(), media = loadMedia()) {
       const enPath = `/reports/${market}/${record.session_date}/`;
       for (const lang of LANGS) out.set(fileFor(lang, enPath), renderDay(lang, record, records[i - 1] || null, records[i + 1] || null, media));
     });
-    // Newest first, so crawlers meet fresh sessions early.
-    for (const record of [...records].reverse()) sitemap.push(sitemapEntry(`/reports/${market}/${record.session_date}/`, record.generated_at_utc.slice(0, 10), "never", "0.5"));
+    // Only the newest session is listed: older session pages are noindex (see dayIndexing in report-render.mjs).
+    const newest = records.at(-1);
+    sitemap.push(sitemapEntry(`/reports/${market}/${newest.session_date}/`, newest.generated_at_utc.slice(0, 10), "never", "0.5"));
   }
   for (const page of PAGES) {
     for (const lang of LANGS) out.set(fileFor(lang, page.path), guidePage(lang, page));
-    sitemap.push(sitemapEntry(page.path, page.updated || "2026-11-18", "monthly", page.section === "guides" ? "0.7" : "0.5"));
+    sitemap.push(sitemapEntry(page.path, page.updated || page.lastmod || "2026-11-18", "monthly", page.section === "guides" ? "0.7" : "0.5"));
+  }
+  for (const lesson of [...LESSONS, ...US_LESSONS]) {
+    for (const lang of LANGS) out.set(fileFor(lang, lesson.path), renderStory(lang, lesson));
+    sitemap.push(sitemapEntry(lesson.path, lesson.updated, "monthly", "0.7"));
   }
   return { pages: out, sitemapBlock: `${SITEMAP_START}\n${sitemap.join("\n")}\n${SITEMAP_END}` };
 }
@@ -164,6 +178,23 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (!fs.existsSync(llmsFile) || fs.readFileSync(llmsFile, "utf8") !== llms) {
     if (check) throw new Error("llms-full.txt is out of date; run node scripts/build-content.mjs");
     fs.writeFileSync(llmsFile, llms);
+    changed++;
+  }
+  // The homepage block that links the newest lessons.
+  for (const [lang, name] of [["en", "index.html"], ["zh", "zh/index.html"]]) {
+    const file = path.join(root, name);
+    const html = fs.readFileSync(file, "utf8");
+    const nextHtml = replaceRegion(html, "learn:home", renderHomeLearn(lang));
+    if (nextHtml === html) continue;
+    if (check) throw new Error(`${name} learn block is out of date; run node scripts/build-content.mjs`);
+    fs.writeFileSync(file, nextHtml);
+    changed++;
+  }
+  const learnFile = path.join(root, "assets/learn/learn.json");
+  const learn = `${JSON.stringify(learnConfig(), null, 1)}\n`;
+  if (!fs.existsSync(learnFile) || fs.readFileSync(learnFile, "utf8") !== learn) {
+    if (check) throw new Error("assets/learn/learn.json is out of date; run node scripts/build-content.mjs");
+    fs.writeFileSync(learnFile, learn);
     changed++;
   }
   const sitemapFile = path.join(root, "sitemap.xml");

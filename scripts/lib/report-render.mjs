@@ -2,9 +2,13 @@
 // Every sentence below is assembled from fields of the record; when a field is missing the sentence or
 // section is dropped. Nothing is forecast and no number is rounded beyond display precision.
 import { esc, localPath, ORIGIN, renderPage, UI } from "./content-shell.mjs";
+import { LEARN_URLS, LESSONS } from "./guides-content.mjs";
 import { reportMediaSection } from "./media-render.mjs";
 
 const GENERATOR = "build-content.mjs";
+// Only the newest session of a market (no next record) is indexable and carries ad code. An older page keeps its
+// content and links but is "noindex, follow" and ad-free; the daily build rewrites it when a newer session arrives.
+const dayIndexing = (next) => (next ? { robots: "noindex, follow", ads: false } : { ads: true });
 const L = (lang, en, zh) => (lang === "zh" ? zh : en);
 const has = (v) => typeof v === "number" && Number.isFinite(v);
 const nf = (v, digits = 2, min = 0) => (has(v) ? v.toLocaleString("en-US", { minimumFractionDigits: min, maximumFractionDigits: digits }) : "—");
@@ -125,6 +129,16 @@ function pager(lang, market, prev, next) {
   return `      <nav class="pager" aria-label="${esc(L(lang, "Other sessions", "其他交易日"))}">${older}${all}${newer}</nav>`;
 }
 
+// Attribution the open-data licence asks for on pages that use the TAIEX history (data.gov.tw/dataset/11755).
+// The Chinese statement stays word for word on both languages.
+const LICENSE_URL = "https://data.gov.tw/license";
+const taiexAttribution = (lang) => `      <div class="note">${lang === "zh" ? "" : `
+        <p>Taiwan weighted index (TAIEX) history: open data from the Securities and Futures Bureau, used under Taiwan's Open Government Data License.</p>`}
+        <p lang="zh-Hant">金融監督管理委員會證券期貨局 2026 發行量加權股價指數歷史資料<br />
+        此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。<br />
+        政府資料開放授權條款：<a href="${LICENSE_URL}" rel="license">${LICENSE_URL}</a></p>
+      </div>`;
+
 function aboutSection(lang, record) {
   const m = MARKETS[record.market];
   const p = (target) => localPath(lang, target);
@@ -141,7 +155,7 @@ ${paras([
     `Read <a href="${p(`/guides/${guide}/`)}">how to read this report</a>, <a href="${p("/guides/how-dappgo-computes-signals/")}">how the signals are computed</a> and the <a href="${p("/guides/glossary/")}">glossary</a>. The live report, with charts and per-ticker detail, is in the <a href="${p(m.app)}">app</a>. Found an error? See the <a href="${p("/editorial-policy/")}">corrections policy</a>.`,
     `延伸閱讀：<a href="${p(`/guides/${guide}/`)}">如何閱讀這份報告</a>、<a href="${p("/guides/how-dappgo-computes-signals/")}">訊號計算方式</a>與<a href="${p("/guides/glossary/")}">名詞解釋</a>。含圖表與個股細節的即時報告可在 <a href="${p(m.app)}">App</a> 閱讀。發現錯誤？請見<a href="${p("/editorial-policy/")}">更正政策</a>。`
   )
-])}`;
+])}${record.market === "tw" ? `\n${taiexAttribution(lang)}` : ""}`;
 }
 
 function article(lang, record, headline, description) {
@@ -303,6 +317,10 @@ function equityAnalysis(lang, record, prev) {
   return out;
 }
 
+// Lesson links, on the newest session only so that older pages do not change. The institutions lesson is Taiwan data.
+const lessonLinks = (lang, market) => `      <p>${L(lang, "Lessons on these indicators: ", "看懂這些指標：")}${LESSONS.filter((l) => market === "tw" || l.slug !== "institutions")
+  .map((l) => `<a href="${LEARN_URLS[l.slug][lang]}">${esc(l.tag[lang])}</a>`).join(L(lang, ", ", "、"))}</p>\n`;
+
 export function renderEquityDay(lang, record, prev, next, media = null) {
   const market = record.market;
   const m = MARKETS[market];
@@ -399,10 +417,10 @@ ${extra}
       <h2>${L(lang, `All ${b.n} tracked tickers`, `全部 ${b.n} 檔追蹤標的`)}</h2>
 ${paras([L(lang, `Grouped by sector, in the order of the sector table above; each sector is sorted by one-day move. Tap a sector to open it. “Signals” means a ticker that appears in the mean-reversion screen or the momentum extremes above. The 5-day and 30-day columns are the price changes carried in the report.`, `依類股分組，順序同上方類股表，各類股內依單日漲跌幅排序。點一下類股即可展開。「有訊號」指出現在上方均值回歸篩選或動能極端值的標的。5 日與 30 日欄位為報告所載的價格變動。`)])}
 ${tickerList(lang, market, record, sorted, new Set([...record.screen.map((x) => x.s), ...extremes.map((x) => x.s)]), priceHead)}
-${reportMediaSection(media, lang, market, record.session_date, record.tickers.map((r) => r.s))}${aboutSection(lang, record)}
+${reportMediaSection(media, lang, market, record.session_date, record.tickers.map((r) => r.s))}${next ? "" : lessonLinks(lang, market)}${aboutSection(lang, record)}
 ${pager(lang, market, prev, next)}`;
 
-  return renderPage({ lang, path: dayPath(market, record.session_date), title, description, section: "reports", crumbs: crumbsFor(lang, market, record.session_date), body, ads: true, jsonld: [article(lang, record, title.replace(/ \| DappGo$|｜DappGo$/, ""), description)], generator: GENERATOR });
+  return renderPage({ lang, path: dayPath(market, record.session_date), title, description, section: "reports", crumbs: crumbsFor(lang, market, record.session_date), body, ...dayIndexing(next), jsonld: [article(lang, record, title.replace(/ \| DappGo$|｜DappGo$/, ""), description)], generator: GENERATOR });
 }
 
 // ───────────────────────── options ─────────────────────────
@@ -527,7 +545,7 @@ ${table(L(lang, "Five largest gains and five largest losses among the tracked un
 ${backtest}
 ${aboutSection(lang, record)}
 ${pager(lang, "options", prev, next)}`;
-  return renderPage({ lang, path: dayPath("options", record.session_date), title, description, section: "reports", crumbs: crumbsFor(lang, "options", record.session_date), body, ads: true, jsonld: [article(lang, record, title.replace(/ \| DappGo$|｜DappGo$/, ""), description)], generator: GENERATOR });
+  return renderPage({ lang, path: dayPath("options", record.session_date), title, description, section: "reports", crumbs: crumbsFor(lang, "options", record.session_date), body, ...dayIndexing(next), jsonld: [article(lang, record, title.replace(/ \| DappGo$|｜DappGo$/, ""), description)], generator: GENERATOR });
 }
 
 export const renderDay = (lang, record, prev, next, media = null) => (record.market === "options" ? renderOptionsDay(lang, record, prev, next) : renderEquityDay(lang, record, prev, next, media));
@@ -611,7 +629,7 @@ export function renderMarketIndex(lang, market, records) {
 ${paras(MARKET_INTRO[market][lang].map(esc))}
 ${paras([L(lang, `New to the report? Start with <a href="${p(`/guides/${guide}/`)}">how to read it</a> and <a href="${p("/guides/how-dappgo-computes-signals/")}">how the signals are computed</a>.`, `第一次閱讀？先看<a href="${p(`/guides/${guide}/`)}">如何閱讀這份報告</a>與<a href="${p("/guides/how-dappgo-computes-signals/")}">訊號計算方式</a>。`)])}
       <h2>${L(lang, "Sessions", "交易日列表")}</h2>
-${table(null, head, rows)}`;
+${table(null, head, rows)}${market === "tw" ? `\n${taiexAttribution(lang)}` : ""}`;
   return renderPage({ lang, path: `/reports/${market}/`, title, description, section: "reports", ogType: "website", crumbs: crumbsFor(lang, market), body, generator: GENERATOR });
 }
 

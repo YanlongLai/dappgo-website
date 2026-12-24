@@ -7,9 +7,66 @@
       "spotify": "https://open.spotify.com/show/2iYrfZJ93IDUMTUwZDUCsS",
       "tunein": "https://tunein.com/radio/p4879003",
       "title": "DappGo US Stocks Podcast",
-      "description": "Every Monday and Thursday, about 7 minutes on what US stock headlines said and what prices actually did. We tell the story, check it against the numbers, and leave price levels to check next time. The next episode opens by scoring them, hits and misses alike. Headlines are loud. Numbers are honest. Narrated with an AI voice; every number is checked against DappGo data. For information only, not investment advice.",
+      "description": "Every Monday and Thursday, about 7 minutes on what US stock headlines said and what prices actually did. We tell the story, check it against the numbers, and leave price levels to check next time. The next episode comes back to them and says where prices actually closed. Headlines are loud. Numbers are honest. Narrated with an AI voice; every number is checked against DappGo data. For information only, not investment advice.",
       "cover": "https://rss.dappgo.com/en/cover.png",
       "episodes": [
+        {
+          "slug": "2026-12-24",
+          "number": 11,
+          "title": "Ep 11 · Stories versus prices: who leads?",
+          "short_title": "Stories versus prices: who leads?",
+          "description": "Episode 11, covering Dec 21 (Mon) to Dec 23 (Wed). Stories versus prices: who leads? 4 stories: “Does a top-picks list move a stock?”, “Why do story and price disagree?”, “Can a loud warning and a bounce coexist?”, “Does an analyst note change much?”. Next time we check: For Meta Platforms, we will watch whether it closes below its 20-day average of $665.73. For Oracle, we will watch whether it closes below its 20-day average of $107.25. For Duke Energy, we will watch whether it closes above its 20-day average of $128.76. For information only, not investment advice. New episodes every Monday and Thursday: follow to hear how these levels turn out.",
+          "lede": "Vistra climbed +5.9% over the period, while the Direxion Daily Semiconductor Bull fund fell -11.5%. Meanwhile Meta Platforms gained +2.5% and Oracle slipped -2.2%.",
+          "covers": "Covers Mon Dec 21 to Wed Dec 23",
+          "published_utc": "2026-12-24T13:02:46Z",
+          "duration_s": 402,
+          "audio": "https://rss.dappgo.com/en/episodes/2026-12-24.mp3",
+          "audio_bytes": 6427838,
+          "cover": "https://rss.dappgo.com/en/episodes/2026-12-24.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "Opening"
+            },
+            {
+              "t": "01:26",
+              "s": 86,
+              "name": "Does a top-picks list move a stock?"
+            },
+            {
+              "t": "02:20",
+              "s": 140,
+              "name": "Why do story and price disagree?"
+            },
+            {
+              "t": "03:14",
+              "s": 194,
+              "name": "Can a loud warning and a bounce coexist?"
+            },
+            {
+              "t": "04:04",
+              "s": 244,
+              "name": "Does an analyst note change much?"
+            },
+            {
+              "t": "04:52",
+              "s": 292,
+              "name": "Where stories and prices part ways"
+            }
+          ],
+          "checks": {
+            "last": null,
+            "next": {
+              "head": "Next time we check (Mon Dec 28)",
+              "items": [
+                "For Meta Platforms, we will watch whether it closes below its 20-day average of $665.73.",
+                "For Oracle, we will watch whether it closes below its 20-day average of $107.25.",
+                "For Duke Energy, we will watch whether it closes above its 20-day average of $128.76."
+              ]
+            }
+          }
+        },
         {
           "slug": "2026-12-17",
           "number": 10,
@@ -790,9 +847,76 @@
       "spotify": "https://open.spotify.com/show/5qoipAJSyD0PS6WMmXWiIU",
       "tunein": "https://tunein.com/radio/p4879004",
       "title": "DappGo 台股播客",
-      "description": "每週一、四，用約 7 分鐘把這幾天的台股新聞和數字對一遍：先講發生什麼事，再看股價怎麼走，最後留下下次要對答案的價位。下一集開頭公開打分數，說中、沒說中都照講。新聞很吵，數字很誠實。本節目使用 AI 合成語音朗讀，所有數字都經過 DappGo 資料核對。內容僅供參考，非投資建議。",
+      "description": "每週一、四，用約 7 分鐘把這幾天的台股新聞和數字對一遍：先講發生什麼事，再看股價怎麼走，最後留下下次要對答案的價位。下一集回來看：後來收在哪裡，跟當時說的一不一樣。新聞很吵，數字很誠實。本節目使用 AI 合成語音朗讀，所有數字都經過 DappGo 資料核對。內容僅供參考，非投資建議。",
       "cover": "https://rss.dappgo.com/zh/cover.png",
       "episodes": [
+        {
+          "slug": "2026-12-24",
+          "number": 12,
+          "title": "第 12 集｜消息偏多，價格為何不跟？",
+          "short_title": "消息偏多，價格為何不跟？",
+          "description": "第 12 集，涵蓋 12 月 21 日（週一）到 12 月 23 日（週三）。消息偏多，價格為何不跟？5 則新聞：「藥華藥的授權，漲勢有底氣？」、「欣興買回庫藏股，下跌停得住嗎？」、「題材很美，股價跟上了嗎？」、「好消息之後，為何還是負的？」、「機器人商機，研華漲勢有底嗎？」。下次要對答案的事：欣興要看收盤能不能站回 20 日均線 665.45 元。台達電則看收盤能不能站回 20 日均線 1,070.25 元。研華則看收盤會不會跌破 20 日均線 676.75 元。內容僅供參考，非投資建議。每週一、四更新，訂閱就能在下一集開頭一起對答案。",
+          "lede": "這幾天的股價很分歧，有的漲得很兇，有的跌得很重。真的假的，舉個例子吧？",
+          "covers": "涵蓋 12/21（一）到 12/23（三）",
+          "published_utc": "2026-12-24T12:00:16Z",
+          "duration_s": 392,
+          "audio": "https://rss.dappgo.com/zh/episodes/2026-12-24.mp3",
+          "audio_bytes": 6276119,
+          "cover": "https://rss.dappgo.com/zh/episodes/2026-12-24.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "開場"
+            },
+            {
+              "t": "01:04",
+              "s": 64,
+              "name": "上次的答案"
+            },
+            {
+              "t": "01:36",
+              "s": 96,
+              "name": "藥華藥的授權，漲勢有底氣？"
+            },
+            {
+              "t": "02:03",
+              "s": 123,
+              "name": "欣興買回庫藏股，下跌停得住嗎？"
+            },
+            {
+              "t": "02:45",
+              "s": 165,
+              "name": "題材很美，股價跟上了嗎？"
+            },
+            {
+              "t": "03:24",
+              "s": 204,
+              "name": "好消息之後，為何還是負的？"
+            },
+            {
+              "t": "04:05",
+              "s": 245,
+              "name": "機器人商機，研華漲勢有底嗎？"
+            },
+            {
+              "t": "04:45",
+              "s": 285,
+              "name": "這幾天的重點整理"
+            }
+          ],
+          "checks": {
+            "last": null,
+            "next": {
+              "head": "下一集要對答案（12/28 週一）",
+              "items": [
+                "欣興要看收盤能不能站回 20 日均線 665.45 元。",
+                "台達電則看收盤能不能站回 20 日均線 1,070.25 元。",
+                "研華則看收盤會不會跌破 20 日均線 676.75 元。"
+              ]
+            }
+          }
+        },
         {
           "slug": "2026-12-21",
           "number": 11,
@@ -1499,6 +1623,42 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "yi4kBmcobCg",
+          "title": "Ep 11 · Stories versus prices: who leads?",
+          "published_utc": "2026-12-24T13:10:56Z",
+          "kind": "video"
+        },
+        {
+          "id": "Yo6_dTx4Gs0",
+          "title": "Citi picks Meta, yet shares dipped",
+          "published_utc": "2026-12-24T02:30:26Z",
+          "kind": "short"
+        },
+        {
+          "id": "mxmXFIqsFAM",
+          "title": "Nvidia AI chips went missing at a Foxconn unit. Where did they go?",
+          "published_utc": "2026-12-23T02:25:40Z",
+          "kind": "video"
+        },
+        {
+          "id": "GjX0UCiw41Y",
+          "title": "Tech down 5%, so what is dragging it?",
+          "published_utc": "2026-12-22T20:30:32Z",
+          "kind": "short"
+        },
+        {
+          "id": "XD-WPI_quZY",
+          "title": "Nvidia falls as Congress passes chip law",
+          "published_utc": "2026-12-22T17:00:33Z",
+          "kind": "short"
+        },
+        {
+          "id": "h4cmAJO6amE",
+          "title": "Anthropic fell 4% after a record close",
+          "published_utc": "2026-12-22T14:30:28Z",
+          "kind": "short"
+        },
+        {
           "id": "zjOHJiXNfKI",
           "title": "What is really driving Tesla's rally?",
           "published_utc": "2026-12-22T02:30:39Z",
@@ -1551,42 +1711,6 @@
           "title": "What is behind Intel's chip slide?",
           "published_utc": "2026-12-19T02:30:37Z",
           "kind": "short"
-        },
-        {
-          "id": "mjh5PFx01Q8",
-          "title": "Oracle's cloud boom meets a cash burn",
-          "published_utc": "2026-12-18T23:30:38Z",
-          "kind": "short"
-        },
-        {
-          "id": "g-_8nlM2LrU",
-          "title": "Nvidia: why the rally after Congress?",
-          "published_utc": "2026-12-18T20:30:44Z",
-          "kind": "short"
-        },
-        {
-          "id": "3H7NF2qrx0g",
-          "title": "Microsoft rebounds, yet doubts linger",
-          "published_utc": "2026-12-18T14:30:19Z",
-          "kind": "short"
-        },
-        {
-          "id": "BcLsXPNz5KQ",
-          "title": "Oracle: build-out funded, shares climb",
-          "published_utc": "2026-12-18T02:30:28Z",
-          "kind": "short"
-        },
-        {
-          "id": "lIMxE3npAk4",
-          "title": "Microsoft withheld a Copilot figure",
-          "published_utc": "2026-12-17T23:30:34Z",
-          "kind": "short"
-        },
-        {
-          "id": "zFvrPj55m-s",
-          "title": "Anthropic rises on Nvidia chip deal buzz",
-          "published_utc": "2026-12-17T20:30:33Z",
-          "kind": "short"
         }
       ]
     },
@@ -1595,6 +1719,72 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "zJ0yOi7Q1w4",
+          "title": "第 12 集｜消息偏多，價格為何不跟？",
+          "published_utc": "2026-12-24T13:09:15Z",
+          "kind": "video"
+        },
+        {
+          "id": "DAPOpIYo8Zc",
+          "title": "載板產值上修，金像電受惠了嗎？",
+          "published_utc": "2026-12-24T10:45:30Z",
+          "kind": "short"
+        },
+        {
+          "id": "7ETwKJYhKE8",
+          "title": "中華電助醫院節能，股價仍走弱",
+          "published_utc": "2026-12-24T02:15:20Z",
+          "kind": "short"
+        },
+        {
+          "id": "bknz166OB3M",
+          "title": "投信賣、外資買，華南金逆勢收紅",
+          "published_utc": "2026-12-24T01:45:32Z",
+          "kind": "short"
+        },
+        {
+          "id": "yvQ9zJPcC9k",
+          "title": "欣興庫藏股完成，股價為何收黑？",
+          "published_utc": "2026-12-23T15:35:30Z",
+          "kind": "short"
+        },
+        {
+          "id": "_wNxjyPIROQ",
+          "title": "智邦澄清列管爭議，股價卻重挫",
+          "published_utc": "2026-12-23T13:45:37Z",
+          "kind": "short"
+        },
+        {
+          "id": "k5vhuiVnrjA",
+          "title": "國巨遇資安事件，股價為何收黑？",
+          "published_utc": "2026-12-23T02:15:38Z",
+          "kind": "short"
+        },
+        {
+          "id": "zPNcLALWEOc",
+          "title": "林百里收到退休信，廣達怎麼走？",
+          "published_utc": "2026-12-23T01:45:26Z",
+          "kind": "short"
+        },
+        {
+          "id": "x-SSF5zbFwY",
+          "title": "鴻海倉庫少了一批 AI 晶片，它們去了哪裡？",
+          "published_utc": "2026-12-22T20:05:29Z",
+          "kind": "video"
+        },
+        {
+          "id": "C9nSWSR8Pgs",
+          "title": "台積電與南亞科：賣壓從哪來？",
+          "published_utc": "2026-12-22T13:45:32Z",
+          "kind": "short"
+        },
+        {
+          "id": "mlA_Cx0W36k",
+          "title": "新代攻漲停，外資卻在賣",
+          "published_utc": "2026-12-22T10:45:39Z",
+          "kind": "short"
+        },
         {
           "id": "Sjcsf90XA30",
           "title": "藥華藥收高，授權還是藥證推的？",
@@ -1618,78 +1808,36 @@
           "title": "研華衝歷史新高，題材在哪？",
           "published_utc": "2026-12-21T13:45:36Z",
           "kind": "short"
-        },
-        {
-          "id": "PNtsz5Ler3o",
-          "title": "台股震盪，台灣50人氣不減",
-          "published_utc": "2026-12-21T10:45:32Z",
-          "kind": "short"
-        },
-        {
-          "id": "BrdJC8ZCXsY",
-          "title": "華碩轉單歐美，這週漲多少？",
-          "published_utc": "2026-12-21T02:15:27Z",
-          "kind": "short"
-        },
-        {
-          "id": "qM5pCphvkdE",
-          "title": "第一金：回落是大盤拖累嗎？",
-          "published_utc": "2026-12-21T01:45:28Z",
-          "kind": "short"
-        },
-        {
-          "id": "VeDYVW5hpIM",
-          "title": "鴻海旗下公司下市，股民為何不走？",
-          "published_utc": "2026-12-20T13:45:44Z",
-          "kind": "short"
-        },
-        {
-          "id": "wPv3XERNqK8",
-          "title": "葉培城回應轉運風波，技嘉受關注",
-          "published_utc": "2026-12-20T10:45:26Z",
-          "kind": "short"
-        },
-        {
-          "id": "ZUcNbIiG7ik",
-          "title": "華南金：資金回流，股價在等什麼？",
-          "published_utc": "2026-12-19T10:45:34Z",
-          "kind": "short"
-        },
-        {
-          "id": "uMOxeh7nWU8",
-          "title": "南亞科新廠裝機，股價卻收黑",
-          "published_utc": "2026-12-18T13:45:43Z",
-          "kind": "short"
-        },
-        {
-          "id": "oaEv31VE4K8",
-          "title": "瑞昱靠機器人題材，漲幅有多大？",
-          "published_utc": "2026-12-18T10:45:38Z",
-          "kind": "short"
-        },
-        {
-          "id": "zM9XZG78ldQ",
-          "title": "欣興說到做到護盤，股價單日大漲",
-          "published_utc": "2026-12-18T02:15:23Z",
-          "kind": "short"
-        },
-        {
-          "id": "DJ-7MUdOBws",
-          "title": "鴻海晶片傳遭竊，股價卻漲了",
-          "published_utc": "2026-12-18T01:45:33Z",
-          "kind": "short"
-        },
-        {
-          "id": "KdFGlf24Mbg",
-          "title": "微軟算力傳退租，股價卻反彈",
-          "published_utc": "2026-12-18T00:30:38Z",
-          "kind": "short"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "Yo6_dTx4Gs0",
+        "title": "Citi picks Meta, yet shares dipped",
+        "published_utc": "2026-12-24T02:30:26Z",
+        "kind": "short"
+      },
+      {
+        "id": "GjX0UCiw41Y",
+        "title": "Tech down 5%, so what is dragging it?",
+        "published_utc": "2026-12-22T20:30:32Z",
+        "kind": "short"
+      },
+      {
+        "id": "XD-WPI_quZY",
+        "title": "Nvidia falls as Congress passes chip law",
+        "published_utc": "2026-12-22T17:00:33Z",
+        "kind": "short"
+      },
+      {
+        "id": "h4cmAJO6amE",
+        "title": "Anthropic fell 4% after a record close",
+        "published_utc": "2026-12-22T14:30:28Z",
+        "kind": "short"
+      },
       {
         "id": "zjOHJiXNfKI",
         "title": "What is really driving Tesla's rally?",
@@ -1932,6 +2080,60 @@
       }
     ],
     "zh": [
+      {
+        "id": "DAPOpIYo8Zc",
+        "title": "載板產值上修，金像電受惠了嗎？",
+        "published_utc": "2026-12-24T10:45:30Z",
+        "kind": "short"
+      },
+      {
+        "id": "7ETwKJYhKE8",
+        "title": "中華電助醫院節能，股價仍走弱",
+        "published_utc": "2026-12-24T02:15:20Z",
+        "kind": "short"
+      },
+      {
+        "id": "bknz166OB3M",
+        "title": "投信賣、外資買，華南金逆勢收紅",
+        "published_utc": "2026-12-24T01:45:32Z",
+        "kind": "short"
+      },
+      {
+        "id": "yvQ9zJPcC9k",
+        "title": "欣興庫藏股完成，股價為何收黑？",
+        "published_utc": "2026-12-23T15:35:30Z",
+        "kind": "short"
+      },
+      {
+        "id": "_wNxjyPIROQ",
+        "title": "智邦澄清列管爭議，股價卻重挫",
+        "published_utc": "2026-12-23T13:45:37Z",
+        "kind": "short"
+      },
+      {
+        "id": "k5vhuiVnrjA",
+        "title": "國巨遇資安事件，股價為何收黑？",
+        "published_utc": "2026-12-23T02:15:38Z",
+        "kind": "short"
+      },
+      {
+        "id": "zPNcLALWEOc",
+        "title": "林百里收到退休信，廣達怎麼走？",
+        "published_utc": "2026-12-23T01:45:26Z",
+        "kind": "short"
+      },
+      {
+        "id": "C9nSWSR8Pgs",
+        "title": "台積電與南亞科：賣壓從哪來？",
+        "published_utc": "2026-12-22T13:45:32Z",
+        "kind": "short"
+      },
+      {
+        "id": "mlA_Cx0W36k",
+        "title": "新代攻漲停，外資卻在賣",
+        "published_utc": "2026-12-22T10:45:39Z",
+        "kind": "short"
+      },
       {
         "id": "Sjcsf90XA30",
         "title": "藥華藥收高，授權還是藥證推的？",

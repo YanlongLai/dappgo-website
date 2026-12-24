@@ -1,7 +1,7 @@
 // llms-full.txt: overview, products, FAQ and policy as one plain-text file, built from the same
 // sources as the pages (guides-content, faq-content, landing-content) so it cannot drift from them.
 // English only; it carries no daily figures.
-import { PAGES } from "./guides-content.mjs";
+import { learnLinks, PAGES } from "./guides-content.mjs";
 import { APP_FAQ } from "./faq-content.mjs";
 import { APPS, DISCLAIMER } from "./landing-content.mjs";
 
@@ -22,7 +22,7 @@ export function toText(html) {
 function page(path) {
   const found = PAGES.find((p) => p.path === path);
   if (!found) throw new Error(`llms-full: no page ${path}`);
-  return `## ${found.en.h1}\n\nSource: ${ORIGIN}${path}\n\n${found.en.lede}\n\n${toText(found.en.body((href) => href))}`;
+  return `## ${found.en.h1}\n\nSource: ${ORIGIN}${path}\n\n${found.en.lede}\n\n${toText(learnLinks("en", found.en.body((href) => href)))}`;
 }
 
 export function renderLlmsFull() {

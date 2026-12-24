@@ -32,20 +32,8 @@
     <link rel="preload" href="/assets/home/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="google-adsense-account" content="ca-pub-7851819017318644" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7851819017318644" crossorigin="anonymous"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-C9K7KCERPP");
-      window.addEventListener("load", function () {
-        var script = document.createElement("script");
-        script.async = true;
-        script.src = "https://www.googletagmanager.com/gtag/js?id=G-C9K7KCERPP";
-        document.head.appendChild(script);
-      });
-    </script>
+    <script src="/assets/analytics.js?v=20261223" defer></script>
+    <script src="/assets/go-links.js?v=20261223" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://dappgo.com/zh/"},{"@type":"ListItem","position":2,"name":"閱讀指南","item":"https://dappgo.com/zh/guides/"},{"@type":"ListItem","position":3,"name":"如何閱讀每日股票報告","item":"https://dappgo.com/zh/guides/how-to-read-the-daily-stock-report/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"如何閱讀每日股票報告","description":"逐段說明 DappGo 美股與台股每日報告：市場環境、市場廣度、類股溫度、漲跌幅最大個股、RSI 極端值與均值回歸篩選。","inLanguage":"zh-Hant","dateModified":"2026-11-18","datePublished":"2026-11-18","mainEntityOfPage":"https://dappgo.com/zh/guides/how-to-read-the-daily-stock-report/","author":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com/zh/about/"},"publisher":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com"}}</script>
     <link rel="stylesheet" href="/assets/home/home.css?v=20261210-links" />
@@ -61,6 +49,7 @@
         <nav class="nav" aria-label="Main">
           <a href="/zh/reports/">每日報告</a>
           <a href="/zh/guides/" aria-current="page">閱讀指南</a>
+          <a href="/zh/learn/">學習</a>
           <a href="/zh/podcast/">播客</a>
           <a href="/zh/#products">App</a>
           <a href="/zh/about/">關於</a>
@@ -102,6 +91,7 @@
 
       <h2>動能極端值</h2>
       <p>這一段列出 14 日 RSI 在 30 以下或 70 以上的標的，並附上價格與 20 日均線的乖離，以及在 52 週區間中的位置。RSI 低於 30 代表過去十四個交易日賣壓居多，常被稱為「超賣」，聽起來像是該反彈了。其實未必。在持續下跌的走勢中，RSI 可以連續幾週低於 30。這份清單的用途是找出壓力集中在哪裡，再搭配 52 週位置，判斷股價是貼近區間底部，還是只是在高檔降溫。</p>
+      <p>想用真實股價看一次，請讀<a href="/zh/learn/rsi/">台積電跌到「超賣」，可以撿便宜嗎？</a></p>
 
       <h2>均值回歸篩選</h2>
       <p>篩選最多列出三檔同時符合四項條件的標的：價格低於 20 日均線、RSI 介於 30 至 55、動能出現轉強的初步跡象，以及波動相對於追蹤範圍不算高。符合者再依分數排序，頁面會列出每一檔符合的條件。</p>
@@ -133,6 +123,7 @@
         <div>
           <h2>閱讀指南</h2>
           <nav aria-label="閱讀指南">
+            <a href="/zh/learn/">學習</a>
             <a href="/zh/guides/how-to-read-the-daily-stock-report/">如何閱讀每日股票報告</a>
             <a href="/zh/guides/how-to-read-the-options-report/">如何閱讀選擇權報告</a>
             <a href="/zh/guides/how-dappgo-computes-signals/">DappGo 訊號怎麼算</a>

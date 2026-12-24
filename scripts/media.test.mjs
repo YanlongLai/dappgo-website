@@ -62,6 +62,20 @@ test("homepage block: own covers only, lazy media, no third-party thumbnails, sa
   assert.match(renderListen(media, "zh"), /href="\/zh\/podcast\//);
 });
 
+test("long video card: own thumbnail, plain link until clicked, only for a language that has one", () => {
+  const html = renderListen(media, "zh");
+  const v = media.longform.zh[0];
+  assert.match(html, new RegExp(`href="https://www\\.youtube\\.com/watch\\?v=${v.id}" data-play="${v.id}"`));
+  assert.ok(html.includes(`aria-label="播放：${v.title}"`), "the link says what it plays");
+  assert.match(renderListen({ ...media, longform: { en: [v] } }, "en"), /aria-label="Play: /);
+  assert.ok(fs.existsSync(new URL(`../media/video/${v.id}.webp`, import.meta.url)), "thumbnail is committed");
+  assert.doesNotMatch(renderListen({ ...media, longform: {} }, "zh"), /data-play/);
+  const evening = { ...v, published_utc: "2026-12-23T02:25:40Z" };
+  assert.match(renderListen({ ...media, longform: { en: [evening] } }, "en"), /Latest story video · 12\/22 · /);
+  for (const x of media.longform.en) assert.ok(fs.existsSync(new URL(`../media/video/${x.id}.webp`, import.meta.url)), "English thumbnail is committed");
+  assert.throws(() => renderListen({ ...media, longform: { zh: [{ ...v, id: "bad" }] } }, "zh"), /bad id/);
+});
+
 test("hubs are an hreflang pair; episode pages are self-canonical with no alternate", () => {
   const hub = renderPodcastHub(media, "zh");
   assert.match(hub, /<link rel="canonical" href="https:\/\/dappgo\.com\/zh\/podcast\/" \/>/);

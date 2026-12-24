@@ -14,7 +14,7 @@ Captured on 2026-10-28 (UTC) by a Claude desktop session (producer). Owner reque
 | Quality gate | verified | `node scripts/quality-gate.mjs` passes. Console errors are limited to the existing AdSense sodar CSP block, which is unrelated to this change. |
 
 ## Open
-- The scheduled pulse refresh is still unobserved. It needs the Owner-created `DAPPGO_WEBSITE_PUSH_TOKEN` Gitea secret; see WEB-REDESIGN-V2-20261027.
+- Resolved 2026-10-28: the scheduled pulse refresh works. See "Resolution of the push failure" below.
 - TW payloads carry no usable images. Adding them belongs in the tw-stocks-core news image resolver, outside this repo.
 - The worktree coordinator claim was not recorded because the `claim` command now requires a work-item manifest. This is degraded coordination, and no other active claims existed.
 
@@ -39,3 +39,16 @@ Checked at 09:37 UTC. Result: **failed at push; the site was not refreshed.**
 | Taiwan card (browser) | stale | The card shows 2026-10-28 "Published Oct 27, 08:08 PM" (PDT = 03:08Z). |
 
 Diagnosis: the secret is present and authenticates (the 403 names the YanlongLai account, and the clone succeeded), but the token cannot write to the repository. The fine-grained token needs `YanlongLai/dappgo-website` under Repository access and **Contents: Read and write**. This is an Owner credential action. After it is fixed, re-run `pulse.yml` with workflow_dispatch and expect `published <sha>`.
+
+## Resolution of the push failure (2026-10-28, re-checked 2026-12-22)
+
+| Step | State | Evidence |
+|---|---|---|
+| Token permission | fixed by the Owner | The `dappgo-website-pulse` fine-grained token now has Contents: Read and write on this repository. GitHub lists it with no expiration date (2026-12-22). |
+| Gitea secret | restored by the Owner | Runs 2038 and 2039 stopped with `DAPPGO_WEBSITE_PUSH_TOKEN is not configured`. The secret was added again at 2026-10-28T22:22:26Z. |
+| Runner | back on Gitea | PR #70 moved `homepage-pulse` from GitHub Actions back to the Gitea runner label `dappgo-pulse-host`. |
+| Manual run | published | Gitea run 2040 pushed aaea35a68c2c00f484ec1602bd5a68857c5dbd77 as DappGo Pulse; GitHub Pages built it and dappgo.com served it. |
+| Scheduled run | success | Gitea run 2046 (2026-10-28 22:45 UTC) ended with `pulse unchanged; nothing to publish`. |
+| Re-check | working | 2026-12-22: scheduled run 12236 succeeded, commit d6fc195d, dappgo.com `built_at_utc` 20:15:40Z. |
+
+Do not delete the `dappgo-website-pulse` token or the `DAPPGO_WEBSITE_PUSH_TOKEN` secret: the homepage refresh depends on them.

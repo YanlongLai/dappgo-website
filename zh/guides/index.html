@@ -30,20 +30,8 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" href="/assets/home/fonts/inter-800-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/home/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-C9K7KCERPP");
-      window.addEventListener("load", function () {
-        var script = document.createElement("script");
-        script.async = true;
-        script.src = "https://www.googletagmanager.com/gtag/js?id=G-C9K7KCERPP";
-        document.head.appendChild(script);
-      });
-    </script>
+    <script src="/assets/analytics.js?v=20261223" defer></script>
+    <script src="/assets/go-links.js?v=20261223" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://dappgo.com/zh/"},{"@type":"ListItem","position":2,"name":"閱讀指南","item":"https://dappgo.com/zh/guides/"}]}</script>
     <link rel="stylesheet" href="/assets/home/home.css?v=20261210-links" />
     <link rel="stylesheet" href="/assets/content/content.css?v=20261210-links" />
@@ -58,6 +46,7 @@
         <nav class="nav" aria-label="Main">
           <a href="/zh/reports/">每日報告</a>
           <a href="/zh/guides/" aria-current="page">閱讀指南</a>
+          <a href="/zh/learn/">學習</a>
           <a href="/zh/podcast/">播客</a>
           <a href="/zh/#products">App</a>
           <a href="/zh/about/">關於</a>
@@ -82,6 +71,7 @@
         <li><a href="/zh/guides/glossary/">名詞解釋</a><p>以白話定義報告中用到的名詞。</p></li>
       </ul>
       <p>這些指南描述的是報告目前的做法。想看實際套用的結果，請打開<a href="/zh/reports/">報告檔案庫</a>中的任一交易日。</p>
+      <p>不熟悉 RSI？先看這一課：<a href="/zh/learn/rsi/">台積電跌到「超賣」，可以撿便宜嗎？</a></p>
       <p class="disclaimer">DappGo 發布的內容僅供研究與學習參考，不構成投資建議、推薦或任何證券的買賣要約。報價可能延遲或有誤，實際操作前請以券商或交易所資料為準。過去結果不代表未來表現。</p>
     </main>
 
@@ -99,6 +89,7 @@
         <div>
           <h2>閱讀指南</h2>
           <nav aria-label="閱讀指南">
+            <a href="/zh/learn/">學習</a>
             <a href="/zh/guides/how-to-read-the-daily-stock-report/">如何閱讀每日股票報告</a>
             <a href="/zh/guides/how-to-read-the-options-report/">如何閱讀選擇權報告</a>
             <a href="/zh/guides/how-dappgo-computes-signals/">DappGo 訊號怎麼算</a>

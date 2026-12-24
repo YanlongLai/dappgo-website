@@ -4,8 +4,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google.com https://static.cloudflareinsights.com https://ep2.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://pagead2.googlesyndication.com https://cloudflareinsights.com https://*.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://fundingchoicesmessages.google.com https://ep2.adtrafficquality.google; font-src 'self'; media-src 'self' https://rss.dappgo.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com" />
-    <meta name="robots" content="index, follow" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://rss.dappgo.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://cloudflareinsights.com; font-src 'self'; media-src 'self' https://rss.dappgo.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com" />
+    <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1B3D" />
     <meta name="description" content="2026-10-30 美股選擇權：17 檔標的、55 筆賣方候選合約，到期天數中位數 14 天。綜合分數最高 56.6（AMD 447.5，2026-11-04）。含權利金、隱含波動率、機率與分數組成。" />
@@ -30,22 +30,8 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" href="/assets/home/fonts/inter-800-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/home/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <meta name="google-adsense-account" content="ca-pub-7851819017318644" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7851819017318644" crossorigin="anonymous"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-C9K7KCERPP");
-      window.addEventListener("load", function () {
-        var script = document.createElement("script");
-        script.async = true;
-        script.src = "https://www.googletagmanager.com/gtag/js?id=G-C9K7KCERPP";
-        document.head.appendChild(script);
-      });
-    </script>
+    <script src="/assets/analytics.js?v=20261223" defer></script>
+    <script src="/assets/go-links.js?v=20261223" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://dappgo.com/zh/"},{"@type":"ListItem","position":2,"name":"每日報告","item":"https://dappgo.com/zh/reports/"},{"@type":"ListItem","position":3,"name":"美股選擇權","item":"https://dappgo.com/zh/reports/options/"},{"@type":"ListItem","position":4,"name":"2026-10-30","item":"https://dappgo.com/zh/reports/options/2026-10-30/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"美股選擇權每日報告 2026-10-30：17 檔標的、55 筆賣方候選","description":"2026-10-30 美股選擇權：17 檔標的、55 筆賣方候選合約，到期天數中位數 14 天。綜合分數最高 56.6（AMD 447.5，2026-11-04）。含權利金、隱含波動率、機率與分數組成。","inLanguage":"zh-Hant","datePublished":"2026-10-30T19:47:41Z","dateModified":"2026-10-30T19:47:41Z","mainEntityOfPage":"https://dappgo.com/zh/reports/options/2026-10-30/","author":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com/zh/about/"},"publisher":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com","logo":{"@type":"ImageObject","url":"https://dappgo.com/icons/icon-512.png"}}}</script>
     <link rel="stylesheet" href="/assets/home/home.css?v=20261210-links" />
@@ -61,6 +47,7 @@
         <nav class="nav" aria-label="Main">
           <a href="/zh/reports/" aria-current="page">每日報告</a>
           <a href="/zh/guides/">閱讀指南</a>
+          <a href="/zh/learn/">學習</a>
           <a href="/zh/podcast/">播客</a>
           <a href="/zh/#products">App</a>
           <a href="/zh/about/">關於</a>
@@ -192,6 +179,7 @@
         <div>
           <h2>閱讀指南</h2>
           <nav aria-label="閱讀指南">
+            <a href="/zh/learn/">學習</a>
             <a href="/zh/guides/how-to-read-the-daily-stock-report/">如何閱讀每日股票報告</a>
             <a href="/zh/guides/how-to-read-the-options-report/">如何閱讀選擇權報告</a>
             <a href="/zh/guides/how-dappgo-computes-signals/">DappGo 訊號怎麼算</a>

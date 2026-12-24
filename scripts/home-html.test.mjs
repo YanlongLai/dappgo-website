@@ -6,6 +6,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { root, translateHome, writeOrCheck } from "./build-zh-home.mjs";
 import { I18N, esc, renderPulseHtml, appStructuredData, createPulseRenderer } from "./lib/home-html.mjs";
+import { isForumStory } from "./lib/forum-sources.mjs";
 
 const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
 const en = read("index.html");
@@ -46,6 +47,21 @@ test("dictionary and English source changes invalidate Chinese output", () => {
   } finally { I18N.zh.heroA = previous; }
 });
 
+// Owner 2026-12-22: the homepage shows no annualised return or win probability for options strategies.
+const OPTIONS_FIGURES = /annuali[sz]ed|\bann\.|\bPOP\b|win (rate|probability)|年化|獲利機率|勝率|class="ideas"|Top setup|最高分/i;
+
+test("neither homepage shows option strategy figures, even when the pulse carries them", () => {
+  const stale = structuredClone(pulse);
+  stale.markets.options.ideas = [{ symbol: "ZZZZ", strategy: "sell_put", strike: 1, dte: 10, score: 99, pop: 77.7, annualized: 88.8 }];
+  for (const [lang, html, lesson] of [["en", en, "/guides/how-to-read-the-options-report/"], ["zh", zh, "/zh/guides/how-to-read-the-options-report/"]]) {
+    assert.doesNotMatch(html, OPTIONS_FIGURES);
+    const board = createPulseRenderer(stale, lang, {}).board();
+    assert.doesNotMatch(board, OPTIONS_FIGURES);
+    assert.doesNotMatch(board, /77\.7|88\.8|ZZZZ/);
+    assert.ok(html.includes(`href="${lesson}"`) && fs.existsSync(path.join(root, lesson, "index.html")));
+  }
+});
+
 test("both snapshots expose dated coverage, names, returns, options and every source link", () => {
   for (const html of [en, zh]) {
     for (const [key, m] of Object.entries(pulse.markets)) {
@@ -59,11 +75,6 @@ test("both snapshots expose dated coverage, names, returns, options and every so
       }
       if (key !== "options") assert.ok(html.includes(esc(m.one_liner[html === en ? "en" : "zh"])));
       assert.ok(!html.includes("<small>null</small>") && !html.includes("<small>undefined</small>"));
-    }
-    for (const idea of pulse.markets.options.ideas) {
-      assert.ok(html.includes(esc(idea.expiry)));
-      assert.ok(html.includes(`$${idea.strike}`));
-      assert.ok(html.includes(`<span class="score">${idea.score}</span>`));
     }
     for (const story of pulse.news) assert.ok(html.includes(`href="${esc(story.url)}"`));
   }
@@ -120,8 +131,8 @@ test("pulse workflow includes both generated pages in no-op and commit paths", (
 test("canonical pulse build refreshes both pages and repairs HTML even on an unchanged-data run", () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "pulse-build-test-"));
   try {
-    for (const name of ["index.html", "assets/home/home.js", "assets/home/home.css", "config/product-catalog.json", "data/pulse.json", "data/media.json", "scripts/lib/media-render.mjs", "scripts/lib/media-data.mjs", "scripts/lib/content-shell.mjs",
-      "scripts/build-pulse.mjs", "scripts/build-zh-home.mjs", "scripts/render-pulse-html.mjs", "scripts/lib/home-html.mjs", "scripts/lib/brand.mjs", "scripts/lib/market-data.mjs", "scripts/lib/dappgo-dev-client.mjs", "scripts/lib/store-links.mjs", "assets/store-links.js"]) {
+    for (const name of ["index.html", "assets/home/home.js", "assets/home/home.css", "config/product-catalog.json", "data/pulse.json", "data/media.json", "data/longform.json", "scripts/lib/media-render.mjs", "scripts/lib/media-data.mjs", "scripts/lib/content-shell.mjs", "scripts/lib/story-render.mjs", "scripts/lib/guides-content.mjs", "scripts/lib/faq-content.mjs",
+      "scripts/build-pulse.mjs", "scripts/build-zh-home.mjs", "scripts/render-pulse-html.mjs", "scripts/lib/home-html.mjs", "scripts/lib/brand.mjs", "scripts/lib/market-data.mjs", "scripts/lib/forum-sources.mjs", "scripts/lib/dappgo-dev-client.mjs", "scripts/lib/store-links.mjs", "assets/store-links.js"]) {
       const file = path.join(directory, name);
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.copyFileSync(path.join(root, name), file);
@@ -139,10 +150,19 @@ test("canonical pulse build refreshes both pages and repairs HTML even on an unc
         report_one_liner: market.one_liner?.zh, report_one_liner_en: market.one_liner?.en,
         market_regime: { regime: market.regime, breadth_score: market.breadth_score, advance_decline_ratio: market.advance_decline_ratio },
         top_movers_5d: Object.fromEntries(["gainers", "losers"].map((side) => [side, market[side].map((r) => ({ ...r, current_close: r.close }))])),
-        strike_comparison: (market.ideas || []).map((i) => ({ ...i, cp: i.score })),
+        strike_comparison: key === "options" ? [{ symbol: "ZZZZ", strategy: "sell_put", strike: 1, dte: 10, cp: 99, pop: 77.7, annualized: 88.8 }] : undefined,
+        summary: { total_trades: 10, win_rate: 90 },
         live_prices: [...market.gainers, ...market.losers].map((r) => ({ symbol: r.symbol, price: r.close, change_pct: r.return_pct })),
         ticker_metadata: Object.fromEntries([...market.gainers, ...market.losers].map((r) => [r.symbol, { name: r.name }]))
       };
+      if (key !== "options") {
+        const story = (slug, source, title) => ({ source, title, url: `https://example.com/${key}/${slug}`, published_at_utc: market.generated_at_utc });
+        responses[base + data_url_v2].ticker_data = { TEST: { name: "Test", news: [
+          story("board-suffix", "CMoney", "2330 台積電 - 討論- 股市爆料同學會"),
+          story("board-source", "PTT", "[標的] 2330"),
+          story("press", "經濟日報", "台積電法說會")
+        ] } };
+      }
     }
     fs.writeFileSync(path.join(directory, "responses.json"), JSON.stringify(responses));
     fs.writeFileSync(path.join(directory, "mock-fetch.mjs"), `import fs from "node:fs";
@@ -155,7 +175,10 @@ globalThis.fetch = async (url) => {
     assert.match(build(), /Homepage pulse snapshots: 2 files updated/);
     const readBuilt = (name) => fs.readFileSync(path.join(directory, name), "utf8");
     const data = readBuilt("data/pulse.json");
+    assert.deepEqual(JSON.parse(data).news.map((n) => n.url), ["https://example.com/us/press", "https://example.com/tw/press"], "forum stories never reach the homepage");
     const generated = readBuilt("index.html");
+    assert.doesNotMatch(data, /"(ideas|pop|annualized|backtest|win_rate)"|ZZZZ/, "a refresh cannot bring the options figures back");
+    assert.doesNotMatch(generated + readBuilt("zh/index.html"), OPTIONS_FIGURES);
     assert.equal(renderPulseHtml(generated, JSON.parse(data), "en", catalog), generated);
     assert.equal(translateHome(generated, JSON.parse(data), catalog), readBuilt("zh/index.html"));
     fs.writeFileSync(path.join(directory, "index.html"), generated.replace(/data-stat-covered>\d+/, "data-stat-covered>0"));
@@ -164,4 +187,21 @@ globalThis.fetch = async (url) => {
     assert.equal(readBuilt("index.html"), generated);
     assert.match(build(), /pulse unchanged[\s\S]*Homepage pulse snapshots: 0 files updated/);
   } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
+test("the committed homepage pulse carries no forum or discussion-board headlines", () => {
+  assert.ok(isForumStory({ source: "CMoney", title: "6669 緯穎 - 股市爆料同學會" }));
+  assert.ok(!isForumStory({ source: "CMoney投資網誌", title: "台灣經濟論壇登場" }));
+  assert.deepEqual(pulse.news.filter((n) => isForumStory({ source: n.source, title: n.title.original })), []);
+});
+
+test("Taiwan headlines keep their original Chinese on the English page, also after a refresh", () => {
+  const changed = structuredClone(pulse);
+  for (const n of changed.news.filter((n) => n.market === "tw")) n.title = { original: `台積電 ${n.symbol} 原文標題`, en: `Machine translation ${n.symbol}` };
+  const tw = changed.news.filter((n) => n.market === "tw");
+  assert.ok(tw.length);
+  const html = renderPulseHtml(en, changed, "en", catalog);
+  for (const n of tw) assert.ok(html.includes(`<a class="wire-title" lang="zh-Hant" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${n.title.original}</a>`), n.symbol);
+  assert.doesNotMatch(html, /Machine translation/);
+  assert.doesNotMatch(createPulseRenderer(changed, "en", {}).wireItems("us"), /zh-Hant/);
 });

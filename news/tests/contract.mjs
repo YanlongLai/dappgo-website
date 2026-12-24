@@ -66,7 +66,9 @@ assert.match(sitemap, /news\.dappgo\.com\/us\//);
 const llms = fs.readFileSync(path.join(root, "llms.txt"), "utf8");
 assert.match(llms, /formal DappGo market pointer/);
 const headers = fs.readFileSync(path.join(root, "_headers"), "utf8");
-assert.ok(headers.includes("script-src 'self' https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js;"));
+// AdSense, and Cloudflare's visit counter (assets/analytics.js decides whether to load it).
+assert.ok(headers.includes("script-src 'self' https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js https://static.cloudflareinsights.com;"));
+assert.ok(headers.includes("connect-src 'self' https://cloudflareinsights.com;"));
 assert.doesNotMatch(headers, /script-src[^;]*(?:'unsafe-inline'|'unsafe-eval'|\*)/);
 assert.match(headers, /\/tw\/\*[\s\S]*Cache-Control: public, max-age=0, must-revalidate/);
 assert.match(headers, /\/us\/\*[\s\S]*Cache-Control: public, max-age=0, must-revalidate/);

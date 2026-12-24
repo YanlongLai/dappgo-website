@@ -4,8 +4,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google.com https://static.cloudflareinsights.com https://ep2.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://pagead2.googlesyndication.com https://cloudflareinsights.com https://*.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://fundingchoicesmessages.google.com https://ep2.adtrafficquality.google; font-src 'self'; media-src 'self' https://rss.dappgo.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com" />
-    <meta name="robots" content="index, follow" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://rss.dappgo.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://cloudflareinsights.com; font-src 'self'; media-src 'self' https://rss.dappgo.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com" />
+    <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1B3D" />
     <meta name="description" content="2026-12-02 台股：市場環境風險規避，101 檔追蹤標的中 41% 高於 20 日均線，漲跌幅中位數 −1.71%。最強 6213 +7.72%，最弱 2059 −8.67%。含類股表、RSI 極端值與全部個股。" />
@@ -30,22 +30,8 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" href="/assets/home/fonts/inter-800-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/home/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <meta name="google-adsense-account" content="ca-pub-7851819017318644" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7851819017318644" crossorigin="anonymous"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-C9K7KCERPP");
-      window.addEventListener("load", function () {
-        var script = document.createElement("script");
-        script.async = true;
-        script.src = "https://www.googletagmanager.com/gtag/js?id=G-C9K7KCERPP";
-        document.head.appendChild(script);
-      });
-    </script>
+    <script src="/assets/analytics.js?v=20261223" defer></script>
+    <script src="/assets/go-links.js?v=20261223" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://dappgo.com/zh/"},{"@type":"ListItem","position":2,"name":"每日報告","item":"https://dappgo.com/zh/reports/"},{"@type":"ListItem","position":3,"name":"台股","item":"https://dappgo.com/zh/reports/tw/"},{"@type":"ListItem","position":4,"name":"2026-12-02","item":"https://dappgo.com/zh/reports/tw/2026-12-02/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"台股每日報告 2026-12-02：風險規避，20 漲 80 跌","description":"2026-12-02 台股：市場環境風險規避，101 檔追蹤標的中 41% 高於 20 日均線，漲跌幅中位數 −1.71%。最強 6213 +7.72%，最弱 2059 −8.67%。含類股表、RSI 極端值與全部個股。","inLanguage":"zh-Hant","datePublished":"2026-12-02T08:38:38Z","dateModified":"2026-12-02T08:38:38Z","mainEntityOfPage":"https://dappgo.com/zh/reports/tw/2026-12-02/","author":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com/zh/about/"},"publisher":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com","logo":{"@type":"ImageObject","url":"https://dappgo.com/icons/icon-512.png"}}}</script>
     <link rel="stylesheet" href="/assets/home/home.css?v=20261210-links" />
@@ -61,6 +47,7 @@
         <nav class="nav" aria-label="Main">
           <a href="/zh/reports/" aria-current="page">每日報告</a>
           <a href="/zh/guides/">閱讀指南</a>
+          <a href="/zh/learn/">學習</a>
           <a href="/zh/podcast/">播客</a>
           <a href="/zh/#products">App</a>
           <a href="/zh/about/">關於</a>
@@ -470,6 +457,11 @@
       <h2>關於本頁</h2>
       <p>本頁由程式根據 DappGo 台股每日報告的單一已發布版本產生，版本以頁首的資料雜湊標示。數字直接取自或計數自該份資料，文字僅描述這些數字。同一交易日若有更新版本發布，本頁會依新版本重建，時間戳記也會隨之更新。</p>
       <p>延伸閱讀：<a href="/zh/guides/how-to-read-the-daily-stock-report/">如何閱讀這份報告</a>、<a href="/zh/guides/how-dappgo-computes-signals/">訊號計算方式</a>與<a href="/zh/guides/glossary/">名詞解釋</a>。含圖表與個股細節的即時報告可在 <a href="/zh/tw-stocks/">App</a> 閱讀。發現錯誤？請見<a href="/zh/editorial-policy/">更正政策</a>。</p>
+      <div class="note">
+        <p lang="zh-Hant">金融監督管理委員會證券期貨局 2026 發行量加權股價指數歷史資料<br />
+        此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。<br />
+        政府資料開放授權條款：<a href="https://data.gov.tw/license" rel="license">https://data.gov.tw/license</a></p>
+      </div>
       <nav class="pager" aria-label="其他交易日"><a href="/zh/reports/tw/2026-12-01/" rel="prev">← 2026-12-01</a><a href="/zh/reports/tw/">全部台股報告</a><a href="/zh/reports/tw/2026-12-03/" rel="next">2026-12-03 →</a></nav>
       <p class="disclaimer">DappGo 發布的內容僅供研究與學習參考，不構成投資建議、推薦或任何證券的買賣要約。報價可能延遲或有誤，實際操作前請以券商或交易所資料為準。過去結果不代表未來表現。</p>
     </main>
@@ -488,6 +480,7 @@
         <div>
           <h2>閱讀指南</h2>
           <nav aria-label="閱讀指南">
+            <a href="/zh/learn/">學習</a>
             <a href="/zh/guides/how-to-read-the-daily-stock-report/">如何閱讀每日股票報告</a>
             <a href="/zh/guides/how-to-read-the-options-report/">如何閱讀選擇權報告</a>
             <a href="/zh/guides/how-dappgo-computes-signals/">DappGo 訊號怎麼算</a>

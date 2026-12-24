@@ -1,0 +1,322 @@
+{
+ "rsi": {
+  "written": true,
+  "path": "rsi",
+  "zh": [
+   "RSI",
+   "台積電跌到「超賣」，可以撿便宜嗎？",
+   "這檔股票最近是漲得多，還是跌得多。",
+   "接下來會漲還是會跌。"
+  ],
+  "en": [
+   "RSI",
+   "TSMC is “oversold.” Is it a bargain?",
+   "Whether recent days were mostly up or mostly down.",
+   "Where the price goes next."
+  ]
+ },
+ "ma": {
+  "written": true,
+  "path": "ma",
+  "zh": [
+   "均線",
+   "爸爸說鴻海「跌破年線」了",
+   "現在的價格比過去這段時間的平均高還是低。",
+   "跌破或站上之後會怎樣。"
+  ],
+  "en": [
+   "Moving averages",
+   "Dad says Hon Hai broke its “yearly line”",
+   "Whether the price is above or below its average over a period.",
+   "What happens after it crosses the line."
+  ]
+ },
+ "institutions": {
+  "written": true,
+  "path": "institutions",
+  "zh": [
+   "三大法人",
+   "外資大賣台積電，股價會一直跌嗎？",
+   "外資、投信、自營商那幾天是買還是賣。",
+   "他們為什麼這樣做，也不能告訴你之後會怎樣。"
+  ],
+  "en": [
+   "institutional investors",
+   "Foreign investors are selling TSMC. Will it keep falling?",
+   "Whether institutional investors were buying or selling in those days.",
+   "Why they did it, or what happens next."
+  ]
+ },
+ "earnings": {
+  "written": true,
+  "path": "earnings",
+  "zh": [
+   "財報",
+   "Netflix 賺更多了，明天一定漲？",
+   "公司的生意變好還是變差。",
+   "股價明天會漲還是會跌。"
+  ],
+  "en": [
+   "earnings",
+   "Netflix made more money. Will it surely rise tomorrow?",
+   "Whether the business did better or worse.",
+   "Whether the stock will rise or fall tomorrow."
+  ]
+ },
+ "macd-kd": {
+  "written": true,
+  "path": "macd-kd",
+  "zh": [
+   "MACD／KD",
+   "長榮：KD 說轉強，MACD 說還沒，聽誰的？",
+   "反應快的和反應慢的指標，現在各自往哪邊。",
+   "哪一個指標才是對的，也不能告訴你之後會怎樣。"
+  ],
+  "en": [
+   "MACD and KD",
+   "KD says up, MACD says not yet. Who’s right?",
+   "Which way the fast-reacting and the slow-reacting indicators each point right now.",
+   "Which one is right, or what happens next."
+  ]
+ },
+ "bollinger": {
+  "written": true,
+  "path": "bollinger",
+  "zh": [
+   "布林通道",
+   "聯發科跌到「下軌」，很便宜了嗎？",
+   "今天跟最近比，是不是跳得特別遠。",
+   "這個價錢便不便宜。"
+  ],
+  "en": [
+   "Bollinger Bands",
+   "MediaTek hit the “lower band.” Cheap now?",
+   "Whether today is unusually far above or below its recent average.",
+   "Whether this price is cheap."
+  ]
+ },
+ "daily-move": {
+  "written": true,
+  "path": "daily-move",
+  "zh": [
+   "漲跌幅",
+   "今天的漲跌算大嗎？",
+   "這一天的漲跌，跟這檔股票自己平常比算不算大。",
+   "為什麼動，以及之後會漲還是會跌。"
+  ],
+  "en": [
+   "the daily move",
+   "Is today’s move a big one?",
+   "Whether that day’s move was big compared with the stock’s own usual days.",
+   "Why it moved, or which way it goes next."
+  ]
+ },
+ "drawdown": {
+  "written": true,
+  "path": "drawdown",
+  "zh": [
+   "距高點跌幅",
+   "比高點低 33%，代表什麼？",
+   "現在的價格離最近的高點有多遠。",
+   "股價回不回得去，或便不便宜。"
+  ],
+  "en": [
+   "the fall from a high",
+   "33% below the high. What does that mean?",
+   "How far the price is from its recent high.",
+   "Whether the price will get back, or whether it is cheap."
+  ]
+ },
+ "limit": {
+  "written": true,
+  "path": "limit",
+  "zh": [
+   "漲停和跌停",
+   "漲停和跌停是什麼？",
+   "價格已經走到當天能走的上限或下限。",
+   "隔天會往上還是往下。"
+  ],
+  "en": [
+   "price limits",
+   "What are limit-up and limit-down?",
+   "That the price has gone as far as it can that day.",
+   "Which way it goes the next day."
+  ]
+ },
+ "volume": {
+  "written": true,
+  "path": "volume",
+  "zh": [
+   "成交量",
+   "成交量變大，代表什麼？",
+   "那天換手的股數比平常多還是少。",
+   "是誰在買賣、為什麼，或之後會怎樣。"
+  ],
+  "en": [
+   "volume",
+   "Heavy trading. What does it mean?",
+   "Whether more or fewer shares than usual changed hands that day.",
+   "Who traded or why, or what happens next."
+  ]
+ },
+ "breadth": {
+  "written": true,
+  "path": "breadth",
+  "zh": [
+   "漲跌家數",
+   "指數漲了，我的股票為什麼沒漲？",
+   "那天漲的股票多，還是跌的股票多。",
+   "指數之後會怎樣，或你的股票為什麼動。"
+  ],
+  "en": [
+   "market breadth",
+   "The index rose. Why didn’t my stock?",
+   "Whether more stocks rose or fell that day.",
+   "Where the index goes next, or why your stock moved."
+  ]
+ },
+ "margin": {
+  "written": true,
+  "path": "margin",
+  "zh": [
+   "融資",
+   "融資變多，是好事還是壞事？",
+   "向券商借錢買股票、還沒還的總量變多或變少。",
+   "是誰借的、為什麼借，或股價之後會怎樣。"
+  ],
+  "en": [
+   "margin buying",
+   "More margin buying: good or bad?",
+   "Whether the amount borrowed to buy shares and not yet repaid went up or down.",
+   "Who borrowed, why, or what happens next."
+  ]
+ },
+ "exdividend": {
+  "written": true,
+  "path": "exdividend",
+  "zh": [
+   "除權息或調整",
+   "除息那天，股價為什麼會掉？",
+   "那天偵測到價格調整，和前一天不能直接比。",
+   "之後會不會填息，或要多久。"
+  ],
+  "en": [
+   "price adjustments",
+   "Why the ex-dividend price drop?",
+   "That a price adjustment was detected that day, so it does not compare directly with the day before.",
+   "Whether or when the price climbs back."
+  ]
+ },
+ "revenue": {
+  "written": true,
+  "path": "revenue",
+  "zh": [
+   "月營收年增",
+   "營收創新高，股價就會漲嗎？",
+   "這個月的營收比去年同月多還是少。",
+   "公司賺多少，或股價會怎麼走。"
+  ],
+  "en": [
+   "monthly revenue growth",
+   "Record revenue. Will the price rise?",
+   "Whether that month’s sales were above or below a year earlier.",
+   "How much profit was made, or where the price goes."
+  ]
+ },
+ "insider": {
+  "written": true,
+  "path": "insider",
+  "zh": [
+   "內部人交易",
+   "公司內部人賣股票，要緊張嗎？",
+   "公司內部人申報了買進或賣出。",
+   "他們為什麼這樣做，或股價之後會怎樣。"
+  ],
+  "en": [
+   "insider trades",
+   "An insider sold shares. Should you worry?",
+   "That company insiders reported buying or selling.",
+   "Why they did it, or what happens next."
+  ]
+ },
+ "valuation": {
+  "written": true,
+  "path": "valuation",
+  "zh": [
+   "估值",
+   "同一家公司，為什麼有人說貴、有人說便宜？",
+   "照某一把尺算，現在的價格在估計範圍的哪裡。",
+   "目標價，或股價之後會不會漲。"
+  ],
+  "en": [
+   "valuation",
+   "One company: cheap or expensive?",
+   "Where the price sits against a range estimated by one yardstick.",
+   "A price target, or whether the price will rise."
+  ]
+ },
+ "expected-move": {
+  "written": true,
+  "path": "expected-move",
+  "zh": [
+   "預期波動",
+   "「預期波動 ±8%」是什麼意思？",
+   "市場估計到期前大概會動多少。",
+   "往上還是往下，也不保證留在範圍內。"
+  ],
+  "en": [
+   "expected move",
+   "What does “expected move ±8%” mean?",
+   "How far the market estimates the price may move by expiry.",
+   "Which direction, or that it will stay inside the range."
+  ]
+ },
+ "iv-earnings": {
+  "written": true,
+  "path": "iv-earnings",
+  "zh": [
+   "隱含波動率",
+   "為什麼財報前選擇權變貴？",
+   "市場覺得股價會動多大。",
+   "會漲還是會跌，或實際會動多少。"
+  ],
+  "en": [
+   "implied volatility",
+   "Why do options cost more before earnings?",
+   "How big a move the market is pricing in.",
+   "Up or down, or how far the price will really move."
+  ]
+ },
+ "sell-put": {
+  "written": true,
+  "path": "sell-put",
+  "zh": [
+   "賣 Put",
+   "賣 Put 收租金，真的穩賺嗎？",
+   "不同履約價能收多少、離現在股價多遠。",
+   "不會賠，或最後會不會被要求買股票。"
+  ],
+  "en": [
+   "selling puts",
+   "Selling puts for “rent”: is it really a sure thing?",
+   "What different strikes would collect and how far they are from the price.",
+   "That you cannot lose, or whether you will have to buy the shares."
+  ]
+ },
+ "max-pain": {
+  "written": true,
+  "path": "max-pain",
+  "zh": [
+   "最大痛點",
+   "「最大痛點」是怎麼算的？",
+   "照現在的合約，哪個到期價讓買方合計拿最少。",
+   "到期時股價會停在哪裡。"
+  ],
+  "en": [
+   "max pain",
+   "How is “max pain” worked out?",
+   "The expiry price at which current contracts would pay buyers the least.",
+   "Where the price will actually be at expiry."
+  ]
+ }
+}

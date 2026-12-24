@@ -4,8 +4,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google.com https://static.cloudflareinsights.com https://ep2.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://pagead2.googlesyndication.com https://cloudflareinsights.com https://*.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://fundingchoicesmessages.google.com https://ep2.adtrafficquality.google; font-src 'self'; media-src 'self' https://rss.dappgo.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com" />
-    <meta name="robots" content="index, follow" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://rss.dappgo.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://cloudflareinsights.com; font-src 'self'; media-src 'self' https://rss.dappgo.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com" />
+    <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" content="#0F1B3D" />
     <meta name="description" content="Taiwan stocks on Dec 9, 2026: regime risk-off, 17% of 105 tickers above the 20-day average, median move −1.02%. Strongest 3044 +9.99%, weakest 2368 −5.46%." />
     <meta name="author" content="DappGo" />
@@ -29,22 +29,8 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" href="/assets/home/fonts/manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/home/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <meta name="google-adsense-account" content="ca-pub-7851819017318644" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7851819017318644" crossorigin="anonymous"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-C9K7KCERPP");
-      window.addEventListener("load", function () {
-        var script = document.createElement("script");
-        script.async = true;
-        script.src = "https://www.googletagmanager.com/gtag/js?id=G-C9K7KCERPP";
-        document.head.appendChild(script);
-      });
-    </script>
+    <script src="/assets/analytics.js?v=20261223" defer></script>
+    <script src="/assets/go-links.js?v=20261223" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dappgo.com/"},{"@type":"ListItem","position":2,"name":"Reports","item":"https://dappgo.com/reports/"},{"@type":"ListItem","position":3,"name":"Taiwan stocks","item":"https://dappgo.com/reports/tw/"},{"@type":"ListItem","position":4,"name":"2026-12-09","item":"https://dappgo.com/reports/tw/2026-12-09/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Taiwan stocks report, Dec 9, 2026: risk-off","description":"Taiwan stocks on Dec 9, 2026: regime risk-off, 17% of 105 tickers above the 20-day average, median move −1.02%. Strongest 3044 +9.99%, weakest 2368 −5.46%.","inLanguage":"en","datePublished":"2026-12-10T01:19:50Z","dateModified":"2026-12-10T01:19:50Z","mainEntityOfPage":"https://dappgo.com/reports/tw/2026-12-09/","author":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com/about/"},"publisher":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com","logo":{"@type":"ImageObject","url":"https://dappgo.com/icons/icon-512.png"}}}</script>
     <link rel="stylesheet" href="/assets/home/home.css?v=20261210-links" />
@@ -60,6 +46,7 @@
         <nav class="nav" aria-label="Main">
           <a href="/reports/" aria-current="page">Reports</a>
           <a href="/guides/">Guides</a>
+          <a href="/learn/">Learn</a>
           <a href="/podcast/">Podcast</a>
           <a href="/#products">Apps</a>
           <a href="/about/">About</a>
@@ -474,6 +461,12 @@
       <h2>About this page</h2>
       <p>This page is built by code from one published revision of the DappGo Taiwan stocks daily report, identified by the payload hash shown at the top. The figures are copied or counted from that payload; the sentences only describe them. If a later revision of the same session is published, this page is rebuilt from it and the time stamp changes.</p>
       <p>Read <a href="/guides/how-to-read-the-daily-stock-report/">how to read this report</a>, <a href="/guides/how-dappgo-computes-signals/">how the signals are computed</a> and the <a href="/guides/glossary/">glossary</a>. The live report, with charts and per-ticker detail, is in the <a href="/tw-stocks/">app</a>. Found an error? See the <a href="/editorial-policy/">corrections policy</a>.</p>
+      <div class="note">
+        <p>Taiwan weighted index (TAIEX) history: open data from the Securities and Futures Bureau, used under Taiwan's Open Government Data License.</p>
+        <p lang="zh-Hant">金融監督管理委員會證券期貨局 2026 發行量加權股價指數歷史資料<br />
+        此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。<br />
+        政府資料開放授權條款：<a href="https://data.gov.tw/license" rel="license">https://data.gov.tw/license</a></p>
+      </div>
       <nav class="pager" aria-label="Other sessions"><a href="/reports/tw/2026-12-08/" rel="prev">← Dec 8, 2026</a><a href="/reports/tw/">All Taiwan stocks reports</a><a href="/reports/tw/2026-12-10/" rel="next">Dec 10, 2026 →</a></nav>
       <p class="disclaimer">DappGo publishes research and educational material only. Nothing on this page is investment advice, a recommendation, or an offer to buy or sell any security. Prices can be delayed and may contain errors; check them against your broker or the exchange before acting. Past results do not predict future results.</p>
     </main>
@@ -492,6 +485,7 @@
         <div>
           <h2>Guides</h2>
           <nav aria-label="Guides">
+            <a href="/learn/">Learn</a>
             <a href="/guides/how-to-read-the-daily-stock-report/">How to read the daily stock report</a>
             <a href="/guides/how-to-read-the-options-report/">How to read the options report</a>
             <a href="/guides/how-dappgo-computes-signals/">How DappGo computes its signals</a>
