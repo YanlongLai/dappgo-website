@@ -1499,6 +1499,12 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "Yo6_dTx4Gs0",
+          "title": "Citi picks Meta, yet shares dipped",
+          "published_utc": "2026-12-24T02:30:26Z",
+          "kind": "short"
+        },
+        {
           "id": "mxmXFIqsFAM",
           "title": "Nvidia AI chips went missing at a Foxconn unit. Where did they go?",
           "published_utc": "2026-12-23T02:25:40Z",
@@ -1581,12 +1587,6 @@
           "title": "Oracle's cloud boom meets a cash burn",
           "published_utc": "2026-12-18T23:30:38Z",
           "kind": "short"
-        },
-        {
-          "id": "g-_8nlM2LrU",
-          "title": "Nvidia: why the rally after Congress?",
-          "published_utc": "2026-12-18T20:30:44Z",
-          "kind": "short"
         }
       ]
     },
@@ -1595,6 +1595,18 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "7ETwKJYhKE8",
+          "title": "中華電助醫院節能，股價仍走弱",
+          "published_utc": "2026-12-24T02:15:20Z",
+          "kind": "short"
+        },
+        {
+          "id": "bknz166OB3M",
+          "title": "投信賣、外資買，華南金逆勢收紅",
+          "published_utc": "2026-12-24T01:45:32Z",
+          "kind": "short"
+        },
         {
           "id": "yvQ9zJPcC9k",
           "title": "欣興庫藏股完成，股價為何收黑？",
@@ -1672,24 +1684,18 @@
           "title": "華碩轉單歐美，這週漲多少？",
           "published_utc": "2026-12-21T02:15:27Z",
           "kind": "short"
-        },
-        {
-          "id": "qM5pCphvkdE",
-          "title": "第一金：回落是大盤拖累嗎？",
-          "published_utc": "2026-12-21T01:45:28Z",
-          "kind": "short"
-        },
-        {
-          "id": "VeDYVW5hpIM",
-          "title": "鴻海旗下公司下市，股民為何不走？",
-          "published_utc": "2026-12-20T13:45:44Z",
-          "kind": "short"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "Yo6_dTx4Gs0",
+        "title": "Citi picks Meta, yet shares dipped",
+        "published_utc": "2026-12-24T02:30:26Z",
+        "kind": "short"
+      },
       {
         "id": "GjX0UCiw41Y",
         "title": "Tech down 5%, so what is dragging it?",
@@ -1950,6 +1956,18 @@
       }
     ],
     "zh": [
+      {
+        "id": "7ETwKJYhKE8",
+        "title": "中華電助醫院節能，股價仍走弱",
+        "published_utc": "2026-12-24T02:15:20Z",
+        "kind": "short"
+      },
+      {
+        "id": "bknz166OB3M",
+        "title": "投信賣、外資買，華南金逆勢收紅",
+        "published_utc": "2026-12-24T01:45:32Z",
+        "kind": "short"
+      },
       {
         "id": "yvQ9zJPcC9k",
         "title": "欣興庫藏股完成，股價為何收黑？",
