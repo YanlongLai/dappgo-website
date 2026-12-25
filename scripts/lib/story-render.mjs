@@ -37,6 +37,9 @@ const TEXT = {
 const APP_NAME = { "6768116538": { en: "Taiwan stocks", zh: "台股" }, "6768116546": { en: "US stocks", zh: "美股" }, "6768116720": { en: "US options", zh: "美股選擇權" } };
 const TOP_APP_STYLE = `<style>.doc .top-app{font-size:15px;line-height:1.6;color:var(--muted);margin:0 0 14px}.top-app a{display:inline-flex;align-items:center;min-height:44px;margin-right:16px;font-weight:600}.os-ios .top-app [data-store="android"],.os-android .top-app [data-store="ios"]{display:none}</style>`;
 
+// The options stories carry no phone detection of their own; without it both store links show.
+const OS_SCRIPT = `<script>(function(c,u){if(/Android/.test(u))c.add("os-android");else if(/iPhone|iPad|iPod/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1)c.add("os-ios")})(document.documentElement.classList,navigator.userAgent)</script>`;
+
 function topApp(lang, html, path) {
   const link = (store) => html.match(new RegExp(`<a data-store="${store}" data-store-position="end" href="([^"]*)"`))?.[1];
   const [ios, android] = [link("ios"), link("android")];
@@ -150,7 +153,8 @@ export function renderStory(lang, lesson) {
   html = swap(html, /<\/head>/, `    <link rel="stylesheet" href="/assets/content/learn.css?v=${ASSET_VERSION}" />\n  </head>`, "head end");
   const top = topApp(lang, html, path);
   html = swap(html, /(<header class="doc-head">[\s\S]*?<\/header>)/, html.match(/<header class="doc-head">[\s\S]*?<\/header>/)?.[0] + `\n      ${top}`, "article header");
-  html = swap(html, /<\/head>/, `    ${TOP_APP_STYLE}\n  </head>`, "head end");
+  const os = html.includes('c.add("os-ios")') ? "" : `    ${OS_SCRIPT}\n`;
+  html = swap(html, /<\/head>/, `${os}    ${TOP_APP_STYLE}\n  </head>`, "head end");
   if (/\/prototypes\//.test(html)) throw new Error(`story page ${path}: still links to a prototype`);
   return learnLinks(lang, html);
 }
