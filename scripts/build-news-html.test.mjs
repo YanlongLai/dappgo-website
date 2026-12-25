@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { buildNewsHtml, GENERATED, marketNews, normalizeSymbol, renderNewsPage, renderSitemap } from "./build-news-html.mjs";
-import { GATEWAY, load } from "./lib/market-data.mjs";
+import { extrasPending, GATEWAY, load, loadWithExtras } from "./lib/market-data.mjs";
 import { replaceRegion } from "./lib/home-html.mjs";
 
 const root = path.resolve(new URL("..", import.meta.url).pathname);
@@ -324,4 +324,35 @@ test("stock search copy: news date from the report, price with its own bar date,
   assert.equal(quoteOf({ ...ticker, price_provenance: { stale: true } }), null, "stale feed");
   assert.equal(quoteOf({ ...ticker, price_changes: { "1d_pct": null } }), null, "a nulled move is not revived from price_change_pct");
   assert.equal(quoteOf({ ...ticker, price_change_session: undefined, price_history: [] }), null, "no date");
+});
+
+test("a report's written part is pending only until its due time plus five minutes", () => {
+  const due = Date.parse("2026-12-24T21:00:00Z");
+  const payload = { extras_pending: true, extras_due_at: "2026-12-24T21:00:00Z" };
+  assert.equal(extrasPending(payload, due), true);
+  assert.equal(extrasPending(payload, due + 299_999), true);
+  assert.equal(extrasPending(payload, due + 300_000), false);
+  assert.equal(extrasPending({ ...payload, extras_pending: false }, due), false);
+  assert.equal(extrasPending({ extras_pending: true }, due), false);
+  assert.equal(extrasPending({}, due), false);
+});
+
+test("the build waits for the second version only when it is due soon, and never past its deadline", async () => {
+  const start = Date.parse("2026-12-24T21:00:00Z");
+  const first = (minutes) => ({ payload: { extras_pending: true, extras_due_at: new Date(start + minutes * 60_000).toISOString() } });
+  const run = async (versions, deadline = start + 300_000) => {
+    let clock = start, reads = 0;
+    const source = await loadWithExtras("us", {
+      deadline, now: () => clock, sleep: async (ms) => { clock += ms; },
+      read: async () => { const next = versions[Math.min(reads++, versions.length - 1)]; if (next instanceof Error) throw next; return next; }
+    });
+    return { source, reads, waited: clock - start };
+  };
+  const second = { payload: { extras_pending: false } };
+  assert.deepEqual(await run([first(4), new Error("mid-publication"), second]), { source: second, reads: 3, waited: 60_000 });
+  const far = first(20);
+  assert.deepEqual(await run([far, second]), { source: far, reads: 1, waited: 0 });
+  const stuck = first(4);
+  assert.equal((await run([stuck])).waited, 300_000);
+  assert.equal((await run([stuck, second], start)).reads, 1);
 });

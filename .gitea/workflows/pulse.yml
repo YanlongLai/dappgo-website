@@ -13,6 +13,11 @@ on:
     - cron: '20 9 * * 1-5'   # after the Taiwan final publish (~08:40 UTC)
     - cron: '15 20 * * 1-5'  # after the US / options intraday publish (~19:45 UTC)
     - cron: '45 22 * * 1-5'  # after the US close
+    # Catch-up 30 minutes after each report cron: rebuilds with translated titles when the written part of the
+    # report (published after the numbers) was not there yet. A no-op when nothing changed.
+    - cron: '50 9 * * 1-5'
+    - cron: '45 20 * * 1-5'
+    - cron: '15 23 * * 1-5'
     - cron: '30 13 * * 1,4'  # after the Mon/Thu podcast upload (~12:50 UTC): builds the new episode page
   workflow_dispatch:
     inputs:
@@ -25,7 +30,7 @@ on:
 jobs:
   refresh:
     runs-on: dappgo-pulse-host
-    timeout-minutes: 10
+    timeout-minutes: 15
     outputs:
       deploy_news: ${{ steps.publish.outputs.deploy_news }}
       commit: ${{ steps.publish.outputs.commit }}
@@ -55,6 +60,8 @@ jobs:
             deploy_news=true
           fi
           published=false
+          # One wait of at most 5 minutes, shared by every build step, for a report's second version.
+          export DAPPGO_EXTRAS_WAIT_UNTIL="$(( ($(date +%s) + 300) * 1000 ))"
           for attempt in 1 2 3; do
             node scripts/build-pulse.mjs
             node scripts/verify-pulse.mjs
