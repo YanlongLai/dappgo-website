@@ -1720,6 +1720,18 @@
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
         {
+          "id": "E3iJsYUHAlQ",
+          "title": "晶片只租不賣，台積電怎麼看？",
+          "published_utc": "2026-12-25T13:45:32Z",
+          "kind": "short"
+        },
+        {
+          "id": "le_2ipUDzbQ",
+          "title": "景碩載板題材，賣壓從哪來？",
+          "published_utc": "2026-12-25T10:45:41Z",
+          "kind": "short"
+        },
+        {
           "id": "hmDgxbuXTok",
           "title": "台積電上漲，是美股反彈帶動嗎？",
           "published_utc": "2026-12-24T13:45:28Z",
@@ -1796,18 +1808,6 @@
           "title": "藥華藥收高，授權還是藥證推的？",
           "published_utc": "2026-12-22T02:15:37Z",
           "kind": "short"
-        },
-        {
-          "id": "Q2L_kgUDYyc",
-          "title": "楊麒令退休，廣達股價卻漲",
-          "published_utc": "2026-12-22T01:45:29Z",
-          "kind": "short"
-        },
-        {
-          "id": "owHjgLULEi0",
-          "title": "第 11 集｜永續與題材：誰的漲勢是真的？",
-          "published_utc": "2026-12-21T23:13:07Z",
-          "kind": "video"
         }
       ]
     }
@@ -2080,6 +2080,18 @@
       }
     ],
     "zh": [
+      {
+        "id": "E3iJsYUHAlQ",
+        "title": "晶片只租不賣，台積電怎麼看？",
+        "published_utc": "2026-12-25T13:45:32Z",
+        "kind": "short"
+      },
+      {
+        "id": "le_2ipUDzbQ",
+        "title": "景碩載板題材，賣壓從哪來？",
+        "published_utc": "2026-12-25T10:45:41Z",
+        "kind": "short"
+      },
       {
         "id": "hmDgxbuXTok",
         "title": "台積電上漲，是美股反彈帶動嗎？",
