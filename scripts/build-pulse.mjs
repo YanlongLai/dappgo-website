@@ -3,7 +3,7 @@
 // Fails closed: any pointer/payload mismatch aborts without writing. Unchanged content is not rewritten.
 import fs from "node:fs";
 import { renderHomeSnapshots } from "./render-pulse-html.mjs";
-import { GATEWAY, load } from "./lib/market-data.mjs";
+import { GATEWAY, loadWithExtras } from "./lib/market-data.mjs";
 import { isForumStory } from "./lib/forum-sources.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -81,7 +81,7 @@ function news(market, { payload }) {
   return items;
 }
 
-const [us, tw, opt] = await Promise.all(["us", "tw", "options"].map(load));
+const [us, tw, opt] = await Promise.all(["us", "tw", "options"].map((market) => loadWithExtras(market)));
 // Newest first, kept per market: the homepage shows each market in its own tab.
 const seen = new Set();
 // The two newest stories always lead; the other slots prefer stories with a publisher image from the 30 newest,

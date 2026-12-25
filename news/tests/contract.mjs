@@ -85,9 +85,9 @@ for (const route of readerRoutes) {
   assert.match(html, /data-language="en"/);
   assert.match(html, /data-i18n="stockIndex"/);
   assert.match(html, /data-i18n-placeholder="searchStock"/);
-  assert.match(html, /news\.js\?v=20261209-titles/);
+  assert.match(html, /news\.js\?v=20261225-extras/);
   assert.match(html, /news\.css\?v=20261127-dark/);
-  assert.match(html, /news-data\.js\?v=20261028-contact/);
+  assert.match(html, /news-data\.js\?v=20261225-extras/);
   assert.match(html, /data-i18n="navUs">US/);
   assert.match(html, /data-i18n="navTw">TW/);
   assert.ok(html.indexOf('data-i18n="navUs"') < html.indexOf('data-i18n="navTw"'), `${route}: US navigation must precede TW`);

@@ -148,6 +148,7 @@
       aiLoading: chinese ? "載入 AI 解讀…" : "Loading AI analysis…",
       aiSlow: chinese ? "AI 解讀還在載入中，請稍候，或檢查網路連線。" : "AI analysis is still loading. Please wait or check your connection.",
       aiMissing: chinese ? "目前還沒有可顯示的 AI 解讀。" : "No published AI analysis is available for this selection.",
+      aiComing: chinese ? "AI 解讀整理中，稍後就會出現。" : "AI commentary coming. It will be here shortly.",
       aiError: chinese ? "AI 解讀暫時無法取得，請點上方的「重新載入」。" : "AI analysis is unavailable. Use Try again above.",
       analyticsOn: chinese ? "匿名使用統計：開啟" : "Anonymous usage metrics: on",
       analyticsOff: chinese ? "匿名使用統計：關閉" : "Anonymous usage metrics: off",
@@ -525,8 +526,10 @@
     const pending = loading && !state.payload;
     const hadFocus = document.activeElement?.hasAttribute?.("data-analysis-toggle");
     const disabled = !pending && !result;
+    // The report is out but its written part is not yet: say it is coming, not that there is none.
+    const missing = disabled && DappGoNewsData.extrasPending(state.payload) ? copy.aiComing : copy.aiMissing;
     const topic = state.stock && state.stock !== "all" ? state.stock : copy.allMarket;
-    const prompt = disabled ? copy.aiMissing : analysisOpen ? copy.aiClose : copy.aiOpen;
+    const prompt = disabled ? missing : analysisOpen ? copy.aiClose : copy.aiOpen;
     let content = "";
     if (analysisOpen) {
       if (pending) {
@@ -542,7 +545,7 @@
         } catch { /* Retain attributed text when no safe source link exists. */ }
         const sourceLink = sourceUrl ? `<a class="read-link" href="${escapeHtml(sourceUrl)}">${copy.readSource} ↗</a>` : "";
         content = `<p class="analysis-note">${copy.aiNote}</p>${result.summary ? `<p class="analysis-copy">${clean(result.summary)}</p>` : ""}${result.context ? `<div class="analysis-context"><strong>${contextLabel}</strong><p>${clean(result.context)}</p>${sourceLink}</div>` : ""}${result.highlights.length ? `<ul>${result.highlights.map(value => `<li>${clean(value)}</li>`).join("")}</ul>` : ""}`;
-      } else content = `<p class="analysis-note" role="status">${state.errorMessage ? copy.aiError : copy.aiMissing}</p>`;
+      } else content = `<p class="analysis-note" role="status">${state.errorMessage ? copy.aiError : missing}</p>`;
     }
     els.analysis.hidden = false;
     els.analysis.setAttribute("aria-busy", String(analysisOpen && pending));
@@ -643,6 +646,7 @@
       if (state.pointer && pointer.hash !== state.pointer.hash) els.update.classList.add("is-visible");
       else if (!state.pointer) await initialLoad();
     } catch (_) { /* Existing last-good view remains readable. */ }
+    renderAnalysis(); // "Coming" ends on its own when the second version never arrives.
     schedulePoll();
   }
 

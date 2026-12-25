@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { esc, replaceRegion } from "./lib/home-html.mjs";
-import { load } from "./lib/market-data.mjs";
+import { loadWithExtras } from "./lib/market-data.mjs";
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const markets = ["us", "tw"];
@@ -267,7 +267,7 @@ function applyChanges(root, updates, removals) {
 
 export async function buildNewsHtml({ root = repositoryRoot, sources, check = false } = {}) {
   // No rendering, cleanup or writes until both immutable payloads have loaded successfully.
-  const loaded = sources || Object.fromEntries(await Promise.all(markets.map(async (market) => [market, await load(market)])));
+  const loaded = sources || Object.fromEntries(await Promise.all(markets.map(async (market) => [market, await loadWithExtras(market)])));
   const models = markets.map((market) => {
     const { pointer, payload } = loaded[market];
     if (!/^\d{4}-\d{2}-\d{2}$/.test(pointer.report_date || "") || !/^\d{4}-\d{2}-\d{2}T.*Z$/.test(pointer.generated_at_utc || "")) throw new Error(`${market}: missing report date or generation time`);
