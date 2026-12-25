@@ -32,6 +32,22 @@ const TEXT = {
   zh: { next: "下一篇", go: "讀下一篇", learn: "學習", tw: "看台股的例子 →", us: "看美股的例子 →" }
 };
 
+// One quiet app line under the lede, so a phone reader meets the app before the end of the story.
+// It reuses the two store links of the end block, counted separately (position "top").
+const APP_NAME = { "6768116538": { en: "Taiwan stocks", zh: "台股" }, "6768116546": { en: "US stocks", zh: "美股" }, "6768116720": { en: "US options", zh: "美股選擇權" } };
+const TOP_APP_STYLE = `<style>.doc .top-app{font-size:15px;line-height:1.6;color:var(--muted);margin:0 0 14px}.top-app a{display:inline-flex;align-items:center;min-height:44px;margin-right:16px;font-weight:600}.os-ios .top-app [data-store="android"],.os-android .top-app [data-store="ios"]{display:none}</style>`;
+
+function topApp(lang, html, path) {
+  const link = (store) => html.match(new RegExp(`<a data-store="${store}" data-store-position="end" href="([^"]*)"`))?.[1];
+  const [ios, android] = [link("ios"), link("android")];
+  const market = APP_NAME[ios?.match(/\/id(\d+)/)?.[1]];
+  if (!market || !android) throw new Error(`story page ${path}: end store links not found`);
+  const top = (href) => href.replace(/-end(?=&|%26|$)/g, "-top");
+  const lead = lang === "zh" ? `DappGo ${market.zh} App，免費下載（含廣告）：` : `DappGo ${market.en} app, free with ads:`;
+  const a = (store, href, label) => `<a data-store="${store}" data-store-position="top" href="${top(href)}" rel="noopener">${label}</a>`;
+  return `<p class="top-app">${lead}<br />${a("ios", ios, "App Store →")}${a("android", android, "Google Play →")}</p>`;
+}
+
 function swap(html, pattern, value, what) {
   if (!pattern.test(html)) throw new Error(`story page: ${what} not found`);
   return html.replace(pattern, () => value);
@@ -132,6 +148,9 @@ export function renderStory(lang, lesson) {
             <a href="${localPath(lang, "/learn/")}">${ui.learn}</a>`, "footer guides column");
   // Story styles come inline from the source; the site's own overrides load after them.
   html = swap(html, /<\/head>/, `    <link rel="stylesheet" href="/assets/content/learn.css?v=${ASSET_VERSION}" />\n  </head>`, "head end");
+  const top = topApp(lang, html, path);
+  html = swap(html, /(<header class="doc-head">[\s\S]*?<\/header>)/, html.match(/<header class="doc-head">[\s\S]*?<\/header>/)?.[0] + `\n      ${top}`, "article header");
+  html = swap(html, /<\/head>/, `    ${TOP_APP_STYLE}\n  </head>`, "head end");
   if (/\/prototypes\//.test(html)) throw new Error(`story page ${path}: still links to a prototype`);
   return learnLinks(lang, html);
 }
