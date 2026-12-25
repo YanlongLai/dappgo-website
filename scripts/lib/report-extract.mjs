@@ -88,6 +88,8 @@ export function extractEquities(market, payload) {
   const index = market === "tw" ? "taiex" : "spy";
   return {
     ...identity(market, payload, session),
+    // Set only when the report carries large-holder shares, so the page credits their source.
+    holders_source: market === "tw" && entries.some(([, t]) => num(t.holders?.large_holder_pct) !== null) ? true : undefined,
     regime: {
       regime: regime.regime || null,
       index_trend: regime[`${index}_trend`] || null,

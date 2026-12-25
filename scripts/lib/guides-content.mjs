@@ -845,7 +845,7 @@ export const PAGES = [
     path: "/data-and-ai/",
     section: "about",
     ads: false,
-    updated: "2026-12-03",
+    updated: "2026-12-24",
     en: {
       title: "Data sources and AI use policy | DappGo",
       description: "Where DappGo's data comes from, how AI is used, who is responsible and how often it updates.",
@@ -856,7 +856,7 @@ export const PAGES = [
       <h2>Where the data comes from</h2>
       <ul>
         <li><b>US stocks:</b> public market data and public company filings.</li>
-        <li><b>Taiwan stocks:</b> market and exchange data, institutional flows and public company announcements.</li>
+        <li><b>Taiwan stocks:</b> market and exchange data, institutional flows and public company announcements. Large and small shareholder shares, where shown, come from the weekly shareholding distribution (open data published by the Taiwan Depository &amp; Clearing Corporation; Securities and Futures Bureau 2026, <a href="https://data.gov.tw/license" rel="license">Open Government Data License</a>).</li>
         <li><b>US options:</b> market data from data providers.</li>
         <li><b>News:</b> the publisher's headline, name and link. We do not republish article text.</li>
       </ul>
@@ -888,7 +888,7 @@ export const PAGES = [
       <h2>資料從哪裡來</h2>
       <ul>
         <li><b>美股：</b>公開市場資料與公開的公司申報文件。</li>
-        <li><b>台股：</b>行情與交易所資料、法人籌碼與公開公告。</li>
+        <li><b>台股：</b>行情與交易所資料、法人籌碼與公開公告。大戶與散戶持股比例（顯示時）來自「集保戶股權分散表」（金融監督管理委員會證券期貨局 2026，臺灣集中保管結算所公布），依<a href="https://data.gov.tw/license" rel="license">政府資料開放授權條款</a>使用。</li>
         <li><b>美股選擇權：</b>資料供應來源提供的市場資料。</li>
         <li><b>新聞：</b>呈現原媒體的標題、名稱與連結，不轉載文章內文。</li>
       </ul>
