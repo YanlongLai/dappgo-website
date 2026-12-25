@@ -88,6 +88,7 @@ test("each story has one app block at the end and one app line near the top", ()
     assert.deepEqual([stores, top, page.match(/<a data-store="/g).length], [["ios", "android"], ["ios", "android"], 4], at);
     assert.equal(page.match(/<p class="top-app">/g)?.length, 1, at);
     assert.match(page, /<\/header>\s*<p class="top-app">/, at);
+    assert.ok(page.includes('c.add("os-ios")'), `${at}: a phone must see only its own store`);
     const campaign = `learn-${slug}-story${lang ? "" : "-en"}-end`;
     assert.ok(page.includes(`ct=web-${campaign}&amp;mt=8`) && page.includes(`referrer=utm_source%3Dweb%26utm_medium%3D${campaign}"`), at);
     assert.ok(page.includes(`ct=web-${campaign.replace(/-end$/, "-top")}&amp;mt=8`), at);
