@@ -171,7 +171,7 @@ One page on where the data comes from, how AI is used and how often it changes.
 
 - US stocks: public market data and public company filings.
 
-- Taiwan stocks: market and exchange data, institutional flows and public company announcements.
+- Taiwan stocks: market and exchange data, institutional flows and public company announcements. Large and small shareholder shares, where shown, come from the weekly shareholding distribution (open data published by the Taiwan Depository & Clearing Corporation; Securities and Futures Bureau 2026, Open Government Data License (https://data.gov.tw/license)).
 
 - US options: market data from data providers.
 
