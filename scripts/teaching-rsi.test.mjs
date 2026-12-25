@@ -77,14 +77,19 @@ test("is indexable, does not quote the app's momentum label", () => {
   assert.doesNotMatch(html, /超賣反彈|技術反彈/);
 });
 
-test("each story has exactly one app block and two store links", () => {
+test("each story has one app block at the end and one app line near the top", () => {
   for (const lang of ["zh/", ""]) for (const { slug } of LESSONS) {
     const page = read(`../${lang}learn/${slug}/index.html`), at = `${lang}learn/${slug}`;
     assert.equal(page.match(/<aside class="cta[ "]/g)?.length, 1, at);
     assert.equal(page.match(/<aside class="cta app"/g)?.length, 1, at);
     const stores = [...page.matchAll(/data-store="(ios|android)" data-store-position="end"/g)].map((m) => m[1]);
-    assert.deepEqual([stores, page.match(/<a data-store="/g).length], [["ios", "android"], 2], at);
+    // 2026-12-25: the same two stores also sit once under the lede, counted as "top".
+    const top = [...page.matchAll(/data-store="(ios|android)" data-store-position="top"/g)].map((m) => m[1]);
+    assert.deepEqual([stores, top, page.match(/<a data-store="/g).length], [["ios", "android"], ["ios", "android"], 4], at);
+    assert.equal(page.match(/<p class="top-app">/g)?.length, 1, at);
+    assert.match(page, /<\/header>\s*<p class="top-app">/, at);
     const campaign = `learn-${slug}-story${lang ? "" : "-en"}-end`;
     assert.ok(page.includes(`ct=web-${campaign}&amp;mt=8`) && page.includes(`referrer=utm_source%3Dweb%26utm_medium%3D${campaign}"`), at);
+    assert.ok(page.includes(`ct=web-${campaign.replace(/-end$/, "-top")}&amp;mt=8`), at);
   }
 });
