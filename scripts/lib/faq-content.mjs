@@ -36,7 +36,7 @@ export const COMPANY_FAQ = {
 export const APP_FAQ = {
   "us-stocks": {
     en: [
-      ["Which stocks does US Stocks cover?", "44 reviewed US stocks and ETFs, plus a view of all 11 GICS sectors."],
+      ["Which stocks does US Stocks cover?", "44 reviewed US stocks and ETFs, plus a sector overview."],
       ["How often is it updated?", "Each US trading day, from end-of-day public data. The report shows its date and generation time."],
       ["Are prices real-time?", "No. Prices and signals use end-of-day public data."],
       ["Where does the data come from?", "Public market data, public company filings including insider and institutional ownership, and publishers' news headlines."],
@@ -44,7 +44,7 @@ export const APP_FAQ = {
       ["How do I remove ads?", ADS_EN]
     ],
     zh: [
-      ["US Stocks 涵蓋哪些股票？", "44 檔精選美股與 ETF，以及 11 大 GICS 類股的總覽。"],
+      ["US Stocks 涵蓋哪些股票？", "44 檔精選美股與 ETF，以及產業總覽。"],
       ["多久更新一次？", "每個美股交易日，使用收盤公開資料。報告標示日期與產生時間。"],
       ["股價是即時的嗎？", "不是。股價與訊號使用收盤公開資料。"],
       ["資料從哪裡來？", "公開市場資料、公開的公司申報文件（含內部人與機構持股），以及媒體的新聞標題。"],
@@ -91,12 +91,12 @@ export const APP_FAQ = {
   "news-app": {
     en: [
       ["Where do the stories come from?", "Each card names its source. The summaries are written with AI."],
-      ["Is it free?", "Yes, with ads."],
+      ["Is it free?", "Yes, with ads. A one-time purchase removes them."],
       ["Will it send me notifications?", "Alerts are off by default. You decide."]
     ],
     zh: [
       ["新聞從哪裡來？", "每張卡都標來源。摘要由 AI 整理。"],
-      ["要付費嗎？", "免費使用，含廣告。"],
+      ["要付費嗎？", "免費使用，含廣告；一次性購買即可移除廣告。"],
       ["會一直跳通知嗎？", "通知預設關閉，要不要開由你決定。"]
     ]
   }

@@ -236,14 +236,14 @@ test("product tabs switch actual images and preserve accessible selection", () =
   app.productTabs[1].events.click();
   assert.equal(
     app.get("#product-image").src,
-    "/assets/screenshots/options/explore.png",
+    "/assets/screenshots/options/22/explore.png",
   );
   assert.equal(app.productTabs[1].getAttribute("aria-selected"), "true");
   assert.equal(app.productTabs[0].tabIndex, -1);
   app.productTabs[1].events.keydown({ key: "End", preventDefault() {} });
   assert.equal(
     app.get("#product-image").src,
-    "/assets/screenshots/options/ticker.png",
+    "/assets/screenshots/options/22/ticker.png",
   );
 });
 
