@@ -3,7 +3,13 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 const context = vm.createContext({});
 vm.runInContext(fs.readFileSync(new URL('../assets/news-data.js', import.meta.url), 'utf8'), context);
-const { analysis, localizedNews, plainAnalysis } = context.DappGoNewsData;
+const { analysis, localizedNews, plainAnalysis, extrasPending } = context.DappGoNewsData;
+const due = Date.parse('2026-12-24T21:00:00Z');
+const coming = { extras_pending: true, extras_due_at: '2026-12-24T21:00:00Z' };
+assert.equal(extrasPending(coming, due + 299999), true);
+assert.equal(extrasPending(coming, due + 300000), false);
+assert.equal(extrasPending({ extras_pending: true }, due), false);
+assert.equal(extrasPending(null, due), false);
 assert.equal(plainAnalysis('**台積電創天價** [[pos:營收成長]]'), '台積電創天價 營收成長');
 assert.equal(plainAnalysis('<script>bad</script>'), '<script>bad</script>'); // Renderer escapes, never parses provider HTML.
 const payload = { ai_commentary: '市場解析', ai_commentary_en: 'Market analysis', ticker_data: { AAPL: { news_commentary: '個股解析', news_commentary_en_summary: 'Company analysis', news_commentary_en_highlights: ['First fact'] }, EMPTY: {} } };
