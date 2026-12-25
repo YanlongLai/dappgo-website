@@ -4,6 +4,11 @@
   function localizedNews(item, language) {
     return { ...item, title: text(item[`title_${language}`]) || text(item.title), summary: text(item[`summary_${language}`]) || text(item.summary) };
   }
+  // Same rule as scripts/lib/market-data.mjs: written text may still come until extras_due_at + 5 minutes.
+  function extrasPending(payload, now = Date.now()) {
+    const due = Date.parse(payload?.extras_due_at);
+    return payload?.extras_pending === true && Number.isFinite(due) && now < due + 5 * 60000;
+  }
   function isViewpoint(value) {
     const content = text(value);
     if (!content) return false;
@@ -42,7 +47,7 @@
   function plainAnalysis(value) {
     return text(value).replace(/\[\[(?:[a-z]+[:|])?([^\]]+)\]\]/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1").replace(/^#{1,6}\s+/gm, "");
   }
-  const api = { localizedNews, analysis, plainAnalysis };
+  const api = { localizedNews, analysis, plainAnalysis, extrasPending };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else global.DappGoNewsData = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

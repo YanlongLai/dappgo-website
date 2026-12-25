@@ -7,7 +7,7 @@ const source = fs.readFileSync(new URL('../assets/news.js', import.meta.url), 'u
 const tickers = { AAPL: { name: 'Apple Inc.', news: [] }, MSFT: { name: 'Microsoft', news: [] } };
 const flush = async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); };
 
-async function fixture({ market = 'us', fail = false, savedLanguage = null, browserLanguage = 'en', generatedAt = null, storyCount = 0, deferFetch = false, reading = null, initialStock = null, initialPath = null, stockPages = '', prerender = '', stockData = null } = {}) {
+async function fixture({ market = 'us', fail = false, savedLanguage = null, browserLanguage = 'en', generatedAt = null, storyCount = 0, deferFetch = false, reading = null, initialStock = null, initialPath = null, stockPages = '', prerender = '', stockData = null, coming = false } = {}) {
   const nodes = new Map();
   const languages = ['zh', 'en'].map(language => element({ language }));
   const feedback = [element(), element()];
@@ -73,7 +73,7 @@ async function fixture({ market = 'us', fail = false, savedLanguage = null, brow
   vm.runInNewContext(source, {
     document, window, navigator: { languages: [browserLanguage] }, URL, URLSearchParams, Intl, AbortController,
     localStorage: { getItem() { return savedLanguage; }, setItem() {} },
-    DappGoNewsData: { analysis() { return reading; }, plainAnalysis(value) { return String(value); }, localizedNews(item) { return item; } },
+    DappGoNewsData: { extrasPending() { return coming; }, analysis() { return reading; }, plainAnalysis(value) { return String(value); }, localizedNews(item) { return item; } },
     setTimeout(callback, ms) { timers.set(++timerId, { callback, ms, due: now + ms }); return timerId; },
     clearTimeout(id) { timers.delete(id); },
     async fetch(url, options) {
@@ -355,4 +355,15 @@ test('missing AI explains availability without a click event and a failed refres
   const missing = await fixture(); assert.match(missing.get('[data-ai-analysis]').innerHTML, /No published AI analysis/); missing.toggleAnalysis(); assert.equal(missing.openings.length, 0);
   const app = await fixture({ reading: { summary: 'Last good analysis', highlights: [] } }); app.toggleAnalysis(); app.setFailure(true); await app.get('[data-retry]').events.click();
   assert.match(app.get('[data-ai-analysis]').innerHTML, /Last good analysis/); assert.match(app.get('[data-ai-analysis]').innerHTML, /aria-expanded="true"/); assert.equal(app.openings.length, 1);
+});
+
+test('a report still waiting for its written part says it is coming, not missing', async () => {
+  for (const coming of [true, false]) {
+    const page = await fixture({ initialPath: '/us/', coming });
+    await flush();
+    const html = () => page.get('[data-ai-analysis]').innerHTML;
+    assert.equal(/AI commentary coming/.test(html()), coming, html());
+    page.languages[0].events.click();
+    assert.equal(/AI 解讀整理中/.test(html()), coming, html());
+  }
 });
