@@ -1623,6 +1623,18 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "0algmPysaxo",
+          "title": "Amazon opens door to AI shopping",
+          "published_utc": "2026-12-26T02:30:42Z",
+          "kind": "short"
+        },
+        {
+          "id": "OSN8J689SO4",
+          "title": "New memory fabs are going up. So why is memory still short?",
+          "published_utc": "2026-12-26T00:00:13Z",
+          "kind": "video"
+        },
+        {
           "id": "yi4kBmcobCg",
           "title": "Ep 11 · Stories versus prices: who leads?",
           "published_utc": "2026-12-24T13:10:56Z",
@@ -1699,18 +1711,6 @@
           "title": "Meta's Muse data may reach your ads",
           "published_utc": "2026-12-20T20:30:39Z",
           "kind": "short"
-        },
-        {
-          "id": "RE0dNsKheQs",
-          "title": "Meta will share Muse data to target ads",
-          "published_utc": "2026-12-19T20:30:32Z",
-          "kind": "short"
-        },
-        {
-          "id": "cJs3SvfGkeA",
-          "title": "What is behind Intel's chip slide?",
-          "published_utc": "2026-12-19T02:30:37Z",
-          "kind": "short"
         }
       ]
     },
@@ -1719,6 +1719,12 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "UKaXtpZsSjU",
+          "title": "新廠明明在蓋，記憶體為什麼還是缺？",
+          "published_utc": "2026-12-26T00:00:19Z",
+          "kind": "video"
+        },
         {
           "id": "E3iJsYUHAlQ",
           "title": "晶片只租不賣，台積電怎麼看？",
@@ -1802,18 +1808,18 @@
           "title": "新代攻漲停，外資卻在賣",
           "published_utc": "2026-12-22T10:45:39Z",
           "kind": "short"
-        },
-        {
-          "id": "Sjcsf90XA30",
-          "title": "藥華藥收高，授權還是藥證推的？",
-          "published_utc": "2026-12-22T02:15:37Z",
-          "kind": "short"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "0algmPysaxo",
+        "title": "Amazon opens door to AI shopping",
+        "published_utc": "2026-12-26T02:30:42Z",
+        "kind": "short"
+      },
       {
         "id": "Yo6_dTx4Gs0",
         "title": "Citi picks Meta, yet shares dipped",
