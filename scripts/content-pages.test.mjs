@@ -154,6 +154,24 @@ test("extraction counts only what the payload contains and refuses mixed or unda
   assert.equal(extract("options", { ...options, generated_at_utc: "2026-11-06T02:13:07Z" }).session_date, "2026-11-05");
 });
 
+test("a Taiwan page credits the shareholding distribution only when its payload carries large-holder shares", () => {
+  const history = [{ date: "2026-12-23", close: 100 }];
+  const ticker = (holders) => ({ name: "Sample", indicators: { latest_close: 100 }, price_history: history, holders });
+  const payload = (holders) => ({ last_updated: "2026-12-23", generated_at_utc: "2026-12-23T07:00:00Z", data_hash: "a".repeat(64), ticker_data: { "2330": ticker(holders), "2317": ticker(undefined) } });
+  const render = (market, holders) => {
+    const record = extract(market, payload(holders));
+    return ["en", "zh"].map((lang) => renderDay(lang, record, null, null));
+  };
+  for (const html of render("tw", { large_holder_pct: 61.2 })) {
+    assert.match(html, /集保戶股權分散表/);
+    assert.match(html, /政府資料開放授權條款：<a href="https:\/\/data\.gov\.tw\/license" rel="license">/);
+  }
+  for (const holders of [undefined, {}, { large_holder_pct: null }]) {
+    for (const html of render("tw", holders)) assert.doesNotMatch(html, /集保戶股權分散表/);
+  }
+  for (const html of render("us", { large_holder_pct: 61.2 })) assert.doesNotMatch(html, /集保戶股權分散表/);
+});
+
 test("guides and policy pages exist in both languages with substantial text", () => {
   for (const page of PAGES) {
     for (const lang of ["en", "zh"]) {
