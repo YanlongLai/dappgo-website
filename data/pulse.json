@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "built_at_utc": "2026-12-28T20:16:03Z",
+  "built_at_utc": "2026-12-28T20:46:04Z",
   "source": "https://dappgo.com/reports/",
   "markets": {
     "us": {
       "report_date": "2026-12-28",
-      "generated_at_utc": "2026-12-28T19:22:48Z",
+      "generated_at_utc": "2026-12-28T20:19:23Z",
       "schema_version": "1.2.0",
-      "data_hash": "a46bfba49f9b207175a62d38e71f0d31de9bc72b424811fb2748e07fa5afd484",
+      "data_hash": "44e15127501813488840f99445298c35c33d7bd4986c8394707f9f015ffd1863",
       "coverage": {
         "covered": 44,
         "expected": 44,
@@ -15,63 +15,63 @@
       },
       "web_url": "https://dappgo.com/us-stocks/",
       "regime": "risk_on",
-      "breadth_score": 0.705,
-      "advance_decline_ratio": 0.47,
+      "breadth_score": 0.773,
+      "advance_decline_ratio": 0.57,
       "vol_regime": "choppy",
       "one_liner": {
-        "en": "Today's report: 44 tickers, market regime: risk-on (SPY above 50MA + advancers 70% > 55% + medium volatility = risk-on).",
-        "zh": "今日 44 檔個股，市場環境風險偏好（SPY 站上 50MA + 漲家數佔比 70% > 55%）。"
+        "en": "Today's report: 44 tickers, market regime: risk-on (SPY above 50MA + advancers 77% > 55% + medium volatility = risk-on).",
+        "zh": "今日 44 檔個股，市場環境風險偏好（SPY 站上 50MA + 漲家數佔比 77% > 55%）。"
       },
       "gainers": [
         {
           "symbol": "CVX",
           "name": "Chevron Corporation",
-          "return_pct": 5.96,
-          "close": 212.52
+          "return_pct": 6.17,
+          "close": 212.94
         },
         {
           "symbol": "VST",
           "name": "Vistra Corp.",
-          "return_pct": 5.28,
-          "close": 147.02
+          "return_pct": 5.65,
+          "close": 147.53
         },
         {
           "symbol": "NFLX",
           "name": "Netflix Inc.",
-          "return_pct": 5.27,
-          "close": 64.77
+          "return_pct": 5.49,
+          "close": 64.91
         },
         {
           "symbol": "SHEL",
           "name": "Shell plc",
-          "return_pct": 5.1,
-          "close": 98.39
+          "return_pct": 5.23,
+          "close": 98.52
         }
       ],
       "losers": [
         {
           "symbol": "SOXL",
           "name": "Direxion Daily Semiconductor Bull 3X Shares",
-          "return_pct": -15.5,
-          "close": 38.25
+          "return_pct": -14.21,
+          "close": 38.84
         },
         {
           "symbol": "SKHY",
           "name": "SK hynix Inc.",
-          "return_pct": -9.1,
-          "close": 120.22
+          "return_pct": -8.72,
+          "close": 120.73
         },
         {
           "symbol": "MRVL",
           "name": "Marvell Technology, Inc.",
-          "return_pct": -9.01,
-          "close": 159.42
+          "return_pct": -8.68,
+          "close": 159.99
         },
         {
-          "symbol": "OKLO",
-          "name": "Oklo Inc.",
-          "return_pct": -8.54,
-          "close": 20.02
+          "symbol": "MU",
+          "name": "Micron Technology, Inc.",
+          "return_pct": -7.79,
+          "close": 743.55
         }
       ],
       "picks": [
@@ -112,7 +112,7 @@
         {
           "symbol": "COST",
           "name": "Costco Wholesale Corporation",
-          "score": 38,
+          "score": 37,
           "signals": {
             "en": [
               "Below MA20 0.3%",
@@ -321,45 +321,17 @@
   "news": [
     {
       "market": "us",
-      "symbol": "AVGO",
-      "name": "Broadcom Inc.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPZ2R6eUltN3ZKblZkNVlqMURwUWd5UGJ6MEVJeXVfekUydm14OVdrbTFkeWlaRndscHFTSUtoZ1hpUmFtQ2w2NjBWWXBxdjRDNEMwLTA1N0hBRTJwcWxENkRKZ0pSdkNIOFF1Mk45a3BwbGtPZjA4dTBNZEExcXVIQ19oVVR6b0Z2ME56MzJvNzZuYTdXY0padEo4WUFkOTg0R1hEMGlPaGxhQ1NIejhwS29kUHRPWm9IS2JVeC04MkM1ZE9nWVNXQzAzY0pIbnhT?oc=5",
-      "published_at_utc": "2026-12-28T18:30:02Z",
-      "title": {
-        "original": "Prediction: A $10,000 Investment in Broadcom Stock Will Be Worth This Much by Year-End 2027",
-        "en": "Prediction: A $10,000 Investment in Broadcom Stock Will Be Worth This Much by Year-End 2027"
-      },
-      "image": null,
-      "news_url": "https://news.dappgo.com/us/?stock=AVGO"
-    },
-    {
-      "market": "us",
       "symbol": "AMZN",
       "name": "Amazon.com Inc.",
-      "source": "KCRG",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQSkprNzlXRklUamlIN0M2OEhmOXVHd2N2dTNoZTdkRUVWdlBGR2dwYVRIbHdNc2JCNHhKZGt1MFp2RXlycUkwcnZCa19OcWp0ZHBRZ1g4U05KNnNRWUR5dVpLWUFvSkRDYTZ2ZFZSdXNBMk50M3VOZllvZHU2MGJQZUJhMlRoY1Fwb0hWYdIBoAFBVV95cUxNd1N6clZkZnk2WWR4SENUT3BtWDBHNWxvWkZidkMtZDB5RHNxejRaUnZBd0JkVEViekpaT01FQUVibm03SF91YmtyNWlSMHVscUtPdll2OW1OUXJzR0xmcjRWNE03RDd3UmUzcm01T0NOeHpXcWlNRG9NZVhCVS0xSXFRdUNsWEExbHhqSEZRWk51eDdpSlhEY3oxSFdtN1VH?oc=5",
-      "published_at_utc": "2026-12-28T18:30:00Z",
+      "source": "KMBC",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1LZDhJQi11UDdaVlNMZUREdEgyYXVubi1tTlNZaDVhSTRUNk9PWFNyQjVIVW82N0RRX0syenpEUmNwYnVaTlpPTEFJb1JHb1pBS29MR3ZKekpWbjc3SExMS2Z3eDlQMGd0SWhzcE9FY2txcUZucHFpZHpUQkk?oc=5",
+      "published_at_utc": "2026-12-28T19:46:00Z",
       "title": {
-        "original": "Amazon drone deliveries are now closer to Eastern Iowa",
-        "en": "Amazon drone deliveries are now closer to Eastern Iowa"
+        "original": "Amazon drone services expand to Kansas City, Missouri, with flights from south KC",
+        "en": "Amazon drone services expand to Kansas City, Missouri, with flights from south KC"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/us/?stock=AMZN"
-    },
-    {
-      "market": "us",
-      "symbol": "NVDA",
-      "name": "NVIDIA Corporation",
-      "source": "TradingView",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdjd5QWpYSzdLWUZkaVZCaXNSTkpuMFBmc2dkMGhjeVI3TEcyZERra2hwa05aYTBaYWVfSzM0Y1F0X0pkeXBXN0RtcExwczJwQ1RndVFjODE3LTF1WkR5bGZXbDIwTGxzOFJhT3pKQzBMNVhHNy1CeUhXUGotNHV4X3ZyY1pKZUFxWG96R1hiUWlLa0ZPUUtnR3ByeUFqNnIyY29nbXNUZXBDMVE1QmZiYmVUeDNqOEt6N3ktaFJkTUg?oc=5",
-      "published_at_utc": "2026-12-28T18:29:42Z",
-      "title": {
-        "original": "Cathie Wood Buys $9 Million in TSMC Stock, Trims Tesla and Nvidia",
-        "en": "Cathie Wood Buys $9 Million in TSMC Stock, Trims Tesla and Nvidia"
-      },
-      "image": null,
-      "news_url": "https://news.dappgo.com/us/?stock=NVDA"
     },
     {
       "market": "us",
@@ -367,7 +339,7 @@
       "name": "Apple Inc.",
       "source": "Mashable",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1KMFlFdkpBQTVMMjVXX3BxRmhxOTh0VDh0TXpDVG1MbG9ZLXFydHJuUFZaS21JOUFkQ0tIcWRCMExZV0xjb2JQb0p6ZWVlNlV4eGNCenhDWjFJRHNFbXFHOGl1SVhwdEp3enpn?oc=5",
-      "published_at_utc": "2026-12-28T17:39:57Z",
+      "published_at_utc": "2026-12-28T19:41:15Z",
       "title": {
         "original": "Apple Watch Series 12 deal: Save 18% on the 46mm model",
         "en": "Apple Watch Series 12 deal: Save 18% on the 46mm model"
@@ -377,35 +349,59 @@
     },
     {
       "market": "us",
-      "symbol": "GOOG",
-      "name": "Alphabet Inc. (Class C)",
-      "source": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=7e8fed3f9dd119efbe656a9ac619084f65fe086a3c0f662eaa33b38639a64e8e",
-      "published_at_utc": "2026-12-28T17:33:44Z",
-      "title": {
-        "original": "Alphabet Stock Has Plenty of Wall Street Support. But There’s a Catch.",
-        "en": null
-      },
-      "image": {
-        "url": "https://247wallst.com/wp-content/uploads/2017/08/google-headquarters-mountain-view-california.jpg",
-        "width": 1366,
-        "height": 768
-      },
-      "news_url": "https://news.dappgo.com/us/?stock=GOOG"
-    },
-    {
-      "market": "us",
       "symbol": "MSFT",
       "name": "Microsoft Corporation",
-      "source": "Fortune",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQSDkzOF9QenV2N1lTY1hzS3ZqOEFBLTRVVndMWTViRzIyeldQMVlIVXdvUkJXRVphMVY5T29Ja3A2TXlFbWM1QU5RRDZVTDZrUEdKZDJiU3lXNjZaUHlpRnpaTzBlRzktaFlhYmtEamxYUEltLW1xM2c1Y3NLdW9fbTdId0VrNmlwb0l3UzhSUXRvRGpLWnJmNVpRSnF1VHpJVVhtODlmSEpLcllkelpVLW45TXhzVW1SZ3lheXlGYlA1MXc?oc=5",
-      "published_at_utc": "2026-12-28T16:11:00Z",
+      "source": "9to5Toys",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxONm94aUlwazBXSWFCS0N3UDNHamtvYUt5cHZwekhJZWpDdmhsckNKa2dCYjZzbzNfdFBuWTRsRXpJclBNdjVhN0IzLXFXb2wwRTFaZTAzU1RKWUdUdTJJaDFDdVMzNkVwQ1VXUUFTTGlockF2TXRPamJhMlJqd2xSWG1GY3RQblBP?oc=5",
+      "published_at_utc": "2026-12-28T19:13:00Z",
       "title": {
-        "original": "Microsoft's Satya Nadella warns AI era could mirror the Renaissance: Genius amid plagues and bloody wars",
-        "en": "Microsoft's Satya Nadella warns AI era could mirror the Renaissance: Genius amid plagues and bloody wars"
+        "original": "Get your Windows workstation ready for 2027 with Microsoft Office Pro Plus at $40 (Reg. $250)",
+        "en": "Get your Windows workstation ready for 2027 with Microsoft Office Pro Plus at $40 (Reg. $250)"
       },
       "image": null,
       "news_url": "https://news.dappgo.com/us/?stock=MSFT"
+    },
+    {
+      "market": "us",
+      "symbol": "META",
+      "name": "Meta Platforms, Inc.",
+      "source": "MarketBeat Instant Alerts",
+      "url": "https://www.marketbeat.com/instant-alerts/list-best-virtual-reality-stocks-to-watch-today-december-28th-2026-12-28/",
+      "published_at_utc": "2026-12-28T19:11:52Z",
+      "title": {
+        "original": "Best Virtual Reality Stocks To Watch Today - December 28th",
+        "en": "Best Virtual Reality Stocks To Watch Today - December 28th"
+      },
+      "image": null,
+      "news_url": "https://news.dappgo.com/us/?stock=META"
+    },
+    {
+      "market": "us",
+      "symbol": "NVDA",
+      "name": "NVIDIA Corporation",
+      "source": "MarketBeat Instant Alerts",
+      "url": "https://www.marketbeat.com/instant-alerts/list-top-technology-stocks-to-follow-today-december-28th-2026-12-28/",
+      "published_at_utc": "2026-12-28T19:11:51Z",
+      "title": {
+        "original": "Top Technology Stocks To Follow Today - December 28th",
+        "en": "Top Technology Stocks To Follow Today - December 28th"
+      },
+      "image": null,
+      "news_url": "https://news.dappgo.com/us/?stock=NVDA"
+    },
+    {
+      "market": "us",
+      "symbol": "AVGO",
+      "name": "Broadcom Inc.",
+      "source": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5idS13Qnlha0ZQMkx3ZHNrNkE1MUt4ZDJXYTJkYWNUbHlfeHdDUGNJT29qSGNWVFd5eEJyVEJsWmV4VXhDNGoxYXNZWm9TbjVWM09tMjB3X3FOZGlNUWRTYjV1dzcyUnhkRHNlOWRFdw?oc=5",
+      "published_at_utc": "2026-12-28T18:35:00Z",
+      "title": {
+        "original": "Is Broadcom Stock a Buy Right Now?",
+        "en": "Is Broadcom Stock a Buy Right Now?"
+      },
+      "image": null,
+      "news_url": "https://news.dappgo.com/us/?stock=AVGO"
     },
     {
       "market": "tw",
