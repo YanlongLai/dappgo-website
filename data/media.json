@@ -1742,6 +1742,18 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "8Awa6H5ozkg",
+          "title": "Why did the US just bomb Cuba?",
+          "published_utc": "2026-12-28T17:27:41Z",
+          "kind": "short"
+        },
+        {
+          "id": "2-LQaymP1jM",
+          "title": "Controlled AI chips reportedly reached Shanghai. What will Nvidia do?",
+          "published_utc": "2026-12-28T16:00:38Z",
+          "kind": "video"
+        },
+        {
           "id": "FoAwOOOcfM8",
           "title": "Ep 12 · Calendar noise or real signal?",
           "published_utc": "2026-12-28T12:13:11Z",
@@ -1818,18 +1830,6 @@
           "title": "Anthropic in the news, yet shares fall",
           "published_utc": "2026-12-21T17:00:38Z",
           "kind": "short"
-        },
-        {
-          "id": "1yNdefX8Ewc",
-          "title": "Vistra: who wins Beaver Valley?",
-          "published_utc": "2026-12-21T14:30:27Z",
-          "kind": "short"
-        },
-        {
-          "id": "qFB0-QhNLfM",
-          "title": "Senate passes chip export bills",
-          "published_utc": "2026-12-20T23:30:39Z",
-          "kind": "short"
         }
       ]
     },
@@ -1838,6 +1838,18 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "ZLQSnapUeMo",
+          "title": "美國為什麼打古巴？",
+          "published_utc": "2026-12-28T17:22:27Z",
+          "kind": "short"
+        },
+        {
+          "id": "ljQDr6ViLiE",
+          "title": "華邦電系統被闖，資料呢？",
+          "published_utc": "2026-12-28T13:45:31Z",
+          "kind": "short"
+        },
         {
           "id": "OsQ1Lgq4v4Y",
           "title": "第 13 集｜新聞熱鬧：股價聽誰的？",
@@ -1915,24 +1927,18 @@
           "title": "晶片只租不賣，台積電怎麼看？",
           "published_utc": "2026-12-25T13:45:32Z",
           "kind": "short"
-        },
-        {
-          "id": "le_2ipUDzbQ",
-          "title": "景碩載板題材，賣壓從哪來？",
-          "published_utc": "2026-12-25T10:45:41Z",
-          "kind": "short"
-        },
-        {
-          "id": "hmDgxbuXTok",
-          "title": "台積電上漲，是美股反彈帶動嗎？",
-          "published_utc": "2026-12-24T13:45:28Z",
-          "kind": "short"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "8Awa6H5ozkg",
+        "title": "Why did the US just bomb Cuba?",
+        "published_utc": "2026-12-28T17:27:41Z",
+        "kind": "short"
+      },
       {
         "id": "0algmPysaxo",
         "title": "Amazon opens door to AI shopping",
@@ -2205,6 +2211,18 @@
       }
     ],
     "zh": [
+      {
+        "id": "ZLQSnapUeMo",
+        "title": "美國為什麼打古巴？",
+        "published_utc": "2026-12-28T17:22:27Z",
+        "kind": "short"
+      },
+      {
+        "id": "ljQDr6ViLiE",
+        "title": "華邦電系統被闖，資料呢？",
+        "published_utc": "2026-12-28T13:45:31Z",
+        "kind": "short"
+      },
       {
         "id": "L9Q4urCmLdY",
         "title": "頭燈突然熄，毛病在哪？",
