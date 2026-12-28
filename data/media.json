@@ -11,6 +11,63 @@
       "cover": "https://rss.dappgo.com/en/cover.png",
       "episodes": [
         {
+          "slug": "2026-12-28",
+          "number": 12,
+          "title": "Ep 12 · Calendar noise or real signal?",
+          "short_title": "Calendar noise or real signal?",
+          "description": "Episode 12, covering Dec 24 (Thu) to Dec 27 (Sun). Calendar noise or real signal? 3 stories: “Does a chip rule move the price?”, “Can a calendar story move a stock?”, “Can a rival's model catch Anthropic?”. Next time we check: For Microsoft, we will watch whether it closes below its 20-day average of $456.63. For Tesla, we will watch whether its next completed close is higher than $393.52. For Anthropic, we will watch whether it closes below its 20-day average of $126.47. For information only, not investment advice. New episodes every Monday and Thursday: follow to hear how these levels turn out.",
+          "lede": "Anthropic closed +24.2% above its 20-day average, while Tesla barely moved. Wait, what is a 20-day average again?",
+          "covers": "Covers Thu Dec 24 to Sun Dec 27",
+          "published_utc": "2026-12-28T12:03:39Z",
+          "duration_s": 405,
+          "audio": "https://rss.dappgo.com/en/episodes/2026-12-28.mp3",
+          "audio_bytes": 6475903,
+          "cover": "https://rss.dappgo.com/en/episodes/2026-12-28.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "Opening"
+            },
+            {
+              "t": "01:23",
+              "s": 83,
+              "name": "How did last time's levels play out?"
+            },
+            {
+              "t": "02:05",
+              "s": 125,
+              "name": "Does a chip rule move the price?"
+            },
+            {
+              "t": "03:00",
+              "s": 180,
+              "name": "Can a calendar story move a stock?"
+            },
+            {
+              "t": "03:54",
+              "s": 234,
+              "name": "Can a rival's model catch Anthropic?"
+            },
+            {
+              "t": "04:48",
+              "s": 288,
+              "name": "Quiet prices, louder headlines?"
+            }
+          ],
+          "checks": {
+            "last": null,
+            "next": {
+              "head": "Next time we check (Thu Dec 31)",
+              "items": [
+                "For Microsoft, we will watch whether it closes below its 20-day average of $456.63.",
+                "For Tesla, we will watch whether its next completed close is higher than $393.52.",
+                "For Anthropic, we will watch whether it closes below its 20-day average of $126.47."
+              ]
+            }
+          }
+        },
+        {
           "slug": "2026-12-24",
           "number": 11,
           "title": "Ep 11 · Stories versus prices: who leads?",
@@ -851,6 +908,68 @@
       "cover": "https://rss.dappgo.com/zh/cover.png",
       "episodes": [
         {
+          "slug": "2026-12-28",
+          "number": 13,
+          "title": "第 13 集｜新聞熱鬧：股價聽誰的？",
+          "short_title": "新聞熱鬧：股價聽誰的？",
+          "description": "第 13 集，涵蓋 12 月 24 日（週四）到 12 月 27 日（週日）。新聞熱鬧：股價聽誰的？4 則新聞：「台達電買設備，股價會有感嗎？」、「載板產值上修，華通跟得上嗎？」、「指數名單換血，鴻海怎麼看？」、「石化仍弱，價位卡在哪裡？」。下次要對答案的事：台達電先看收盤能不能站回 20 日均線 1,066 元。華通則看收盤能不能站回 20 日均線 199.05 元。鴻海要看收盤會不會跌破 20 日均線 218.85 元。內容僅供參考，非投資建議。每週一、四更新，訂閱就能在下一集開頭一起對答案。",
+          "lede": "這段期間，健策漲了 +9.9%。欸，奇鋐也漲了 +9.9%，是巧合嗎？",
+          "covers": "涵蓋 12/24（四）到 12/27（日）",
+          "published_utc": "2026-12-28T13:24:08Z",
+          "duration_s": 423,
+          "audio": "https://rss.dappgo.com/zh/episodes/2026-12-28.mp3",
+          "audio_bytes": 6769311,
+          "cover": "https://rss.dappgo.com/zh/episodes/2026-12-28.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "開場"
+            },
+            {
+              "t": "01:21",
+              "s": 81,
+              "name": "上次留下的四個價位"
+            },
+            {
+              "t": "02:00",
+              "s": 120,
+              "name": "台達電買設備，股價會有感嗎？"
+            },
+            {
+              "t": "02:46",
+              "s": 166,
+              "name": "載板產值上修，華通跟得上嗎？"
+            },
+            {
+              "t": "03:30",
+              "s": 210,
+              "name": "指數名單換血，鴻海怎麼看？"
+            },
+            {
+              "t": "04:21",
+              "s": 261,
+              "name": "石化仍弱，價位卡在哪裡？"
+            },
+            {
+              "t": "05:05",
+              "s": 305,
+              "name": "新聞與股價，這幾天誰在說真話"
+            }
+          ],
+          "checks": {
+            "last": null,
+            "next": {
+              "head": "下一集要對答案（12/31 週四）",
+              "items": [
+                "台達電先看收盤能不能站回 20 日均線 1,066 元。",
+                "華通則看收盤能不能站回 20 日均線 199.05 元。",
+                "鴻海要看收盤會不會跌破 20 日均線 218.85 元。"
+              ]
+            }
+          }
+        },
+        {
           "slug": "2026-12-24",
           "number": 12,
           "title": "第 12 集｜消息偏多，價格為何不跟？",
@@ -1623,6 +1742,12 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "FoAwOOOcfM8",
+          "title": "Ep 12 · Calendar noise or real signal?",
+          "published_utc": "2026-12-28T12:13:11Z",
+          "kind": "video"
+        },
+        {
           "id": "0algmPysaxo",
           "title": "Amazon opens door to AI shopping",
           "published_utc": "2026-12-26T02:30:42Z",
@@ -1705,12 +1830,6 @@
           "title": "Senate passes chip export bills",
           "published_utc": "2026-12-20T23:30:39Z",
           "kind": "short"
-        },
-        {
-          "id": "feDj67KcAu4",
-          "title": "Meta's Muse data may reach your ads",
-          "published_utc": "2026-12-20T20:30:39Z",
-          "kind": "short"
         }
       ]
     },
@@ -1719,6 +1838,24 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "OsQ1Lgq4v4Y",
+          "title": "第 13 集｜新聞熱鬧：股價聽誰的？",
+          "published_utc": "2026-12-28T13:30:52Z",
+          "kind": "video"
+        },
+        {
+          "id": "HQF3fOFOBn8",
+          "title": "管制晶片傳流到上海，輝達怎麼辦？",
+          "published_utc": "2026-12-28T12:00:47Z",
+          "kind": "video"
+        },
+        {
+          "id": "L9Q4urCmLdY",
+          "title": "頭燈突然熄，毛病在哪？",
+          "published_utc": "2026-12-28T10:45:26Z",
+          "kind": "short"
+        },
         {
           "id": "Sl5YngCPyQg",
           "title": "工地裡的這個 H，又要漲價了",
@@ -1789,24 +1926,6 @@
           "id": "hmDgxbuXTok",
           "title": "台積電上漲，是美股反彈帶動嗎？",
           "published_utc": "2026-12-24T13:45:28Z",
-          "kind": "short"
-        },
-        {
-          "id": "zJ0yOi7Q1w4",
-          "title": "第 12 集｜消息偏多，價格為何不跟？",
-          "published_utc": "2026-12-24T13:09:15Z",
-          "kind": "video"
-        },
-        {
-          "id": "DAPOpIYo8Zc",
-          "title": "載板產值上修，金像電受惠了嗎？",
-          "published_utc": "2026-12-24T10:45:30Z",
-          "kind": "short"
-        },
-        {
-          "id": "7ETwKJYhKE8",
-          "title": "中華電助醫院節能，股價仍走弱",
-          "published_utc": "2026-12-24T02:15:20Z",
           "kind": "short"
         }
       ]
@@ -2086,6 +2205,12 @@
       }
     ],
     "zh": [
+      {
+        "id": "L9Q4urCmLdY",
+        "title": "頭燈突然熄，毛病在哪？",
+        "published_utc": "2026-12-28T10:45:26Z",
+        "kind": "short"
+      },
       {
         "id": "Sl5YngCPyQg",
         "title": "工地裡的這個 H，又要漲價了",
