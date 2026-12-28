@@ -1720,6 +1720,54 @@
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
         {
+          "id": "Sl5YngCPyQg",
+          "title": "工地裡的這個 H，又要漲價了",
+          "published_utc": "2026-12-28T08:30:31Z",
+          "kind": "short"
+        },
+        {
+          "id": "PJZZhAbG_m0",
+          "title": "全台存款最多的銀行，可能要換人",
+          "published_utc": "2026-12-28T05:40:39Z",
+          "kind": "short"
+        },
+        {
+          "id": "fIefYjSfvaE",
+          "title": "群創展會題材在前，股價為何走弱？",
+          "published_utc": "2026-12-28T02:15:34Z",
+          "kind": "short"
+        },
+        {
+          "id": "IfHZEDaV0x8",
+          "title": "展會題材在前，友達這週走弱",
+          "published_utc": "2026-12-28T01:45:33Z",
+          "kind": "short"
+        },
+        {
+          "id": "bZD_B9LWzFk",
+          "title": "中信金收購安泰銀，信評視為中性",
+          "published_utc": "2026-12-27T13:45:44Z",
+          "kind": "short"
+        },
+        {
+          "id": "EFnKvjrpCps",
+          "title": "無塵室訂單逾兆元，亞翔受惠",
+          "published_utc": "2026-12-27T10:45:32Z",
+          "kind": "short"
+        },
+        {
+          "id": "-s9DBTvnSds",
+          "title": "日月光投控營收雙增，股價怎麼走？",
+          "published_utc": "2026-12-26T13:45:37Z",
+          "kind": "short"
+        },
+        {
+          "id": "h74hk1XnGVw",
+          "title": "轉單利多出現，景碩股價卻走弱",
+          "published_utc": "2026-12-26T10:45:30Z",
+          "kind": "short"
+        },
+        {
           "id": "UKaXtpZsSjU",
           "title": "新廠明明在蓋，記憶體為什麼還是缺？",
           "published_utc": "2026-12-26T00:00:19Z",
@@ -1759,54 +1807,6 @@
           "id": "7ETwKJYhKE8",
           "title": "中華電助醫院節能，股價仍走弱",
           "published_utc": "2026-12-24T02:15:20Z",
-          "kind": "short"
-        },
-        {
-          "id": "bknz166OB3M",
-          "title": "投信賣、外資買，華南金逆勢收紅",
-          "published_utc": "2026-12-24T01:45:32Z",
-          "kind": "short"
-        },
-        {
-          "id": "yvQ9zJPcC9k",
-          "title": "欣興庫藏股完成，股價為何收黑？",
-          "published_utc": "2026-12-23T15:35:30Z",
-          "kind": "short"
-        },
-        {
-          "id": "_wNxjyPIROQ",
-          "title": "智邦澄清列管爭議，股價卻重挫",
-          "published_utc": "2026-12-23T13:45:37Z",
-          "kind": "short"
-        },
-        {
-          "id": "k5vhuiVnrjA",
-          "title": "國巨遇資安事件，股價為何收黑？",
-          "published_utc": "2026-12-23T02:15:38Z",
-          "kind": "short"
-        },
-        {
-          "id": "zPNcLALWEOc",
-          "title": "林百里收到退休信，廣達怎麼走？",
-          "published_utc": "2026-12-23T01:45:26Z",
-          "kind": "short"
-        },
-        {
-          "id": "x-SSF5zbFwY",
-          "title": "鴻海倉庫少了一批 AI 晶片，它們去了哪裡？",
-          "published_utc": "2026-12-22T20:05:29Z",
-          "kind": "video"
-        },
-        {
-          "id": "C9nSWSR8Pgs",
-          "title": "台積電與南亞科：賣壓從哪來？",
-          "published_utc": "2026-12-22T13:45:32Z",
-          "kind": "short"
-        },
-        {
-          "id": "mlA_Cx0W36k",
-          "title": "新代攻漲停，外資卻在賣",
-          "published_utc": "2026-12-22T10:45:39Z",
           "kind": "short"
         }
       ]
@@ -2086,6 +2086,54 @@
       }
     ],
     "zh": [
+      {
+        "id": "Sl5YngCPyQg",
+        "title": "工地裡的這個 H，又要漲價了",
+        "published_utc": "2026-12-28T08:30:31Z",
+        "kind": "short"
+      },
+      {
+        "id": "PJZZhAbG_m0",
+        "title": "全台存款最多的銀行，可能要換人",
+        "published_utc": "2026-12-28T05:40:39Z",
+        "kind": "short"
+      },
+      {
+        "id": "fIefYjSfvaE",
+        "title": "群創展會題材在前，股價為何走弱？",
+        "published_utc": "2026-12-28T02:15:34Z",
+        "kind": "short"
+      },
+      {
+        "id": "IfHZEDaV0x8",
+        "title": "展會題材在前，友達這週走弱",
+        "published_utc": "2026-12-28T01:45:33Z",
+        "kind": "short"
+      },
+      {
+        "id": "bZD_B9LWzFk",
+        "title": "中信金收購安泰銀，信評視為中性",
+        "published_utc": "2026-12-27T13:45:44Z",
+        "kind": "short"
+      },
+      {
+        "id": "EFnKvjrpCps",
+        "title": "無塵室訂單逾兆元，亞翔受惠",
+        "published_utc": "2026-12-27T10:45:32Z",
+        "kind": "short"
+      },
+      {
+        "id": "-s9DBTvnSds",
+        "title": "日月光投控營收雙增，股價怎麼走？",
+        "published_utc": "2026-12-26T13:45:37Z",
+        "kind": "short"
+      },
+      {
+        "id": "h74hk1XnGVw",
+        "title": "轉單利多出現，景碩股價卻走弱",
+        "published_utc": "2026-12-26T10:45:30Z",
+        "kind": "short"
+      },
       {
         "id": "E3iJsYUHAlQ",
         "title": "晶片只租不賣，台積電怎麼看？",
