@@ -1742,6 +1742,12 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "xkZqppinl6Q",
+          "title": "Trump won’t sign it. So why does the chip bill still become law?",
+          "published_utc": "2026-12-29T17:30:38Z",
+          "kind": "short"
+        },
+        {
           "id": "RholE1lovlI",
           "title": "No steering wheel. So how did it get here?",
           "published_utc": "2026-12-29T02:30:27Z",
@@ -1824,12 +1830,6 @@
           "title": "Cathie Wood loads up, yet shares slip",
           "published_utc": "2026-12-21T23:30:22Z",
           "kind": "short"
-        },
-        {
-          "id": "I-fgAlHAsHQ",
-          "title": "Utilities lead while big funds lag",
-          "published_utc": "2026-12-21T20:30:37Z",
-          "kind": "short"
         }
       ]
     },
@@ -1838,6 +1838,24 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "HnzE6YndyUo",
+          "title": "川普不簽，晶片法案為什麼還會生效？",
+          "published_utc": "2026-12-29T17:20:33Z",
+          "kind": "short"
+        },
+        {
+          "id": "k3JPuML_poQ",
+          "title": "電腦裡那個金屬盒子是什麼",
+          "published_utc": "2026-12-29T13:45:32Z",
+          "kind": "short"
+        },
+        {
+          "id": "enSJed3ZwCk",
+          "title": "和碩的AI生意有多大？",
+          "published_utc": "2026-12-29T10:45:39Z",
+          "kind": "short"
+        },
         {
           "id": "XkxgaxkR0Rc",
           "title": "聯發科晶片加新鎖",
@@ -1909,30 +1927,18 @@
           "title": "中信金收購安泰銀，信評視為中性",
           "published_utc": "2026-12-27T13:45:44Z",
           "kind": "short"
-        },
-        {
-          "id": "EFnKvjrpCps",
-          "title": "無塵室訂單逾兆元，亞翔受惠",
-          "published_utc": "2026-12-27T10:45:32Z",
-          "kind": "short"
-        },
-        {
-          "id": "-s9DBTvnSds",
-          "title": "日月光投控營收雙增，股價怎麼走？",
-          "published_utc": "2026-12-26T13:45:37Z",
-          "kind": "short"
-        },
-        {
-          "id": "h74hk1XnGVw",
-          "title": "轉單利多出現，景碩股價卻走弱",
-          "published_utc": "2026-12-26T10:45:30Z",
-          "kind": "short"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "xkZqppinl6Q",
+        "title": "Trump won’t sign it. So why does the chip bill still become law?",
+        "published_utc": "2026-12-29T17:30:38Z",
+        "kind": "short"
+      },
       {
         "id": "RholE1lovlI",
         "title": "No steering wheel. So how did it get here?",
@@ -2217,6 +2223,24 @@
       }
     ],
     "zh": [
+      {
+        "id": "HnzE6YndyUo",
+        "title": "川普不簽，晶片法案為什麼還會生效？",
+        "published_utc": "2026-12-29T17:20:33Z",
+        "kind": "short"
+      },
+      {
+        "id": "k3JPuML_poQ",
+        "title": "電腦裡那個金屬盒子是什麼",
+        "published_utc": "2026-12-29T13:45:32Z",
+        "kind": "short"
+      },
+      {
+        "id": "enSJed3ZwCk",
+        "title": "和碩的AI生意有多大？",
+        "published_utc": "2026-12-29T10:45:39Z",
+        "kind": "short"
+      },
       {
         "id": "XkxgaxkR0Rc",
         "title": "聯發科晶片加新鎖",
