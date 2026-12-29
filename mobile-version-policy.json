@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-26.1",
+  "revision": "2026-12-28.1",
   "apps": {
     "com.dappgo.usstocksapp": {
       "ios": { "minimumVersion": "2.1.0" },
