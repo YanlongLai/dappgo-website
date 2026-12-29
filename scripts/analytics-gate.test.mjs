@@ -131,7 +131,7 @@ test("Allow loads, a stored answer is kept, and refusing removes the old cookies
 
 test("Cloudflare's counter is loaded with the site token, and never beside the one Cloudflare injects", async () => {
   const own = await run();
-  assert.deepEqual(own.beacons, [JSON.stringify({ token: "29bfa5b199cc41bbae2bd3c051c09890" })]);
+  assert.deepEqual(own.beacons, [JSON.stringify({ token: "29bfa5b199cc41bbae2bd3c051c09890", send: { to: "/cdn-cgi/rum" } })]);
   const injected = await run({ injected: true });
   assert.deepEqual(injected.sent.filter((src) => src.includes("cloudflare")), []);
   assert.equal(injected.sent.length, 1);

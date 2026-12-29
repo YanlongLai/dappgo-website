@@ -167,7 +167,7 @@ export function renderLanding(app, lang) {
     <link rel="manifest" href="/site.webmanifest" />
     ${displayFontPreload(lang)}
     <link rel="preload" href="/assets/home/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <script src="/assets/analytics.js?v=20261223" defer></script>
+    <script src="/assets/analytics.js?v=20261228" defer></script>
     <script src="/assets/go-links.js?v=20261223" defer></script>
     <script type="application/ld+json">
 ${jsonld}

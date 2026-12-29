@@ -95,7 +95,8 @@
     var script = document.createElement("script");
     script.defer = true;
     script.src = BEACON;
-    script.setAttribute("data-cf-beacon", JSON.stringify({ token: BEACON_TOKEN }));
+    // Our own address: cloudflareinsights.com refuses this site's counts (404, no CORS header).
+    script.setAttribute("data-cf-beacon", JSON.stringify({ token: BEACON_TOKEN, send: { to: "/cdn-cgi/rum" } }));
     document.head.appendChild(script);
   }
 
