@@ -1742,6 +1742,12 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "RholE1lovlI",
+          "title": "No steering wheel. So how did it get here?",
+          "published_utc": "2026-12-29T02:30:27Z",
+          "kind": "short"
+        },
+        {
           "id": "8Awa6H5ozkg",
           "title": "Why did the US just bomb Cuba?",
           "published_utc": "2026-12-28T17:27:41Z",
@@ -1824,12 +1830,6 @@
           "title": "Utilities lead while big funds lag",
           "published_utc": "2026-12-21T20:30:37Z",
           "kind": "short"
-        },
-        {
-          "id": "I1nnfknXihc",
-          "title": "Anthropic in the news, yet shares fall",
-          "published_utc": "2026-12-21T17:00:38Z",
-          "kind": "short"
         }
       ]
     },
@@ -1838,6 +1838,18 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "XkxgaxkR0Rc",
+          "title": "聯發科晶片加新鎖",
+          "published_utc": "2026-12-29T02:15:26Z",
+          "kind": "short"
+        },
+        {
+          "id": "AZygaP-2Vgg",
+          "title": "倉庫堆滿貨，是好事還是壞事？",
+          "published_utc": "2026-12-29T01:45:35Z",
+          "kind": "short"
+        },
         {
           "id": "ZLQSnapUeMo",
           "title": "美國為什麼打古巴？",
@@ -1915,24 +1927,18 @@
           "title": "轉單利多出現，景碩股價卻走弱",
           "published_utc": "2026-12-26T10:45:30Z",
           "kind": "short"
-        },
-        {
-          "id": "UKaXtpZsSjU",
-          "title": "新廠明明在蓋，記憶體為什麼還是缺？",
-          "published_utc": "2026-12-26T00:00:19Z",
-          "kind": "video"
-        },
-        {
-          "id": "E3iJsYUHAlQ",
-          "title": "晶片只租不賣，台積電怎麼看？",
-          "published_utc": "2026-12-25T13:45:32Z",
-          "kind": "short"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "RholE1lovlI",
+        "title": "No steering wheel. So how did it get here?",
+        "published_utc": "2026-12-29T02:30:27Z",
+        "kind": "short"
+      },
       {
         "id": "8Awa6H5ozkg",
         "title": "Why did the US just bomb Cuba?",
@@ -2211,6 +2217,18 @@
       }
     ],
     "zh": [
+      {
+        "id": "XkxgaxkR0Rc",
+        "title": "聯發科晶片加新鎖",
+        "published_utc": "2026-12-29T02:15:26Z",
+        "kind": "short"
+      },
+      {
+        "id": "AZygaP-2Vgg",
+        "title": "倉庫堆滿貨，是好事還是壞事？",
+        "published_utc": "2026-12-29T01:45:35Z",
+        "kind": "short"
+      },
       {
         "id": "ZLQSnapUeMo",
         "title": "美國為什麼打古巴？",
