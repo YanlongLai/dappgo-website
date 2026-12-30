@@ -7,7 +7,7 @@
       pageTitle: "DappGo — Daily US & Taiwan stock and options research",
       pageDescription: "Free daily research reports on US stocks, Taiwan stocks and US options. Read on the web or in DappGo’s iOS and Android apps, with news and market context.",
       skip: "Skip to content", homeLabel: "DappGo home", mainNav: "Main", socialNav: "Social", legalNav: "Legal and support",
-      briefLabel: "Today’s brief", briefFoot: "{n}/{n} reports verified · {h} headlines", tapeLabel: "Five-day movers across markets", marketLabel: "Market",
+      briefLabel: "Today’s brief", briefFoot: "{n}/{n} reports verified · {h} headlines", tapeLabel: "Movers: stocks over five days, options tickers over one day", days5: "5 days", day1: "1 day", marketLabel: "Market",
       switchLanguage: "切換至繁體中文", languageName: "中文",
       ogImageAlt: "DappGo market research and automation",
       expImageAlt: "Market claim verifier comparing a finance post with an SEC filing",
@@ -70,7 +70,7 @@
       pageTitle: "DappGo｜每日美股、台股與美股選擇權研究",
       pageDescription: "DappGo 每日整理美股、台股與美股選擇權研究報告，提供市場概況、個股漲跌、選擇權策略與新聞來源連結。可透過網頁或 iOS、Android App 免費閱讀，內容僅供研究與學習參考，不構成投資建議。",
       skip: "跳至主要內容", homeLabel: "DappGo 首頁", mainNav: "主要導覽", socialNav: "社群", legalNav: "法律與支援",
-      briefLabel: "今日重點", briefFoot: "{n}/{n} 份報告已驗證 · {h} 則新聞", tapeLabel: "各市場五日漲跌", marketLabel: "市場",
+      briefLabel: "今日重點", briefFoot: "{n}/{n} 份報告已驗證 · {h} 則新聞", tapeLabel: "漲跌：美股與台股為五日，選擇權標的為單日", days5: "5 日", day1: "1 日", marketLabel: "市場",
       switchLanguage: "Switch to English", languageName: "EN",
       ogImageAlt: "DappGo 市場研究與自動化",
       expImageAlt: "Market claim verifier 對照財經貼文與 SEC 申報文件",
@@ -290,7 +290,7 @@
     $("[data-pulse-source]").textContent = fill(t().sourceLine, { built: pulse.built_at_utc.replace("T", " ").replace("Z", "") });
 
     const tape = [[t().tabUs, "us", pulse.markets.us], [t().tabTw, "tw", pulse.markets.tw], [t().mOptShort, "options", pulse.markets.options]].flatMap(([tag, market, m]) =>
-      [...m.gainers, ...m.losers].map((r) => `<a class="tape-item" data-market="${market}" href="${esc(appUrl(m.web_url, lang))}"><em>${esc(tag)}</em>${esc(r.symbol)} <span class="${tone(r.return_pct)}">${pct(r.return_pct)}</span></a>`));
+      [...m.gainers, ...m.losers].map((r) => `<a class="tape-item" data-market="${market}" href="${esc(appUrl(m.web_url, lang))}"><em>${esc(`${tag} · ${market === "options" ? t().day1 : t().days5}`)}</em>${esc(r.symbol)} <span class="${tone(r.return_pct)}">${pct(r.return_pct)}</span></a>`));
     $("[data-tape]").innerHTML = tape.join("") + tape.join("").replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ');
 
     renderBrief();
@@ -359,7 +359,7 @@
       const share = m.breadth_score == null ? null : Math.round(m.breadth_score * 100);
       const breadth = share == null ? "" : `<i class="brief-meter" style="--w:${Math.min(100, Math.max(0, share))}%" aria-hidden="true"></i>${esc(t().breadth)} ${share}%`;
       return `<li style="--i:${i}" data-market="${key}"><a href="${esc(appUrl(m.web_url, lang))}"><span class="brief-market">${esc(name)}<time datetime="${esc(m.report_date)}">${esc(m.report_date)}</time></span>`
-        + `<span class="pill pill-${kind}">${esc(t().regime[m.regime] || m.regime || "—")}</span><span class="brief-fact">${breadth}</span><span class="brief-move">${move(m.gainers[0])}</span></a></li>`;
+        + `<span class="pill pill-${kind}">${esc(t().regime[m.regime] || m.regime || "—")}</span><span class="brief-fact">${breadth}</span><span class="brief-move">${move(m.gainers[0])}${m.gainers[0] ? ` <small>${esc(t().days5)}</small>` : ""}</span></a></li>`;
     });
     return rows;
   }
@@ -460,15 +460,12 @@
   window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  // Hero field: the logo pulse travels along the stats rule, over a dot grid that brightens near the cursor.
+  // Hero field: a quiet dot grid that brightens near the cursor.
   const canvas = $("[data-hero-canvas]");
   const ctx = canvas.getContext?.("2d");
   if (!ctx) return;
-  let w = 0, h = 0, dpr = 1, mouse = { x: -999, y: -999 }, visible = true, frame = 0;
-  let dot = "184, 192, 212", trace = "232, 163, 61";
-  // The logo polyline (4,32 56,32 74,10 96,52 118,4 136,32 196,32) as offsets from its centre and baseline.
-  const BLIP = [[-40, 0], [-22, -22], [0, 20], [22, -28], [40, 0]];
-  let baseline = 0;
+  let w = 0, h = 0, dpr = 1, mouse = { x: -999, y: -999 }, frame = 0;
+  let dot = "184, 192, 212";
   const size = () => {
     dpr = Math.min(2, window.devicePixelRatio || 1);
     w = canvas.clientWidth; h = canvas.clientHeight;
@@ -477,11 +474,9 @@
     // Brand colours come from the stylesheet so the field follows the navy (EN) or white (ZH) hero.
     const style = getComputedStyle(canvas);
     dot = style.getPropertyValue("--field-dot").trim() || dot;
-    trace = style.getPropertyValue("--field-trace").trim() || trace;
-    const rule = hero.querySelector(".hero-stats");
-    baseline = rule ? rule.getBoundingClientRect().top - canvas.getBoundingClientRect().top : h * 0.8;
   };
-  const draw = (time) => {
+  const draw = () => {
+    frame = 0;
     ctx.clearRect(0, 0, w, h);
     const gap = 32;
     for (let x = gap / 2; x < w; x += gap) {
@@ -492,29 +487,12 @@
         ctx.fillRect(x - 0.75 - glow, y - 0.75 - glow, 1.5 + glow * 2, 1.5 + glow * 2);
       }
     }
-    // One pulse crosses the hero every 9 seconds; with reduced motion it rests at two thirds.
-    const span = w + 240;
-    const cx = calm ? w * 0.66 : ((time * span) / 9000) % span - 120;
-    const k = Math.min(1.5, Math.max(1, w / 900));
-    ctx.strokeStyle = `rgba(${trace}, 0.9)`;
-    ctx.lineWidth = 2.5;
-    ctx.lineJoin = "round";
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(0, baseline);
-    for (const [dx, dy] of BLIP) ctx.lineTo(cx + dx * k, baseline + dy * k);
-    ctx.lineTo(w, baseline);
-    ctx.stroke();
-    if (!calm && visible) frame = requestAnimationFrame(draw);
   };
+  // Drawn when something changes, never in a loop.
+  const redraw = () => { frame ||= requestAnimationFrame(draw); };
   size();
-  window.addEventListener("resize", () => { size(); if (calm) draw(0); });
-  hero.addEventListener("pointermove", (e) => { const r = canvas.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; if (calm) draw(0); }, { passive: true });
-  hero.addEventListener("pointerleave", () => { mouse = { x: -999, y: -999 }; });
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    cancelAnimationFrame(frame);
-    if (visible) frame = requestAnimationFrame(draw);
-  }).observe(hero);
-  if (calm) draw(0);
+  draw();
+  window.addEventListener("resize", () => { size(); redraw(); });
+  hero.addEventListener("pointermove", (e) => { const r = canvas.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; redraw(); }, { passive: true });
+  hero.addEventListener("pointerleave", () => { mouse = { x: -999, y: -999 }; redraw(); });
 })();

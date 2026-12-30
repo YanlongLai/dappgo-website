@@ -279,7 +279,7 @@ ${reportSection(app, lang)}${faqSection(app, lang)}
     </footer>
 
     <script src="/assets/store-links.js?v=20261110-src2" defer></script>
-    <script src="/assets/home/landing.js?v=20261126-brand" defer></script>
+    <script src="/assets/home/landing.js?v=20261230-quiet" defer></script>
   </body>
 </html>
 `;

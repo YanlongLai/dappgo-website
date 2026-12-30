@@ -4,7 +4,6 @@
   "use strict";
   const $ = (s) => document.querySelector(s);
   const browser = typeof window.IntersectionObserver === "function";
-  const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const hero = $(".hero");
   const topbar = $(".topbar");
   const progress = $("[data-progress]");
@@ -37,10 +36,8 @@
   const canvas = $("[data-hero-canvas]");
   const ctx = canvas.getContext?.("2d");
   if (!ctx) return;
-  let w = 0, h = 0, dpr = 1, mouse = { x: -999, y: -999 }, visible = true, frame = 0;
-  let dot = "184, 192, 212", trace = "232, 163, 61";
-  // The logo polyline as offsets from its centre and baseline (same motion as the homepage).
-  const BLIP = [[-40, 0], [-22, -22], [0, 0], [22, -28], [40, 0]];
+  let w = 0, h = 0, dpr = 1, mouse = { x: -999, y: -999 }, frame = 0;
+  let dot = "184, 192, 212";
   const size = () => {
     dpr = Math.min(2, window.devicePixelRatio || 1);
     w = canvas.clientWidth; h = canvas.clientHeight;
@@ -48,9 +45,9 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const style = getComputedStyle(canvas);
     dot = style.getPropertyValue("--field-dot").trim() || dot;
-    trace = style.getPropertyValue("--field-trace").trim() || trace;
   };
-  const draw = (time) => {
+  const draw = () => {
+    frame = 0;
     ctx.clearRect(0, 0, w, h);
     const gap = 32;
     for (let x = gap / 2; x < w; x += gap) {
@@ -60,29 +57,12 @@
         ctx.fillRect(x - 0.75 - glow, y - 0.75 - glow, 1.5 + glow * 2, 1.5 + glow * 2);
       }
     }
-    // One pulse crosses the bottom edge of the hero every 9 seconds.
-    const baseline = h - 2;
-    const span = w + 240;
-    const cx = calm ? w * 0.66 : ((time * span) / 9000) % span - 120;
-    ctx.strokeStyle = `rgba(${trace}, 0.9)`;
-    ctx.lineWidth = 2.5;
-    ctx.lineJoin = "round";
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(0, baseline);
-    for (const [dx, dy] of BLIP) ctx.lineTo(cx + dx, baseline + dy);
-    ctx.lineTo(w, baseline);
-    ctx.stroke();
-    if (!calm && visible) frame = requestAnimationFrame(draw);
   };
+  // Drawn when something changes, never in a loop.
+  const redraw = () => { frame ||= requestAnimationFrame(draw); };
   size();
-  window.addEventListener("resize", () => { size(); if (calm) draw(0); });
-  hero.addEventListener("pointermove", (e) => { const r = canvas.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; if (calm) draw(0); }, { passive: true });
-  hero.addEventListener("pointerleave", () => { mouse = { x: -999, y: -999 }; });
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    cancelAnimationFrame(frame);
-    if (visible) frame = requestAnimationFrame(draw);
-  }).observe(hero);
-  if (calm) draw(0);
+  draw();
+  window.addEventListener("resize", () => { size(); redraw(); });
+  hero.addEventListener("pointermove", (e) => { const r = canvas.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; redraw(); }, { passive: true });
+  hero.addEventListener("pointerleave", () => { mouse = { x: -999, y: -999 }; redraw(); });
 })();
