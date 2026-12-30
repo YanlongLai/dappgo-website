@@ -1,11 +1,12 @@
 // Shared document shell for the reading pages (report archive, guides, about and policy pages).
 // `ads: true` adds the AdSense loader and its CSP sources; it is set only for article-type pages
 // (daily reports and guides), never for hubs, legal, contact or app pages.
+import { headerCta, headerNav } from "./header.mjs";
 import { BRAND_HTML, displayFontPreload, themeColorMeta, zhLinks } from "./brand.mjs";
 
 export const ORIGIN = "https://dappgo.com";
 const ADS_CLIENT = "ca-pub-7851819017318644";
-export const ASSET_VERSION = "20261230-menu";
+export const ASSET_VERSION = "20261230-head";
 
 export const esc = (value) => String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const localPath = (lang, enPath) => (lang === "zh" ? `/zh${enPath}` : enPath);
@@ -45,7 +46,7 @@ export const GUIDE_LINKS = [
 ];
 
 // Phone menu of the header (assets/nav-menu.js).
-export const NAV_MENU_SCRIPT = '<script src="/assets/nav-menu.js?v=20261230" defer></script>';
+export const NAV_MENU_SCRIPT = '<script src="/assets/nav-menu.js?v=20261230-head" defer></script>';
 
 // The only analytics tag on the site; /assets/analytics.js decides whether anything is sent.
 export const GA_SNIPPET = `    <script src="/assets/analytics.js?v=20261228" defer></script>
@@ -94,7 +95,6 @@ export function renderPage(page) {
     itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: ORIGIN + (c.href || p(enPath)) }))
   };
   const ld = [crumbList, ...jsonld].map((o) => `    <script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n");
-  const nav = (key, href, label) => `<a href="${href}"${section === key ? ' aria-current="page"' : ""}>${esc(label)}</a>`;
   const adsHead = ads
     ? `\n    <meta name="google-adsense-account" content="${ADS_CLIENT}" />\n    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS_CLIENT}" crossorigin="anonymous"></script>`
     : "";
@@ -143,14 +143,10 @@ ${extraCss.map((href) => `    <link rel="stylesheet" href="${href}?v=${ASSET_VER
           ${BRAND_HTML}
         </a>
         <nav class="nav" id="site-nav" aria-label="Main">
-          ${nav("reports", p("/reports/"), ui.reports)}
-          ${nav("guides", p("/guides/"), ui.guides)}
-          ${nav("learn", p("/learn/"), ui.learn)}
-          ${nav("podcast", p("/podcast/"), ui.podcast)}
-          <a href="${p("/")}#products">${esc(ui.apps)}</a>
-          ${nav("about", p("/about/"), ui.about)}
+          ${headerNav(lang, section)}
         </nav>
         <div class="topbar-tools">
+          ${headerCta(lang)}
           <a class="lang" href="${langHref || localPath(other, enPath)}" hreflang="${UI[other].htmlLang}" lang="${UI[other].htmlLang}" aria-label="${esc(ui.langLabel)}">${esc(ui.langName)}</a>
           <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="${esc(ui.menu)}"><span></span><span></span></button>
         </div>

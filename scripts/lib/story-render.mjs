@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import { ASSET_VERSION, esc, GA_SNIPPET, localPath, NAV_MENU_SCRIPT, ORIGIN, UI } from "./content-shell.mjs";
 import { zhLinks } from "./brand.mjs";
+import { headerCta, headerNav } from "./header.mjs";
 import { learnLinks, LESSONS, NEXT_ASK, US_LESSONS } from "./guides-content.mjs";
 
 const read = (lang, slug, us) => fs.readFileSync(new URL(`../stories/${lang}/${us ? "us/" : ""}${slug}.src`, import.meta.url), "utf8");
@@ -143,13 +144,11 @@ export function renderStory(lang, lesson) {
   const cards = lesson.us ? relatedUs(lang, lesson)
     : (usTwin ? `<p><a href="${localPath(lang, usTwin.path)}">${TEXT[lang].us}</a></p>\n      ` : "") + related(lang, index);
   html = swap(html, /<!--related-->/, cards, "further reading");
-  const guides = new RegExp(`<a href="(?:https://dappgo\\.com)?${localPath(lang, "/guides/")}"[^>]*>[^<]*</a>`);
-  const nav = html.match(/<nav class="nav"[\s\S]*?<\/nav>/)?.[0];
-  if (!nav || !guides.test(nav)) throw new Error(`story page ${path}: guides link not found in the header nav`);
-  html = html.replace(nav, () => nav.replace(guides, (a) => `${a}\n          <a href="${localPath(lang, "/learn/")}" aria-current="page">${TEXT[lang].learn}</a>`));
-  // The same phone menu as the other reading pages.
-  html = swap(html, /<nav class="nav"/, '<nav class="nav" id="site-nav"', "header nav id");
-  html = swap(html, /<div class="topbar-tools">\s*<a class="lang"[^>]*>[^<]*<\/a>/, `${html.match(/<div class="topbar-tools">\s*<a class="lang"[^>]*>[^<]*<\/a>/)?.[0]}\n          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="${esc(ui.menu)}"><span></span><span></span></button>`, "menu button");
+  // The same header as every other page, in place of the story source's own links and language switch.
+  const nav = html.match(/<nav class="nav"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+  if (!nav) throw new Error(`story page ${path}: header nav not found`);
+  html = html.replace(nav, () => `<nav class="nav" id="site-nav" aria-label="Main">\n          ${headerNav(lang, "learn")}\n        </nav>`);
+  html = swap(html, /<div class="topbar-tools">\s*<a class="lang"[^>]*>[^<]*<\/a>/, `<div class="topbar-tools">\n          ${headerCta(lang)}\n          ${html.match(/<div class="topbar-tools">\s*(<a class="lang"[^>]*>[^<]*<\/a>)/)?.[1]}\n          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="${esc(ui.menu)}"><span></span><span></span></button>`, "header tools");
   // The footer's guides column is also a way back to the lessons.
   html = swap(html, new RegExp(`<nav aria-label="${ui.footGuides}">`), `<nav aria-label="${ui.footGuides}">
             <a href="${localPath(lang, "/learn/")}">${ui.learn}</a>`, "footer guides column");

@@ -9,7 +9,7 @@
   // A lesson opened inside an app keeps its slim header (learn.css).
   if (!button || !nav || document.documentElement.classList.contains("in-app")) return;
   const tools = button.parentElement;
-  const narrow = window.matchMedia(!topbar ? "(max-width: 767px)" : document.body.classList.contains("doc-page") ? "(max-width: 900px)" : "(max-width: 820px)");
+  const narrow = window.matchMedia(topbar ? "(max-width: 1080px)" : "(max-width: 1100px)");
   const isOpen = () => button.getAttribute("aria-expanded") === "true";
   const setOpen = (open) => {
     header.classList.toggle("menu-open", open);

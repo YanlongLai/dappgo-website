@@ -18,7 +18,7 @@
     <meta name="author" content="DappGo" />
     <meta name="google-adsense-account" content="ca-pub-7851819017318644" />
     <!-- Owner-approved site review/CMP loader; no manual ad slots are enabled. -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7851819017318644" crossorigin="anonymous"></script>
+    <script async fetchpriority="low" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7851819017318644" crossorigin="anonymous"></script>
     <meta
       name="keywords"
       content="market research, options research, AI workflow automation, DappGo"
@@ -74,7 +74,7 @@
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <script src="/assets/analytics.js?v=20261228" defer></script>
     <script src="/assets/go-links.js?v=20261223" defer></script>
-    <script src="/assets/nav-menu.js?v=20261230" defer></script>
+    <script src="/assets/nav-menu.js?v=20261230-head" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -403,7 +403,7 @@ html[lang="zh-Hant"] .hero-accent::after { bottom: -.12em; }
 .brief-meter { position: relative; width: 56px; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .brief-meter::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); border-radius: 2px; background: var(--amber); transform-origin: 0 50%; animation: grow 1.2s var(--ease) both; }
 .brief-move { justify-self: end; font: 500 14px var(--mono); white-space: nowrap; }
-.brief-move small { margin-left: 4px; font-size: 11px; color: var(--muted); }
+.brief-move small { margin-left: 4px; font-size: 12px; color: var(--muted); }
 .brief .pill { justify-self: end; }
 .brief-foot { margin: 0; padding: 12px 20px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); background: var(--surface-2); }
 
@@ -420,7 +420,7 @@ html[lang="zh-Hant"] .hero-accent::after { bottom: -.12em; }
 .tape:hover .tape-track { animation-play-state: paused; }
 .tape-item { display: inline-flex; align-items: baseline; gap: 10px; padding: 14px 28px; font: 500 14px var(--mono); white-space: nowrap; border-right: 1px solid var(--hero-line); text-decoration: none; color: var(--hero-ink); }
 .tape-item:hover { background: var(--hero-fill); }
-.tape-item em { font-style: normal; color: var(--hero-muted); font-size: 11px; }
+.tape-item em { font-style: normal; color: var(--hero-muted); font-size: 12px; }
 .tape .up { color: var(--tape-up, #34d399); }
 .tape .down { color: var(--tape-down, #ff7a6b); }
 html[lang="zh-Hant"] .tape { --tape-up: #ff7a6b; --tape-down: #34d399; }
@@ -484,13 +484,13 @@ html:not(.js) .wire-tabs { display: none; }
 .pill-mixed, .pill-stale { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
 .regime-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .meter { flex: 1 1 140px; }
-.meter-label { display: flex; justify-content: space-between; font: 500 11px var(--label); color: var(--muted); margin-bottom: 6px; }
+.meter-label { display: flex; justify-content: space-between; font: 500 12px var(--label); color: var(--muted); margin-bottom: 6px; }
 .meter-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .meter-bar i { display: block; height: 100%; width: var(--w, 0%); background: var(--amber); border-radius: 3px; transform-origin: 0 50%; animation: grow 1.2s var(--ease) both; }
 @keyframes grow { from { transform: scaleX(0); } }
 .one-liner { font: 600 18px/1.35 var(--display); letter-spacing: -0.01em; }
 .movers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.movers h3 { margin: 0 0 8px; font: 500 11px var(--label); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.movers h3 { margin: 0 0 8px; font: 500 12px var(--label); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
 .movers ul { list-style: none; margin: 0; padding: 0; }
 .movers li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; padding: 7px 0; border-top: 1px solid var(--line); font: 500 14px var(--mono); }
 .movers li span:first-child { min-width: 0; overflow-wrap: anywhere; }
@@ -506,7 +506,7 @@ html:not(.js) .wire-tabs { display: none; }
 /* Wire: one market per tab */
 .wire-tabs { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 28px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); position: relative; }
 .wire-tab { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; font: 600 14px var(--body); color: var(--muted); background: none; border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; transition: color .2s ease; }
-.wire-tab small { font: 600 11px var(--label); padding: 1px 7px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+.wire-tab small { font: 600 12px var(--label); padding: 1px 7px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
 .wire-tab[aria-selected="true"] { color: var(--on-amber); }
 .wire-tab[aria-selected="true"] small { background: rgba(15, 27, 61, .12); color: var(--on-amber); }
 .wire-tab-ink { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px; background: var(--amber); transition: transform .35s var(--ease), width .35s var(--ease); }
@@ -521,7 +521,7 @@ html:not(.js) .wire-tabs { display: none; }
 .wire-media.ph { display: grid; place-items: center; background: var(--navy); }
 .wire-media.ph::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--navy-line) 1px, transparent 1px), linear-gradient(90deg, var(--navy-line) 1px, transparent 1px); background-size: 28px 28px; }
 .wire-media.ph b { position: relative; max-width: 100%; padding-inline: 16px; text-align: center; overflow-wrap: anywhere; font: 800 clamp(28px, 4vw, 44px) var(--display); letter-spacing: -0.03em; color: #fff; }
-.wire-media.ph em { position: absolute; left: 14px; bottom: 12px; font: 500 11px var(--label); font-style: normal; color: var(--on-navy-muted); text-transform: uppercase; letter-spacing: .08em; }
+.wire-media.ph em { position: absolute; left: 14px; bottom: 12px; font: 500 12px var(--label); font-style: normal; color: var(--on-navy-muted); text-transform: uppercase; letter-spacing: .08em; }
 .wire > li:not(.feature) .wire-media { aspect-ratio: 2 / 1; }
 .wire > li:not(.feature) .wire-media.ph { aspect-ratio: 3 / 1; }
 .wire-body { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px 20px; flex: 1; }
@@ -631,7 +631,6 @@ html:not(.js) .wire-tabs { display: none; }
   .app-cell:nth-child(3) { grid-column: 1 / -1; }
 }
 @media (max-width: 820px) {
-  .nav { display: none; }
   .section-head { grid-template-columns: 1fr; }
   .index { padding-top: 0; }
   .board { grid-template-columns: 1fr; }
@@ -714,7 +713,7 @@ html[lang="zh-Hant"] .feature-play i { right: auto; left: 12px; }
 .vid-card::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 60px; height: 3px; background: var(--amber); transform-origin: left; transform: scaleX(.35); transition: transform .5s var(--ease); }
 .vid:hover .vid-card { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
 .vid:hover .vid-card::after { transform: scaleX(1); }
-.vid-card small { font: 600 11px var(--label); letter-spacing: .08em; text-transform: uppercase; color: var(--amber); font-variant-numeric: tabular-nums; }
+.vid-card small { font: 600 12px var(--label); letter-spacing: .08em; text-transform: uppercase; color: var(--amber); font-variant-numeric: tabular-nums; }
 .vid-card b { font: 800 clamp(16px, 1.6vw, 21px)/1.25 var(--display); letter-spacing: -0.01em; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .vid-card i { font-style: normal; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--amber); color: var(--navy); font-size: 12px; }
 .vids-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
@@ -753,12 +752,16 @@ html[lang="zh-Hant"] .feature-play i { right: auto; left: 12px; }
 .topbar.has-menu.is-narrow .nav a { display: flex; flex: none; align-items: center; min-height: 44px; padding: 0 8px; border-radius: 8px; opacity: 1; font-size: 16px; }
 .topbar.has-menu.is-narrow .nav a:focus-visible { outline-color: var(--brand); outline-offset: -2px; }
 /* The header links stay on one line without pushing the page sideways on narrow desktop windows. */
-@media (min-width: 821px) and (max-width: 1140px) {
+@media (max-width: 1080px) { .nav { display: none; } .topbar .topbar-cta, .topbar.solid .topbar-cta { display: none; } }
+@media (min-width: 1081px) and (max-width: 1380px) {
   .topbar-inner { gap: 12px; }
   .nav { margin-left: 0; gap: 0; }
-  .nav a { padding-inline: 6px; white-space: nowrap; }
+  .nav a { padding-inline: 8px; white-space: nowrap; }
   .topbar .live-chip { display: none; }
 }
+.topbar .lang, .topbar-cta { white-space: nowrap; }
+.business-more { margin-top: 12px; }
+.business-more a { display: inline-flex; align-items: center; min-height: 44px; }
     </style>
     
 <!-- home:css:end -->
@@ -775,13 +778,14 @@ html[lang="zh-Hant"] .feature-play i { right: auto; left: 12px; }
         </a>
         <nav class="nav" id="site-nav" aria-label="主要導覽" data-i18n-aria-label="mainNav">
           <a href="#pulse" data-i18n="navPulse">最新報告</a>
-          <a href="/zh/reports/" data-site-link data-i18n="navReports">報告檔案</a>
+          <a href="#news" data-i18n="navNews">新聞</a>
+          <a href="/zh/reports/" data-site-link data-i18n="navReports">每日報告</a>
           <a href="/zh/guides/" data-site-link data-i18n="navGuides">閱讀指南</a>
           <a href="/zh/learn/" data-site-link data-i18n="navLearn">學習</a>
-          <a href="#products" data-i18n="navProducts">產品</a>
-          <a href="#news" data-i18n="navNews">新聞</a>
           <a href="/zh/podcast/" data-site-link data-i18n="navPodcast">播客</a>
+          <a href="#products" data-i18n="navProducts">App</a>
           <a href="#business" data-i18n="navBusiness">企業服務</a>
+          <a href="/zh/about/" data-site-link data-i18n="navAbout">關於</a>
         </nav>
         <div class="topbar-tools">
           <!-- pulse:status:start -->
@@ -865,8 +869,9 @@ html[lang="zh-Hant"] .feature-play i { right: auto; left: 12px; }
         <div class="card-actions"><a class="open-link" href="https://dappgo.com/zh/tw-stocks/">認識 Taiwan Stocks <span aria-hidden="true">↗</span></a><span class="stores"><a class="store" href="https://apps.apple.com/app/id6768116538?pt=128886683&amp;ct=web-zh-home-card&amp;mt=8" target="_blank" rel="noopener noreferrer">iOS</a><a class="store" href="https://play.google.com/store/apps/details?id=com.dappgo.twstocksapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dzh-home-card" target="_blank" rel="noopener noreferrer">Android</a></span></div>
       </article><article class="card spot" data-market="options"><div class="card-top"><div><div class="card-market"><img src="/assets/app-icons/options-icon-128.webp?v=20261028" alt="" width="22" height="22" />美股選擇權</div><div class="card-name">Options Explorer</div></div>
         <div class="card-date"><b>2026-12-29</b>發布於 2026-12-29 21:24 UTC</div><div class="card-coverage">分析範圍 36/36</div></div>
-        <p class="one-liner"><a class="open-link" href="/zh/guides/how-to-read-the-options-report/">如何閱讀選擇權報告 <span aria-hidden="true">→</span></a></p>
-        <div class="movers"><div><h3>單日漲最多</h3><ul><li><span>IREN</span><span class="up">+1.07%</span><small>IREN Limited</small></li><li><span>EWT</span><span class="up">+0.94%</span><small>iShares MSCI Taiwan ETF</small></li><li><span>NET</span><span class="up">+0.94%</span><small>Cloudflare, Inc.</small></li></ul></div><div><h3>單日跌最多</h3><ul><li><span>SOXL</span><span class="down">-5.79%</span><small>Direxion Daily Semiconductor Bull 3X Shares</small></li><li><span>MU</span><span class="down">-4.54%</span><small>Micron Technology, Inc.</small></li><li><span>SKHY</span><span class="down">-3.42%</span><small>SK hynix Inc.</small></li></ul></div></div>
+        <p><a class="open-link" href="/zh/guides/how-to-read-the-options-report/">如何閱讀選擇權報告 <span aria-hidden="true">→</span></a></p>
+        <p class="one-liner">36 檔標的中 7 檔上漲。</p>
+        <div class="movers"><div><h3>單日漲最多</h3><ul><li><span>IREN</span><span class="up">+1.07%</span><small>IREN Limited</small></li><li><span>EWT</span><span class="up">+0.94%</span><small>iShares MSCI Taiwan ETF</small></li><li><span>NET</span><span class="up">+0.94%</span><small>Cloudflare, Inc.</small></li><li><span>SHEL</span><span class="up">+0.74%</span><small>Shell plc</small></li></ul></div><div><h3>單日跌最多</h3><ul><li><span>SOXL</span><span class="down">-5.79%</span><small>Direxion Daily Semiconductor Bull 3X Shares</small></li><li><span>MU</span><span class="down">-4.54%</span><small>Micron Technology, Inc.</small></li><li><span>SKHY</span><span class="down">-3.42%</span><small>SK hynix Inc.</small></li><li><span>NFLX</span><span class="down">-2.43%</span><small>Netflix Inc.</small></li></ul></div></div>
         <div class="card-actions"><a class="open-link" href="https://dappgo.com/zh/options/">認識 Options Explorer <span aria-hidden="true">↗</span></a><span class="stores"><a class="store" href="https://apps.apple.com/app/id6768116720?pt=128886683&amp;ct=web-zh-home-card&amp;mt=8" target="_blank" rel="noopener noreferrer">iOS</a><a class="store" href="https://play.google.com/store/apps/details?id=com.dappgo.optionsapp&amp;referrer=utm_source%3Dweb%26utm_medium%3Dzh-home-card" target="_blank" rel="noopener noreferrer">Android</a></span></div>
       </article>
 <!-- pulse:board:end -->
@@ -888,15 +893,15 @@ html[lang="zh-Hant"] .feature-play i { right: auto; left: 12px; }
             <button class="wire-tab" type="button" role="tab" aria-selected="false" aria-controls="wire-panel" data-market="tw"><span data-i18n="tabTw">台股</span><small data-count="tw">6</small></button>
           </div>
           <!-- pulse:wire:start -->
-<div id="wire-panel" role="tabpanel" aria-live="polite"><ol class="wire" data-wire><li class="spot feature" style="--i:0"><a class="wire-media" href="https://www.investing.com/news/stock-market-news/meta-ai-chief-said-ai-will-be-better-than-humans-contradicted-zuckerberg--nyt-5106493" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="https://content-media.investing.com/news/moved_LYNXMPEM8S0SY_L.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-symbol="META" data-label="META" /></a><div class="wire-body"><div class="wire-meta"><span class="wire-tag">META</span><span>Meta Platforms, Inc.</span><span>·</span><time datetime="2026-12-29T21:08:42Z">2026-12-29 21:08 UTC</time></div>
+<div id="wire-panel" role="tabpanel" aria-live="polite"><ol class="wire" data-wire><li class="spot" style="--i:0"><div class="wire-media ph" aria-hidden="true"><b>META</b><em>Investing.com</em></div><div class="wire-body"><div class="wire-meta"><span class="wire-tag">META</span><span>Meta Platforms, Inc.</span><span>·</span><time datetime="2026-12-29T21:08:42Z">2026-12-29 21:08 UTC</time></div>
           <a class="wire-title" href="https://www.investing.com/news/stock-market-news/meta-ai-chief-said-ai-will-be-better-than-humans-contradicted-zuckerberg--nyt-5106493" target="_blank" rel="noopener noreferrer">Meta AI chief said AI will be better than humans, contradicted Zuckerberg - NYT</a>
           <div class="wire-foot"><span>Investing.com</span><a href="https://news.dappgo.com/us/?stock=META">META 相關新聞 →</a></div></div></li><li class="spot" style="--i:1"><div class="wire-media ph" aria-hidden="true"><b>AAPL</b><em>AppleInsider</em></div><div class="wire-body"><div class="wire-meta"><span class="wire-tag">AAPL</span><span>Apple Inc.</span><span>·</span><time datetime="2026-12-29T20:32:00Z">2026-12-29 20:32 UTC</time></div>
           <a class="wire-title" href="https://news.google.com/rss/articles/CBMivAFBVV95cUxOcFRIQ0g3S2lLcm9OMmVJTDhOVjdiYm93UkZyeEJ0VjJBQWdTWVhIUTYzOTBjQ3U0U05BZ3lMdlpHUU1WQXpWRVBqbGZlVEFpUktmSGliZW5qZHg5LVFjMEhRUU1BTy1lQUtXTzdVdWZlRmg0eEFieENjSER2WVA2NmRjaWVzWWozVmhvay0zNGRaLWFWNG9JNlltN0hrNkxwZWNMQnJMclBYSTZEQk9CaFdKRV8zUGgwTDhNaw?oc=5" target="_blank" rel="noopener noreferrer">Apple is testing a visual cue for finding album images in your Photos library</a>
           <div class="wire-foot"><span>AppleInsider</span><a href="https://news.dappgo.com/us/?stock=AAPL">AAPL 相關新聞 →</a></div></div></li><li class="spot" style="--i:2"><div class="wire-media ph" aria-hidden="true"><b>AMZN</b><em>Mashable</em></div><div class="wire-body"><div class="wire-meta"><span class="wire-tag">AMZN</span><span>Amazon.com Inc.</span><span>·</span><time datetime="2026-12-29T20:11:06Z">2026-12-29 20:11 UTC</time></div>
           <a class="wire-title" href="https://news.google.com/rss/articles/CBMidEFVX3lxTE9ldmZBbDlJRVd5RGdoUlYzN0I0R1dDcFIzM1NzZHBYX0xSUzF0NjRxeDhIMnVYNlVGTm1WYUhxMnhGam5wTDJPenhKV1ppX0V2c1I0ejBEV2VzTmZKZVRkZk9nMEM3YVIwOHZTaTRoWU01b2NF?oc=5" target="_blank" rel="noopener noreferrer">What is Amazon&#39;s new return policy? How it works and holiday deadlines</a>
-          <div class="wire-foot"><span>Mashable</span><a href="https://news.dappgo.com/us/?stock=AMZN">AMZN 相關新聞 →</a></div></div></li><li class="spot" style="--i:3"><a class="wire-media" href="https://finnhub.io/api/news?id=93c8eaebd257ad7d0a0624a1ad2fe7c7bfef33748430292bc2194b71e97e9343" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2F98c4ccef9eacd8dcb5edbdac15d5c02a6e3a0663-1280x720.png&amp;w=1200&amp;op=resize" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-symbol="ANT" data-label="ANT" /></a><div class="wire-body"><div class="wire-meta"><span class="wire-tag">ANT</span><span>Anthropic</span><span>·</span><time datetime="2026-12-29T19:59:02Z">2026-12-29 19:59 UTC</time></div>
+          <div class="wire-foot"><span>Mashable</span><a href="https://news.dappgo.com/us/?stock=AMZN">AMZN 相關新聞 →</a></div></div></li><li class="spot" style="--i:3"><div class="wire-media ph" aria-hidden="true"><b>ANT</b><em>Yahoo</em></div><div class="wire-body"><div class="wire-meta"><span class="wire-tag">ANT</span><span>Anthropic</span><span>·</span><time datetime="2026-12-29T19:59:02Z">2026-12-29 19:59 UTC</time></div>
           <a class="wire-title" href="https://finnhub.io/api/news?id=93c8eaebd257ad7d0a0624a1ad2fe7c7bfef33748430292bc2194b71e97e9343" target="_blank" rel="noopener noreferrer">Should Nvidia Investors Be Worried About Anthropic&#39;s Custom Chip Deals?</a>
-          <div class="wire-foot"><span>Yahoo</span><a href="https://news.dappgo.com/us/?stock=ANT">ANT 相關新聞 →</a></div></div></li><li class="spot" style="--i:4"><a class="wire-media" href="https://finnhub.io/api/news?id=75b8add8e9bd4a6fa1334f529c68786a8eabd649d9db2f6c6efc36f3165f682a" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="https://news.stocktwits-cdn.com/large_jensen_huang_f24f1dc3ec.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-symbol="GOOG" data-label="GOOG" /></a><div class="wire-body"><div class="wire-meta"><span class="wire-tag">GOOG</span><span>Alphabet Inc. (Class C)</span><span>·</span><time datetime="2026-12-29T19:38:57Z">2026-12-29 19:38 UTC</time></div>
+          <div class="wire-foot"><span>Yahoo</span><a href="https://news.dappgo.com/us/?stock=ANT">ANT 相關新聞 →</a></div></div></li><li class="spot" style="--i:4"><div class="wire-media ph" aria-hidden="true"><b>GOOG</b><em>Yahoo</em></div><div class="wire-body"><div class="wire-meta"><span class="wire-tag">GOOG</span><span>Alphabet Inc. (Class C)</span><span>·</span><time datetime="2026-12-29T19:38:57Z">2026-12-29 19:38 UTC</time></div>
           <a class="wire-title" href="https://finnhub.io/api/news?id=75b8add8e9bd4a6fa1334f529c68786a8eabd649d9db2f6c6efc36f3165f682a" target="_blank" rel="noopener noreferrer">Google, AMD Reportedly Gain Ground On Nvidia As Huang Faces Washington Fallout</a>
           <div class="wire-foot"><span>Yahoo</span><a href="https://news.dappgo.com/us/?stock=GOOG">GOOG 相關新聞 →</a></div></div></li></ol></div>
           <div data-wire-static-tw>
@@ -1135,6 +1140,7 @@ html[lang="zh-Hant"] .feature-play i { right: auto; left: 12px; }
             <h2 id="business-title" class="business-title" data-i18n-html="bizTitle">你的工作，<br />也能自動跑。</h2>
             <p class="business-lede" data-i18n="bizLede">這些報告背後的流程——蒐集、分析、檢查、發布——也能套用在你的業務上。告訴我們你現在怎麼做，我們幫你找出哪些可以自動化。</p>
             <a class="btn btn-ink" href="https://docs.google.com/forms/d/e/1FAIpQLScKpsX7wW6jPi7oX0lvIC8WT421Gm7lMhkXVZ2QMFPZ1LJUrA/viewform" target="_blank" rel="noopener noreferrer"><span data-i18n="bizCta">跟我們聊聊</span><span aria-hidden="true">↗</span></a>
+            <p class="business-more"><a href="/zh/business/" data-site-link data-i18n="bizMore">服務介紹</a></p>
           </div>
           <ol class="business-list" data-reveal>
             <li><span>01</span><div><h3 data-i18n="b1">資料不再東一塊西一塊</h3><p data-i18n="b1t">把散在各處的資料整理成一條清楚的流程，並保留每筆資料的來源。</p></div></li>
@@ -1183,6 +1189,6 @@ html[lang="zh-Hant"] .feature-play i { right: auto; left: 12px; }
     </footer>
 
     <script src="/assets/store-links.js?v=20261111-nrpg" defer></script>
-    <script src="/assets/home/home.js?v=20261230-latest" defer></script>
+    <script src="/assets/home/home.js?v=20261230-head" defer></script>
   </body>
 </html>

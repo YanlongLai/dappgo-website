@@ -333,8 +333,8 @@
     </style>
 
     <!-- Shared DappGo visual system and legal-page overrides -->
-    <link rel="stylesheet" href="/assets/demo/demo.css">
-    <link rel="stylesheet" href="/assets/demo/legal.css">
+    <link rel="stylesheet" href="/assets/demo/demo.css?v=20261230-head">
+    <link rel="stylesheet" href="/assets/demo/legal.css?v=20261230-head">
 </head>
 <body class="legal-page">
 
@@ -344,14 +344,18 @@
             <span class="brand-word" role="img" aria-label="DappGo"><span aria-hidden="true">Dapp</span><svg class="brand-pulse" viewBox="46 0 100 60" aria-hidden="true" focusable="false"><polyline points="46,32 56,32 74,10 96,52 118,4 136,32 146,32" /></svg><span aria-hidden="true">Go</span></span>
         </a>
         <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-            <a href="/"><span class="lang-en">Home</span><span class="lang-zh">首頁</span></a>
-            <a href="/terms.html"><span class="lang-en">Terms</span><span class="lang-zh">條款</span></a>
-            <a href="/privacy.html" aria-current="page"><span class="lang-en">Privacy</span><span class="lang-zh">隱私</span></a>
+            <a class="lang-en" href="/reports/">Reports</a><a class="lang-zh" href="/zh/reports/">每日報告</a>
+            <a class="lang-en" href="/guides/">Guides</a><a class="lang-zh" href="/zh/guides/">閱讀指南</a>
+            <a class="lang-en" href="/learn/">Learn</a><a class="lang-zh" href="/zh/learn/">學習</a>
+            <a class="lang-en" href="/podcast/">Podcast</a><a class="lang-zh" href="/zh/podcast/">播客</a>
+            <a class="lang-en" href="/#products">Apps</a><a class="lang-zh" href="/zh/#products">App</a>
+            <a class="lang-en" href="/business/">For business</a><a class="lang-zh" href="/zh/business/">企業服務</a>
+            <a class="lang-en" href="/about/">About</a><a class="lang-zh" href="/zh/about/">關於</a>
         </nav>
         <div class="header-actions">
             <button class="language-toggle" id="language-toggle" type="button" aria-label="中 / EN, switch to Traditional Chinese">中<span aria-hidden="true"> / </span><b>EN</b></button>
             <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme"><span class="theme-glyph" aria-hidden="true"></span></button>
-            <a class="header-contact" href="mailto:admin@dappgo.com"><span class="lang-en">Let’s talk</span><span class="lang-zh">聯絡我們</span><span aria-hidden="true">↗</span></a>
+            <a class="header-contact" href="/#products"><span class="lang-en">Get the apps</span><span class="lang-zh">下載 App</span></a>
             <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
         </div>
     </header>
@@ -1086,6 +1090,6 @@
     }
 </script>
 
-<script src="/assets/nav-menu.js?v=20261230" defer></script>
+<script src="/assets/nav-menu.js?v=20261230-head" defer></script>
 </body>
 </html>

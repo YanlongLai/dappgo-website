@@ -53,15 +53,10 @@ function options(source) {
   return {
     ...identity(source),
     web_url: webUrl("options-explorer", "us"),
+    breadth: prices.length ? { n: prices.length, up: prices.filter((p) => p.change_pct > 0).length } : null,
     gainers: prices.slice(0, 4).map(move),
     losers: prices.slice(-4).reverse().map(move)
   };
-}
-
-// Publisher preview image (og:image / twitter:image) the engine already resolved; hotlinked, never re-hosted.
-function image(item) {
-  if (item.image_status !== "available" || !/^https:\/\//.test(item.image_url || "")) return null;
-  return { url: item.image_url, width: item.image_width || null, height: item.image_height || null };
 }
 
 function news(market, { payload }) {
@@ -74,7 +69,6 @@ function news(market, { payload }) {
       items.push({
         market, symbol, name: ticker.name || symbol, source: item.source, url: item.url, published_at_utc: item.published_at_utc,
         title: { original: item.title, en: item.title_en || (item.language === "en" ? item.title : null) },
-        image: image(item),
         news_url: `${webUrl("news", market)}?stock=${encodeURIComponent(symbol)}`
       });
     }
@@ -88,22 +82,12 @@ const seen = new Set();
 // One story once: publishers list the same item under several stocks, at one address or with the same headline.
 const fresh = (item) => !seen.has(item.url) && !seen.has(item.title.original);
 const use = (item) => seen.add(item.url).add(item.title.original);
-// The two newest stories always lead; the other slots prefer stories with a publisher image from the 30 newest,
-// so the wire stays visual without hiding breaking news. Output stays newest-first.
-const newest = (items) => {
-  const recent = items
-    .sort((a, b) => b.published_at_utc.localeCompare(a.published_at_utc))
-    .filter((item) => fresh(item) && use(item))
-    .slice(0, 30);
-  const lead = recent.slice(0, 2);
-  const rest = recent.slice(2);
-  const picked = [...lead, ...rest.filter((item) => item.image), ...rest.filter((item) => !item.image)].slice(0, 6);
-  return picked.sort((a, b) => b.published_at_utc.localeCompare(a.published_at_utc));
-};
+const newest = (items) => items
+  .sort((a, b) => b.published_at_utc.localeCompare(a.published_at_utc))
+  .filter((item) => fresh(item) && use(item))
+  .slice(0, 6);
 // US wire: the highest-weight stocks (market cap, the basis of index weight), one story each, newest first.
-// A stock's photo story stands in for its newest when it ran within two hours of it.
 const HEAVYWEIGHTS = 10;
-const IMAGE_WINDOW_MS = 2 * 3600e3;
 function heavyweightNews(items, payload) {
   const caps = Object.entries(payload.ticker_data || {})
     .map(([symbol, ticker]) => [symbol, ticker.fundamentals?.market_cap])
@@ -119,9 +103,8 @@ function heavyweightNews(items, payload) {
   }
   const picked = [];
   for (const list of bySymbol.values()) {
-    const [head, ...rest] = list.filter(fresh);
-    if (!head) continue;
-    const item = rest.find((n) => n.image && Date.parse(head.published_at_utc) - Date.parse(n.published_at_utc) <= IMAGE_WINDOW_MS) || head;
+    const item = list.find(fresh);
+    if (!item) continue;
     use(item);
     picked.push(item);
   }

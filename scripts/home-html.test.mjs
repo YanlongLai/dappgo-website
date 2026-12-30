@@ -156,7 +156,7 @@ test("canonical pulse build refreshes both pages and repairs HTML even on an unc
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "pulse-build-test-"));
   try {
     for (const name of ["index.html", "assets/home/home.js", "assets/home/home.css", "config/product-catalog.json", "data/pulse.json", "data/media.json", "data/longform.json", "scripts/lib/media-render.mjs", "scripts/lib/media-data.mjs", "scripts/lib/content-shell.mjs", "scripts/lib/story-render.mjs", "scripts/lib/guides-content.mjs", "scripts/lib/faq-content.mjs",
-      "scripts/build-pulse.mjs", "scripts/build-zh-home.mjs", "scripts/render-pulse-html.mjs", "scripts/lib/home-html.mjs", "scripts/lib/brand.mjs", "scripts/lib/market-data.mjs", "scripts/lib/report-extract.mjs", "scripts/lib/forum-sources.mjs", "scripts/lib/dappgo-dev-client.mjs", "scripts/lib/store-links.mjs", "assets/store-links.js"]) {
+      "scripts/build-pulse.mjs", "scripts/build-zh-home.mjs", "scripts/render-pulse-html.mjs", "scripts/lib/home-html.mjs", "scripts/lib/brand.mjs", "scripts/lib/header.mjs", "scripts/lib/market-data.mjs", "scripts/lib/report-extract.mjs", "scripts/lib/forum-sources.mjs", "scripts/lib/dappgo-dev-client.mjs", "scripts/lib/store-links.mjs", "assets/store-links.js"]) {
       const file = path.join(directory, name);
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.copyFileSync(path.join(root, name), file);

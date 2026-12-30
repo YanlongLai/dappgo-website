@@ -155,30 +155,16 @@ export function importExport(srcDir, base = root) {
   return written;
 }
 
-function sitemapEntry(enPath, lastmod, changefreq, priority) {
-  return LANGS.map((lang) => `    <url>
-        <loc>${ORIGIN}${localPath(lang, enPath)}</loc>
-        <xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}${enPath}" />
-        <xhtml:link rel="alternate" hreflang="zh-Hant" href="${ORIGIN}${localPath("zh", enPath)}" />
-        <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${enPath}" />
-        <lastmod>${lastmod}</lastmod>
-        <changefreq>${changefreq}</changefreq>
-        <priority>${priority}</priority>
-    </url>`).join("\n");
-}
-
+// No sitemap entries while the series is paused (scripts/lib/factcheck-render.mjs); the pages keep their addresses.
 export function renderAll(days = loadDays()) {
   const pages = new Map();
-  const sitemap = [];
   if (days.length) {
     for (const lang of LANGS) pages.set(fileFor(lang, "/factcheck/"), renderHub(lang, days));
-    sitemap.push(sitemapEntry("/factcheck/", days.at(-1).date, "daily", "0.7"));
     days.forEach((day, i) => {
       for (const lang of LANGS) pages.set(fileFor(lang, dayPath(day.date)), renderDay(lang, day, days[i - 1] || null, days[i + 1] || null));
     });
-    for (const day of [...days].reverse()) sitemap.push(sitemapEntry(dayPath(day.date), day.date, "never", "0.5"));
   }
-  return { pages, sitemapBlock: sitemap.length ? `${SITEMAP_START}\n${sitemap.join("\n")}\n${SITEMAP_END}` : "" };
+  return { pages, sitemapBlock: "" };
 }
 
 export function applySitemap(xml, block) {

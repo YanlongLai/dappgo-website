@@ -178,7 +178,7 @@ test("guides and policy pages exist in both languages with substantial text", ()
       const html = pages.get(path.join(root, lang === "zh" ? "zh" : "", page.path.slice(1), "index.html"));
       const text = mainText(html);
       const size = lang === "zh" ? (text.match(/[一-鿿]/g) || []).length : text.split(" ").length;
-      if (!page.hub && page.path !== "/contact/" && !["/how-dappgo-works/", "/data-and-ai/"].includes(page.path)) assert.ok(size >= (lang === "zh" ? 500 : 350), `${page.path} ${lang} has ${size} words/characters`);
+      if (!page.hub && page.path !== "/contact/" && !["/how-dappgo-works/", "/data-and-ai/", "/business/"].includes(page.path)) assert.ok(size >= (lang === "zh" ? 500 : 350), `${page.path} ${lang} has ${size} words/characters`);
     }
   }
 });
@@ -203,4 +203,20 @@ test("Chinese pages link the legal, support and Number RPG pages in Chinese, and
     assert.ok(html.includes(`<meta http-equiv="refresh" content="0; url=${target}">`), file);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sitemap.xml"), "utf8"), /\/options\/report\//);
+});
+
+test("every page type carries the same header links in the same order", async () => {
+  const { HEADER_LINKS } = await import("./lib/header.mjs");
+  const order = (html, hrefs) => hrefs.map((href) => html.indexOf(`href="${href}"`));
+  for (const [file, lang] of [["reports/us/index.html", "en"], ["zh/guides/index.html", "zh"], ["us-stocks/index.html", "en"], ["zh/options/index.html", "zh"], ["learn/rsi/index.html", "en"], ["business/index.html", "en"], ["privacy.html", "en"], ["terms.html", "zh"], ["support.html", "en"], ["404.html", "zh"]]) {
+    const header = fs.readFileSync(path.join(root, file), "utf8").match(/<header class="(?:topbar|site-header)">[\s\S]*?<\/header>/)[0];
+    const at = order(header, HEADER_LINKS.map((link) => (lang === "zh" ? `/zh${link.path}` : link.path)));
+    assert.ok(at.every((index, i) => index >= 0 && (i === 0 || index > at[i - 1])), `${file}: ${at}`);
+  }
+});
+
+test("For business has its own page in both languages and fact checks stay out of search", () => {
+  const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
+  for (const address of ["https://dappgo.com/business/", "https://dappgo.com/zh/business/"]) assert.ok(sitemap.includes(`<loc>${address}</loc>`));
+  assert.doesNotMatch(sitemap, /\/factcheck\//);
 });

@@ -1229,6 +1229,50 @@ export const PAGES = [
     }
   },
   {
+    path: "/business/",
+    section: "business",
+    ads: false,
+    lastmod: "2026-12-30",
+    en: {
+      title: "For business: workflow automation | DappGo",
+      description: "DappGo takes business projects: collecting data, using AI for defined tasks, and scheduled publishing and monitoring. Tell us the process you want to automate.",
+      kicker: "For business",
+      h1: "Automate your workflow",
+      lede: "The way our own daily reports are collected, checked and delivered works for other processes too. Tell us the process; we’ll find what to automate.",
+      body: () => `
+      <h2>Data, connected</h2>
+      <p>Bring scattered sources into one structured flow, with source context kept.</p>
+      <h2>AI, with a purpose</h2>
+      <p>Summarize, organize or draft, with review and exceptions built in.</p>
+      <h2>Work that keeps moving</h2>
+      <p>Schedules, publishing and monitoring that don’t depend on someone remembering.</p>
+      <h2>What to tell us</h2>
+      <p>What you do by hand today, how often, where the information comes from, and what a good result looks like. Please leave passwords and confidential files out of the form. Sending it creates no contract or obligation. What we do with form answers is in the <a href="/privacy">privacy policy</a>.</p>
+      <h2>Start a conversation</h2>
+      <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScKpsX7wW6jPi7oX0lvIC8WT421Gm7lMhkXVZ2QMFPZ1LJUrA/viewform" target="_blank" rel="noopener noreferrer">Describe your process in the contact form</a></p>
+      <p class="note">You can also write to admin@dappgo.com.</p>`
+    },
+    zh: {
+      title: "企業服務：工作流程自動化｜DappGo",
+      description: "DappGo 承接企業專案：資料整理、用 AI 處理明確的工作，以及排程發布與監控。告訴我們你想自動化的流程。",
+      kicker: "企業服務",
+      h1: "讓你的工作自動化",
+      lede: "DappGo 每日報告的蒐集、檢查與發布方式，也能套用在其他流程。告訴我們你現在怎麼做，我們幫你找出哪些可以自動化。",
+      body: () => `
+      <h2>資料不再東一塊西一塊</h2>
+      <p>把散在各處的資料整理成一條清楚的流程，並保留每筆資料的來源。</p>
+      <h2>AI 用在對的地方</h2>
+      <p>摘要、整理、起草文件，同時保留人工審核與例外處理。</p>
+      <h2>工作自己會跑</h2>
+      <p>排程、發布和監控自動進行，不必靠人記得下一步。</p>
+      <h2>可以告訴我們什麼</h2>
+      <p>你現在靠人工做什麼、多久做一次、資料從哪裡來，以及怎樣的結果算做好。表單中請不要填密碼或機密檔案。送出表單不會成立任何契約或義務。表單內容如何處理，見<a href="/privacy">隱私權政策</a>。</p>
+      <h2>聊聊你的需求</h2>
+      <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScKpsX7wW6jPi7oX0lvIC8WT421Gm7lMhkXVZ2QMFPZ1LJUrA/viewform" target="_blank" rel="noopener noreferrer">用聯絡表單描述你的流程</a></p>
+      <p class="note">也可以來信 admin@dappgo.com。</p>`
+    }
+  },
+  {
     path: "/contact/",
     section: "about",
     ads: false,

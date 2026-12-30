@@ -61,7 +61,9 @@ test("hub and day pages in both languages, with filters, source label and app li
   assert.ok(!byUrl.get("/factcheck/").includes("<b>XOM</b>"));
   assert.ok(!/adsbygoogle/.test(zh));
   assert.ok(byUrl.get("/factcheck/2026-12-13/").includes('href="/factcheck/2026-12-12/"'));
-  assert.ok(sitemapBlock.includes("<loc>https://dappgo.com/zh/factcheck/</loc>"));
+  // Paused: reachable at its address, out of search.
+  assert.equal(sitemapBlock, "");
+  assert.ok(zh.includes('<meta name="robots" content="noindex, follow" />'));
 });
 
 test("X embed loads on click only, and only pages with an embed open the CSP to X", () => {

@@ -183,12 +183,15 @@ const crumbsFor = (lang, day) => {
   return day ? [home, { name: L(lang, "Fact checks", "查證"), href: p("/factcheck/") }, { name: day }] : [home, { name: L(lang, "Fact checks", "查證") }];
 };
 
+// The series is paused (audit 2026-12-30). Set to "index, follow" and restore the sitemap entries to restart it.
+const PAUSED_ROBOTS = "noindex, follow";
+
 /** @param {Array<{date: string, items: object[]}>} days oldest first */
 export function renderHub(lang, days) {
   const p = (target) => localPath(lang, target);
   const recent = [...days].reverse().slice(0, HUB_DAYS);
   const items = recent.flatMap((d) => d.items);
-  const title = L(lang, "Daily fact checks: claims on X, checked against sources | DappGo", "每日查證：X 上流傳的說法與資料來源對照｜DappGo");
+  const title = L(lang, "Fact checks: claims on X, checked against sources | DappGo", "查證：X 上流傳的說法與資料來源對照｜DappGo");
   const description = L(
     lang,
     `${items.length} claims from X in the last ${recent.length} days, each with what the sources show, sorted by topic: stocks, economy, politics, world, society, health, tech and entertainment.`,
@@ -202,14 +205,14 @@ ${[...days].reverse().map((d) => `        <li><a href="${p(dayPath(d.date))}">${
     : "";
   const body = `      <header class="doc-head">
         <p class="doc-kicker">${esc(L(lang, "Fact checks", "查證"))}</p>
-        <h1>${esc(L(lang, "Daily fact checks", "每日查證"))}</h1>
-        <p class="doc-lede">${esc(L(lang, "Claims spreading on X, set against what the sources show, sorted by topic.", "X 上正在流傳的說法，對照資料來源查證，依主題分類。"))}</p>
+        <h1>${esc(L(lang, "Fact checks", "查證"))}</h1>
+        <p class="doc-lede">${esc(L(lang, `Claims that spread on X, set against what the sources show, sorted by topic. This series is paused; the newest is dated ${recent[0].date}.`, `X 上流傳過的說法，對照資料來源查證，依主題分類。本系列已暫停，最新一篇是 ${recent[0].date}。`))}</p>
       </header>
 ${filterBar(lang, items)}
 ${recent.map((d) => dayBlock(lang, d, `<a href="${p(dayPath(d.date))}">${d.date}</a>`)).join("\n")}${embedScript(lang, items)}
 ${about(lang)}
 ${archive}`;
-  return renderPage({ lang, path: "/factcheck/", title, description, section: null, ogType: "website", crumbs: crumbsFor(lang), body, generator: GENERATOR, extraCss: ["/assets/content/factcheck.css"], cspExtra: hasEmbeds(items) ? EMBED_CSP : null });
+  return renderPage({ lang, robots: PAUSED_ROBOTS, path: "/factcheck/", title, description, section: null, ogType: "website", crumbs: crumbsFor(lang), body, generator: GENERATOR, extraCss: ["/assets/content/factcheck.css"], cspExtra: hasEmbeds(items) ? EMBED_CSP : null });
 }
 
 export function renderDay(lang, day, prev, next) {
@@ -227,5 +230,5 @@ ${filterBar(lang, day.items)}
 ${dayBlock(lang, day, esc(L(lang, "Claims", "說法")))}${embedScript(lang, day.items)}
 ${about(lang)}
       <nav class="pager" aria-label="${esc(L(lang, "Other days", "其他日期"))}">${older}<a href="${p("/factcheck/")}">${esc(L(lang, "All fact checks", "全部查證"))}</a>${newer}</nav>`;
-  return renderPage({ lang, path: dayPath(day.date), title, description, section: null, ogType: "article", crumbs: crumbsFor(lang, day.date), body, generator: GENERATOR, extraCss: ["/assets/content/factcheck.css"], cspExtra: hasEmbeds(day.items) ? EMBED_CSP : null });
+  return renderPage({ lang, robots: PAUSED_ROBOTS, path: dayPath(day.date), title, description, section: null, ogType: "article", crumbs: crumbsFor(lang, day.date), body, generator: GENERATOR, extraCss: ["/assets/content/factcheck.css"], cspExtra: hasEmbeds(day.items) ? EMBED_CSP : null });
 }

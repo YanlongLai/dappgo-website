@@ -14,7 +14,7 @@ test('review loader includes approved publishers, is async in head, without manu
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.ok(html.includes(`name="google-adsense-account" content="ca-${publisher}"`));
   const head = html.split('</head>')[0];
-  assert.ok(head.includes(`<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${publisher}" crossorigin="anonymous"></script>`));
+  assert.ok(head.includes(`<script async fetchpriority="low" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${publisher}" crossorigin="anonymous"></script>`));
   assert.equal((html.match(/<script[^>]+adsbygoogle\.js/g) || []).length, 1);
   assert.doesNotMatch(html, /<ins[^>]+adsbygoogle|adsbygoogle\s*\|\|\s*\[\]\)\.push/);
   assert.match(head, /object-src 'none'/);

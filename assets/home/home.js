@@ -7,12 +7,12 @@
       pageTitle: "DappGo — Daily US & Taiwan stock and options research",
       pageDescription: "Free daily research reports on US stocks, Taiwan stocks and US options. Read on the web or in DappGo’s iOS and Android apps, with news and market context.",
       skip: "Skip to content", homeLabel: "DappGo home", mainNav: "Main", socialNav: "Social", legalNav: "Legal and support",
-      menu: "Menu", breadthLine: "{up} of {n} rose; {share}% are above their 20-day average.", briefLabel: "Latest session", tapeLabel: "Movers: stocks over five days, options tickers over one day", days5: "5 days", day1: "1 day", marketLabel: "Market",
+      menu: "Menu", breadthLine: "{up} of {n} rose; {share}% are above their 20-day average.", optLine: "{up} of {n} underlyings rose.", briefLabel: "Latest session", tapeLabel: "Movers: stocks over five days, options tickers over one day", days5: "5 days", day1: "1 day", marketLabel: "Market",
       switchLanguage: "切換至繁體中文", languageName: "中文",
       ogImageAlt: "DappGo market research and automation",
       expImageAlt: "Market claim verifier comparing a finance post with an SEC filing",
       coverage: "Coverage", reportDates: "Report dates", researchNote: "Research and education only; not investment advice.",
-      navPulse: "Latest", navReports: "Reports", navGuides: "Guides", navLearn: "Learn", footReports: "Daily report archive", footGuides: "Guides and methodology", footLearn: "Learn", footAbout: "About DappGo", footEditorial: "Editorial policy", footContact: "Contact", navProducts: "Products", navNews: "News", navPodcast: "Podcast", footPodcast: "Podcast episodes", navBusiness: "For business",
+      navPulse: "Latest", navReports: "Reports", navGuides: "Guides", navLearn: "Learn", navAbout: "About", bizMore: "About this service", footReports: "Daily report archive", footGuides: "Guides and methodology", footLearn: "Learn", footAbout: "About DappGo", footEditorial: "Editorial policy", footContact: "Contact", navProducts: "Apps", navNews: "News", navPodcast: "Podcast", footPodcast: "Podcast episodes", navBusiness: "For business",
       kicker: "US stocks · Taiwan stocks · Options", heroA: "Your daily", heroB: "market brief.",
       heroLede: "Three reports every trading day: US stocks, Taiwan stocks and US options. Each one is checked, then published to the apps below. This page shows the latest session.",
       agoMin: "{n} min ago", agoHour: "{n} h ago", updated: "Updated {t}",
@@ -70,12 +70,12 @@
       pageTitle: "DappGo｜每日美股、台股與美股選擇權研究",
       pageDescription: "DappGo 每日整理美股、台股與美股選擇權研究報告，提供市場概況、個股漲跌、選擇權策略與新聞來源連結。可透過網頁或 iOS、Android App 免費閱讀，內容僅供研究與學習參考，不構成投資建議。",
       skip: "跳至主要內容", homeLabel: "DappGo 首頁", mainNav: "主要導覽", socialNav: "社群", legalNav: "法律與支援",
-      menu: "選單", breadthLine: "{n} 檔中 {up} 檔上漲；{share}% 站在 20 日均線之上。", briefLabel: "最新交易日", tapeLabel: "漲跌：美股與台股為五日，選擇權標的為單日", days5: "5 日", day1: "1 日", marketLabel: "市場",
+      menu: "選單", breadthLine: "{n} 檔中 {up} 檔上漲；{share}% 站在 20 日均線之上。", optLine: "{n} 檔標的中 {up} 檔上漲。", briefLabel: "最新交易日", tapeLabel: "漲跌：美股與台股為五日，選擇權標的為單日", days5: "5 日", day1: "1 日", marketLabel: "市場",
       switchLanguage: "Switch to English", languageName: "EN",
       ogImageAlt: "DappGo 市場研究與自動化",
       expImageAlt: "Market claim verifier 對照財經貼文與 SEC 申報文件",
       coverage: "分析範圍", reportDates: "報告日期", researchNote: "僅供研究與學習參考，不構成投資建議。",
-      navPulse: "最新報告", navReports: "報告檔案", navGuides: "閱讀指南", navLearn: "學習", footReports: "每日報告檔案庫", footGuides: "閱讀指南與方法", footLearn: "學習", footAbout: "關於 DappGo", footEditorial: "編輯政策", footContact: "聯絡我們", navProducts: "產品", navNews: "新聞", navPodcast: "播客", footPodcast: "播客節目", navBusiness: "企業服務",
+      navPulse: "最新報告", navReports: "每日報告", navGuides: "閱讀指南", navLearn: "學習", navAbout: "關於", bizMore: "服務介紹", footReports: "每日報告檔案庫", footGuides: "閱讀指南與方法", footLearn: "學習", footAbout: "關於 DappGo", footEditorial: "編輯政策", footContact: "聯絡我們", navProducts: "App", navNews: "新聞", navPodcast: "播客", footPodcast: "播客節目", navBusiness: "企業服務",
       kicker: "台股・美股・選擇權", heroA: "每天 5 分鐘，", heroB: "看懂市場。",
       heroLede: "每個交易日三份報告：美股、台股、美股選擇權。資料檢查無誤後才發布到下方的 App，這一頁顯示最近一個交易日的結果。",
       agoMin: "{n} 分鐘前", agoHour: "{n} 小時前", updated: "{t}更新",
@@ -190,8 +190,9 @@
       // No strategy figures on the homepage (annualised return, win probability): a public lesson instead.
       const lesson = `${lang === "zh" ? "/zh" : ""}/guides/how-to-read-the-options-report/`;
       return `<article class="card spot" data-market="options">${cardHead(t().mOpt, name, m, "options-explorer")}
-        <p class="one-liner"><a class="open-link" href="${lesson}">${esc(t().optLesson)} <span aria-hidden="true">→</span></a></p>
-        <div class="movers">${moverList(t().today, m.gainers.slice(0, 3))}${moverList(t().todayDown, m.losers.slice(0, 3))}</div>
+        <p><a class="open-link" href="${lesson}">${esc(t().optLesson)} <span aria-hidden="true">→</span></a></p>
+        ${m.breadth?.n ? `<p class="one-liner">${esc(fill(t().optLine, m.breadth))}</p>` : ""}
+        <div class="movers">${moverList(t().today, m.gainers.slice(0, 4))}${moverList(t().todayDown, m.losers.slice(0, 4))}</div>
         <div class="card-actions"><a class="open-link" href="${esc(appUrl(m.web_url, lang))}">${esc(fill(t().open, { name }))} <span aria-hidden="true">↗</span></a>${storeLinks("options-explorer")}</div>
       </article>`;
     }
@@ -202,10 +203,9 @@
       const title = lang === "en" && !keepOriginal ? n.title.en || n.title.original : n.title.original;
       const titleLang = keepOriginal && /\p{Script=Han}/u.test(title) ? ' lang="zh-Hant"' : "";
       const label = /^\d+$/.test(n.symbol) && n.name && n.name !== n.symbol ? `${n.name} ${n.symbol}` : n.symbol;
-      const media = n.image
-        ? `<a class="wire-media" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="${esc(n.image.url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-symbol="${esc(n.symbol)}" data-label="${esc(label)}" /></a>`
-        : `<div class="wire-media ph" aria-hidden="true"><b>${esc(label)}</b><em>${esc(n.source)}</em></div>`;
-      return `<li class="spot${i === 0 && n.image ? " feature" : ""}" style="--i:${i}">${media}<div class="wire-body"><div class="wire-meta"><span class="wire-tag">${esc(n.symbol)}</span><span>${esc(n.name && n.name !== n.symbol ? n.name : "")}</span><span>·</span><time datetime="${esc(n.published_at_utc)}">${esc(fmtTime(n.published_at_utc))}</time></div>
+      // Publishers' photos are never used; the tile carries the symbol and the source.
+      const media = `<div class="wire-media ph" aria-hidden="true"><b>${esc(label)}</b><em>${esc(n.source)}</em></div>`;
+      return `<li class="spot" style="--i:${i}">${media}<div class="wire-body"><div class="wire-meta"><span class="wire-tag">${esc(n.symbol)}</span><span>${esc(n.name && n.name !== n.symbol ? n.name : "")}</span><span>·</span><time datetime="${esc(n.published_at_utc)}">${esc(fmtTime(n.published_at_utc))}</time></div>
           <a class="wire-title"${titleLang} href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>
           <div class="wire-foot"><span>${esc(n.source)}</span><a href="${esc(n.news_url)}">${esc(fill(t().moreOn, { s: n.symbol }))}</a></div></div></li>`;
     }
@@ -303,8 +303,7 @@
   }
 
   function renderWire() {
-    // The pulse fixes each tab's order (United States newest first, Taiwan largest company first);
-    // the top story becomes the large feature only when it has a publisher image.
+    // The pulse fixes each tab's order (United States newest first, Taiwan largest company first).
     for (const key of ["us", "tw"]) $(`[data-count="${key}"]`).textContent = pulse.news.filter((n) => n.market === key).length;
     $("[data-wire]").innerHTML = renderer().wireItems(market);
     // Recent stories read as "3 h ago"; the exact UTC time stays in the tooltip and the datetime attribute.
@@ -319,15 +318,6 @@
     });
     $("[data-wire-static-tw]").hidden = true;
     moveInk();
-  }
-
-  // A broken publisher image falls back to the same symbol tile used for stories without one.
-  function imageFallback(event) {
-    const img = event.target;
-    if (img.tagName !== "IMG" || !img.closest(".wire-media")) return;
-    const box = img.closest(".wire-media");
-    box.className = "wire-media ph";
-    box.innerHTML = `<b>${esc(img.dataset.label || img.dataset.symbol)}</b>`;
   }
 
   function moveInk() {
@@ -409,7 +399,6 @@
     e.preventDefault();
     selectMarket(market === "us" ? "tw" : "us", true);
   });
-  document.addEventListener("error", imageFallback, true);
   // Long video: build the player on the first click only; a modified click still opens YouTube.
   document.addEventListener("click", (e) => {
     const link = e.target.closest?.("a[data-play]");
