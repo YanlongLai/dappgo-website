@@ -42,6 +42,7 @@
     <link rel="preload" href="/assets/home/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script src="/assets/analytics.js?v=20261228" defer></script>
     <script src="/assets/go-links.js?v=20261223" defer></script>
+    <script src="/assets/nav-menu.js?v=20261230" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -67,7 +68,7 @@
 }
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","url":"https://dappgo.com/options/","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Which symbols does Options Explorer cover?","acceptedAnswer":{"@type":"Answer","text":"36 supported US-listed stocks and ETFs. A coverage notice appears when a symbol or field is unavailable."}},{"@type":"Question","name":"How often is it updated?","acceptedAnswer":{"@type":"Answer","text":"On US trading days. Each quote shows its update time."}},{"@type":"Question","name":"Are quotes real-time?","acceptedAnswer":{"@type":"Answer","text":"No. Market data may be delayed, and availability varies by symbol and trading day."}},{"@type":"Question","name":"Where does the data come from?","acceptedAnswer":{"@type":"Answer","text":"Market data providers, public company filings and publishers' news headlines."}},{"@type":"Question","name":"Is it investment advice?","acceptedAnswer":{"@type":"Answer","text":"No. It is research and educational material. DappGo is not a broker or an investment adviser, the apps do not place trades, and nothing is tailored to your circumstances. Options involve substantial risk. Rankings, probabilities and annualized rates are model estimates, not forecasts."}},{"@type":"Question","name":"How do I remove ads?","acceptedAnswer":{"@type":"Answer","text":"The apps are free with ads. A one-time Remove Ads purchase removes ads permanently in the app you buy it in. DappGo Pro is an optional auto-renewing subscription that unlocks the full valuation pages and removes ads: US$4.99 per month or US$29.99 per year, with a 1-week free trial for eligible new subscribers. Prices vary by country and are shown in the app before you buy."}}]}</script>
-    <link rel="stylesheet" href="/assets/home/home.css?v=20261126-brand" />
+    <link rel="stylesheet" href="/assets/home/home.css?v=20261230-menu" />
     <link rel="stylesheet" href="/assets/home/landing.css?v=20261224-footer" />
     <script>document.documentElement.classList.add("js");</script>
   </head>
@@ -80,7 +81,7 @@
         <a class="brand" href="/" aria-label="DappGo home">
           <span class="brand-word" role="img" aria-label="DappGo"><span aria-hidden="true">Dapp</span><svg class="brand-pulse" viewBox="46 0 100 60" aria-hidden="true" focusable="false"><polyline points="46,32 56,32 74,10 96,52 118,4 136,32 146,32" /></svg><span aria-hidden="true">Go</span></span>
         </a>
-        <nav class="nav" aria-label="Main">
+        <nav class="nav" id="site-nav" aria-label="Main">
           <a href="/">Home</a>
           <a href="/#products">Apps</a>
           <a href="/reports/">Reports</a>
@@ -89,6 +90,7 @@
         </nav>
         <div class="topbar-tools">
           <a class="lang" href="/zh/options/" hreflang="zh-Hant" lang="zh-Hant" aria-label="切換至繁體中文">中文</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
         </div>
       </div>
     </header>

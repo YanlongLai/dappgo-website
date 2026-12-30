@@ -32,10 +32,11 @@
     <link rel="preload" href="/assets/home/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script src="/assets/analytics.js?v=20261228" defer></script>
     <script src="/assets/go-links.js?v=20261223" defer></script>
+    <script src="/assets/nav-menu.js?v=20261230" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://dappgo.com/zh/"},{"@type":"ListItem","position":2,"name":"每日報告","item":"https://dappgo.com/zh/reports/"},{"@type":"ListItem","position":3,"name":"美股選擇權","item":"https://dappgo.com/zh/reports/options/"},{"@type":"ListItem","position":4,"name":"2026-10-22","item":"https://dappgo.com/zh/reports/options/2026-10-22/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"美股選擇權每日報告 2026-10-22：19 檔標的、63 筆賣方候選","description":"2026-10-22 美股選擇權：19 檔標的、63 筆賣方候選合約，到期天數中位數 15 天。綜合分數最高 57.0（AMD 477.5，2026-10-23）。含權利金、隱含波動率、機率與分數組成。","inLanguage":"zh-Hant","datePublished":"2026-10-22T19:48:58Z","dateModified":"2026-10-22T19:48:58Z","mainEntityOfPage":"https://dappgo.com/zh/reports/options/2026-10-22/","author":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com/zh/about/"},"publisher":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com","logo":{"@type":"ImageObject","url":"https://dappgo.com/icons/icon-512.png"}}}</script>
-    <link rel="stylesheet" href="/assets/home/home.css?v=20261210-links" />
-    <link rel="stylesheet" href="/assets/content/content.css?v=20261210-links" />
+    <link rel="stylesheet" href="/assets/home/home.css?v=20261230-menu" />
+    <link rel="stylesheet" href="/assets/content/content.css?v=20261230-menu" />
   </head>
   <body class="doc-page">
     <a class="skip" href="#main">跳至主要內容</a>
@@ -44,7 +45,7 @@
         <a class="brand" href="/zh/" aria-label="DappGo 首頁">
           <span class="brand-word" role="img" aria-label="DappGo"><span aria-hidden="true">Dapp</span><svg class="brand-pulse" viewBox="46 0 100 60" aria-hidden="true" focusable="false"><polyline points="46,32 56,32 74,10 96,52 118,4 136,32 146,32" /></svg><span aria-hidden="true">Go</span></span>
         </a>
-        <nav class="nav" aria-label="Main">
+        <nav class="nav" id="site-nav" aria-label="Main">
           <a href="/zh/reports/" aria-current="page">每日報告</a>
           <a href="/zh/guides/">閱讀指南</a>
           <a href="/zh/learn/">學習</a>
@@ -54,6 +55,7 @@
         </nav>
         <div class="topbar-tools">
           <a class="lang" href="/reports/options/2026-10-22/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="選單"><span></span><span></span></button>
         </div>
       </div>
     </header>
@@ -75,7 +77,7 @@
       <p>本版本共有 19 檔標的、63 筆賣方候選合約通過報告的篩選，全部為賣出賣權。到期日距今 1 至 85 天，中位數 15 天；63 筆中有 15 筆在七天內到期，9 筆距到期超過 21 天。</p>
       <p>綜合分數最高的是 AMD 履約價 477.5 的賣權，2026-10-23 到期（1 天），分數 57.0：權利金 $1.13，履約價低於股價 5.1%，模型估計到期時處於價外的機率為 86.8%。表列年化報酬 86.4% 是把 1 天的權利金換算成一整年，因此綜合分數會對不滿 30 天的合約報酬打折。</p>
       <p>表列合約中，隱含波動率最高的是 INTC (87.5%)、MRVL (80.8%)、AMD (67.0%)，最低的是 VOO（21.2%）。權利金之所以高，正是因為隱含波動率高；那是市場替較大的預期波動區間所定的價格，所以權利金最豐厚的標的，也是市場預期波動最大的標的。</p>
-      <p>27 檔有報價的標的中，報告產生時 11 檔上漲、16 檔下跌，漲跌幅中位數 −2.28%。股價下跌時，新賣出賣權可收的權利金變高，既有部位被履約的機率也同時升高。</p>
+      <p>26 檔有報價的標的中，報告產生時 11 檔上漲、15 檔下跌，漲跌幅中位數 −2.38%。股價下跌時，新賣出賣權可收的權利金變高，既有部位被履約的機率也同時升高。</p>
       <p>與本檔案庫的前一個交易日（2026-10-21）相比，候選合約維持 63 筆，到期天數中位數由 9 天變為 15 天。</p>
       <h2>各標的分數最高的候選合約</h2>
       <p>每檔標的列一筆，依綜合分數排序。價外幅度為履約價與股價的距離，價外機率為模型估計到期時處於價外的機率。這些是供研究用的現金擔保或掩護性部位；賣出選擇權的虧損可能遠大於所收權利金。</p>
@@ -199,9 +201,9 @@
         <div>
           <h2>支援與法律</h2>
           <nav aria-label="支援與法律">
-            <a href="/support">客服支援</a>
-            <a href="/privacy">隱私權政策</a>
-            <a href="/terms">服務條款</a>
+            <a href="/support?lang=zh">客服支援</a>
+            <a href="/privacy?lang=zh">隱私權政策</a>
+            <a href="/terms?lang=zh">服務條款</a>
           </nav>
         </div>
       </div>

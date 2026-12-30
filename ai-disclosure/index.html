@@ -31,9 +31,10 @@
     <link rel="preload" href="/assets/home/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script src="/assets/analytics.js?v=20261228" defer></script>
     <script src="/assets/go-links.js?v=20261223" defer></script>
+    <script src="/assets/nav-menu.js?v=20261230" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dappgo.com/"},{"@type":"ListItem","position":2,"name":"How we use AI","item":"https://dappgo.com/ai-disclosure/"}]}</script>
-    <link rel="stylesheet" href="/assets/home/home.css?v=20261210-links" />
-    <link rel="stylesheet" href="/assets/content/content.css?v=20261210-links" />
+    <link rel="stylesheet" href="/assets/home/home.css?v=20261230-menu" />
+    <link rel="stylesheet" href="/assets/content/content.css?v=20261230-menu" />
   </head>
   <body class="doc-page">
     <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +43,7 @@
         <a class="brand" href="/" aria-label="DappGo home">
           <span class="brand-word" role="img" aria-label="DappGo"><span aria-hidden="true">Dapp</span><svg class="brand-pulse" viewBox="46 0 100 60" aria-hidden="true" focusable="false"><polyline points="46,32 56,32 74,10 96,52 118,4 136,32 146,32" /></svg><span aria-hidden="true">Go</span></span>
         </a>
-        <nav class="nav" aria-label="Main">
+        <nav class="nav" id="site-nav" aria-label="Main">
           <a href="/reports/">Reports</a>
           <a href="/guides/">Guides</a>
           <a href="/learn/">Learn</a>
@@ -52,6 +53,7 @@
         </nav>
         <div class="topbar-tools">
           <a class="lang" href="/zh/ai-disclosure/" hreflang="zh-Hant" lang="zh-Hant" aria-label="切換至繁體中文">中文</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
         </div>
       </div>
     </header>

@@ -18,9 +18,11 @@
       "breadth_score": 0.773,
       "advance_decline_ratio": 0.38,
       "vol_regime": "choppy",
-      "one_liner": {
-        "en": "Today's report: 44 tickers, market regime: risk-on (SPY above 50MA + advancers 77% > 55% + medium volatility = risk-on).",
-        "zh": "今日 44 檔個股，市場環境風險偏好（SPY 站上 50MA + 漲家數佔比 77% > 55%）。"
+      "breadth": {
+        "n": 44,
+        "up": 12,
+        "above_ma20": 34,
+        "with_ma20": 44
       },
       "gainers": [
         {
@@ -126,9 +128,11 @@
       "breadth_score": 0.543,
       "advance_decline_ratio": 1.17,
       "vol_regime": "high",
-      "one_liner": {
-        "en": "Today's report: 2 bullish / 0 bearish signals, market regime: risk-off.",
-        "zh": "今日 2 檔偏多訊號 / 0 檔偏空訊號，市場環境風險規避（加權指數跌破 200MA + 波動偏高 = 風險規避）。"
+      "breadth": {
+        "n": 105,
+        "up": 54,
+        "above_ma20": 57,
+        "with_ma20": 105
       },
       "gainers": [
         {

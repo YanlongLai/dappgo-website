@@ -29,8 +29,11 @@
         (function () {
             try {
                 document.documentElement.dataset.theme = localStorage.getItem('dappgo-theme') || 'light';
-                var saved = localStorage.getItem('dappgo-locale') || localStorage.getItem('dappgo-lang') || localStorage.getItem('dappgo-language');
+                var asked = (/[?&]lang=(zh|en)/i.exec(location.search) || [])[1];
+                var saved = (asked && asked.toLowerCase()) || localStorage.getItem('dappgo-locale') || localStorage.getItem('dappgo-lang') || localStorage.getItem('dappgo-language');
                 var lang = saved === 'zh-Hant' || saved === 'zh' ? 'zh' : 'en';
+                // Kept, so the next legal page opens in the same language.
+                if (asked) try { localStorage.setItem('dappgo-locale', lang === 'zh' ? 'zh-Hant' : 'en'); localStorage.setItem('dappgo-lang', lang); } catch (_) {}
                 document.documentElement.dataset.lang = lang;
                 document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
             } catch (_) {
@@ -280,7 +283,7 @@
         </p>
         <p>
             New reports land at roughly 06:30 local market time on each trading day. The website
-            <a href="/options/report/">/options/report</a> page shows the latest options report; the apps surface all three.
+            <a href="/reports/options/">options report archive</a> has each session's report; the apps surface all three.
         </p>
     </details>
 
@@ -411,6 +414,7 @@
     (function () {
         'use strict';
         var currentLang = (function () {
+            if (document.documentElement.dataset.lang === 'zh') return 'zh';
             try {
                 var saved = localStorage.getItem('dappgo-locale') || localStorage.getItem('dappgo-lang') || localStorage.getItem('dappgo-language');
                 if (saved === 'zh-Hant' || saved === 'zh') return 'zh';
@@ -478,5 +482,6 @@
     })();
 </script>
 
+<script src="/assets/nav-menu.js?v=20261230" defer></script>
 </body>
 </html>

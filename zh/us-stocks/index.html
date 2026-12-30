@@ -43,6 +43,7 @@
     <link rel="preload" href="/assets/home/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script src="/assets/analytics.js?v=20261228" defer></script>
     <script src="/assets/go-links.js?v=20261223" defer></script>
+    <script src="/assets/nav-menu.js?v=20261230" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -68,7 +69,7 @@
 }
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","url":"https://dappgo.com/zh/us-stocks/","inLanguage":"zh-Hant","mainEntity":[{"@type":"Question","name":"US Stocks 涵蓋哪些股票？","acceptedAnswer":{"@type":"Answer","text":"44 檔精選美股與 ETF，以及 11 大 GICS 類股的總覽。"}},{"@type":"Question","name":"多久更新一次？","acceptedAnswer":{"@type":"Answer","text":"每個美股交易日，使用收盤公開資料。報告標示日期與產生時間。"}},{"@type":"Question","name":"股價是即時的嗎？","acceptedAnswer":{"@type":"Answer","text":"不是。股價與訊號使用收盤公開資料。"}},{"@type":"Question","name":"資料從哪裡來？","acceptedAnswer":{"@type":"Answer","text":"公開市場資料、公開的公司申報文件（含內部人與機構持股），以及媒體的新聞標題。"}},{"@type":"Question","name":"這是投資建議嗎？","acceptedAnswer":{"@type":"Answer","text":"不是。內容是研究與教育資料。DappGo 不是券商或投資顧問，App 不代為下單，內容也不是針對你的狀況量身訂做。"}},{"@type":"Question","name":"怎麼移除廣告？","acceptedAnswer":{"@type":"Answer","text":"App 免費使用，含廣告。一次性的「移除廣告」購買，可在購買的那個 App 內永久移除廣告。DappGo Pro 是可選的自動續訂訂閱，解鎖完整估值頁面並移除廣告：每月 US$4.99 或每年 US$29.99，符合資格的新訂閱者有 1 週免費試用。各國價格不同，購買前會在 App 內顯示。"}}]}</script>
-    <link rel="stylesheet" href="/assets/home/home.css?v=20261126-brand" />
+    <link rel="stylesheet" href="/assets/home/home.css?v=20261230-menu" />
     <link rel="stylesheet" href="/assets/home/landing.css?v=20261224-footer" />
     <script>document.documentElement.classList.add("js");</script>
   </head>
@@ -81,7 +82,7 @@
         <a class="brand" href="/zh/" aria-label="DappGo 首頁">
           <span class="brand-word" role="img" aria-label="DappGo"><span aria-hidden="true">Dapp</span><svg class="brand-pulse" viewBox="46 0 100 60" aria-hidden="true" focusable="false"><polyline points="46,32 56,32 74,10 96,52 118,4 136,32 146,32" /></svg><span aria-hidden="true">Go</span></span>
         </a>
-        <nav class="nav" aria-label="Main">
+        <nav class="nav" id="site-nav" aria-label="Main">
           <a href="/zh/">首頁</a>
           <a href="/zh/#products">App</a>
           <a href="/zh/reports/">每日報告</a>
@@ -90,6 +91,7 @@
         </nav>
         <div class="topbar-tools">
           <a class="lang" href="/us-stocks/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="選單"><span></span><span></span></button>
         </div>
       </div>
     </header>
@@ -213,9 +215,9 @@
       <div class="wrap footer-base">
         <span>© 2026 DappGo</span>
         <nav class="footer-links" aria-label="法律與支援">
-          <a href="/support">支援</a>
-          <a href="/privacy">隱私權政策</a>
-          <a href="/terms">服務條款</a>
+          <a href="/support?lang=zh">支援</a>
+          <a href="/privacy?lang=zh">隱私權政策</a>
+          <a href="/terms?lang=zh">服務條款</a>
         </nav>
       </div>
     </footer>

@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import { renderHomeSnapshots } from "./render-pulse-html.mjs";
 import { GATEWAY, loadWithExtras } from "./lib/market-data.mjs";
+import { coveredQuotes, homeBreadth } from "./lib/report-extract.mjs";
 import { isForumStory } from "./lib/forum-sources.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,7 +35,7 @@ function equities(market, source) {
     breadth_score: round(regime.breadth_score, 3),
     advance_decline_ratio: round(regime.advance_decline_ratio),
     vol_regime: regime.vol_regime || null,
-    one_liner: { en: payload.report_one_liner_en || null, zh: payload.report_one_liner || null },
+    breadth: homeBreadth(payload),
     gainers: (payload.top_movers_5d?.gainers || []).slice(0, 4).map(mover),
     losers: (payload.top_movers_5d?.losers || []).slice(0, 4).map(mover),
     picks: (payload.recommendations || []).slice(0, 3).map((r) => ({
@@ -46,7 +47,7 @@ function equities(market, source) {
 function options(source) {
   const { payload } = source;
   const names = payload.ticker_metadata || {};
-  const prices = [...(payload.live_prices || [])].filter((p) => Number.isFinite(p.change_pct));
+  const prices = coveredQuotes(payload).filter((p) => Number.isFinite(p.change_pct));
   prices.sort((a, b) => b.change_pct - a.change_pct);
   const move = (p) => ({ symbol: p.symbol, name: names[p.symbol]?.name || null, return_pct: round(p.change_pct), close: round(p.price) });
   return {

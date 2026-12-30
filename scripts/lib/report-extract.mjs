@@ -132,8 +132,28 @@ export function extractEquities(market, payload) {
   };
 }
 
+// The counts behind the home page's one line per stock market, by the same rules as the report pages.
+export function homeBreadth(payload) {
+  const rows = Object.values(payload.ticker_data || {}).filter((t) => t?.indicators && num(t.indicators.latest_close) !== null);
+  const moves = rows.map((t) => round(num(t.price_changes?.["1d_pct"]) ?? t.price_change_pct)).filter((v) => v !== null);
+  const withMa20 = rows.filter((t) => num(t.indicators.ma_20) !== null);
+  if (!moves.length || !withMa20.length) return null;
+  return {
+    n: moves.length,
+    up: moves.filter((v) => v > 0).length,
+    above_ma20: withMa20.filter((t) => t.indicators.latest_close > t.indicators.ma_20).length,
+    with_ma20: withMa20.length
+  };
+}
+
+// SPY is quoted as the market benchmark but is not one of the covered underlyings.
+export const coveredQuotes = (payload) => {
+  const covered = payload.data_coverage?.covered_tickers;
+  return (payload.live_prices || []).filter((p) => p && (!Array.isArray(covered) || covered.includes(p.symbol)));
+};
+
 export function extractOptions(payload) {
-  const prices = (payload.live_prices || []).filter((p) => p && num(p.price) !== null);
+  const prices = coveredQuotes(payload).filter((p) => num(p.price) !== null);
   // Option quotes and share prices in this payload are live at generation time, while the daily bars can
   // still end on the previous session. The session is therefore the New York calendar date of generation.
   const session = newYorkWeekday(payload.generated_at_utc);

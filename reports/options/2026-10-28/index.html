@@ -31,10 +31,11 @@
     <link rel="preload" href="/assets/home/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script src="/assets/analytics.js?v=20261228" defer></script>
     <script src="/assets/go-links.js?v=20261223" defer></script>
+    <script src="/assets/nav-menu.js?v=20261230" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dappgo.com/"},{"@type":"ListItem","position":2,"name":"Reports","item":"https://dappgo.com/reports/"},{"@type":"ListItem","position":3,"name":"US options","item":"https://dappgo.com/reports/options/"},{"@type":"ListItem","position":4,"name":"2026-10-28","item":"https://dappgo.com/reports/options/2026-10-28/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"US options report, Oct 28, 2026: 70 candidates","description":"US options on Oct 28, 2026: 70 option-selling candidates across 18 underlyings, median 9 days to expiry. Top composite score 66.2 (AMZN 230, 2026-10-30).","inLanguage":"en","datePublished":"2026-10-28T19:45:58Z","dateModified":"2026-10-28T19:45:58Z","mainEntityOfPage":"https://dappgo.com/reports/options/2026-10-28/","author":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com/about/"},"publisher":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com","logo":{"@type":"ImageObject","url":"https://dappgo.com/icons/icon-512.png"}}}</script>
-    <link rel="stylesheet" href="/assets/home/home.css?v=20261210-links" />
-    <link rel="stylesheet" href="/assets/content/content.css?v=20261210-links" />
+    <link rel="stylesheet" href="/assets/home/home.css?v=20261230-menu" />
+    <link rel="stylesheet" href="/assets/content/content.css?v=20261230-menu" />
   </head>
   <body class="doc-page">
     <a class="skip" href="#main">Skip to content</a>
@@ -43,7 +44,7 @@
         <a class="brand" href="/" aria-label="DappGo home">
           <span class="brand-word" role="img" aria-label="DappGo"><span aria-hidden="true">Dapp</span><svg class="brand-pulse" viewBox="46 0 100 60" aria-hidden="true" focusable="false"><polyline points="46,32 56,32 74,10 96,52 118,4 136,32 146,32" /></svg><span aria-hidden="true">Go</span></span>
         </a>
-        <nav class="nav" aria-label="Main">
+        <nav class="nav" id="site-nav" aria-label="Main">
           <a href="/reports/" aria-current="page">Reports</a>
           <a href="/guides/">Guides</a>
           <a href="/learn/">Learn</a>
@@ -53,6 +54,7 @@
         </nav>
         <div class="topbar-tools">
           <a class="lang" href="/zh/reports/options/2026-10-28/" hreflang="zh-Hant" lang="zh-Hant" aria-label="切換至繁體中文">中文</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
         </div>
       </div>
     </header>
@@ -74,7 +76,7 @@
       <p>In this revision 70 option-selling candidates across 18 underlyings passed the report's filters, all of them short puts. Expiries run from 2 to 79 days out with a median of 9 days; 26 of the 70 expire within seven days and 7 are more than 21 days out.</p>
       <p>The highest composite score is 66.2 for the AMZN 230 put expiring 2026-10-30 (2 days): premium $1.93, strike 9.6% below the share price, model probability of expiring out of the money 83.2%. Its displayed annualized yield of 153.1% multiplies a 2-day premium out to a full year, which is why the score discounts yields from contracts shorter than 30 days.</p>
       <p>Implied volatility among the listed contracts is highest for AMZN (112.5%), INTC (87.0%), MRVL (74.3%) and lowest for COST (19.6%). High implied volatility is what makes a premium large; it is the market's price for a wide expected range, so the richest premiums sit on the names the market expects to move most.</p>
-      <p>Of the 27 underlyings with a quote, 13 were up and 14 down when the report was generated; the median move was −0.07%. Falling share prices raise the premium on offer for new short puts and, at the same time, the chance that existing ones are assigned.</p>
+      <p>Of the 26 underlyings with a quote, 12 were up and 14 down when the report was generated; the median move was −0.08%. Falling share prices raise the premium on offer for new short puts and, at the same time, the chance that existing ones are assigned.</p>
       <p>Against the previous session in this archive (2026-10-27), listed candidates went from 80 to 70 and the median time to expiry went from 10 to 9 days.</p>
       <h2>Highest-scored candidate per underlying</h2>
       <p>One row per underlying, ordered by composite score. Distance is how far the strike sits from the share price. Probability is the model's estimate that the option expires out of the money. These are cash-secured or covered positions to study; selling options can lose far more than the premium received.</p>

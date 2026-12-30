@@ -6,6 +6,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { root, translateHome, writeOrCheck } from "./build-zh-home.mjs";
 import { I18N, esc, renderPulseHtml, appStructuredData, createPulseRenderer } from "./lib/home-html.mjs";
+import { coveredQuotes, homeBreadth } from "./lib/report-extract.mjs";
 import { isForumStory } from "./lib/forum-sources.mjs";
 
 const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
@@ -73,11 +74,34 @@ test("both snapshots expose dated coverage, names, returns, options and every so
         if (row.name) assert.ok(html.includes(`<small>${esc(row.name)}</small>`));
         assert.ok(html.includes(`${row.return_pct > 0 ? "+" : ""}${row.return_pct.toFixed(2)}%`));
       }
-      if (key !== "options") assert.ok(html.includes(esc(m.one_liner[html === en ? "en" : "zh"])));
+      if (key !== "options") {
+        // The line comes from the counts; the engine's sentence (share above the 20-day average called "advancers") never shows.
+        const share = Math.round((100 * m.breadth.above_ma20) / m.breadth.with_ma20);
+        assert.ok(html.includes(html === en ? `${m.breadth.up} of ${m.breadth.n} rose; ${share}% are above their 20-day average.` : `${m.breadth.n} 檔中 ${m.breadth.up} 檔上漲；${share}% 站在 20 日均線之上。`));
+        assert.doesNotMatch(html, /advancers \d|漲家數佔比/);
+      }
       assert.ok(!html.includes("<small>null</small>") && !html.includes("<small>undefined</small>"));
     }
     for (const story of pulse.news) assert.ok(html.includes(`href="${esc(story.url)}"`));
   }
+});
+
+test("the stock cards count risers and the share above the 20-day average separately, and leave the line out without counts", () => {
+  const payload = { ticker_data: Object.fromEntries([[1, 11, 10], [-1, 9, 10], [-2, 12, 10], [0, 8, 10]].map(([d1, close, ma20], i) => [`T${i}`, { price_changes: { "1d_pct": d1 }, indicators: { latest_close: close, ma_20: ma20 } }])) };
+  assert.deepEqual(homeBreadth(payload), { n: 4, up: 1, above_ma20: 2, with_ma20: 4 });
+  const changed = structuredClone(pulse);
+  changed.markets.us.breadth = homeBreadth(payload);
+  delete changed.markets.tw.breadth;
+  changed.markets.tw.one_liner = { en: "advancers 77% > 55%", zh: "漲家數佔比 77% > 55%" };
+  const board = createPulseRenderer(changed, "en", {}).board();
+  assert.ok(board.includes("1 of 4 rose; 50% are above their 20-day average."));
+  assert.doesNotMatch(board, /advancers 77/);
+});
+
+test("options quotes outside the covered list, such as the SPY benchmark, are not counted", () => {
+  const payload = { live_prices: [{ symbol: "AAPL" }, { symbol: "SPY" }], data_coverage: { covered_tickers: ["AAPL"] } };
+  assert.deepEqual(coveredQuotes(payload), [{ symbol: "AAPL" }]);
+  assert.equal(coveredQuotes({ live_prices: payload.live_prices }).length, 2);
 });
 
 test("Taiwan wire labels use pulse company names in both languages and escape upstream text", () => {
@@ -132,7 +156,7 @@ test("canonical pulse build refreshes both pages and repairs HTML even on an unc
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "pulse-build-test-"));
   try {
     for (const name of ["index.html", "assets/home/home.js", "assets/home/home.css", "config/product-catalog.json", "data/pulse.json", "data/media.json", "data/longform.json", "scripts/lib/media-render.mjs", "scripts/lib/media-data.mjs", "scripts/lib/content-shell.mjs", "scripts/lib/story-render.mjs", "scripts/lib/guides-content.mjs", "scripts/lib/faq-content.mjs",
-      "scripts/build-pulse.mjs", "scripts/build-zh-home.mjs", "scripts/render-pulse-html.mjs", "scripts/lib/home-html.mjs", "scripts/lib/brand.mjs", "scripts/lib/market-data.mjs", "scripts/lib/forum-sources.mjs", "scripts/lib/dappgo-dev-client.mjs", "scripts/lib/store-links.mjs", "assets/store-links.js"]) {
+      "scripts/build-pulse.mjs", "scripts/build-zh-home.mjs", "scripts/render-pulse-html.mjs", "scripts/lib/home-html.mjs", "scripts/lib/brand.mjs", "scripts/lib/market-data.mjs", "scripts/lib/report-extract.mjs", "scripts/lib/forum-sources.mjs", "scripts/lib/dappgo-dev-client.mjs", "scripts/lib/store-links.mjs", "assets/store-links.js"]) {
       const file = path.join(directory, name);
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.copyFileSync(path.join(root, name), file);
@@ -147,7 +171,7 @@ test("canonical pulse build refreshes both pages and repairs HTML even on an unc
       responses[base + data_url_v2] = {
         data_hash: market.data_hash, schema_version: market.schema_version,
         data_coverage: { covered_count: market.coverage.covered, expected_count: market.coverage.expected, status: market.coverage.status },
-        report_one_liner: market.one_liner?.zh, report_one_liner_en: market.one_liner?.en,
+        report_one_liner: "漲家數佔比 77% > 55%", report_one_liner_en: "advancers 77% > 55%",
         market_regime: { regime: market.regime, breadth_score: market.breadth_score, advance_decline_ratio: market.advance_decline_ratio },
         top_movers_5d: Object.fromEntries(["gainers", "losers"].map((side) => [side, market[side].map((r) => ({ ...r, current_close: r.close }))])),
         strike_comparison: key === "options" ? [{ symbol: "ZZZZ", strategy: "sell_put", strike: 1, dte: 10, cp: 99, pop: 77.7, annualized: 88.8 }] : undefined,

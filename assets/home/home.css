@@ -440,8 +440,7 @@ html:not(.js) .wire-tabs { display: none; }
   .hero-title { font-size: clamp(32px, 10.8vw, 52px); }
   .brand { min-height: 44px; }
   .lang { min-height: 44px; padding-block: 0; }
-  .live-chip [data-live-label] { display: none; }
-  .live-chip { padding: 8px; }
+  .topbar .live-chip { display: none; }
   .wire-tabs { display: flex; width: 100%; }
   .wire-tab { flex: 1; justify-content: center; min-height: 44px; padding-inline: 10px; }
   .wire-title, .wire-foot a, .store, .app-web, .open-link, .footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -536,6 +535,16 @@ html[lang="zh-Hant"] .feature-play i { right: auto; left: 12px; }
 .learn-home li span { display: block; font-size: 13px; font-weight: 700; color: var(--muted); }
 .learn-home li b { display: block; margin-top: 4px; line-height: 1.4; }
 .learn-home li a:hover b, .learn-home li a:focus-visible b { text-decoration: underline; }
+/* Phone menu (assets/nav-menu.js): the script marks a narrow header, so one set of rules covers both breakpoints. */
+.menu-btn { display: none; }
+.topbar.has-menu.is-narrow .menu-btn { display: inline-flex; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.menu-btn span { width: 20px; height: 2px; border-radius: 2px; background: currentColor; }
+.menu-btn[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+.topbar.has-menu.is-narrow .brand, .topbar.has-menu.is-narrow .lang { min-height: 44px; }
+.topbar.has-menu.is-narrow.menu-open .nav { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - 61px); max-height: calc(100dvh - 61px); overflow-y: auto; margin: 0; padding: 8px var(--gutter) 16px; background: var(--page); color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-hover); }
+.topbar.has-menu.is-narrow .nav a { display: flex; flex: none; align-items: center; min-height: 44px; padding: 0 8px; border-radius: 8px; opacity: 1; font-size: 16px; }
+.topbar.has-menu.is-narrow .nav a:focus-visible { outline-color: var(--brand); outline-offset: -2px; }
 /* The header links stay on one line without pushing the page sideways on narrow desktop windows. */
 @media (min-width: 821px) and (max-width: 1140px) {
   .topbar-inner { gap: 12px; }

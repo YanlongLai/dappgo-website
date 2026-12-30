@@ -7,7 +7,7 @@
       pageTitle: "DappGo — Daily US & Taiwan stock and options research",
       pageDescription: "Free daily research reports on US stocks, Taiwan stocks and US options. Read on the web or in DappGo’s iOS and Android apps, with news and market context.",
       skip: "Skip to content", homeLabel: "DappGo home", mainNav: "Main", socialNav: "Social", legalNav: "Legal and support",
-      briefLabel: "Today’s brief", briefFoot: "{n}/{n} reports verified · {h} headlines", tapeLabel: "Movers: stocks over five days, options tickers over one day", days5: "5 days", day1: "1 day", marketLabel: "Market",
+      menu: "Menu", breadthLine: "{up} of {n} rose; {share}% are above their 20-day average.", briefLabel: "Today’s brief", briefFoot: "{n}/{n} reports verified · {h} headlines", tapeLabel: "Movers: stocks over five days, options tickers over one day", days5: "5 days", day1: "1 day", marketLabel: "Market",
       switchLanguage: "切換至繁體中文", languageName: "中文",
       ogImageAlt: "DappGo market research and automation",
       expImageAlt: "Market claim verifier comparing a finance post with an SEC filing",
@@ -18,7 +18,7 @@
       agoMin: "{n} min ago", agoHour: "{n} h ago", updated: "updated {t}",
       heroApps: "Get the apps", ctaPulse: "See today’s report", ctaBusiness: "Automate your workflow",
       statMarkets: "Markets", statCovered: "Tickers covered today", statHeadlines: "Headlines on the wire", statVerified: "Reports verified",
-      pulseTitle: "Today’s run", pulseLede: "Straight from the published reports. Each card opens the product that made it.",
+      pulseTitle: "Today’s run", pulseLede: "Straight from the published reports. Each card links to the app that shows it.",
       pulseNote: "Research and education only. Quotes may be delayed. No brokerage connection or trade execution; not personalized investment advice.",
       newsTitle: "On the wire", newsLede: "The latest headlines our engines picked up, one market at a time, linked to their source and to the stock in DappGo News.",
       newsUs: "United States newsroom", newsTw: "Taiwan newsroom", tabUs: "United States", tabTw: "Taiwan",
@@ -47,7 +47,7 @@
       nUs: "US Stocks", nTw: "Taiwan Stocks", nOpt: "Options Explorer",
       published: "Published", breadth: "Breadth", adv: "Adv/Dec", gainers: "5D leaders", losers: "5D laggards",
       today: "Today’s leaders", todayDown: "Today’s laggards", optLesson: "How to read the options report",
-      open: "Open {name}", unavailable: "Today’s pulse could not be loaded. The apps below still have the latest report.",
+      open: "About {name}", unavailable: "Today’s pulse could not be loaded. The apps below still have the latest report.",
       regime: { neutral: "Neutral", mixed: "Mixed", bullish: "Bullish", bearish: "Bearish", risk_on: "Risk-on", risk_off: "Risk-off" },
       ago: { m: "{n}m ago", h: "{n}h ago", d: "{n}d ago" }, moreOn: "{s} in News →", source: "Source",
       web: "Web", ios: "iOS", android: "Android",
@@ -57,7 +57,7 @@
       prodNews: "Company news by market, kept in a clear timeline and linked to each stock.",
       prodRpg: "Grow your pets, face bosses, and explore five lands. Available on iOS and Android.",
       prodMerge: "A different kind of number game. Drop, combine, find your next move.",
-      webApp: "Open web app", webUs: "United States news", webTw: "Taiwan news", aboutNews: "About the app", mOptShort: "Options",
+      webUs: "United States news", webTw: "Taiwan news", aboutNews: "About the app", mOptShort: "Options",
       fOpt1: "Valuation ranges by ticker", fOpt2: "Options chains in one view", fOpt3: "Scored Sell Put / Sell Call setups",
       fUs1: "Daily research cards", fUs2: "Company news by stock", fUs3: "AI viewpoints grounded in the data",
       fTw1: "Taiwan market coverage", fTw2: "Local news and context", fTw3: "A daily research perspective",
@@ -70,7 +70,7 @@
       pageTitle: "DappGo｜每日美股、台股與美股選擇權研究",
       pageDescription: "DappGo 每日整理美股、台股與美股選擇權研究報告，提供市場概況、個股漲跌、選擇權策略與新聞來源連結。可透過網頁或 iOS、Android App 免費閱讀，內容僅供研究與學習參考，不構成投資建議。",
       skip: "跳至主要內容", homeLabel: "DappGo 首頁", mainNav: "主要導覽", socialNav: "社群", legalNav: "法律與支援",
-      briefLabel: "今日重點", briefFoot: "{n}/{n} 份報告已驗證 · {h} 則新聞", tapeLabel: "漲跌：美股與台股為五日，選擇權標的為單日", days5: "5 日", day1: "1 日", marketLabel: "市場",
+      menu: "選單", breadthLine: "{n} 檔中 {up} 檔上漲；{share}% 站在 20 日均線之上。", briefLabel: "今日重點", briefFoot: "{n}/{n} 份報告已驗證 · {h} 則新聞", tapeLabel: "漲跌：美股與台股為五日，選擇權標的為單日", days5: "5 日", day1: "1 日", marketLabel: "市場",
       switchLanguage: "Switch to English", languageName: "EN",
       ogImageAlt: "DappGo 市場研究與自動化",
       expImageAlt: "Market claim verifier 對照財經貼文與 SEC 申報文件",
@@ -81,13 +81,13 @@
       agoMin: "{n} 分鐘前", agoHour: "{n} 小時前", updated: "{t}更新",
       heroApps: "下載 App", ctaPulse: "看今天的報告", ctaBusiness: "讓你的工作自動化",
       statMarkets: "市場", statCovered: "今日分析個股", statHeadlines: "新聞則數", statVerified: "資料驗證通過",
-      pulseTitle: "今日報告", pulseLede: "以下內容直接來自今天發布的報告，點卡片就能打開對應的 App。",
+      pulseTitle: "今日報告", pulseLede: "以下內容直接來自今天發布的報告，每張卡片都連到對應 App 的介紹。",
       pulseNote: "內容僅供研究與學習參考，報價可能有延遲。本服務不串接券商、不代為下單，也不構成個人投資建議。",
       newsTitle: "最新新聞", newsLede: "系統剛抓到的財經新聞，美股、台股分開看。可以點進原文，也能到 DappGo News 看同一檔股票的所有新聞。",
       newsUs: "美股新聞", newsTw: "台股新聞", tabUs: "美股", tabTw: "台股",
       wireEmpty: "這個市場目前還沒有新的新聞。",
       listenTitle: "收聽與觀看", listenLede: "每週一、四約 7 分鐘的台股播客，加上每天的個股短影音。數字和每日報告同一套核對。",
-      productsTitle: "我們的產品", productsLede: "直接用網頁開，或下載 App 隨時看。",
+      productsTitle: "我們的產品", productsLede: "看看每個 App 能做什麼，下載後隨時看。",
       experimentsTitle: "Labs 與實驗專案", experimentsLede: "用小型專案，把有用的想法公開做出來。",
       expLabel: "Hackathon 實驗專案", expTitle: "Market claim verifier",
       expDesc: "貼上一段財經貼文，對照 SEC 申報資料檢查其中的數字；每個查核過的數字都會連到證明它的申報文件。",
@@ -110,7 +110,7 @@
       nUs: "US Stocks", nTw: "Taiwan Stocks", nOpt: "Options Explorer",
       published: "發布於", breadth: "市場廣度", adv: "漲跌家數比", gainers: "5 日漲最多", losers: "5 日跌最多",
       today: "今日漲最多", todayDown: "今日跌最多", optLesson: "如何閱讀選擇權報告",
-      open: "打開 {name}", unavailable: "今天的報告暫時載入不了，下方 App 裡仍有最新內容。",
+      open: "認識 {name}", unavailable: "今天的報告暫時載入不了，下方 App 裡仍有最新內容。",
       regime: { neutral: "中性", mixed: "多空分歧", bullish: "偏多", bearish: "偏空", risk_on: "資金偏積極", risk_off: "避險情緒" },
       ago: { m: "{n} 分鐘前", h: "{n} 小時前", d: "{n} 天前" }, moreOn: "{s} 相關新聞 →", source: "來源",
       web: "網頁", ios: "iOS", android: "Android",
@@ -120,7 +120,7 @@
       prodNews: "依市場整理的公司新聞，用時間軸呈現，並連到每一檔股票。",
       prodRpg: "培育寵物、挑戰頭目，探索五大區域。現已於 iOS 與 Android 上架。",
       prodMerge: "不一樣的數字遊戲：放下數字、合併升級，想好下一步。",
-      webApp: "開啟網頁版", webUs: "美股新聞", webTw: "台股新聞", aboutNews: "App 介紹", mOptShort: "選擇權",
+      webUs: "美股新聞", webTw: "台股新聞", aboutNews: "App 介紹", mOptShort: "選擇權",
       fOpt1: "每檔股票的合理價格區間", fOpt2: "選擇權報價一頁看完", fOpt3: "評分過的 Sell Put / Sell Call 策略",
       fUs1: "每日研究卡", fUs2: "個股公司新聞", fUs3: "根據數據寫成的 AI 觀點",
       fTw1: "每天追蹤台股", fTw2: "在地新聞與市場脈絡", fTw3: "每天一份研究觀點",
@@ -168,7 +168,9 @@
       const m = pulse.markets[key];
       const reg = m.regime || "neutral";
       const breadth = Math.round((m.breadth_score ?? 0) * 100);
-      const line = lang === "zh" ? m.one_liner.zh || m.one_liner.en : m.one_liner.en || m.one_liner.zh;
+      // Built from the counts: the engine's sentence called the share above the 20-day average "advancers".
+      const b = m.breadth;
+      const line = b?.n && b.with_ma20 ? fill(t().breadthLine, { up: b.up, n: b.n, share: Math.round((100 * b.above_ma20) / b.with_ma20) }) : "";
       return `<article class="card spot" data-market="${key}">${cardHead(label, name, m, productId)}
         <div class="regime-row"><span class="pill ${regimeClass(reg)}">${esc(t().regime[reg] || reg)}</span>
           <div class="meter"><div class="meter-label"><span>${esc(t().breadth)}</span><span>${breadth}% · ${esc(t().adv)} ${esc(m.advance_decline_ratio ?? "—")}</span></div><div class="meter-bar"><i style="--w:${Math.min(100, Math.max(0, breadth))}%"></i></div></div></div>

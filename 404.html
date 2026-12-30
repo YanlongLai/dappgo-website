@@ -31,7 +31,7 @@
             localStorage.getItem("dappgo-locale") ||
             localStorage.getItem("dappgo-lang") ||
             localStorage.getItem("dappgo-language");
-          var lang = saved === "zh-Hant" || saved === "zh" ? "zh" : "en";
+          var lang = location.pathname.indexOf("/zh/") === 0 || saved === "zh-Hant" || saved === "zh" ? "zh" : "en";
           document.documentElement.dataset.lang = lang;
           document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
         } catch (error) {
@@ -146,8 +146,15 @@
           }
         });
         setLang(currentLang, false);
+        if (location.pathname.indexOf("/zh/") === 0) {
+          // A missing Chinese address gets a Chinese page whose links stay Chinese.
+          document.title = "找不到頁面 · DappGo";
+          document.querySelectorAll('a[href="/"]').forEach(function (a) { a.setAttribute("href", "/zh/"); });
+          document.querySelectorAll('a[href^="/privacy"], a[href^="/terms"], a[href^="/support"]').forEach(function (a) { a.setAttribute("href", a.getAttribute("href") + "?lang=zh"); });
+        }
         syncThemeButton();
       })();
     </script>
-  </body>
+  <script src="/assets/nav-menu.js?v=20261230" defer></script>
+</body>
 </html>

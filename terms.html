@@ -28,6 +28,8 @@
                 var saved = (asked && asked.toLowerCase()) || localStorage.getItem('dappgo-locale') || localStorage.getItem('dappgo-lang') || localStorage.getItem('dappgo-language');
                 // Default to 'en' when no preference saved
                 var lang = (saved === 'zh-Hant' || saved === 'zh') ? 'zh' : 'en';
+                // Kept, so the next legal page opens in the same language.
+                if (asked) try { localStorage.setItem('dappgo-locale', lang === 'zh' ? 'zh-Hant' : 'en'); localStorage.setItem('dappgo-lang', lang); } catch (_) {}
                 document.documentElement.dataset.lang = lang;
                 document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
             } catch (e) {
@@ -746,5 +748,6 @@
     })();
 </script>
 
+<script src="/assets/nav-menu.js?v=20261230" defer></script>
 </body>
 </html>

@@ -434,6 +434,10 @@ ${pager(lang, market, prev, next)}`;
 // ───────────────────────── options ─────────────────────────
 const strategyName = (lang, s) => (s === "sell_put" ? L(lang, "Put", "賣權") : s === "sell_call" ? L(lang, "Call", "買權") : esc(s));
 
+// SPY is quoted as the market benchmark but is not one of the covered underlyings; records archived before
+// report-extract.mjs dropped it still carry it.
+const coveredPrices = (record) => (record.prices.length > (record.coverage?.covered ?? record.prices.length) ? record.prices.filter((r) => r.s !== "SPY") : record.prices);
+
 function optionsAnalysis(lang, record, prev) {
   const s = record.setups;
   const out = [];
@@ -469,7 +473,7 @@ function optionsAnalysis(lang, record, prev) {
       )
     );
   }
-  const d1 = record.prices.map((r) => r.d1).filter(has);
+  const d1 = coveredPrices(record).map((r) => r.d1).filter(has);
   if (d1.length) {
     const sortedMoves = [...d1].sort((a, b) => a - b);
     const mid = sortedMoves.length >> 1;
@@ -514,7 +518,7 @@ export function renderOptionsDay(lang, record, prev, next) {
   const setupHead = [L(lang, "Underlying", "標的"), L(lang, "Type", "類型"), L(lang, "Strike", "履約價"), L(lang, "Share price", "股價"), L(lang, "Distance", "價外幅度"), L(lang, "Premium", "權利金"), L(lang, "Expiry", "到期日"), L(lang, "Days", "天數"), L(lang, "IV", "IV"), L(lang, "Annualized", "年化"), L(lang, "Prob. OTM", "價外機率"), L(lang, "Score", "分數")];
   const setupRows = s.best_per_symbol.map((r) => [esc(r.s), strategyName(lang, r.strategy), nf(r.strike, 2), money("us", names.get(r.s)?.c), `${nf(Math.abs(r.otm), 1, 1)}%`, `$${nf(r.premium, 2, 2)}`, r.expiry, String(r.dte), `${nf(r.iv, 1, 1)}%`, `${nf(r.annualized, 1, 1)}%`, `${nf(r.pop, 1, 1)}%`, nf(r.cp, 1, 1)]);
   const partRows = s.best_per_symbol.filter((r) => r.parts).slice(0, 8).map((r) => [`${esc(r.s)} ${nf(r.strike, 2)}`, nf(r.parts.ret, 1, 1), nf(r.parts.safety, 1, 1), nf(r.parts.delta, 1, 1), nf(r.parts.theta, 1, 1), nf(r.cp, 1, 1)]);
-  const moves = [...record.prices].filter((r) => has(r.d1)).sort((a, b) => b.d1 - a.d1);
+  const moves = [...coveredPrices(record)].filter((r) => has(r.d1)).sort((a, b) => b.d1 - a.d1);
   const moveRows = [...moves.slice(0, 5), ...moves.slice(-5)].map((r) => [esc(r.s), esc(r.n), money("us", r.c), pct(r.d1)]);
   const b = record.backtest;
   const backtest = b

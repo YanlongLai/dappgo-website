@@ -33,8 +33,8 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" href="/assets/home/fonts/manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/home/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/home/home.css?v=20261210-links" />
-    <link rel="stylesheet" href="/assets/content/content.css?v=20261210-links" />
+    <link rel="stylesheet" href="/assets/home/home.css?v=20261230-menu" />
+    <link rel="stylesheet" href="/assets/content/content.css?v=20261230-menu" />
   <style>.doc>*{margin-inline:auto}.doc>.crumbs,.doc>.doc-head,.doc>.cover,.doc>.story,.doc>p{max-width:680px}
 html[lang] .doc h1,html[lang] .doc h2{word-break:normal;text-wrap:balance}
 .story>p{font-size:17px}.story h2{scroll-margin-top:76px}
@@ -99,12 +99,13 @@ html:root[lang="en"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#
 .now[hidden]{display:none}
 @media (prefers-reduced-motion:no-preference){.more .next,.more .small,.more .row{transition:transform .25s var(--ease)}.more a:hover{transform:translateY(-2px)}}
 @media (min-width:700px){.panel,.lesson .stage,.lesson .cta{padding:28px}.more .next{display:grid;grid-template-columns:1.1fr 1fr;align-items:center}.more .next .cv{height:100%}}</style>
-      <script src="/assets/content/in-app.js?v=20261210-links"></script>
+      <script src="/assets/content/in-app.js?v=20261230-menu"></script>
     <script src="/assets/analytics.js?v=20261228" defer></script>
     <script src="/assets/go-links.js?v=20261223" defer></script>
+    <script src="/assets/nav-menu.js?v=20261230" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dappgo.com/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://dappgo.com/learn/"},{"@type":"ListItem","position":3,"name":"Selling puts","item":"https://dappgo.com/learn/sell-put/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Selling puts for “rent”: is it really a sure thing?","description":"No. In a made-up example you collect $150 and can lose up to $4,850. It is more like selling insurance.","image":"https://dappgo.com/assets/learn/sell-put-cover.png","inLanguage":"en","datePublished":"2026-12-23","dateModified":"2026-12-23","mainEntityOfPage":"https://dappgo.com/learn/sell-put/","author":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com/about/"},"publisher":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com"}}</script>
-      <link rel="stylesheet" href="/assets/content/learn.css?v=20261210-links" />
+      <link rel="stylesheet" href="/assets/content/learn.css?v=20261230-menu" />
       <script>(function(c,u){if(/Android/.test(u))c.add("os-android");else if(/iPhone|iPad|iPod/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1)c.add("os-ios")})(document.documentElement.classList,navigator.userAgent)</script>
     <style>.doc .top-app{font-size:15px;line-height:1.6;color:var(--muted);margin:0 0 14px}.top-app a{display:inline-flex;align-items:center;min-height:44px;margin-right:16px;font-weight:600}.os-ios .top-app [data-store="android"],.os-android .top-app [data-store="ios"]{display:none}</style>
   </head>
@@ -115,7 +116,7 @@ html:root[lang="en"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#
         <a class="brand" href="/" aria-label="DappGo home">
           <span class="brand-word" role="img" aria-label="DappGo"><span aria-hidden="true">Dapp</span><svg class="brand-pulse" viewBox="46 0 100 60" aria-hidden="true" focusable="false"><polyline points="46,32 56,32 74,10 96,52 118,4 136,32 146,32" /></svg><span aria-hidden="true">Go</span></span>
         </a>
-        <nav class="nav" aria-label="Main">
+        <nav class="nav" id="site-nav" aria-label="Main">
           <a href="/reports/">Reports</a>
           <a href="/guides/">Guides</a>
           <a href="/learn/" aria-current="page">Learn</a>
@@ -125,6 +126,7 @@ html:root[lang="en"]{--page:#FBF8F1;--bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#
         </nav>
         <div class="topbar-tools">
           <a class="lang" href="/zh/learn/sell-put/" hreflang="zh-Hant" lang="zh-Hant" aria-label="切換至繁體中文">中文</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
         </div>
       </div>
     </header>

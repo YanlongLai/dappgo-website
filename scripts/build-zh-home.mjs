@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { I18N, esc, renderPulseHtml, replaceRegion } from "./lib/home-html.mjs";
 import { renderHomeLearn } from "./lib/story-render.mjs";
-import { displayFontPreload, themeColorMeta } from "./lib/brand.mjs";
+import { displayFontPreload, themeColorMeta, zhLinks } from "./lib/brand.mjs";
 
 // Swap exactly one occurrence, so a silent no-op cannot ship the English head on the Chinese page.
 function swapOnce(html, from, to) {
@@ -52,7 +52,7 @@ export function translateHome(english, pulse, catalog) {
   html = html.replace(/<meta\b[^>]+(?:name|property)="(?:description|og:title|og:description|twitter:title|twitter:description)"[^>]*>/g, (tag) =>
     tag.replace(/content="[^"]*"/, `content="${esc(/(?:og:|twitter:)title/.test(tag) ? t.pageTitle : t.pageDescription)}"`));
   html = html.replace(/(<a class="hero-app-name" href=")\/(tw-stocks|us-stocks|options)\/"/g, '$1/zh/$2/"');
-  html = html.replace(/(<a href=")(\/[a-z-]+\/)(" data-site-link)/g, '$1/zh$2$3');
+  html = html.replace(/(<a href=")(\/(?:[a-z-]+\/)+)(" data-site-link)/g, '$1/zh$2$3');
   // Cards and tape items point at the app pages; the Chinese homepage uses the Chinese ones.
   html = html.replace(/(<a\b[^>]*\shref="https:\/\/dappgo\.com)\/(us-stocks|tw-stocks|options)\/"/g, '$1/zh/$2/"');
   html = html.replace('<link rel="canonical" href="https://dappgo.com/"', '<link rel="canonical" href="https://dappgo.com/zh/"');
@@ -64,7 +64,7 @@ export function translateHome(english, pulse, catalog) {
   html = html.replace(/(<a class="lang" )[^>]*>[\s\S]*?<\/a>/,
     `$1href="/" data-lang-toggle hreflang="en" lang="en" aria-label="${esc(t.switchLanguage)}">${esc(t.languageName)}</a>`);
   html = replaceRegion(html, "learn:home", renderHomeLearn("zh"));
-  return renderPulseHtml(html, pulse, "zh", catalog);
+  return zhLinks(renderPulseHtml(html, pulse, "zh", catalog));
 }
 
 export function writeOrCheck(file, expected, check) {

@@ -182,3 +182,25 @@ test("guides and policy pages exist in both languages with substantial text", ()
     }
   }
 });
+
+test("every page with a header menu loads its script and names the menu for screen readers", () => {
+  for (const file of ["index.html", "zh/index.html", "us-stocks/index.html", "zh/options/index.html", "reports/us/index.html", "zh/guides/index.html", "faq/index.html", "podcast/index.html", "factcheck/index.html", "learn/index.html", "learn/rsi/index.html", "zh/learn/rsi/us/index.html", "zh/yt/index.html"]) {
+    const html = fs.readFileSync(path.join(root, file), "utf8");
+    assert.match(html, /<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="[^"]+"/, file);
+    assert.match(html, /<nav class="nav" id="site-nav"/, file);
+    assert.match(html, /\/assets\/nav-menu\.js\?v=/, file);
+  }
+  for (const file of ["privacy.html", "terms.html", "support.html", "404.html", "number-rpg/index.html"]) assert.match(fs.readFileSync(path.join(root, file), "utf8"), /\/assets\/nav-menu\.js\?v=/, file);
+});
+
+test("Chinese pages link the legal, support and Number RPG pages in Chinese, and the old addresses redirect", () => {
+  for (const file of ["zh/index.html", "zh/reports/index.html", "zh/about/index.html", "zh/contact/index.html", "zh/us-stocks/index.html", "zh/yt/index.html"]) {
+    const links = [...fs.readFileSync(path.join(root, file), "utf8").matchAll(/<a\b[^>]*?\shref="(?:https:\/\/dappgo\.com)?(\/(?:privacy|terms|support|number-rpg)[^"]*)"/g)].map((m) => m[1]);
+    for (const link of links) assert.match(link, /\?lang=zh(-TW)?(#|$)/, `${file} ${link}`);
+  }
+  for (const [file, target] of [["options/report/index.html", "/reports/options/"], ["zh/number-rpg/index.html", "/number-rpg/?lang=zh-TW"]]) {
+    const html = fs.readFileSync(path.join(root, file), "utf8");
+    assert.ok(html.includes(`<meta http-equiv="refresh" content="0; url=${target}">`), file);
+  }
+  assert.doesNotMatch(fs.readFileSync(path.join(root, "sitemap.xml"), "utf8"), /\/options\/report\//);
+});
