@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 ## [Unreleased]
 
 ### Changed
+- App screenshots for US Stocks, TW Stocks and Options (landing pages, demo page, moving-average lesson) now show version 2.2.0, in the language of the page.
 - The two custom scores are described in outline on the signals guide and report pages.
 
 ### Added
