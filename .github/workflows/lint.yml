@@ -72,7 +72,7 @@ jobs:
             --exclude 'docs.google.com/forms/d/e/'
             --exclude 'www.instagram.com/dappgo(_tw)?/'
             --exclude '\.woff2$'
-            --exclude 'file:.*/(options|privacy|terms|support)$'
+            --exclude 'file:.*/(options|privacy|terms|support)([?#].*)?$'
             --exclude '^https://dappgo\.com/(zh/)?(reports|guides|learn|about|editorial-policy|ai-disclosure|contact|podcast|videos)/'
             --exclude '^https://dappgo\.com/zh/$'
             './**/*.html'
