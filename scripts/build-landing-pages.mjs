@@ -33,7 +33,8 @@ function phone(app, lang) {
   const alt = `${app[lang].brand} ${ui.phoneAlt}`;
   const shot = app.phone;
   if (shot.srcset) {
-    const { srcset, width, height } = shot;
+    const { width, height } = shot;
+    const srcset = shot.srcset.replaceAll("{lang}", lang);
     return `<figure class="phone" data-reveal><div class="phone-frame"><img src="${srcset}-660.webp" srcset="${srcset}-330.webp 330w, ${srcset}-660.webp 660w, ${srcset}-1320.webp 1320w" sizes="(max-width: 700px) 62vw, 260px" width="${width}" height="${height}" alt="${esc(alt)}" /></div></figure>`;
   }
   const { width, height } = shot;

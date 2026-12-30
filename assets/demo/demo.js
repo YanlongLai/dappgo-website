@@ -217,8 +217,8 @@
     sources.map((name) => [
       name,
       {
-        fallback: `/assets/screenshots/options/${name}.png`,
-        srcset: `/assets/screenshots/options/${name}-330.webp 330w, /assets/screenshots/options/${name}-660.webp 660w, /assets/screenshots/options/${name}-1320.webp 1320w`,
+        fallback: `/assets/screenshots/options/22/${name}.png`,
+        srcset: `/assets/screenshots/options/22/${name}-330.webp 330w, /assets/screenshots/options/22/${name}-660.webp 660w, /assets/screenshots/options/22/${name}-1320.webp 1320w`,
       },
     ]),
   );
