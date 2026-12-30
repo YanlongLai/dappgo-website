@@ -1742,6 +1742,18 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "VOKUbR5MEFA",
+          "title": "Other email in your Gmail? This may stop in January",
+          "published_utc": "2026-12-30T02:30:34Z",
+          "kind": "short"
+        },
+        {
+          "id": "xI8cu1B6uoY",
+          "title": "A Russian missile flew into Finland. Does this mean war?",
+          "published_utc": "2026-12-29T23:36:25Z",
+          "kind": "short"
+        },
+        {
           "id": "xkZqppinl6Q",
           "title": "Trump won’t sign it. So why does the chip bill still become law?",
           "published_utc": "2026-12-29T17:30:38Z",
@@ -1818,18 +1830,6 @@
           "title": "Anthropic fell 4% after a record close",
           "published_utc": "2026-12-22T14:30:28Z",
           "kind": "short"
-        },
-        {
-          "id": "zjOHJiXNfKI",
-          "title": "What is really driving Tesla's rally?",
-          "published_utc": "2026-12-22T02:30:39Z",
-          "kind": "short"
-        },
-        {
-          "id": "uQubf3nd7Gs",
-          "title": "Cathie Wood loads up, yet shares slip",
-          "published_utc": "2026-12-21T23:30:22Z",
-          "kind": "short"
         }
       ]
     },
@@ -1838,6 +1838,36 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "HHupFKAOtCU",
+          "title": "泡麵為什麼一泡熱水就能吃？",
+          "published_utc": "2026-12-30T02:15:37Z",
+          "kind": "short"
+        },
+        {
+          "id": "OWCaP6D0UP4",
+          "title": "同一家銀行兩個價：中信310億買安泰，最大股東為何少拿？",
+          "published_utc": "2026-12-30T01:52:57Z",
+          "kind": "video"
+        },
+        {
+          "id": "RoNe954SzlE",
+          "title": "喝完的寶特瓶，能變成衣服",
+          "published_utc": "2026-12-30T01:45:39Z",
+          "kind": "short"
+        },
+        {
+          "id": "hccPcY9BpZE",
+          "title": "手機鏡頭裡藏了什麼",
+          "published_utc": "2026-12-30T00:30:33Z",
+          "kind": "short"
+        },
+        {
+          "id": "cGbKZnTmX4A",
+          "title": "俄羅斯飛彈飛進芬蘭，會打起來嗎？",
+          "published_utc": "2026-12-29T23:35:26Z",
+          "kind": "short"
+        },
         {
           "id": "HnzE6YndyUo",
           "title": "川普不簽，晶片法案為什麼還會生效？",
@@ -1897,42 +1927,24 @@
           "title": "頭燈突然熄，毛病在哪？",
           "published_utc": "2026-12-28T10:45:26Z",
           "kind": "short"
-        },
-        {
-          "id": "Sl5YngCPyQg",
-          "title": "工地裡的這個 H，又要漲價了",
-          "published_utc": "2026-12-28T08:30:31Z",
-          "kind": "short"
-        },
-        {
-          "id": "PJZZhAbG_m0",
-          "title": "全台存款最多的銀行，可能要換人",
-          "published_utc": "2026-12-28T05:40:39Z",
-          "kind": "short"
-        },
-        {
-          "id": "fIefYjSfvaE",
-          "title": "群創展會題材在前，股價為何走弱？",
-          "published_utc": "2026-12-28T02:15:34Z",
-          "kind": "short"
-        },
-        {
-          "id": "IfHZEDaV0x8",
-          "title": "展會題材在前，友達這週走弱",
-          "published_utc": "2026-12-28T01:45:33Z",
-          "kind": "short"
-        },
-        {
-          "id": "bZD_B9LWzFk",
-          "title": "中信金收購安泰銀，信評視為中性",
-          "published_utc": "2026-12-27T13:45:44Z",
-          "kind": "short"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "VOKUbR5MEFA",
+        "title": "Other email in your Gmail? This may stop in January",
+        "published_utc": "2026-12-30T02:30:34Z",
+        "kind": "short"
+      },
+      {
+        "id": "xI8cu1B6uoY",
+        "title": "A Russian missile flew into Finland. Does this mean war?",
+        "published_utc": "2026-12-29T23:36:25Z",
+        "kind": "short"
+      },
       {
         "id": "xkZqppinl6Q",
         "title": "Trump won’t sign it. So why does the chip bill still become law?",
@@ -2223,6 +2235,30 @@
       }
     ],
     "zh": [
+      {
+        "id": "HHupFKAOtCU",
+        "title": "泡麵為什麼一泡熱水就能吃？",
+        "published_utc": "2026-12-30T02:15:37Z",
+        "kind": "short"
+      },
+      {
+        "id": "RoNe954SzlE",
+        "title": "喝完的寶特瓶，能變成衣服",
+        "published_utc": "2026-12-30T01:45:39Z",
+        "kind": "short"
+      },
+      {
+        "id": "hccPcY9BpZE",
+        "title": "手機鏡頭裡藏了什麼",
+        "published_utc": "2026-12-30T00:30:33Z",
+        "kind": "short"
+      },
+      {
+        "id": "cGbKZnTmX4A",
+        "title": "俄羅斯飛彈飛進芬蘭，會打起來嗎？",
+        "published_utc": "2026-12-29T23:35:26Z",
+        "kind": "short"
+      },
       {
         "id": "HnzE6YndyUo",
         "title": "川普不簽，晶片法案為什麼還會生效？",
