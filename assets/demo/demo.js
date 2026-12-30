@@ -46,11 +46,11 @@
     productIntro:
       "在同一個研究畫面裡探索市場資料、估值區間與選擇權鏈，理解 Sell Put 與 Sell Call 的問題。",
     screen1: "從這裡開始每日研究",
-    screen1Detail: "報價、研究卡片與 AI 觀點，集中瀏覽。",
+    screen1Detail: "自選裡今天有變化的股票，排在最前面。",
     screen2: "找到下一個值得研究的標的",
-    screen2Detail: "所有支援股票，一處探索。",
+    screen2Detail: "Put、Call 成交量與預期波動，一頁看完。",
     screen3: "不只看現價，更看脈絡",
-    screen3Detail: "估值區間、選擇權資料與個股分析。",
+    screen3Detail: "股價和它自己的平常水準比一比。",
     productCta: "探索 Options Explorer",
     researchNote:
       "提供研究與教育資訊，無券商連結或下單功能，不提供個人化投資建議。",
@@ -127,11 +127,11 @@
           "Bring the output into daily reports, product screens, and scheduled social updates.",
         ],
       ],
-      screens: ["Dashboard / 01", "Explore / 02", "Stock research / 03"],
+      screens: ["Watchlist / 01", "Options / 02", "Valuation / 03"],
       alts: [
-        "Options Explorer dashboard with market quotes and research cards",
-        "Options Explorer supported-stock exploration screen",
-        "Options Explorer individual stock research with valuation and options data",
+        "Options Explorer watchlist with today's changes and alerts",
+        "Options Explorer put and call volume and expected moves",
+        "Options Explorer valuation screen for one stock",
       ],
     },
     "zh-Hant": {
@@ -159,11 +159,11 @@
           "把研究成果帶到每日報告、App 畫面與排程社群更新。",
         ],
       ],
-      screens: ["儀表板 / 01", "探索 / 02", "個股研究 / 03"],
+      screens: ["自選 / 01", "選擇權 / 02", "估值 / 03"],
       alts: [
-        "Options Explorer 儀表板，包含報價與研究卡片，展示英文介面",
-        "Options Explorer 支援股票探索頁面，展示英文介面",
-        "Options Explorer 個股研究，包含估值與選擇權資料，展示英文介面",
+        "Options Explorer 自選清單，包含今天的變化與提醒，展示英文介面",
+        "Options Explorer 的 Put、Call 成交量與預期波動，展示英文介面",
+        "Options Explorer 個股估值畫面，展示英文介面",
       ],
     },
   };
@@ -211,14 +211,14 @@
   const menuButton = document.querySelector("#menu-toggle");
   const menu = document.querySelector("#main-nav");
   const mobileNavigation = matchMedia("(max-width: 767px)");
-  const sources = ["dashboard", "explore", "ticker"];
+  const sources = ["watchlist", "options", "valuation"];
   const productImageSource = document.querySelector("#product-image-source");
   const productAssets = Object.fromEntries(
     sources.map((name) => [
       name,
       {
-        fallback: `/assets/screenshots/options/${name}.png`,
-        srcset: `/assets/screenshots/options/${name}-330.webp 330w, /assets/screenshots/options/${name}-660.webp 660w, /assets/screenshots/options/${name}-1320.webp 1320w`,
+        fallback: `/assets/screenshots/options/22/demo-${name}-660.webp`,
+        srcset: `/assets/screenshots/options/22/demo-${name}-330.webp 330w, /assets/screenshots/options/22/demo-${name}-660.webp 660w, /assets/screenshots/options/22/demo-${name}-1320.webp 1320w`,
       },
     ]),
   );

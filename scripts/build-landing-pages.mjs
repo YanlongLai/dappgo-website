@@ -31,7 +31,7 @@ function badges(app, lang, position) {
 
 function phone(app, lang) {
   const ui = UI[lang];
-  const alt = `${app[lang].brand} ${ui.phoneAlt}`;
+  const alt = `${app[lang].brand} ${app[lang].phoneAlt || ui.phoneAlt}`;
   const shot = app.phone;
   if (shot.srcset) {
     const { srcset, width, height } = shot;
