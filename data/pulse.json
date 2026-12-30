@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "built_at_utc": "2026-12-30T20:15:56Z",
+  "built_at_utc": "2026-12-30T20:45:58Z",
   "source": "https://dappgo.com/reports/",
   "markets": {
     "us": {
       "report_date": "2026-12-30",
-      "generated_at_utc": "2026-12-30T19:17:41Z",
+      "generated_at_utc": "2026-12-30T20:14:52Z",
       "schema_version": "1.2.0",
-      "data_hash": "eeecb5b9dc9dce9e995abb782b5e6d8f0756d7bb434bb3e9a62c99c6b5f070f9",
+      "data_hash": "fab62e903d12a7f99496f1f39f4d2ee6374cbe386b5729d93db0ae2dabd0205c",
       "coverage": {
         "covered": 44,
         "expected": 44,
@@ -15,8 +15,8 @@
       },
       "web_url": "https://dappgo.com/us-stocks/",
       "regime": "risk_off",
-      "breadth_score": 0.545,
-      "advance_decline_ratio": 0.1,
+      "breadth_score": 0.523,
+      "advance_decline_ratio": 0.07,
       "vol_regime": "choppy",
       "one_liner": {
         "en": "Today's report: 44 tickers, market regime: risk-off (SPY below 200MA = risk-off).",
@@ -26,52 +26,52 @@
         {
           "symbol": "ANT",
           "name": "Anthropic",
-          "return_pct": 10.15,
-          "close": 151.84
+          "return_pct": 10.33,
+          "close": 152.09
         },
         {
           "symbol": "NET",
           "name": "Cloudflare, Inc.",
-          "return_pct": 7.41,
-          "close": 417.4
+          "return_pct": 6.51,
+          "close": 413.9
         },
         {
           "symbol": "IREN",
           "name": "IREN Limited",
-          "return_pct": 6.75,
-          "close": 13.17
+          "return_pct": 5.88,
+          "close": 13.06
         },
         {
           "symbol": "SBUX",
           "name": "Starbucks Corporation",
-          "return_pct": 2.7,
-          "close": 107.55
+          "return_pct": 2.48,
+          "close": 107.32
         }
       ],
       "losers": [
         {
           "symbol": "MU",
           "name": "Micron Technology, Inc.",
-          "return_pct": -9.68,
-          "close": 698.97
-        },
-        {
-          "symbol": "SKHY",
-          "name": "SK hynix Inc.",
-          "return_pct": -7.5,
-          "close": 115.94
+          "return_pct": -10.02,
+          "close": 696.38
         },
         {
           "symbol": "SOXL",
           "name": "Direxion Daily Semiconductor Bull 3X Shares",
-          "return_pct": -6.97,
-          "close": 35.35
+          "return_pct": -8.19,
+          "close": 34.89
+        },
+        {
+          "symbol": "SKHY",
+          "name": "SK hynix Inc.",
+          "return_pct": -7.81,
+          "close": 115.55
         },
         {
           "symbol": "OKLO",
           "name": "Oklo Inc.",
-          "return_pct": -6.23,
-          "close": 19.12
+          "return_pct": -6.42,
+          "close": 19.08
         }
       ],
       "picks": [
@@ -81,13 +81,13 @@
           "score": 54,
           "signals": {
             "en": [
-              "Below MA20 3.7%",
-              "RSI 35 near oversold",
+              "Below MA20 3.9%",
+              "RSI 34 near oversold",
               "MACD bullish turn"
             ],
             "zh": [
-              "低於 MA20 -3.7%",
-              "RSI 35 接近超賣",
+              "低於 MA20 -3.9%",
+              "RSI 34 接近超賣",
               "MACD 翻多"
             ]
           }
@@ -115,13 +115,13 @@
           "score": 44,
           "signals": {
             "en": [
-              "Below MA20 0.9%",
-              "RSI 45 neutral-to-weak",
+              "Below MA20 0.8%",
+              "RSI 46 neutral-to-weak",
               "MACD bullish turn"
             ],
             "zh": [
-              "低於 MA20 -0.9%",
-              "RSI 45 中性偏弱",
+              "低於 MA20 -0.8%",
+              "RSI 46 中性偏弱",
               "MACD 翻多"
             ]
           }
@@ -321,17 +321,59 @@
   "news": [
     {
       "market": "us",
+      "symbol": "AMZN",
+      "name": "Amazon.com Inc.",
+      "source": "Deadline",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQb1ZCYmlHMHVJcnN3NFhPenV1YVFBVkRXRGhPbFlhS2U2eHJmWTlDYk9KeVpJaWJMR29mVXo2M2FxVU5YMllPT2hpNjlUSDNNZU9nU0VzSzBtVENrM05SUDhEaEFOYVlOMGtOYndiV2V6SEtMMmxUME5xTFJudzM2MnNGQjk5NXN5NG92eWZiNmNVQ2NzdGdF?oc=5",
+      "published_at_utc": "2026-12-30T19:38:00Z",
+      "title": {
+        "original": "Texans-Eagles Clash Helps Amazon Score Biggest Christmas Eve Game In Over 30 Years",
+        "en": "Texans-Eagles Clash Helps Amazon Score Biggest Christmas Eve Game In Over 30 Years"
+      },
+      "image": null,
+      "news_url": "https://news.dappgo.com/us/?stock=AMZN"
+    },
+    {
+      "market": "us",
+      "symbol": "MSFT",
+      "name": "Microsoft Corporation",
+      "source": "MarketBeat Instant Alerts",
+      "url": "https://www.marketbeat.com/instant-alerts/list-best-technology-stocks-to-consider-december-30th-2026-12-30/",
+      "published_at_utc": "2026-12-30T19:11:52Z",
+      "title": {
+        "original": "Best Technology Stocks To Consider - December 30th",
+        "en": "Best Technology Stocks To Consider - December 30th"
+      },
+      "image": null,
+      "news_url": "https://news.dappgo.com/us/?stock=MSFT"
+    },
+    {
+      "market": "us",
+      "symbol": "AVGO",
+      "name": "Broadcom Inc.",
+      "source": "MarketBeat Instant Alerts",
+      "url": "https://www.marketbeat.com/instant-alerts/list-best-technology-stocks-to-consider-december-30th-2026-12-30/",
+      "published_at_utc": "2026-12-30T19:11:52Z",
+      "title": {
+        "original": "Best Technology Stocks To Consider - December 30th",
+        "en": "Best Technology Stocks To Consider - December 30th"
+      },
+      "image": null,
+      "news_url": "https://news.dappgo.com/us/?stock=AVGO"
+    },
+    {
+      "market": "us",
       "symbol": "ANT",
       "name": "Anthropic",
       "source": "Investing.com",
-      "url": "https://www.investing.com/news/stock-market-news/exclusiveanthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-source-says-5107714",
-      "published_at_utc": "2026-12-30T18:48:22Z",
+      "url": "https://www.investing.com/news/stock-market-news/spacex-shares-fall-after-report-it-used-anthropics-ai-to-train-grok-5107571",
+      "published_at_utc": "2026-12-30T18:52:54Z",
       "title": {
-        "original": "Exclusive-Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, source says",
+        "original": "Musk denies Anthropic blocked SpaceX and Tesla, calls relationship \"very good\"",
         "en": null
       },
       "image": {
-        "url": "https://content-media.investing.com/trkd-images/LYNXMPEMBT167_L.jpg",
+        "url": "https://content-media.investing.com/news/moved_LYNXMPEM5A1HW_1200_L.jpg",
         "width": null,
         "height": null
       },
@@ -372,60 +414,6 @@
         "height": null
       },
       "news_url": "https://news.dappgo.com/us/?stock=GOOG"
-    },
-    {
-      "market": "us",
-      "symbol": "AMZN",
-      "name": "Amazon.com Inc.",
-      "source": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=b6e69eb8702a2f9f77b6eabbeac65deadffefc85884f578dc062bfb4346bb5af",
-      "published_at_utc": "2026-12-30T17:33:11Z",
-      "title": {
-        "original": "Wall Street Sees 40% Upside in Amazon. Here’s Why.",
-        "en": null
-      },
-      "image": {
-        "url": "https://247wallst.com/wp-content/uploads/2018/12/GettyImages-696675012-e1544820329339.jpg",
-        "width": 1366,
-        "height": 768
-      },
-      "news_url": "https://news.dappgo.com/us/?stock=AMZN"
-    },
-    {
-      "market": "us",
-      "symbol": "SPCX",
-      "name": "Space Exploration Technologies Corp. (SpaceX)",
-      "source": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=056b9bdaee05f6598458da74e2a4f53a58fa23fa7b8a458afb5764262d2db549",
-      "published_at_utc": "2026-12-30T17:09:52Z",
-      "title": {
-        "original": "SpaceX Is Down 32% From Its June High. What Will It Take to Get Back to $220?",
-        "en": null
-      },
-      "image": {
-        "url": "https://res.cloudinary.com/tikr/images/f_webp,q_auto/v1796418576/images/elon-musk-with-a-starship-model-computer-chip/elon-musk-with-a-starship-model-computer-chip.png?_i=AA",
-        "width": 1200,
-        "height": 630
-      },
-      "news_url": "https://news.dappgo.com/us/?stock=SPCX"
-    },
-    {
-      "market": "us",
-      "symbol": "NVDA",
-      "name": "NVIDIA Corporation",
-      "source": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=0833608ae37fbe758d26387912d8bec9c5ff7204a13ffb65b221c803f5eb88f2",
-      "published_at_utc": "2026-12-30T17:03:10Z",
-      "title": {
-        "original": "Nvidia, Micron or Broadcom: Where Would $1,000 Go the Furthest?",
-        "en": "Nvidia, Micron or Broadcom: Where Would $1,000 Go the Furthest?"
-      },
-      "image": {
-        "url": "https://247wallst.com/wp-content/uploads/2026/12/nvidia-micron-or-broadcom-where-would-1-000-go-the-featured-1798564703437-scaled.webp",
-        "width": 2560,
-        "height": 1440
-      },
-      "news_url": "https://news.dappgo.com/us/?stock=NVDA"
     },
     {
       "market": "tw",
