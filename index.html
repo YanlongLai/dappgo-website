@@ -245,7 +245,6 @@
   --hero-fill: rgba(255, 255, 255, 0.06);
   --hero-accent: var(--amber);
   --field-dot: 184, 192, 212;
-  --field-trace: 232, 163, 61;
   --up: #0e9f6e;
   --down: #d93a2b;
   --warn: #9a6a12;
@@ -401,6 +400,7 @@ html[lang="zh-Hant"] .hero-accent::after { bottom: -.12em; }
 .brief-meter { position: relative; width: 56px; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .brief-meter::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); border-radius: 2px; background: var(--amber); transform-origin: 0 50%; animation: grow 1.2s var(--ease) both; }
 .brief-move { justify-self: end; font: 500 14px var(--mono); white-space: nowrap; }
+.brief-move small { margin-left: 4px; font-size: 11px; color: var(--muted); }
 .brief .pill { justify-self: end; }
 .brief-foot { margin: 0; padding: 12px 20px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); background: var(--surface-2); }
 
@@ -827,7 +827,7 @@ html[lang="zh-Hant"] .feature-play i { right: auto; left: 12px; }
           <p class="stats-note" data-i18n="researchNote">Research and education only; not investment advice.</p>
 <!-- pulse:stats:end -->
         </div>
-        <div class="tape" aria-label="Five-day movers across markets" data-i18n-aria-label="tapeLabel">
+        <div class="tape" aria-label="Movers: stocks over five days, options tickers over one day" data-i18n-aria-label="tapeLabel">
           <div class="tape-track" data-tape></div>
         </div>
       </section>
@@ -1178,6 +1178,6 @@ html[lang="zh-Hant"] .feature-play i { right: auto; left: 12px; }
     </footer>
 
     <script src="/assets/store-links.js?v=20261111-nrpg" defer></script>
-    <script src="/assets/home/home.js?v=20261224-news" defer></script>
+    <script src="/assets/home/home.js?v=20261230-quiet" defer></script>
   </body>
 </html>
