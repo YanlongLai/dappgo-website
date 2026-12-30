@@ -8,7 +8,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1B3D" />
-    <meta name="description" content="如何刪除 DappGo 的 Options Explorer、US Stocks 與 TW Stocks 保存在伺服器上的資料，會刪除哪些、保留哪些。" />
+    <meta name="description" content="如何刪除 DappGo 的 Options Explorer、US Stocks、Taiwan Stocks 與 News Markets 保存的資料，會刪除哪些、保留哪些。" />
     <meta name="author" content="DappGo" />
     <link rel="canonical" href="https://dappgo.com/zh/delete-data/" />
     <link rel="alternate" hreflang="en" href="https://dappgo.com/delete-data/" />
@@ -17,7 +17,7 @@
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://dappgo.com/zh/delete-data/" />
     <meta property="og:title" content="刪除 DappGo App 的資料｜DappGo" />
-    <meta property="og:description" content="如何刪除 DappGo 的 Options Explorer、US Stocks 與 TW Stocks 保存在伺服器上的資料，會刪除哪些、保留哪些。" />
+    <meta property="og:description" content="如何刪除 DappGo 的 Options Explorer、US Stocks、Taiwan Stocks 與 News Markets 保存的資料，會刪除哪些、保留哪些。" />
     <meta property="og:image" content="https://dappgo.com/og-brand-zh.png" />
     <meta property="og:site_name" content="DappGo" />
     <meta property="og:locale" content="zh_TW" />
@@ -34,7 +34,7 @@
     <script src="/assets/go-links.js?v=20261223" defer></script>
     <script src="/assets/nav-menu.js?v=20261230" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://dappgo.com/zh/"},{"@type":"ListItem","position":2,"name":"刪除你的資料","item":"https://dappgo.com/zh/delete-data/"}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"刪除你的資料","description":"如何刪除 DappGo 的 Options Explorer、US Stocks 與 TW Stocks 保存在伺服器上的資料，會刪除哪些、保留哪些。","inLanguage":"zh-Hant","dateModified":"2026-12-15","datePublished":"2026-12-15","mainEntityOfPage":"https://dappgo.com/zh/delete-data/","author":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com/zh/about/"},"publisher":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"刪除你的資料","description":"如何刪除 DappGo 的 Options Explorer、US Stocks、Taiwan Stocks 與 News Markets 保存的資料，會刪除哪些、保留哪些。","inLanguage":"zh-Hant","dateModified":"2026-12-30","datePublished":"2026-12-30","mainEntityOfPage":"https://dappgo.com/zh/delete-data/","author":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com/zh/about/"},"publisher":{"@type":"Organization","name":"DappGo","url":"https://dappgo.com"}}</script>
     <link rel="stylesheet" href="/assets/home/home.css?v=20261230-menu" />
     <link rel="stylesheet" href="/assets/content/content.css?v=20261230-menu" />
   </head>
@@ -65,7 +65,7 @@
       <header class="doc-head">
         <p class="doc-kicker">隱私</p>
         <h1>刪除你的資料</h1>
-        <p class="doc-lede">適用 DappGo 的 Options Explorer、US Stocks 與 TW Stocks。這些 App 沒有帳號，因此不需要關閉帳號：刪除會移除與你裝置上匿名 ID 相關的紀錄。</p>
+        <p class="doc-lede">適用 DappGo 的 Options Explorer、US Stocks、Taiwan Stocks 與 News Markets（News Markets 見下方專節）。這些 App 沒有帳號，因此不需要關閉帳號：刪除會移除與你裝置上匿名 ID 相關的紀錄。</p>
       </header>
       <h2>我們在伺服器上保存什麼</h2>
       <p>你在 App 內打開通知後（不論是否回答隱私表單），App 會建立一組匿名 ID，並在這個 ID 下保存推播 token（Apple APNs 或 Google FCM）、平台、App、市場、語言、時區與通知設定；打開任一警示也算。2.1.0 以前的版本在手機允許通知時就會登記。Android 12 及更早版本預設允許通知，因此可能在首次開啟 App 時就已登記，紀錄會保留並保持更新，直到你刪除為止。我們另有推播發送紀錄（ID、市場、結果、時間）。舊版 App 可能留下你從 Options Explorer 送出的意見回饋，或匿名事件紀錄。以上都不含你的姓名、email 或 Apple／Google 帳號。</p>
@@ -82,7 +82,7 @@
       <h2>會刪除的資料</h2>
       <ul>
         <li><b>伺服器上（三款 App 相同）：</b>推播登記（推播 token 與通知設定）、從 App 送出的意見回饋，以及舊版留下的紀錄。推播會保持關閉，直到你再次開啟。匿名 ID 也會移除，只有再次開啟推播時才會產生新的。</li>
-        <li><b>手機上（US Stocks 與 TW Stocks）：</b>搜尋與瀏覽紀錄、儲存的篩選條件與每日進度。自選清單、警示與顯示設定會保留；移除 App 即可清除。</li>
+        <li><b>手機上（US Stocks 與 Taiwan Stocks）：</b>搜尋與瀏覽紀錄、儲存的篩選條件與每日進度。自選清單、警示與顯示設定會保留；移除 App 即可清除。</li>
         <li><b>手機上（Options Explorer）：</b>App 儲存的資料，包括自選清單、警示與設定。2.1.0 版起，使用分析與當機報告的選擇會保留，讓你的拒絕繼續有效。</li>
       </ul>
 
@@ -100,8 +100,15 @@
         <li><b>Google 安裝編號</b>不會被按鈕移除。</li>
         <li><b>廣告資料</b>由 Google AdMob 依其政策處理；請使用設定中的廣告隱私選項與裝置的廣告設定。</li>
       </ul>
+      <h2 id="news-markets">News Markets</h2>
+      <p>News Markets 沒有帳號。要清除它保存在手機上的資料（喜歡、看過的卡片和設定）：</p>
+      <ol>
+        <li>開啟 App，進入<b>設定</b>。</li>
+        <li>點選<b>刪除這支手機上的資料</b>，再按<b>刪除</b>確認。</li>
+      </ol>
+      <p>不影響購買紀錄；如果你已關閉使用統計，這個選擇會保留。要停止匿名閱讀次數並刪除其 ID，請在設定中關閉<b>使用統計</b>。App 傳送哪些資料見<a href="/privacy?lang=zh">隱私權政策</a>。</p>
       <p class="note">開發者：DappGo（Yenlung Lai，個人營業者），美國加州。完整說明見<a href="/privacy?lang=zh">隱私權政策</a>。Number RPG 另有<a href="/number-rpg/delete-account/?lang=zh-TW">帳號刪除頁面</a>。</p>
-      <p class="note">最後更新：2026-12-15。</p>
+      <p class="note">最後更新：2026-12-30。</p>
       <p class="disclaimer">DappGo 發布的內容僅供研究與學習參考，不構成投資建議、推薦或任何證券的買賣要約。報價可能延遲或有誤，實際操作前請以券商或交易所資料為準。過去結果不代表未來表現。</p>
     </main>
 

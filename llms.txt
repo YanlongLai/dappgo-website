@@ -9,7 +9,7 @@
 ## Products
 
 - US Stocks (iOS, Android): daily research on reviewed US stocks. [Page](https://dappgo.com/us-stocks/)
-- TW Stocks (iOS, Android): after-close research on Taiwan stocks. [Page](https://dappgo.com/tw-stocks/)
+- Taiwan Stocks (iOS, Android): after-close research on Taiwan stocks. [Page](https://dappgo.com/tw-stocks/)
 - Options Explorer (iOS, Android): US options research. [Page](https://dappgo.com/options/)
 - News Markets (iOS, Android): US and Taiwan market news by company, with AI viewpoints. [App Store](https://apps.apple.com/app/id6824590051), [Google Play](https://play.google.com/store/apps/details?id=com.dappgo.newsapp); web news at [US](https://news.dappgo.com/us/) and [Taiwan](https://news.dappgo.com/tw/).
 - [Number RPG](https://dappgo.com/number-rpg/): number-merge puzzle RPG. [App Store](https://apps.apple.com/us/app/number-rpg/id6827756398), [Google Play](https://play.google.com/store/apps/details?id=com.dappgo.numberrpg)
@@ -63,7 +63,7 @@ Short stories, most worked through with real closing prices, the rest with made-
 ## Apps and web pages
 
 - The checked-in [product catalog](https://dappgo.com/config/product-catalog.json) is the canonical map of public routes and store availability.
-- App landing pages: [TW Stocks](https://dappgo.com/tw-stocks/) ([中文](https://dappgo.com/zh/tw-stocks/)), [US Stocks](https://dappgo.com/us-stocks/) ([中文](https://dappgo.com/zh/us-stocks/)), [Options Explorer](https://dappgo.com/options/) ([中文](https://dappgo.com/zh/options/)), [News Markets](https://dappgo.com/news-app/) ([中文](https://dappgo.com/zh/news-app/)); each links the App Store and Google Play, and the research apps also link the latest daily report.
+- App landing pages: [Taiwan Stocks](https://dappgo.com/tw-stocks/) ([中文](https://dappgo.com/zh/tw-stocks/)), [US Stocks](https://dappgo.com/us-stocks/) ([中文](https://dappgo.com/zh/us-stocks/)), [Options Explorer](https://dappgo.com/options/) ([中文](https://dappgo.com/zh/options/)), [News Markets](https://dappgo.com/news-app/) ([中文](https://dappgo.com/zh/news-app/)); each links the App Store and Google Play, and the research apps also link the latest daily report.
 - [Market claim verifier](https://hackathon.dappgo.com): Hackathon experiment that checks finance-post numbers against SEC filings and links each checked number to its proof.
 
 ## Native app availability

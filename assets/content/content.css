@@ -117,7 +117,7 @@ html[lang="zh-Hant"] .doc h2, html[lang="zh-Hant"] .doc h3 { letter-spacing: 0; 
 .chapters time { font: 600 14px var(--mono); color: var(--muted); min-width: 48px; font-variant-numeric: tabular-nums; }
 .checks li { display: flex; gap: 12px; align-items: baseline; }
 .check { flex: none; min-width: 84px; font-size: 13px; font-weight: 600; color: var(--muted); }
-.check.hit { color: var(--up); }
+.check.hit { color: var(--mood-up, var(--up)); }
 .related li { padding: 4px 0; }
 @media (max-width: 640px) { .ep-head { grid-template-columns: 1fr; } .ep-cover { width: 160px; } .check { min-width: 64px; } }
 .report-pod span { color: var(--muted); }

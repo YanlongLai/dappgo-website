@@ -389,24 +389,6 @@
       "news_url": "https://news.dappgo.com/us/?stock=GOOG"
     },
     {
-      "market": "us",
-      "symbol": "NVDA",
-      "name": "NVIDIA Corporation",
-      "source": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=75b8add8e9bd4a6fa1334f529c68786a8eabd649d9db2f6c6efc36f3165f682a",
-      "published_at_utc": "2026-12-29T19:38:57Z",
-      "title": {
-        "original": "Google, AMD Reportedly Gain Ground On Nvidia As Huang Faces Washington Fallout",
-        "en": null
-      },
-      "image": {
-        "url": "https://news.stocktwits-cdn.com/large_jensen_huang_f24f1dc3ec.jpg",
-        "width": 200,
-        "height": 200
-      },
-      "news_url": "https://news.dappgo.com/us/?stock=NVDA"
-    },
-    {
       "market": "tw",
       "symbol": "2317",
       "name": "鴻海",

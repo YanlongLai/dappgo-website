@@ -85,12 +85,15 @@ function news(market, { payload }) {
 const [us, tw, opt] = await Promise.all(["us", "tw", "options"].map((market) => loadWithExtras(market)));
 // Newest first, kept per market: the homepage shows each market in its own tab.
 const seen = new Set();
+// One story once: publishers list the same item under several stocks, at one address or with the same headline.
+const fresh = (item) => !seen.has(item.url) && !seen.has(item.title.original);
+const use = (item) => seen.add(item.url).add(item.title.original);
 // The two newest stories always lead; the other slots prefer stories with a publisher image from the 30 newest,
 // so the wire stays visual without hiding breaking news. Output stays newest-first.
 const newest = (items) => {
   const recent = items
     .sort((a, b) => b.published_at_utc.localeCompare(a.published_at_utc))
-    .filter((item) => !seen.has(item.url) && seen.add(item.url))
+    .filter((item) => fresh(item) && use(item))
     .slice(0, 30);
   const lead = recent.slice(0, 2);
   const rest = recent.slice(2);
@@ -109,14 +112,19 @@ function heavyweightNews(items, payload) {
   const top = new Set(caps.slice(0, HEAVYWEIGHTS).map(([symbol]) => symbol));
   const bySymbol = new Map();
   for (const item of items.sort((a, b) => b.published_at_utc.localeCompare(a.published_at_utc))) {
-    if (!top.has(item.symbol) || seen.has(item.url)) continue;
+    if (!top.has(item.symbol) || !fresh(item)) continue;
     const list = bySymbol.get(item.symbol) || [];
     list.push(item);
     bySymbol.set(item.symbol, list);
   }
-  const picked = [...bySymbol.values()].map(([head, ...rest]) =>
-    rest.find((item) => item.image && Date.parse(head.published_at_utc) - Date.parse(item.published_at_utc) <= IMAGE_WINDOW_MS) || head);
-  picked.forEach((item) => seen.add(item.url));
+  const picked = [];
+  for (const list of bySymbol.values()) {
+    const [head, ...rest] = list.filter(fresh);
+    if (!head) continue;
+    const item = rest.find((n) => n.image && Date.parse(head.published_at_utc) - Date.parse(n.published_at_utc) <= IMAGE_WINDOW_MS) || head;
+    use(item);
+    picked.push(item);
+  }
   const wire = picked.sort((a, b) => b.published_at_utc.localeCompare(a.published_at_utc)).slice(0, 6);
   // Thin news day: fill from the rest of the universe so the tab never runs short.
   return wire.length >= 6 ? wire : [...wire, ...newest(items.filter((item) => !top.has(item.symbol)))].slice(0, 6)
@@ -132,16 +140,14 @@ function largestFirstNews(items, payload) {
   const recent = sorted.filter((item) => Number.isFinite(size(item.symbol)) && freshest - Date.parse(item.published_at_utc) <= RECENT_MS);
   const symbols = [...new Set(recent.map((item) => item.symbol))].sort((a, b) => size(b) - size(a));
   // One story per stock, biggest first; a headline already shown for a bigger stock is not repeated.
-  const titles = new Set();
   const wire = [];
   for (const symbol of symbols) {
-    const item = recent.find((n) => n.symbol === symbol && !seen.has(n.url) && !titles.has(n.title.original));
+    const item = recent.find((n) => n.symbol === symbol && fresh(n));
     if (!item) continue;
-    titles.add(item.title.original);
+    use(item);
     wire.push(item);
     if (wire.length === 6) break;
   }
-  wire.forEach((item) => seen.add(item.url));
   return wire.length ? wire : newest(items);
 }
 const latest = [...heavyweightNews(news("us", us), us.payload), ...largestFirstNews(news("tw", tw), tw.payload)];

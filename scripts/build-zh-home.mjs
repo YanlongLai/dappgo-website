@@ -51,7 +51,7 @@ export function translateHome(english, pulse, catalog) {
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(t.pageTitle)}</title>`);
   html = html.replace(/<meta\b[^>]+(?:name|property)="(?:description|og:title|og:description|twitter:title|twitter:description)"[^>]*>/g, (tag) =>
     tag.replace(/content="[^"]*"/, `content="${esc(/(?:og:|twitter:)title/.test(tag) ? t.pageTitle : t.pageDescription)}"`));
-  html = html.replace(/(<a class="hero-app-name" href=")\/(tw-stocks|us-stocks|options)\/"/g, '$1/zh/$2/"');
+  html = html.replace(/(<a class="hero-app-name" href=")\/(tw-stocks|us-stocks|options|news-app)\/"/g, '$1/zh/$2/"');
   html = html.replace(/(<a href=")(\/(?:[a-z-]+\/)+)(" data-site-link)/g, '$1/zh$2$3');
   // Cards and tape items point at the app pages; the Chinese homepage uses the Chinese ones.
   html = html.replace(/(<a\b[^>]*\shref="https:\/\/dappgo\.com)\/(us-stocks|tw-stocks|options)\/"/g, '$1/zh/$2/"');

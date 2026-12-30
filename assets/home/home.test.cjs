@@ -113,11 +113,12 @@ test("renders all three market cards and the wire from the pulse", async () => {
     assert.doesNotMatch(other.element("[data-brief]").innerHTML + other.element('[data-app-live="options"] span').textContent, /Top setup|最高分|Sell [Pp]ut|Sell [Cc]all|賣出|class="score"/);
     assert.match(other.element('[data-app-live="options"] span').textContent, /\d/);
   }
-  assert.match(app.element("[data-brief-foot]").textContent, /reports verified/);
+  // No counter that can only ever read "3 of 3".
+  assert.doesNotMatch(app.element("[data-brief-foot]").textContent, /verified|headlines/);
   assert.ok(["live", "stale"].includes(app.element("[data-live-chip]").dataset.state));
 });
 
-test("Number Merge is Android-only and DappGo News uses its app icon", () => {
+test("Number Merge is Android-only and News Markets uses its app icon", () => {
   const merge = production.match(/data-product="number-merge">([\s\S]*?)<\/article>/)[1];
   assert.doesNotMatch(merge, /data-store="ios"|chip-soon|Coming soon/);
   const news = production.match(/data-product="news">([\s\S]*?)<\/article>/)[1];
