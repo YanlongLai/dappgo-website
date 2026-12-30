@@ -5,7 +5,7 @@ import { loadMedia } from "./media-data.mjs";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-export const { I18N, esc, fill, createPulseRenderer } = require("../../assets/home/home.js");
+export const { I18N, esc, fill, coveredNames, createPulseRenderer } = require("../../assets/home/home.js");
 
 export function replaceRegion(html, name, content) {
   const start = `<!-- ${name}:start -->`;
@@ -50,12 +50,10 @@ export function renderPulseHtml(html, pulse, lang, catalog, media = loadMedia())
     .filter(([, store]) => store.status === "live").map(([os, store]) => ({ os, url: store.url }))]));
   // Build time, rather than wall time, keeps the committed snapshot reproducible.
   const renderer = createPulseRenderer(pulse, lang, stores, Date.parse(pulse.built_at_utc));
-  html = replaceRegion(html, "pulse:status", `<span class="live-chip" data-live-chip><i aria-hidden="true"></i><span data-live-label>${esc(t.published)} · ${esc(markets.map((m) => m.report_date).sort().at(-1))}</span></span>`);
+  html = replaceRegion(html, "pulse:status", `<span class="live-chip" data-live-chip><i aria-hidden="true"></i><span data-live-label>${esc(t.latestSession)} · ${esc(markets.map((m) => m.report_date).sort().at(-1))}</span></span>`);
   html = replaceRegion(html, "pulse:stats", `          <dl class="hero-stats" data-hero-stats>
             <div><dt data-i18n="statMarkets">${esc(t.statMarkets)}</dt><dd>${markets.length}</dd></div>
-            <div><dt data-i18n="statCovered">${esc(t.statCovered)}</dt><dd data-stat-covered>${markets.reduce((n, m) => n + (m.coverage?.covered || 0), 0)}</dd></div>
-            <div><dt data-i18n="statHeadlines">${esc(t.statHeadlines)}</dt><dd data-stat-news>${pulse.news.length}</dd></div>
-            <div><dt data-i18n="statVerified">${esc(t.statVerified)}</dt><dd data-stat-verified>${markets.length}/${markets.length}</dd></div>
+            <div><dt data-i18n="statCovered">${esc(t.statCovered)}</dt><dd data-stat-covered>${coveredNames(pulse)}</dd></div>
           </dl>
           <p class="stats-date" data-report-dates>${renderer.reportDates()}</p>
           <p class="stats-note" data-i18n="researchNote">${esc(t.researchNote)}</p>`);

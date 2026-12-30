@@ -1980,3 +1980,17 @@ html[lang="zh-Hant"] .business-accordion summary {
 .research-shortcuts { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 20px; }
 .research-shortcuts a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 767px) { .research-shortcuts { gap: 0 18px; margin-top: 12px; } }
+
+/* Header menu up to 1100px (assets/nav-menu.js marks the header), where the shared links no longer fit on one line. */
+.site-header.is-narrow { position: relative; }
+.site-header.is-narrow .header-actions { margin-left: auto; }
+.site-header.is-narrow .menu-toggle { display: flex; width: 44px; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.site-header.is-narrow .menu-toggle span { display: block; height: 1.5px; width: 19px; background: currentColor; }
+.site-header.is-narrow .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
+.site-header.is-narrow .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+.site-header.is-narrow .main-nav { display: none; position: absolute; top: 68px; left: 14px; right: 14px; z-index: 10; margin: 0; gap: 0; padding: 8px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 0 12px 20px #14274815; }
+.site-header.is-narrow .main-nav.is-open { display: flex; flex-direction: column; }
+.site-header.is-narrow .main-nav a { font-size: 15px; padding: 13px 0; line-height: 20px; }
+/* 23: footer links are at least 24px tall everywhere and 44px on phones. */
+.footer-bottom nav a { display: inline-block; line-height: 24px; }
+@media (max-width: 767px) { .footer-bottom nav a { line-height: 44px; } }

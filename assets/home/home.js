@@ -7,20 +7,20 @@
       pageTitle: "DappGo — Daily US & Taiwan stock and options research",
       pageDescription: "Free daily research reports on US stocks, Taiwan stocks and US options. Read on the web or in DappGo’s iOS and Android apps, with news and market context.",
       skip: "Skip to content", homeLabel: "DappGo home", mainNav: "Main", socialNav: "Social", legalNav: "Legal and support",
-      briefLabel: "Today’s brief", briefFoot: "{n}/{n} reports verified · {h} headlines", tapeLabel: "Movers: stocks over five days, options tickers over one day", days5: "5 days", day1: "1 day", marketLabel: "Market",
+      menu: "Menu", breadthLine: "{up} of {n} rose; {share}% are above their 20-day average.", optLine: "{up} of {n} underlyings rose.", briefLabel: "Latest session", tapeLabel: "Movers: stocks over five days, options tickers over one day", days5: "5 days", day1: "1 day", marketLabel: "Market",
       switchLanguage: "切換至繁體中文", languageName: "中文",
       ogImageAlt: "DappGo market research and automation",
       expImageAlt: "Market claim verifier comparing a finance post with an SEC filing",
       coverage: "Coverage", reportDates: "Report dates", researchNote: "Research and education only; not investment advice.",
-      navPulse: "Today", navReports: "Reports", navGuides: "Guides", navLearn: "Learn", footReports: "Daily report archive", footGuides: "Guides and methodology", footLearn: "Learn", footAbout: "About DappGo", footEditorial: "Editorial policy", footContact: "Contact", navProducts: "Products", navNews: "News", navPodcast: "Podcast", footPodcast: "Podcast episodes", navBusiness: "For business",
+      navPulse: "Latest", navReports: "Reports", navGuides: "Guides", navLearn: "Learn", navAbout: "About", bizMore: "About this service", footReports: "Daily report archive", footGuides: "Guides and methodology", footLearn: "Learn", footAbout: "About DappGo", footEditorial: "Editorial policy", footContact: "Contact", navProducts: "Apps", navNews: "News", navPodcast: "Podcast", footPodcast: "Podcast episodes", navBusiness: "For business",
       kicker: "US stocks · Taiwan stocks · Options", heroA: "Your daily", heroB: "market brief.",
-      heroLede: "Three reports every trading day: US stocks, Taiwan stocks and US options. Each one is checked, then published to the apps below. Today’s results are on this page.",
-      agoMin: "{n} min ago", agoHour: "{n} h ago", updated: "updated {t}",
-      heroApps: "Get the apps", ctaPulse: "See today’s report", ctaBusiness: "Automate your workflow",
-      statMarkets: "Markets", statCovered: "Tickers covered today", statHeadlines: "Headlines on the wire", statVerified: "Reports verified",
-      pulseTitle: "Today’s run", pulseLede: "Straight from the published reports. Each card opens the product that made it.",
+      heroLede: "Three reports every trading day: US stocks, Taiwan stocks and US options. Each one is checked, then published to the apps below. This page shows the latest session.",
+      agoMin: "{n} min ago", agoHour: "{n} h ago", updated: "Updated {t}",
+      heroApps: "Get the apps", ctaPulse: "See the latest reports", ctaBusiness: "Automate your workflow",
+      statMarkets: "Markets", statCovered: "Stocks and ETFs covered",
+      pulseTitle: "Latest session", pulseLede: "Straight from the published reports. Each card links to the app that shows it.",
       pulseNote: "Research and education only. Quotes may be delayed. No brokerage connection or trade execution; not personalized investment advice.",
-      newsTitle: "On the wire", newsLede: "The latest headlines our engines picked up, one market at a time, linked to their source and to the stock in DappGo News.",
+      newsTitle: "On the wire", newsLede: "The latest headlines our engines picked up, one market at a time, linked to their source and to the stock in News Markets.",
       newsUs: "United States newsroom", newsTw: "Taiwan newsroom", tabUs: "United States", tabTw: "Taiwan",
       wireEmpty: "No new headlines for this market yet.",
       listenTitle: "Listen & Watch", listenLede: "A 7-minute podcast every Monday and Thursday, and short videos on the day’s movers. The same checked numbers as the reports.",
@@ -36,18 +36,18 @@
       p3: "Check", p3t: "Coverage, freshness and an immutable hash before anything is published.",
       p4: "Deliver", p4t: "The same verified payload feeds the mobile apps, newsroom and this page.",
       bizKicker: "Beyond our own products", bizTitle: "Run your workflow<br />like we run markets.",
-      bizLede: "The pipeline behind today’s report — collect, analyze, check, deliver — works for your business too. Tell us the process; we’ll find what to automate.",
+      bizLede: "The pipeline behind these reports — collect, analyze, check, deliver — works for your business too. Tell us the process; we’ll find what to automate.",
       bizCta: "Let’s talk",
       b1: "Data, connected.", b1t: "Bring scattered sources into one structured flow, with source context kept.",
       b2: "AI, with a purpose.", b2t: "Summarize, organize or draft — with review and exceptions built in.",
       b3: "Work that keeps moving.", b3t: "Schedules, publishing and monitoring that don’t depend on someone remembering.",
       footTitle: "Stay curious.<br />Stay connected.", footCta: "Get DappGo updates", optionsReport: "Options daily report", support: "Support", privacy: "Privacy", terms: "Terms",
-      live: "Live · {date}", stale: "Stale · {date}", staleTag: "Stale", down: "Pulse offline", loading: "Loading",
+      live: "Latest · {date}", stale: "Stale · {date}", staleTag: "Stale", down: "Pulse offline", loading: "Loading",
       mUs: "United States", mTw: "Taiwan", mOpt: "US options",
       nUs: "US Stocks", nTw: "Taiwan Stocks", nOpt: "Options Explorer",
-      published: "Published", breadth: "Breadth", adv: "Adv/Dec", gainers: "5D leaders", losers: "5D laggards",
-      today: "Today’s leaders", todayDown: "Today’s laggards", optLesson: "How to read the options report",
-      open: "Open {name}", unavailable: "Today’s pulse could not be loaded. The apps below still have the latest report.",
+      latestSession: "Latest session", published: "Published", breadth: "Breadth", adv: "Adv/Dec", gainers: "5D leaders", losers: "5D laggards",
+      today: "1-day leaders", todayDown: "1-day laggards", optLesson: "How to read the options report",
+      open: "About {name}", unavailable: "The latest reports could not be loaded. The apps below still have the latest report.",
       regime: { neutral: "Neutral", mixed: "Mixed", bullish: "Bullish", bearish: "Bearish", risk_on: "Risk-on", risk_off: "Risk-off" },
       ago: { m: "{n}m ago", h: "{n}h ago", d: "{n}d ago" }, moreOn: "{s} in News →", source: "Source",
       web: "Web", ios: "iOS", android: "Android",
@@ -57,37 +57,37 @@
       prodNews: "Company news by market, kept in a clear timeline and linked to each stock.",
       prodRpg: "Grow your pets, face bosses, and explore five lands. Available on iOS and Android.",
       prodMerge: "A different kind of number game. Drop, combine, find your next move.",
-      webApp: "Open web app", webUs: "United States news", webTw: "Taiwan news", aboutNews: "About the app", mOptShort: "Options",
+      webUs: "United States news", webTw: "Taiwan news", aboutNews: "About the app", mOptShort: "Options",
       fOpt1: "Valuation ranges by ticker", fOpt2: "Options chains in one view", fOpt3: "Scored Sell Put / Sell Call setups",
       fUs1: "Daily research cards", fUs2: "Company news by stock", fUs3: "AI viewpoints grounded in the data",
       fTw1: "Taiwan market coverage", fTw2: "Local news and context", fTw3: "A daily research perspective",
       fNews1: "United States and Taiwan newsrooms", fNews2: "A clear timeline for each stock", fNews3: "Linked to the source and each stock",
       fMerge1: "Drop a number", fMerge2: "Combine to climb", fMerge3: "Find your next move",
-      liveEq: "{n} tickers · {regime}", liveOpt: "{n} tickers today", liveNews: "{n} new headlines today", liveMerge: "On Google Play",
+      liveEq: "{n} tickers · {regime}", liveOpt: "{n} tickers", liveNews: "Newest headline {date}", liveMerge: "On Google Play",
       sourceLine: "Pulse built {built} UTC from data.dappgo.com"
     },
     zh: {
       pageTitle: "DappGo｜每日美股、台股與美股選擇權研究",
       pageDescription: "DappGo 每日整理美股、台股與美股選擇權研究報告，提供市場概況、個股漲跌、選擇權策略與新聞來源連結。可透過網頁或 iOS、Android App 免費閱讀，內容僅供研究與學習參考，不構成投資建議。",
       skip: "跳至主要內容", homeLabel: "DappGo 首頁", mainNav: "主要導覽", socialNav: "社群", legalNav: "法律與支援",
-      briefLabel: "今日重點", briefFoot: "{n}/{n} 份報告已驗證 · {h} 則新聞", tapeLabel: "漲跌：美股與台股為五日，選擇權標的為單日", days5: "5 日", day1: "1 日", marketLabel: "市場",
+      menu: "選單", breadthLine: "{n} 檔中 {up} 檔上漲；{share}% 站在 20 日均線之上。", optLine: "{n} 檔標的中 {up} 檔上漲。", briefLabel: "最新交易日", tapeLabel: "漲跌：美股與台股為五日，選擇權標的為單日", days5: "5 日", day1: "1 日", marketLabel: "市場",
       switchLanguage: "Switch to English", languageName: "EN",
       ogImageAlt: "DappGo 市場研究與自動化",
       expImageAlt: "Market claim verifier 對照財經貼文與 SEC 申報文件",
       coverage: "分析範圍", reportDates: "報告日期", researchNote: "僅供研究與學習參考，不構成投資建議。",
-      navPulse: "今日報告", navReports: "報告檔案", navGuides: "閱讀指南", navLearn: "學習", footReports: "每日報告檔案庫", footGuides: "閱讀指南與方法", footLearn: "學習", footAbout: "關於 DappGo", footEditorial: "編輯政策", footContact: "聯絡我們", navProducts: "產品", navNews: "新聞", navPodcast: "播客", footPodcast: "播客節目", navBusiness: "企業服務",
+      navPulse: "最新報告", navReports: "每日報告", navGuides: "閱讀指南", navLearn: "學習", navAbout: "關於", bizMore: "服務介紹", footReports: "每日報告檔案庫", footGuides: "閱讀指南與方法", footLearn: "學習", footAbout: "關於 DappGo", footEditorial: "編輯政策", footContact: "聯絡我們", navProducts: "App", navNews: "新聞", navPodcast: "播客", footPodcast: "播客節目", navBusiness: "企業服務",
       kicker: "台股・美股・選擇權", heroA: "每天 5 分鐘，", heroB: "看懂市場。",
-      heroLede: "每個交易日三份報告：美股、台股、美股選擇權。資料檢查無誤後才發布到下方的 App，這一頁就是今天的結果。",
+      heroLede: "每個交易日三份報告：美股、台股、美股選擇權。資料檢查無誤後才發布到下方的 App，這一頁顯示最近一個交易日的結果。",
       agoMin: "{n} 分鐘前", agoHour: "{n} 小時前", updated: "{t}更新",
-      heroApps: "下載 App", ctaPulse: "看今天的報告", ctaBusiness: "讓你的工作自動化",
-      statMarkets: "市場", statCovered: "今日分析個股", statHeadlines: "新聞則數", statVerified: "資料驗證通過",
-      pulseTitle: "今日報告", pulseLede: "以下內容直接來自今天發布的報告，點卡片就能打開對應的 App。",
+      heroApps: "下載 App", ctaPulse: "看最新報告", ctaBusiness: "讓你的工作自動化",
+      statMarkets: "市場", statCovered: "分析個股與 ETF",
+      pulseTitle: "最新交易日", pulseLede: "以下內容直接來自最新發布的報告，每張卡片都連到對應 App 的介紹。",
       pulseNote: "內容僅供研究與學習參考，報價可能有延遲。本服務不串接券商、不代為下單，也不構成個人投資建議。",
-      newsTitle: "最新新聞", newsLede: "系統剛抓到的財經新聞，美股、台股分開看。可以點進原文，也能到 DappGo News 看同一檔股票的所有新聞。",
+      newsTitle: "最新新聞", newsLede: "系統剛抓到的財經新聞，美股、台股分開看。可以點進原文，也能到 News Markets 看同一檔股票的所有新聞。",
       newsUs: "美股新聞", newsTw: "台股新聞", tabUs: "美股", tabTw: "台股",
       wireEmpty: "這個市場目前還沒有新的新聞。",
       listenTitle: "收聽與觀看", listenLede: "每週一、四約 7 分鐘的台股播客，加上每天的個股短影音。數字和每日報告同一套核對。",
-      productsTitle: "我們的產品", productsLede: "直接用網頁開，或下載 App 隨時看。",
+      productsTitle: "我們的產品", productsLede: "看看每個 App 能做什麼，下載後隨時看。",
       experimentsTitle: "Labs 與實驗專案", experimentsLede: "用小型專案，把有用的想法公開做出來。",
       expLabel: "Hackathon 實驗專案", expTitle: "Market claim verifier",
       expDesc: "貼上一段財經貼文，對照 SEC 申報資料檢查其中的數字；每個查核過的數字都會連到證明它的申報文件。",
@@ -99,18 +99,18 @@
       p3: "檢查", p3t: "發布前確認資料齊全、夠新，並加上防竄改的驗證碼。",
       p4: "發布", p4t: "同一份檢查過的資料，同步送到網頁、App、新聞網站和這個頁面。",
       bizKicker: "也能用在你的公司", bizTitle: "你的工作，<br />也能自動跑。",
-      bizLede: "今天這份報告背後的流程——蒐集、分析、檢查、發布——也能套用在你的業務上。告訴我們你現在怎麼做，我們幫你找出哪些可以自動化。",
+      bizLede: "這些報告背後的流程——蒐集、分析、檢查、發布——也能套用在你的業務上。告訴我們你現在怎麼做，我們幫你找出哪些可以自動化。",
       bizCta: "跟我們聊聊",
       b1: "資料不再東一塊西一塊", b1t: "把散在各處的資料整理成一條清楚的流程，並保留每筆資料的來源。",
       b2: "AI 用在對的地方", b2t: "摘要、整理、起草文件，同時保留人工審核與例外處理。",
       b3: "工作自己會跑", b3t: "排程、發布和監控自動進行，不必靠人記得下一步。",
       footTitle: "保持好奇，<br />掌握市場。", footCta: "訂閱 DappGo 最新消息", optionsReport: "選擇權每日報告", support: "客服支援", privacy: "隱私權政策", terms: "服務條款",
-      live: "已更新 · {date}", stale: "資料未更新 · {date}", staleTag: "資料未更新", down: "暫時無法載入", loading: "載入中",
+      live: "最新交易日 · {date}", stale: "資料未更新 · {date}", staleTag: "資料未更新", down: "暫時無法載入", loading: "載入中",
       mUs: "美股", mTw: "台股", mOpt: "美股選擇權",
       nUs: "US Stocks", nTw: "Taiwan Stocks", nOpt: "Options Explorer",
-      published: "發布於", breadth: "市場廣度", adv: "漲跌家數比", gainers: "5 日漲最多", losers: "5 日跌最多",
-      today: "今日漲最多", todayDown: "今日跌最多", optLesson: "如何閱讀選擇權報告",
-      open: "打開 {name}", unavailable: "今天的報告暫時載入不了，下方 App 裡仍有最新內容。",
+      latestSession: "最新交易日", published: "發布於", breadth: "市場廣度", adv: "漲跌家數比", gainers: "5 日漲最多", losers: "5 日跌最多",
+      today: "單日漲最多", todayDown: "單日跌最多", optLesson: "如何閱讀選擇權報告",
+      open: "認識 {name}", unavailable: "最新報告暫時載入不了，下方 App 裡仍有最新內容。",
       regime: { neutral: "中性", mixed: "多空分歧", bullish: "偏多", bearish: "偏空", risk_on: "資金偏積極", risk_off: "避險情緒" },
       ago: { m: "{n} 分鐘前", h: "{n} 小時前", d: "{n} 天前" }, moreOn: "{s} 相關新聞 →", source: "來源",
       web: "網頁", ios: "iOS", android: "Android",
@@ -120,13 +120,13 @@
       prodNews: "依市場整理的公司新聞，用時間軸呈現，並連到每一檔股票。",
       prodRpg: "培育寵物、挑戰頭目，探索五大區域。現已於 iOS 與 Android 上架。",
       prodMerge: "不一樣的數字遊戲：放下數字、合併升級，想好下一步。",
-      webApp: "開啟網頁版", webUs: "美股新聞", webTw: "台股新聞", aboutNews: "App 介紹", mOptShort: "選擇權",
+      webUs: "美股新聞", webTw: "台股新聞", aboutNews: "App 介紹", mOptShort: "選擇權",
       fOpt1: "每檔股票的合理價格區間", fOpt2: "選擇權報價一頁看完", fOpt3: "評分過的 Sell Put / Sell Call 策略",
       fUs1: "每日研究卡", fUs2: "個股公司新聞", fUs3: "根據數據寫成的 AI 觀點",
       fTw1: "每天追蹤台股", fTw2: "在地新聞與市場脈絡", fTw3: "每天一份研究觀點",
       fNews1: "美股、台股新聞分開看", fNews2: "每檔股票的新聞時間軸", fNews3: "直接連到原文與個股頁",
       fMerge1: "放下數字", fMerge2: "合併、不斷升級", fMerge3: "想好下一步",
-      liveEq: "今日 {n} 檔 · {regime}", liveOpt: "今日 {n} 檔", liveNews: "今天 {n} 則新新聞", liveMerge: "已在 Google Play 上架",
+      liveEq: "{n} 檔 · {regime}", liveOpt: "{n} 檔", liveNews: "最新新聞 {date}", liveMerge: "已在 Google Play 上架",
       sourceLine: "資料更新於 {built} UTC · 來源 data.dappgo.com"
     }
   };
@@ -141,6 +141,10 @@
 
   // The Chinese homepage links the Chinese app pages.
   const appUrl = (url, lang) => (lang === "zh" ? url.replace(/^https:\/\/dappgo\.com\/(?=(us-stocks|tw-stocks|options)\/)/, "https://dappgo.com/zh/") : url);
+
+  // Distinct stocks and ETFs: the options underlyings are all on the US list, so they are not counted twice.
+  const coveredNames = (pulse) => ["us", "tw"].reduce((n, key) => n + (pulse.markets[key].coverage?.covered || 0), 0);
+  const newestHeadline = (pulse) => pulse.news.map((n) => n.published_at_utc.slice(0, 10)).sort().pop() || "";
 
   function createPulseRenderer(pulse, lang, stores, now = Date.now()) {
     const t = () => I18N[lang];
@@ -168,7 +172,9 @@
       const m = pulse.markets[key];
       const reg = m.regime || "neutral";
       const breadth = Math.round((m.breadth_score ?? 0) * 100);
-      const line = lang === "zh" ? m.one_liner.zh || m.one_liner.en : m.one_liner.en || m.one_liner.zh;
+      // Built from the counts: the engine's sentence called the share above the 20-day average "advancers".
+      const b = m.breadth;
+      const line = b?.n && b.with_ma20 ? fill(t().breadthLine, { up: b.up, n: b.n, share: Math.round((100 * b.above_ma20) / b.with_ma20) }) : "";
       return `<article class="card spot" data-market="${key}">${cardHead(label, name, m, productId)}
         <div class="regime-row"><span class="pill ${regimeClass(reg)}">${esc(t().regime[reg] || reg)}</span>
           <div class="meter"><div class="meter-label"><span>${esc(t().breadth)}</span><span>${breadth}% · ${esc(t().adv)} ${esc(m.advance_decline_ratio ?? "—")}</span></div><div class="meter-bar"><i style="--w:${Math.min(100, Math.max(0, breadth))}%"></i></div></div></div>
@@ -184,8 +190,9 @@
       // No strategy figures on the homepage (annualised return, win probability): a public lesson instead.
       const lesson = `${lang === "zh" ? "/zh" : ""}/guides/how-to-read-the-options-report/`;
       return `<article class="card spot" data-market="options">${cardHead(t().mOpt, name, m, "options-explorer")}
-        <p class="one-liner"><a class="open-link" href="${lesson}">${esc(t().optLesson)} <span aria-hidden="true">→</span></a></p>
-        <div class="movers">${moverList(t().today, m.gainers.slice(0, 3))}${moverList(t().todayDown, m.losers.slice(0, 3))}</div>
+        <p><a class="open-link" href="${lesson}">${esc(t().optLesson)} <span aria-hidden="true">→</span></a></p>
+        ${m.breadth?.n ? `<p class="one-liner">${esc(fill(t().optLine, m.breadth))}</p>` : ""}
+        <div class="movers">${moverList(t().today, m.gainers.slice(0, 4))}${moverList(t().todayDown, m.losers.slice(0, 4))}</div>
         <div class="card-actions"><a class="open-link" href="${esc(appUrl(m.web_url, lang))}">${esc(fill(t().open, { name }))} <span aria-hidden="true">↗</span></a>${storeLinks("options-explorer")}</div>
       </article>`;
     }
@@ -196,10 +203,9 @@
       const title = lang === "en" && !keepOriginal ? n.title.en || n.title.original : n.title.original;
       const titleLang = keepOriginal && /\p{Script=Han}/u.test(title) ? ' lang="zh-Hant"' : "";
       const label = /^\d+$/.test(n.symbol) && n.name && n.name !== n.symbol ? `${n.name} ${n.symbol}` : n.symbol;
-      const media = n.image
-        ? `<a class="wire-media" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="${esc(n.image.url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-symbol="${esc(n.symbol)}" data-label="${esc(label)}" /></a>`
-        : `<div class="wire-media ph" aria-hidden="true"><b>${esc(label)}</b><em>${esc(n.source)}</em></div>`;
-      return `<li class="spot${i === 0 && n.image ? " feature" : ""}" style="--i:${i}">${media}<div class="wire-body"><div class="wire-meta"><span class="wire-tag">${esc(n.symbol)}</span><span>${esc(n.name && n.name !== n.symbol ? n.name : "")}</span><span>·</span><time datetime="${esc(n.published_at_utc)}">${esc(fmtTime(n.published_at_utc))}</time></div>
+      // Publishers' photos are never used; the tile carries the symbol and the source.
+      const media = `<div class="wire-media ph" aria-hidden="true"><b>${esc(label)}</b><em>${esc(n.source)}</em></div>`;
+      return `<li class="spot" style="--i:${i}">${media}<div class="wire-body"><div class="wire-meta"><span class="wire-tag">${esc(n.symbol)}</span><span>${esc(n.name && n.name !== n.symbol ? n.name : "")}</span><span>·</span><time datetime="${esc(n.published_at_utc)}">${esc(fmtTime(n.published_at_utc))}</time></div>
           <a class="wire-title"${titleLang} href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>
           <div class="wire-foot"><span>${esc(n.source)}</span><a href="${esc(n.news_url)}">${esc(fill(t().moreOn, { s: n.symbol }))}</a></div></div></li>`;
     }
@@ -216,7 +222,7 @@
 
   // Node builders import the exact same copy and markup without running browser effects.
   if (typeof module === "object" && module.exports) {
-    module.exports = { I18N, esc, fill, createPulseRenderer };
+    module.exports = { I18N, esc, fill, coveredNames, createPulseRenderer };
     return;
   }
 
@@ -284,9 +290,7 @@
 
     $("[data-board]").innerHTML = renderer().board();
     $("[data-report-dates]").innerHTML = renderer().reportDates();
-    countTo($("[data-stat-covered]"), markets.reduce((n, m) => n + (m.coverage?.covered || 0), 0));
-    countTo($("[data-stat-news]"), pulse.news.length);
-    countTo($("[data-stat-verified]"), `${markets.length}/${markets.length}`);
+    countTo($("[data-stat-covered]"), coveredNames(pulse));
     $("[data-pulse-source]").textContent = fill(t().sourceLine, { built: pulse.built_at_utc.replace("T", " ").replace("Z", "") });
 
     const tape = [[t().tabUs, "us", pulse.markets.us], [t().tabTw, "tw", pulse.markets.tw], [t().mOptShort, "options", pulse.markets.options]].flatMap(([tag, market, m]) =>
@@ -299,8 +303,7 @@
   }
 
   function renderWire() {
-    // The pulse fixes each tab's order (United States newest first, Taiwan largest company first);
-    // the top story becomes the large feature only when it has a publisher image.
+    // The pulse fixes each tab's order (United States newest first, Taiwan largest company first).
     for (const key of ["us", "tw"]) $(`[data-count="${key}"]`).textContent = pulse.news.filter((n) => n.market === key).length;
     $("[data-wire]").innerHTML = renderer().wireItems(market);
     // Recent stories read as "3 h ago"; the exact UTC time stays in the tooltip and the datetime attribute.
@@ -315,15 +318,6 @@
     });
     $("[data-wire-static-tw]").hidden = true;
     moveInk();
-  }
-
-  // A broken publisher image falls back to the same symbol tile used for stories without one.
-  function imageFallback(event) {
-    const img = event.target;
-    if (img.tagName !== "IMG" || !img.closest(".wire-media")) return;
-    const box = img.closest(".wire-media");
-    box.className = "wire-media ph";
-    box.innerHTML = `<b>${esc(img.dataset.label || img.dataset.symbol)}</b>`;
   }
 
   function moveInk() {
@@ -365,11 +359,12 @@
   }
 
   function renderBrief() {
-    const n = Object.keys(pulse.markets).length;
     $("[data-brief]").innerHTML = briefRows().join("");
     const newest = Math.max(...Object.values(pulse.markets).map((m) => Date.parse(m.generated_at_utc)));
     const age = browser ? ago(newest) : "";
-    $("[data-brief-foot]").textContent = fill(t().briefFoot, { n, h: pulse.news.length }) + (age ? ` · ${fill(t().updated, { t: age })}` : "");
+    const foot = $("[data-brief-foot]");
+    foot.textContent = age ? fill(t().updated, { t: age }) : "";
+    foot.hidden = !age;
   }
 
   // One live line per app card, from the same verified pulse as the board.
@@ -381,7 +376,7 @@
     }
     // No strategy pick on the homepage: the options line says how many tickers were covered.
     set("options", fill(t().liveOpt, { n: pulse.markets.options.coverage?.covered ?? "—" }));
-    set("news", fill(t().liveNews, { n: pulse.news.length }));
+    set("news", pulse.news.length ? fill(t().liveNews, { date: newestHeadline(pulse) }) : "—");
   }
 
   function render() { applyStatic(); renderPulse(); $('[data-app-live="merge"] span').textContent = t().liveMerge; }
@@ -404,7 +399,6 @@
     e.preventDefault();
     selectMarket(market === "us" ? "tw" : "us", true);
   });
-  document.addEventListener("error", imageFallback, true);
   // Long video: build the player on the first click only; a modified click still opens YouTube.
   document.addEventListener("click", (e) => {
     const link = e.target.closest?.("a[data-play]");

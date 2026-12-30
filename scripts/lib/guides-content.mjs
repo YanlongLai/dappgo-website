@@ -780,8 +780,8 @@ export const PAGES = [
 
       <h2>What is built on it</h2>
       <ul>
-        <li><a href="${p("/us-stocks/")}">US Stocks</a>, <a href="${p("/tw-stocks/")}">TW Stocks</a> and <a href="${p("/options/")}">Options Explorer</a> on iOS and Android.</li>
-        <li>News Markets on <a href="https://apps.apple.com/app/id6824590051">iOS</a> and <a href="https://play.google.com/store/apps/details?id=com.dappgo.newsapp">Android</a>, and <a href="https://news.dappgo.com/">DappGo News</a> on the web.</li>
+        <li><a href="${p("/us-stocks/")}">US Stocks</a>, <a href="${p("/tw-stocks/")}">Taiwan Stocks</a> and <a href="${p("/options/")}">Options Explorer</a> on iOS and Android.</li>
+        <li>News Markets on <a href="https://apps.apple.com/app/id6824590051">iOS</a> and <a href="https://play.google.com/store/apps/details?id=com.dappgo.newsapp">Android</a>, and <a href="https://news.dappgo.com/">News Markets</a> on the web.</li>
         <li>The DappGo podcasts, in <a href="https://rss.dappgo.com/en/">English</a> and <a href="https://rss.dappgo.com/zh/">Chinese</a>.</li>
         <li>Our YouTube channels, <a href="https://www.youtube.com/@DappGo">@DappGo</a> and <a href="https://www.youtube.com/@DappGoTW">@DappGoTW</a>.</li>
       </ul>
@@ -805,8 +805,8 @@ export const PAGES = [
 
       <h2>建立在其上的產品</h2>
       <ul>
-        <li><a href="${p("/us-stocks/")}">US Stocks</a>、<a href="${p("/tw-stocks/")}">TW Stocks</a> 與 <a href="${p("/options/")}">Options Explorer</a>，提供 iOS 與 Android 版。</li>
-        <li>iOS 與 Android 版的 News Markets（<a href="https://apps.apple.com/app/id6824590051">App Store</a>、<a href="https://play.google.com/store/apps/details?id=com.dappgo.newsapp">Google Play</a>），以及網頁版新聞 <a href="https://news.dappgo.com/">DappGo News</a>。</li>
+        <li><a href="${p("/us-stocks/")}">US Stocks</a>、<a href="${p("/tw-stocks/")}">Taiwan Stocks</a> 與 <a href="${p("/options/")}">Options Explorer</a>，提供 iOS 與 Android 版。</li>
+        <li>iOS 與 Android 版的 News Markets（<a href="https://apps.apple.com/app/id6824590051">App Store</a>、<a href="https://play.google.com/store/apps/details?id=com.dappgo.newsapp">Google Play</a>），以及網頁版新聞 <a href="https://news.dappgo.com/">News Markets</a>。</li>
         <li>DappGo Podcast，分<a href="https://rss.dappgo.com/zh/">中文</a>與<a href="https://rss.dappgo.com/en/">英文</a>節目。</li>
         <li>YouTube 頻道 <a href="https://www.youtube.com/@DappGoTW">@DappGoTW</a> 與 <a href="https://www.youtube.com/@DappGo">@DappGo</a>。</li>
       </ul>
@@ -829,7 +829,7 @@ export const PAGES = [
       h1: "Frequently asked questions",
       lede: "Short answers about DappGo and its apps.",
       body: (p) => `${faqBody(COMPANY_FAQ.en)}
-      <p>More: <a href="${p("/data-and-ai/")}">data sources and AI use policy</a>, <a href="${p("/how-dappgo-works/")}">how DappGo works</a> and the app pages for <a href="${p("/us-stocks/")}">US Stocks</a>, <a href="${p("/tw-stocks/")}">TW Stocks</a> and <a href="${p("/options/")}">Options Explorer</a>.</p>`
+      <p>More: <a href="${p("/data-and-ai/")}">data sources and AI use policy</a>, <a href="${p("/how-dappgo-works/")}">how DappGo works</a> and the app pages for <a href="${p("/us-stocks/")}">US Stocks</a>, <a href="${p("/tw-stocks/")}">Taiwan Stocks</a> and <a href="${p("/options/")}">Options Explorer</a>.</p>`
     },
     zh: {
       title: "常見問題｜DappGo",
@@ -838,7 +838,7 @@ export const PAGES = [
       h1: "常見問題",
       lede: "關於 DappGo 與其 App 的簡短回答。",
       body: (p) => `${faqBody(COMPANY_FAQ.zh)}
-      <p>延伸閱讀：<a href="${p("/data-and-ai/")}">資料來源與 AI 使用政策</a>、<a href="${p("/how-dappgo-works/")}">DappGo 如何運作</a>，以及 <a href="${p("/us-stocks/")}">US Stocks</a>、<a href="${p("/tw-stocks/")}">TW Stocks</a>、<a href="${p("/options/")}">Options Explorer</a> 的介紹頁。</p>`
+      <p>延伸閱讀：<a href="${p("/data-and-ai/")}">資料來源與 AI 使用政策</a>、<a href="${p("/how-dappgo-works/")}">DappGo 如何運作</a>，以及 <a href="${p("/us-stocks/")}">US Stocks</a>、<a href="${p("/tw-stocks/")}">Taiwan Stocks</a>、<a href="${p("/options/")}">Options Explorer</a> 的介紹頁。</p>`
     }
   },
   {
@@ -927,9 +927,9 @@ export const PAGES = [
       <h2>What we publish</h2>
       <p>Every trading day DappGo produces three research reports: one on US stocks, one on Taiwan stocks and one on US options. Each report measures the same things in the same way every session, including market regime, breadth, sector moves, momentum and, for options, the premiums on offer and their risks. The reports are free to read in our apps and on the web.</p>
       <ul>
-        <li><a href="${p("/us-stocks/")}">US Stocks</a>, <a href="${p("/tw-stocks/")}">TW Stocks</a> and <a href="${p("/options/")}">Options Explorer</a> on iOS and Android.</li>
+        <li><a href="${p("/us-stocks/")}">US Stocks</a>, <a href="${p("/tw-stocks/")}">Taiwan Stocks</a> and <a href="${p("/options/")}">Options Explorer</a> on iOS and Android.</li>
         <li>The <a href="${p("/reports/")}">daily report archive</a> on this site: one readable page per session for each market.</li>
-        <li><a href="https://news.dappgo.com/">DappGo News</a>: headlines for the companies we track, each linked to its publisher.</li>
+        <li><a href="https://news.dappgo.com/">News Markets</a>: headlines for the companies we track, each linked to its publisher.</li>
         <li><a href="${p("/guides/")}">Guides</a> that explain how to read the reports and how every figure is computed.</li>
       </ul>
       <p>We also make the mobile games <a href="/number-rpg/">Number RPG</a> and Number Merge, which have nothing to do with markets.</p>
@@ -959,9 +959,9 @@ export const PAGES = [
       <h2>我們發布什麼</h2>
       <p>每個交易日，DappGo 產出三份研究報告：美股、台股與美股選擇權各一份。每份報告每天用同一套方法量同樣的東西，包括市場環境、市場廣度、類股表現與動能；選擇權報告則涵蓋可收取的權利金及其風險。報告可在我們的 App 與網頁上免費閱讀。</p>
       <ul>
-        <li><a href="${p("/us-stocks/")}">US Stocks</a>、<a href="${p("/tw-stocks/")}">TW Stocks</a> 與 <a href="${p("/options/")}">Options Explorer</a>，提供 iOS 與 Android 版。</li>
+        <li><a href="${p("/us-stocks/")}">US Stocks</a>、<a href="${p("/tw-stocks/")}">Taiwan Stocks</a> 與 <a href="${p("/options/")}">Options Explorer</a>，提供 iOS 與 Android 版。</li>
         <li>本站的<a href="${p("/reports/")}">每日報告檔案庫</a>：三個市場的每個交易日各有一頁。</li>
-        <li><a href="https://news.dappgo.com/">DappGo News</a>：追蹤公司的新聞標題，每則都連回原發布媒體。</li>
+        <li><a href="https://news.dappgo.com/">News Markets</a>：追蹤公司的新聞標題，每則都連回原發布媒體。</li>
         <li><a href="${p("/guides/")}">閱讀指南</a>：說明報告怎麼讀、每個數字怎麼算。</li>
       </ul>
       <p>我們也開發手機遊戲 <a href="/number-rpg/">Number RPG</a> 與 Number Merge，與金融市場無關。</p>
@@ -1128,13 +1128,13 @@ export const PAGES = [
     path: "/delete-data/",
     section: "about",
     ads: false,
-    updated: "2026-12-15",
+    updated: "2026-12-30",
     en: {
       title: "Delete your data in DappGo apps | DappGo",
-      description: "How to delete the data that Options Explorer, US Stocks and TW Stocks by DappGo keep on our servers, what is deleted, and what is kept.",
+      description: "How to delete the data that Options Explorer, US Stocks, Taiwan Stocks and News Markets by DappGo keep, what is deleted, and what is kept.",
       kicker: "Privacy",
       h1: "Delete your data",
-      lede: "For Options Explorer, US Stocks and TW Stocks by DappGo. None of these apps has an account, so there is nothing to close: deletion removes the records linked to the anonymous ID on your device.",
+      lede: "For Options Explorer, US Stocks, Taiwan Stocks and News Markets by DappGo. None of these apps has an account, so there is nothing to close: deletion removes what is linked to the app on your device. News Markets has its own section below.",
       body: (p) => `
       <h2>What we keep on our servers</h2>
       <p>After you turn notifications on in the app, whether or not you have answered the privacy form, it creates an anonymous ID and stores under that ID your push token (Apple APNs or Google FCM), platform, app, market, language, time zone and notification settings. Turning on an alert counts too. Versions before 2.1.0 did this as soon as the phone allowed notifications. Android 12 and earlier allow them by default, so it may have happened the first time you opened the app; that record stays, and is kept current, until you delete it. We also keep a log of push delivery attempts (ID, market, result, time). Older versions may have left feedback you sent from Options Explorer, or anonymous event records. None of these contain your name, email or Apple / Google account.</p>
@@ -1151,7 +1151,7 @@ export const PAGES = [
       <h2>What is deleted</h2>
       <ul>
         <li><b>On our servers, in all three apps:</b> your push registration (push token and notification settings), any feedback sent from the app, and records left by older versions. Push notifications stay off until you turn them on again. The anonymous ID is removed too, and a new one is created only if you turn push on again.</li>
-        <li><b>On your phone, in US Stocks and TW Stocks:</b> search and viewing history, saved filters and daily progress. Your watchlist, alerts and display settings stay. Remove the app to clear them.</li>
+        <li><b>On your phone, in US Stocks and Taiwan Stocks:</b> search and viewing history, saved filters and daily progress. Your watchlist, alerts and display settings stay. Remove the app to clear them.</li>
         <li><b>On your phone, in Options Explorer:</b> the app's stored data, including your watchlist, alerts and settings. From version 2.1.0, your choices for usage analytics and crash reports are kept, so that a refusal stays a refusal.</li>
       </ul>
 
@@ -1169,14 +1169,21 @@ export const PAGES = [
         <li><b>The Google installation ID</b> of the app is not removed by the button.</li>
         <li><b>Advertising data</b> is handled by Google AdMob under its own policies; use the ad privacy choices in Settings and your device's ad settings.</li>
       </ul>
+      <h2 id="news-markets">News Markets</h2>
+      <p>News Markets has no account. To clear what it keeps on your phone (likes, read cards and settings):</p>
+      <ol>
+        <li>Open the app and go to <b>Settings</b>.</li>
+        <li>Tap <b>Delete my data on this device</b> and confirm with <b>Delete</b>.</li>
+      </ol>
+      <p>Purchases are not affected, and a choice to keep usage statistics off stays. To stop the anonymous reading count and delete its ID, turn off <b>Usage statistics</b> in Settings. What the app sends is described in the <a href="/privacy">privacy policy</a>.</p>
       <p class="note">Developer: DappGo (Yenlung Lai, sole proprietor), California, USA. Full details are in the <a href="/privacy">privacy policy</a>. Number RPG has its own <a href="/number-rpg/delete-account/">account deletion page</a>.</p>`
     },
     zh: {
       title: "刪除 DappGo App 的資料｜DappGo",
-      description: "如何刪除 DappGo 的 Options Explorer、US Stocks 與 TW Stocks 保存在伺服器上的資料，會刪除哪些、保留哪些。",
+      description: "如何刪除 DappGo 的 Options Explorer、US Stocks、Taiwan Stocks 與 News Markets 保存的資料，會刪除哪些、保留哪些。",
       kicker: "隱私",
       h1: "刪除你的資料",
-      lede: "適用 DappGo 的 Options Explorer、US Stocks 與 TW Stocks。這些 App 沒有帳號，因此不需要關閉帳號：刪除會移除與你裝置上匿名 ID 相關的紀錄。",
+      lede: "適用 DappGo 的 Options Explorer、US Stocks、Taiwan Stocks 與 News Markets（News Markets 見下方專節）。這些 App 沒有帳號，因此不需要關閉帳號：刪除會移除與你裝置上匿名 ID 相關的紀錄。",
       body: (p) => `
       <h2>我們在伺服器上保存什麼</h2>
       <p>你在 App 內打開通知後（不論是否回答隱私表單），App 會建立一組匿名 ID，並在這個 ID 下保存推播 token（Apple APNs 或 Google FCM）、平台、App、市場、語言、時區與通知設定；打開任一警示也算。2.1.0 以前的版本在手機允許通知時就會登記。Android 12 及更早版本預設允許通知，因此可能在首次開啟 App 時就已登記，紀錄會保留並保持更新，直到你刪除為止。我們另有推播發送紀錄（ID、市場、結果、時間）。舊版 App 可能留下你從 Options Explorer 送出的意見回饋，或匿名事件紀錄。以上都不含你的姓名、email 或 Apple／Google 帳號。</p>
@@ -1193,7 +1200,7 @@ export const PAGES = [
       <h2>會刪除的資料</h2>
       <ul>
         <li><b>伺服器上（三款 App 相同）：</b>推播登記（推播 token 與通知設定）、從 App 送出的意見回饋，以及舊版留下的紀錄。推播會保持關閉，直到你再次開啟。匿名 ID 也會移除，只有再次開啟推播時才會產生新的。</li>
-        <li><b>手機上（US Stocks 與 TW Stocks）：</b>搜尋與瀏覽紀錄、儲存的篩選條件與每日進度。自選清單、警示與顯示設定會保留；移除 App 即可清除。</li>
+        <li><b>手機上（US Stocks 與 Taiwan Stocks）：</b>搜尋與瀏覽紀錄、儲存的篩選條件與每日進度。自選清單、警示與顯示設定會保留；移除 App 即可清除。</li>
         <li><b>手機上（Options Explorer）：</b>App 儲存的資料，包括自選清單、警示與設定。2.1.0 版起，使用分析與當機報告的選擇會保留，讓你的拒絕繼續有效。</li>
       </ul>
 
@@ -1211,7 +1218,58 @@ export const PAGES = [
         <li><b>Google 安裝編號</b>不會被按鈕移除。</li>
         <li><b>廣告資料</b>由 Google AdMob 依其政策處理；請使用設定中的廣告隱私選項與裝置的廣告設定。</li>
       </ul>
+      <h2 id="news-markets">News Markets</h2>
+      <p>News Markets 沒有帳號。要清除它保存在手機上的資料（喜歡、看過的卡片和設定）：</p>
+      <ol>
+        <li>開啟 App，進入<b>設定</b>。</li>
+        <li>點選<b>刪除這支手機上的資料</b>，再按<b>刪除</b>確認。</li>
+      </ol>
+      <p>不影響購買紀錄；如果你已關閉使用統計，這個選擇會保留。要停止匿名閱讀次數並刪除其 ID，請在設定中關閉<b>使用統計</b>。App 傳送哪些資料見<a href="/privacy">隱私權政策</a>。</p>
       <p class="note">開發者：DappGo（Yenlung Lai，個人營業者），美國加州。完整說明見<a href="/privacy">隱私權政策</a>。Number RPG 另有<a href="/number-rpg/delete-account/">帳號刪除頁面</a>。</p>`
+    }
+  },
+  {
+    path: "/business/",
+    section: "business",
+    ads: false,
+    lastmod: "2026-12-30",
+    en: {
+      title: "For business: workflow automation | DappGo",
+      description: "DappGo takes business projects: collecting data, using AI for defined tasks, and scheduled publishing and monitoring. Tell us the process you want to automate.",
+      kicker: "For business",
+      h1: "Automate your workflow",
+      lede: "The way our own daily reports are collected, checked and delivered works for other processes too. Tell us the process; we’ll find what to automate.",
+      body: () => `
+      <h2>Data, connected</h2>
+      <p>Bring scattered sources into one structured flow, with source context kept.</p>
+      <h2>AI, with a purpose</h2>
+      <p>Summarize, organize or draft, with review and exceptions built in.</p>
+      <h2>Work that keeps moving</h2>
+      <p>Schedules, publishing and monitoring that don’t depend on someone remembering.</p>
+      <h2>What to tell us</h2>
+      <p>What you do by hand today, how often, where the information comes from, and what a good result looks like. Please leave passwords and confidential files out of the form. What we do with form answers is in the <a href="/privacy">privacy policy</a>.</p>
+      <h2>Start a conversation</h2>
+      <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScKpsX7wW6jPi7oX0lvIC8WT421Gm7lMhkXVZ2QMFPZ1LJUrA/viewform" target="_blank" rel="noopener noreferrer">Describe your process in the contact form</a></p>
+      <p class="note">You can also write to admin@dappgo.com.</p>`
+    },
+    zh: {
+      title: "企業服務：工作流程自動化｜DappGo",
+      description: "DappGo 承接企業專案：資料整理、用 AI 處理明確的工作，以及排程發布與監控。告訴我們你想自動化的流程。",
+      kicker: "企業服務",
+      h1: "讓你的工作自動化",
+      lede: "DappGo 每日報告的蒐集、檢查與發布方式，也能套用在其他流程。告訴我們你現在怎麼做，我們幫你找出哪些可以自動化。",
+      body: () => `
+      <h2>資料不再東一塊西一塊</h2>
+      <p>把散在各處的資料整理成一條清楚的流程，並保留每筆資料的來源。</p>
+      <h2>AI 用在對的地方</h2>
+      <p>摘要、整理、起草文件，同時保留人工審核與例外處理。</p>
+      <h2>工作自己會跑</h2>
+      <p>排程、發布和監控自動進行，不必靠人記得下一步。</p>
+      <h2>可以告訴我們什麼</h2>
+      <p>你現在靠人工做什麼、多久做一次、資料從哪裡來，以及怎樣的結果算做好。表單中請不要填密碼或機密檔案。表單內容如何處理，見<a href="/privacy">隱私權政策</a>。</p>
+      <h2>聊聊你的需求</h2>
+      <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScKpsX7wW6jPi7oX0lvIC8WT421Gm7lMhkXVZ2QMFPZ1LJUrA/viewform" target="_blank" rel="noopener noreferrer">用聯絡表單描述你的流程</a></p>
+      <p class="note">也可以來信 admin@dappgo.com。</p>`
     }
   },
   {
@@ -1232,7 +1290,7 @@ export const PAGES = [
       <p>Send the address of the page, the figure you believe is wrong, and where you saw a different value. The session date and the short payload code at the top of the page help us find the exact data. How we handle corrections is described in the <a href="${p("/editorial-policy/")}">editorial policy</a>.</p>
 
       <h2>Help with an app</h2>
-      <p>The <a href="/support">support page</a> has answers to common questions about the TW Stocks, US Stocks and Options Explorer apps, and forms for feedback. For Number RPG, use the <a href="/number-rpg/support/">Number RPG support page</a>.</p>
+      <p>The <a href="/support">support page</a> has answers to common questions about the Taiwan Stocks, US Stocks, Options Explorer and News Markets apps, and forms for feedback. News Markets also has a <a href="https://news.dappgo.com/contact/">contact page</a>. For Number RPG, use the <a href="/number-rpg/support/">Number RPG support page</a>.</p>
 
       <h2>Privacy requests</h2>
       <p>To ask about or delete personal data, follow the steps in the <a href="/privacy">privacy policy</a> or email the address above.</p>
@@ -1255,7 +1313,7 @@ export const PAGES = [
       <p>請附上頁面網址、你認為有誤的數字，以及你在哪裡看到不同的數值。頁首的交易日與資料短碼能幫助我們找到確切的資料。我們處理更正的方式見<a href="${p("/editorial-policy/")}">編輯政策</a>。</p>
 
       <h2>App 使用問題</h2>
-      <p><a href="/support">客服支援頁面</a>有 TW Stocks、US Stocks 與 Options Explorer 的常見問題與意見回饋表單。Number RPG 請使用 <a href="/number-rpg/support/">Number RPG 支援頁面</a>。</p>
+      <p><a href="/support">客服支援頁面</a>有 Taiwan Stocks、US Stocks、Options Explorer 與 News Markets 的常見問題與意見回饋表單。News Markets 另有<a href="https://news.dappgo.com/contact/">聯絡頁面</a>。Number RPG 請使用 <a href="/number-rpg/support/">Number RPG 支援頁面</a>。</p>
 
       <h2>隱私相關請求</h2>
       <p>查詢或刪除個人資料，請依<a href="/privacy">隱私權政策</a>中的步驟辦理，或來信上述信箱。</p>

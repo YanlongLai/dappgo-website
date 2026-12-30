@@ -173,7 +173,8 @@ test("data-google=off pages, News included, get Cloudflare's counter only and no
 test("News carries the same loader files, and every page Cloudflare counted loads one of them", () => {
   for (const name of ["analytics.js", "analytics-gate.js"]) assert.equal(readFileSync(`news/assets/${name}`, "utf8"), readFileSync(`assets/${name}`, "utf8"), name);
   const pages = execFileSync("git", ["ls-files", "*.html"], { encoding: "utf8" }).split("\n")
-    // go/ only forwards; prototypes/ and artifacts/ are not part of the site.
+    // go/ and pages with an immediate refresh only forward; prototypes/ and artifacts/ are not part of the site.
     .filter((page) => page && !/^(go|prototypes|artifacts)\//.test(page));
-  assert.deepEqual(pages.filter((page) => !readFileSync(page, "utf8").includes("/assets/analytics.js?v=")), []);
+  const forwards = (html) => /<meta http-equiv="refresh" content="0; url=/.test(html);
+  assert.deepEqual(pages.filter((page) => { const html = readFileSync(page, "utf8"); return !forwards(html) && !html.includes("/assets/analytics.js?v="); }), []);
 });

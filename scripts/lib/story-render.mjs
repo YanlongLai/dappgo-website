@@ -5,7 +5,9 @@
 // add one LESSONS entry at its reading-order position, add the NEXT_ASK teasers the build asks for and the
 // llms.txt lines, then run node scripts/build-content.mjs.
 import fs from "node:fs";
-import { ASSET_VERSION, esc, GA_SNIPPET, localPath, ORIGIN, UI } from "./content-shell.mjs";
+import { ASSET_VERSION, esc, GA_SNIPPET, localPath, NAV_MENU_SCRIPT, ORIGIN, UI } from "./content-shell.mjs";
+import { zhLinks } from "./brand.mjs";
+import { headerCta, headerNav } from "./header.mjs";
 import { learnLinks, LESSONS, NEXT_ASK, US_LESSONS } from "./guides-content.mjs";
 
 const read = (lang, slug, us) => fs.readFileSync(new URL(`../stories/${lang}/${us ? "us/" : ""}${slug}.src`, import.meta.url), "utf8");
@@ -131,7 +133,7 @@ export function renderStory(lang, lesson) {
     <meta property="og:image" content="${image}" />`, "og:image");
   html = swap(html, /<meta property="og:locale" content="[^"]*" \/>/, `<meta property="og:locale" content="${ui.ogLocale}" />
     <meta property="og:locale:alternate" content="${ui.ogLocaleAlt}" />`, "og:locale");
-  html = swap(html, /<\/head>/, `    ${usTwin ? `<meta name="dappgo:us" content="${localPath(lang, usTwin.path)}" />\n    ` : ""}${IN_APP_SCRIPT}\n${GA_SNIPPET}\n${ld}\n  </head>`, "head end");
+  html = swap(html, /<\/head>/, `    ${usTwin ? `<meta name="dappgo:us" content="${localPath(lang, usTwin.path)}" />\n    ` : ""}${IN_APP_SCRIPT}\n${GA_SNIPPET}\n    ${NAV_MENU_SCRIPT}\n${ld}\n  </head>`, "head end");
   html = html.replace(/(\/assets\/(?:home|content)\/[a-z]+\.css)\?v=[\w-]+/g, `$1?v=${ASSET_VERSION}`);
 
   // Story links move to their public addresses.
@@ -142,11 +144,12 @@ export function renderStory(lang, lesson) {
   const cards = lesson.us ? relatedUs(lang, lesson)
     : (usTwin ? `<p><a href="${localPath(lang, usTwin.path)}">${TEXT[lang].us}</a></p>\n      ` : "") + related(lang, index);
   html = swap(html, /<!--related-->/, cards, "further reading");
-  const guides = new RegExp(`<a href="(?:https://dappgo\\.com)?${localPath(lang, "/guides/")}"[^>]*>[^<]*</a>`);
-  const nav = html.match(/<nav class="nav"[\s\S]*?<\/nav>/)?.[0];
-  if (!nav || !guides.test(nav)) throw new Error(`story page ${path}: guides link not found in the header nav`);
-  html = html.replace(nav, () => nav.replace(guides, (a) => `${a}\n          <a href="${localPath(lang, "/learn/")}" aria-current="page">${TEXT[lang].learn}</a>`));
-  // Phones have no header menu: the footer's guides column is the way back to the lessons.
+  // The same header as every other page, in place of the story source's own links and language switch.
+  const nav = html.match(/<nav class="nav"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+  if (!nav) throw new Error(`story page ${path}: header nav not found`);
+  html = html.replace(nav, () => `<nav class="nav" id="site-nav" aria-label="Main">\n          ${headerNav(lang, "learn")}\n        </nav>`);
+  html = swap(html, /<div class="topbar-tools">\s*<a class="lang"[^>]*>[^<]*<\/a>/, `<div class="topbar-tools">\n          ${headerCta(lang)}\n          ${html.match(/<div class="topbar-tools">\s*(<a class="lang"[^>]*>[^<]*<\/a>)/)?.[1]}\n          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="${esc(ui.menu)}"><span></span><span></span></button>`, "header tools");
+  // The footer's guides column is also a way back to the lessons.
   html = swap(html, new RegExp(`<nav aria-label="${ui.footGuides}">`), `<nav aria-label="${ui.footGuides}">
             <a href="${localPath(lang, "/learn/")}">${ui.learn}</a>`, "footer guides column");
   // Story styles come inline from the source; the site's own overrides load after them.
@@ -156,5 +159,6 @@ export function renderStory(lang, lesson) {
   const os = html.includes('c.add("os-ios")') ? "" : `    ${OS_SCRIPT}\n`;
   html = swap(html, /<\/head>/, `${os}    ${TOP_APP_STYLE}\n  </head>`, "head end");
   if (/\/prototypes\//.test(html)) throw new Error(`story page ${path}: still links to a prototype`);
-  return learnLinks(lang, html);
+  const page = learnLinks(lang, html);
+  return lang === "zh" ? zhLinks(page) : page;
 }

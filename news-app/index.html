@@ -42,6 +42,7 @@
     <link rel="preload" href="/assets/home/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script src="/assets/analytics.js?v=20261228" defer></script>
     <script src="/assets/go-links.js?v=20261223" defer></script>
+    <script src="/assets/nav-menu.js?v=20261230-head" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -67,8 +68,8 @@
 }
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","url":"https://dappgo.com/news-app/","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Where do the stories come from?","acceptedAnswer":{"@type":"Answer","text":"Each card names its source. The summaries are written with AI."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes, with ads."}},{"@type":"Question","name":"Will it send me notifications?","acceptedAnswer":{"@type":"Answer","text":"Alerts are off by default. You decide."}}]}</script>
-    <link rel="stylesheet" href="/assets/home/home.css?v=20261126-brand" />
-    <link rel="stylesheet" href="/assets/home/landing.css?v=20261224-footer" />
+    <link rel="stylesheet" href="/assets/home/home.css?v=20261230-head" />
+    <link rel="stylesheet" href="/assets/home/landing.css?v=20261230-head" />
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body class="landing">
@@ -80,15 +81,19 @@
         <a class="brand" href="/" aria-label="DappGo home">
           <span class="brand-word" role="img" aria-label="DappGo"><span aria-hidden="true">Dapp</span><svg class="brand-pulse" viewBox="46 0 100 60" aria-hidden="true" focusable="false"><polyline points="46,32 56,32 74,10 96,52 118,4 136,32 146,32" /></svg><span aria-hidden="true">Go</span></span>
         </a>
-        <nav class="nav" aria-label="Main">
-          <a href="/">Home</a>
-          <a href="/#products">Apps</a>
+        <nav class="nav" id="site-nav" aria-label="Main">
           <a href="/reports/">Reports</a>
           <a href="/guides/">Guides</a>
           <a href="/learn/">Learn</a>
+          <a href="/podcast/">Podcast</a>
+          <a href="/#products">Apps</a>
+          <a href="/business/">For business</a>
+          <a href="/about/">About</a>
         </nav>
         <div class="topbar-tools">
+          <a class="topbar-cta" href="/#products">Get the apps</a>
           <a class="lang" href="/zh/news-app/" hreflang="zh-Hant" lang="zh-Hant" aria-label="切換至繁體中文">中文</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
         </div>
       </div>
     </header>
@@ -172,7 +177,7 @@
             <p>Our research apps, one per market.</p>
           </header>
           <ul class="more-apps">
-          <li data-reveal><a class="more-app" href="/tw-stocks/"><img src="/assets/app-icons/tw-stocks-icon-128.webp?v=20261028" alt="" width="48" height="48" /><span><b>TW Stocks</b><small>TWSE signals, sectors &amp; flows</small></span><span aria-hidden="true">→</span></a></li>
+          <li data-reveal><a class="more-app" href="/tw-stocks/"><img src="/assets/app-icons/tw-stocks-icon-128.webp?v=20261028" alt="" width="48" height="48" /><span><b>Taiwan Stocks</b><small>TWSE signals, sectors &amp; flows</small></span><span aria-hidden="true">→</span></a></li>
           <li data-reveal><a class="more-app" href="/us-stocks/"><img src="/assets/app-icons/us-stocks-icon-128.webp?v=20261028" alt="" width="48" height="48" /><span><b>US Stocks</b><small>Insider, 13F &amp; sector rotation</small></span><span aria-hidden="true">→</span></a></li>
           <li data-reveal><a class="more-app" href="/options/"><img src="/assets/app-icons/options-icon-128.webp?v=20261028" alt="" width="48" height="48" /><span><b>Options Explorer</b><small>Put selling, open interest, IV</small></span><span aria-hidden="true">→</span></a></li>
         </ul>

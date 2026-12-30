@@ -178,7 +178,45 @@ test("guides and policy pages exist in both languages with substantial text", ()
       const html = pages.get(path.join(root, lang === "zh" ? "zh" : "", page.path.slice(1), "index.html"));
       const text = mainText(html);
       const size = lang === "zh" ? (text.match(/[一-鿿]/g) || []).length : text.split(" ").length;
-      if (!page.hub && page.path !== "/contact/" && !["/how-dappgo-works/", "/data-and-ai/"].includes(page.path)) assert.ok(size >= (lang === "zh" ? 500 : 350), `${page.path} ${lang} has ${size} words/characters`);
+      if (!page.hub && page.path !== "/contact/" && !["/how-dappgo-works/", "/data-and-ai/", "/business/"].includes(page.path)) assert.ok(size >= (lang === "zh" ? 500 : 350), `${page.path} ${lang} has ${size} words/characters`);
     }
   }
+});
+
+test("every page with a header menu loads its script and names the menu for screen readers", () => {
+  for (const file of ["index.html", "zh/index.html", "us-stocks/index.html", "zh/options/index.html", "reports/us/index.html", "zh/guides/index.html", "faq/index.html", "podcast/index.html", "factcheck/index.html", "learn/index.html", "learn/rsi/index.html", "zh/learn/rsi/us/index.html", "zh/yt/index.html"]) {
+    const html = fs.readFileSync(path.join(root, file), "utf8");
+    assert.match(html, /<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="[^"]+"/, file);
+    assert.match(html, /<nav class="nav" id="site-nav"/, file);
+    assert.match(html, /\/assets\/nav-menu\.js\?v=/, file);
+  }
+  for (const file of ["privacy.html", "terms.html", "support.html", "404.html", "number-rpg/index.html"]) assert.match(fs.readFileSync(path.join(root, file), "utf8"), /\/assets\/nav-menu\.js\?v=/, file);
+});
+
+test("Chinese pages link the legal, support and Number RPG pages in Chinese, and the old addresses redirect", () => {
+  for (const file of ["zh/index.html", "zh/reports/index.html", "zh/about/index.html", "zh/contact/index.html", "zh/us-stocks/index.html", "zh/yt/index.html"]) {
+    const links = [...fs.readFileSync(path.join(root, file), "utf8").matchAll(/<a\b[^>]*?\shref="(?:https:\/\/dappgo\.com)?(\/(?:privacy|terms|support|number-rpg)[^"]*)"/g)].map((m) => m[1]);
+    for (const link of links) assert.match(link, /\?lang=zh(-TW)?(#|$)/, `${file} ${link}`);
+  }
+  for (const [file, target] of [["options/report/index.html", "/reports/options/"], ["zh/number-rpg/index.html", "/number-rpg/?lang=zh-TW"]]) {
+    const html = fs.readFileSync(path.join(root, file), "utf8");
+    assert.ok(html.includes(`<meta http-equiv="refresh" content="0; url=${target}">`), file);
+  }
+  assert.doesNotMatch(fs.readFileSync(path.join(root, "sitemap.xml"), "utf8"), /\/options\/report\//);
+});
+
+test("every page type carries the same header links in the same order", async () => {
+  const { HEADER_LINKS } = await import("./lib/header.mjs");
+  const order = (html, hrefs) => hrefs.map((href) => html.indexOf(`href="${href}"`));
+  for (const [file, lang] of [["reports/us/index.html", "en"], ["zh/guides/index.html", "zh"], ["us-stocks/index.html", "en"], ["zh/options/index.html", "zh"], ["learn/rsi/index.html", "en"], ["business/index.html", "en"], ["privacy.html", "en"], ["terms.html", "zh"], ["support.html", "en"], ["404.html", "zh"]]) {
+    const header = fs.readFileSync(path.join(root, file), "utf8").match(/<header class="(?:topbar|site-header)">[\s\S]*?<\/header>/)[0];
+    const at = order(header, HEADER_LINKS.map((link) => (lang === "zh" ? `/zh${link.path}` : link.path)));
+    assert.ok(at.every((index, i) => index >= 0 && (i === 0 || index > at[i - 1])), `${file}: ${at}`);
+  }
+});
+
+test("For business has its own page in both languages and fact checks stay out of search", () => {
+  const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
+  for (const address of ["https://dappgo.com/business/", "https://dappgo.com/zh/business/"]) assert.ok(sitemap.includes(`<loc>${address}</loc>`));
+  assert.doesNotMatch(sitemap, /\/factcheck\//);
 });

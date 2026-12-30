@@ -21,12 +21,12 @@ export const APPS = {
     ogImageAlt: { en: "DappGo market research and automation", zh: "DappGo 市場研究與自動化" },
     phone: { src: "/assets/screenshots/tw-stocks/dashboard-{lang}.jpg", width: 432, height: 960 },
     en: {
-      brand: "TW Stocks",
+      brand: "Taiwan Stocks",
       descriptor: "Taiwan Stock Market",
       subtitle: "TWSE signals, sectors & flows",
       kicker: "Taiwan stocks · iOS & Android",
-      title: "TW Stocks: Taiwan Stock Market Signals & Flows | DappGo",
-      description: "TW Stocks: after-close research on 100 Taiwan stocks and 5 ETFs, with signal scores, trend charts, institutional flows and AI summary. Research only.",
+      title: "Taiwan Stocks: Taiwan Stock Market Signals & Flows | DappGo",
+      description: "Taiwan Stocks: after-close research on 100 Taiwan stocks and 5 ETFs, with signal scores, trend charts, institutional flows and AI summary. Research only.",
       about: "After-close research on 100 Taiwan-listed stocks and 5 ETFs (0050, 006208, 0056, 00878, 00919): daily signal scores, trend charts with moving averages, RSI and MACD, a sector rotation map, institutional flows, announcements and AI summary. Not real-time. Free with ads. Optional Remove Ads and DappGo Pro. For information only, not investment advice.",
       features: [
         ["Signal scores and trend charts", "Daily signal scores for 100 Taiwan-listed stocks and 5 ETFs (0050, 006208, 0056, 00878, 00919), with moving averages, RSI and MACD."],
@@ -36,12 +36,12 @@ export const APPS = {
       shots: ["Today’s Taiwan market at a glance", "The trend in one chart", "Where prices sit", "Stock search with industry chips"]
     },
     zh: {
-      brand: "TW Stocks",
+      brand: "Taiwan Stocks",
       descriptor: "台股訊號・盤後籌碼",
       subtitle: "三大法人、類股輪動、AI 摘要，每日更新",
       kicker: "台股 · iOS 與 Android",
-      title: "TW Stocks：台股訊號・盤後籌碼｜DappGo",
-      description: "TW Stocks：100 檔台股與 5 檔 ETF 的盤後研究，含每日訊號分數、走勢圖、類股輪動、三大法人籌碼與 AI summary。非即時報價，僅供研究參考。",
+      title: "Taiwan Stocks：台股訊號・盤後籌碼｜DappGo",
+      description: "Taiwan Stocks：100 檔台股與 5 檔 ETF 的盤後研究，含每日訊號分數、走勢圖、類股輪動、三大法人籌碼與 AI summary。非即時報價，僅供研究參考。",
       about: "100 檔台股上市股票與 5 檔 ETF（0050、006208、0056、00878、00919）的盤後研究：每日訊號分數、均線／RSI／MACD 走勢圖、類股輪動、三大法人籌碼、公開公告與 AI summary。非即時報價。免費使用含廣告，可選購去廣告或 DappGo Pro。僅供參考，非投資建議。",
       features: [
         ["訊號分數與走勢圖", "100 檔台股上市股票與 5 檔 ETF 的每日訊號分數，附均線、RSI 與 MACD 走勢圖。"],

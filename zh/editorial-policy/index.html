@@ -32,9 +32,10 @@
     <link rel="preload" href="/assets/home/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script src="/assets/analytics.js?v=20261228" defer></script>
     <script src="/assets/go-links.js?v=20261223" defer></script>
+    <script src="/assets/nav-menu.js?v=20261230-head" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://dappgo.com/zh/"},{"@type":"ListItem","position":2,"name":"編輯政策與方法","item":"https://dappgo.com/zh/editorial-policy/"}]}</script>
-    <link rel="stylesheet" href="/assets/home/home.css?v=20261210-links" />
-    <link rel="stylesheet" href="/assets/content/content.css?v=20261210-links" />
+    <link rel="stylesheet" href="/assets/home/home.css?v=20261230-head" />
+    <link rel="stylesheet" href="/assets/content/content.css?v=20261230-head" />
   </head>
   <body class="doc-page">
     <a class="skip" href="#main">跳至主要內容</a>
@@ -43,16 +44,19 @@
         <a class="brand" href="/zh/" aria-label="DappGo 首頁">
           <span class="brand-word" role="img" aria-label="DappGo"><span aria-hidden="true">Dapp</span><svg class="brand-pulse" viewBox="46 0 100 60" aria-hidden="true" focusable="false"><polyline points="46,32 56,32 74,10 96,52 118,4 136,32 146,32" /></svg><span aria-hidden="true">Go</span></span>
         </a>
-        <nav class="nav" aria-label="Main">
+        <nav class="nav" id="site-nav" aria-label="Main">
           <a href="/zh/reports/">每日報告</a>
           <a href="/zh/guides/">閱讀指南</a>
           <a href="/zh/learn/">學習</a>
           <a href="/zh/podcast/">播客</a>
           <a href="/zh/#products">App</a>
+          <a href="/zh/business/">企業服務</a>
           <a href="/zh/about/" aria-current="page">關於</a>
         </nav>
         <div class="topbar-tools">
+          <a class="topbar-cta" href="/zh/#products">下載 App</a>
           <a class="lang" href="/editorial-policy/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="選單"><span></span><span></span></button>
         </div>
       </div>
     </header>
@@ -90,7 +94,7 @@
       <p>我們的產品在哪些地方使用語言模型、設下哪些限制，見<a href="/zh/ai-disclosure/">AI 使用說明</a>。</p>
 
       <h2>非投資建議</h2>
-      <p>DappGo 不是持牌投資顧問。我們的內容是一般性的研究與教育資料，沒有考慮你的目標、財務狀況或風險承受度。市場可能下跌，賣出選擇權的虧損尤其可能遠大於所收權利金。請參閱<a href="/terms">服務條款</a>。</p>
+      <p>DappGo 不是持牌投資顧問。我們的內容是一般性的研究與教育資料，沒有考慮你的目標、財務狀況或風險承受度。市場可能下跌，賣出選擇權的虧損尤其可能遠大於所收權利金。請參閱<a href="/terms?lang=zh">服務條款</a>。</p>
       <p class="note">最後更新：2026-11-18。</p>
       <p class="disclaimer">DappGo 發布的內容僅供研究與學習參考，不構成投資建議、推薦或任何證券的買賣要約。報價可能延遲或有誤，實際操作前請以券商或交易所資料為準。過去結果不代表未來表現。</p>
     </main>
@@ -129,9 +133,9 @@
         <div>
           <h2>支援與法律</h2>
           <nav aria-label="支援與法律">
-            <a href="/support">客服支援</a>
-            <a href="/privacy">隱私權政策</a>
-            <a href="/terms">服務條款</a>
+            <a href="/support?lang=zh">客服支援</a>
+            <a href="/privacy?lang=zh">隱私權政策</a>
+            <a href="/terms?lang=zh">服務條款</a>
           </nav>
         </div>
       </div>

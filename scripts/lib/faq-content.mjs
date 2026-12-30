@@ -54,7 +54,7 @@ export const APP_FAQ = {
   },
   "tw-stocks": {
     en: [
-      ["Which stocks does TW Stocks cover?", "100 stocks listed on the Taiwan Stock Exchange and 5 ETFs (0050, 006208, 0056, 00878, 00919). Coverage may change."],
+      ["Which stocks does Taiwan Stocks cover?", "100 stocks listed on the Taiwan Stock Exchange and 5 ETFs (0050, 006208, 0056, 00878, 00919). Coverage may change."],
       ["How often is it updated?", "After the Taiwan market close each trading day. The report shows its date and generation time."],
       ["Are prices real-time?", "No. It is not a live quote service."],
       ["Where does the data come from?", "Market and exchange data for TWSE-listed companies, institutional flows, public company announcements and publishers' news headlines."],
@@ -62,7 +62,7 @@ export const APP_FAQ = {
       ["How do I remove ads?", ADS_EN]
     ],
     zh: [
-      ["TW Stocks 涵蓋哪些股票？", "100 檔台灣上市股票與 5 檔 ETF（0050、006208、0056、00878、00919），涵蓋範圍可能調整。"],
+      ["Taiwan Stocks 涵蓋哪些股票？", "100 檔台灣上市股票與 5 檔 ETF（0050、006208、0056、00878、00919），涵蓋範圍可能調整。"],
       ["多久更新一次？", "每個交易日台股收盤後。報告標示日期與產生時間。"],
       ["股價是即時的嗎？", "不是，本服務不提供即時報價。"],
       ["資料從哪裡來？", "台灣上市公司的行情與交易所資料、法人籌碼、公開公告，以及媒體的新聞標題。"],

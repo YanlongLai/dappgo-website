@@ -26,14 +26,15 @@ for (const key of ["us", "tw", "options"]) {
   require(/^[a-f0-9]{64}$/.test(m.data_hash || ""), `${key}: data_hash`);
   require(https(m.web_url), `${key}: web_url`);
   require(Array.isArray(m.gainers) && Array.isArray(m.losers), `${key}: movers`);
-  if (key !== "options") require(m.one_liner && "en" in m.one_liner, `${key}: one_liner`);
+  // The engine's own sentence stays off the home page; the line is built from these counts, or left out.
+  if (key !== "options") require(!("one_liner" in m) && (!m.breadth || (m.breadth.up <= m.breadth.n && m.breadth.above_ma20 <= m.breadth.with_ma20)), `${key}: breadth`);
 }
 require(Array.isArray(pulse.news), "news must be an array");
 for (const item of pulse.news || []) {
   require(["us", "tw"].includes(item.market), `news market ${item.market}`);
   require(https(item.url) && https(item.news_url), `news links for ${item.symbol}`);
   require(!("summary" in item), "news items carry headline, source and link only");
-  require(item.image == null || https(item.image.url), `news image for ${item.symbol} must be https`);
+  require(!item.image, `news for ${item.symbol}: publisher photos are never used`);
 }
 if (failures.length) {
   console.error(JSON.stringify({ ok: false, failures }, null, 2));

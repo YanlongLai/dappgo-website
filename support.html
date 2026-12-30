@@ -29,8 +29,11 @@
         (function () {
             try {
                 document.documentElement.dataset.theme = localStorage.getItem('dappgo-theme') || 'light';
-                var saved = localStorage.getItem('dappgo-locale') || localStorage.getItem('dappgo-lang') || localStorage.getItem('dappgo-language');
+                var asked = (/[?&]lang=(zh|en)/i.exec(location.search) || [])[1];
+                var saved = (asked && asked.toLowerCase()) || localStorage.getItem('dappgo-locale') || localStorage.getItem('dappgo-lang') || localStorage.getItem('dappgo-language');
                 var lang = saved === 'zh-Hant' || saved === 'zh' ? 'zh' : 'en';
+                // Kept, so the next legal page opens in the same language.
+                if (asked) try { localStorage.setItem('dappgo-locale', lang === 'zh' ? 'zh-Hant' : 'en'); localStorage.setItem('dappgo-lang', lang); } catch (_) {}
                 document.documentElement.dataset.lang = lang;
                 document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
             } catch (_) {
@@ -229,8 +232,8 @@
         footer a:hover { color: var(--accent); }
     </style>
     <link rel="preload" href="/assets/home/fonts/manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/demo/demo.css">
-    <link rel="stylesheet" href="/assets/demo/legal.css">
+    <link rel="stylesheet" href="/assets/demo/demo.css?v=20261230-head">
+    <link rel="stylesheet" href="/assets/demo/legal.css?v=20261230-head">
 </head>
 <body class="legal-page">
 
@@ -240,14 +243,18 @@
         <span class="brand-word" role="img" aria-label="DappGo"><span aria-hidden="true">Dapp</span><svg class="brand-pulse" viewBox="46 0 100 60" aria-hidden="true" focusable="false"><polyline points="46,32 56,32 74,10 96,52 118,4 136,32 146,32" /></svg><span aria-hidden="true">Go</span></span>
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <a href="/"><span class="lang-en">Home</span><span class="lang-zh">首頁</span></a>
-        <a href="/terms.html"><span class="lang-en">Terms</span><span class="lang-zh">服務條款</span></a>
-        <a href="/privacy.html"><span class="lang-en">Privacy</span><span class="lang-zh">隱私權政策</span></a>
+            <a class="lang-en" href="/reports/">Reports</a><a class="lang-zh" href="/zh/reports/">每日報告</a>
+            <a class="lang-en" href="/guides/">Guides</a><a class="lang-zh" href="/zh/guides/">閱讀指南</a>
+            <a class="lang-en" href="/learn/">Learn</a><a class="lang-zh" href="/zh/learn/">學習</a>
+            <a class="lang-en" href="/podcast/">Podcast</a><a class="lang-zh" href="/zh/podcast/">播客</a>
+            <a class="lang-en" href="/#products">Apps</a><a class="lang-zh" href="/zh/#products">App</a>
+            <a class="lang-en" href="/business/">For business</a><a class="lang-zh" href="/zh/business/">企業服務</a>
+            <a class="lang-en" href="/about/">About</a><a class="lang-zh" href="/zh/about/">關於</a>
     </nav>
     <div class="header-actions">
         <button class="language-toggle" id="language-toggle" type="button" aria-label="中 / EN, switch to Traditional Chinese">中<span aria-hidden="true"> / </span><b>EN</b></button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme"><span class="theme-glyph" aria-hidden="true"></span></button>
-        <!--email_off--><a class="header-contact" href="mailto:admin@dappgo.com"><span class="lang-en">Let’s talk</span><span class="lang-zh">聯絡我們</span><span aria-hidden="true">↗</span></a><!--/email_off-->
+        <!--email_off--><a class="header-contact" href="/#products"><span class="lang-en">Get the apps</span><span class="lang-zh">下載 App</span></a><!--/email_off-->
         <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
     </div>
 </header>
@@ -256,7 +263,7 @@
     <div class="legal-hero">
     <p class="legal-kicker"><span class="kicker-line"></span><span class="lang-en">Help, made clear.</span><span class="lang-zh">遇到問題，這裡找答案。</span></p>
     <h1><span class="lang-en">Support</span><span class="lang-zh">支援中心</span></h1>
-    <p class="updated"><span class="lang-en">Last updated: 2026-08-07</span><span class="lang-zh">最後更新：2026-08-07</span></p>
+    <p class="updated"><span class="lang-en">Last updated: 2026-12-30</span><span class="lang-zh">最後更新：2026-12-30</span></p>
     </div>
 
     <div class="legal-content">
@@ -276,11 +283,28 @@
         <p>
             Every trading day, DappGo runs a pipeline that pulls public market data (Taiwan + US equities, US options) and
             outputs a JSON report with technical indicators, ownership signals, and a verdict (BUY / HOLD / WATCH / AVOID / SELL).
-            The three apps (TW Stocks, US Stocks, Options) all read from the same CDN — no login, no paywall.
+            The three apps (Taiwan Stocks, US Stocks, Options) all read from the same CDN — no login, no paywall.
         </p>
         <p>
             New reports land at roughly 06:30 local market time on each trading day. The website
-            <a href="/options/report/">/options/report</a> page shows the latest options report; the apps surface all three.
+            <a href="/reports/options/">options report archive</a> has each session's report; the apps surface all three.
+        </p>
+    </details>
+
+    <details>
+        <summary>What is News Markets, and how do I delete its data?</summary>
+        <p>
+            News Markets shows US and Taiwan stock news. It needs no account. To clear what it keeps on your phone, open
+            <b>Settings</b> and tap <b>Delete my data on this device</b>. Steps and details are on
+            <a href="/delete-data/">Delete your data</a>.
+        </p>
+    </details>
+
+    <details>
+        <summary>Where is help for Number RPG?</summary>
+        <p>
+            Number RPG has its own pages: <a href="/number-rpg/support/">support</a>,
+            <a href="/number-rpg/privacy/">privacy</a> and <a href="/number-rpg/delete-account/">account deletion</a>.
         </p>
     </details>
 
@@ -349,7 +373,7 @@
             Helpful details:
         </p>
         <ul>
-            <li>Which app (Number Merge / TW Stocks / US Stocks / Options) and version (Settings → About).</li>
+            <li>Which app (Taiwan Stocks / US Stocks / Options Explorer / News Markets / Number Merge) and version (Settings → About).</li>
             <li>Device + OS version (e.g. iPhone 15, iOS 18.2).</li>
             <li>What you did, what you expected, what happened instead.</li>
             <li>Screenshot or screen recording if possible.</li>
@@ -411,6 +435,7 @@
     (function () {
         'use strict';
         var currentLang = (function () {
+            if (document.documentElement.dataset.lang === 'zh') return 'zh';
             try {
                 var saved = localStorage.getItem('dappgo-locale') || localStorage.getItem('dappgo-lang') || localStorage.getItem('dappgo-language');
                 if (saved === 'zh-Hant' || saved === 'zh') return 'zh';
@@ -478,5 +503,6 @@
     })();
 </script>
 
+<script src="/assets/nav-menu.js?v=20261230-head" defer></script>
 </body>
 </html>

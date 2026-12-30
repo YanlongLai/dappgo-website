@@ -18,9 +18,9 @@ Automated checks and monitoring run alongside production, and a person reviews a
 
 ### What is built on it
 
-- US Stocks (https://dappgo.com/us-stocks/), TW Stocks (https://dappgo.com/tw-stocks/) and Options Explorer (https://dappgo.com/options/) on iOS and Android.
+- US Stocks (https://dappgo.com/us-stocks/), Taiwan Stocks (https://dappgo.com/tw-stocks/) and Options Explorer (https://dappgo.com/options/) on iOS and Android.
 
-- News Markets on iOS (https://apps.apple.com/app/id6824590051) and Android (https://play.google.com/store/apps/details?id=com.dappgo.newsapp), and DappGo News (https://news.dappgo.com/) on the web.
+- News Markets on iOS (https://apps.apple.com/app/id6824590051) and Android (https://play.google.com/store/apps/details?id=com.dappgo.newsapp), and News Markets (https://news.dappgo.com/) on the web.
 
 - The DappGo podcasts, in English (https://rss.dappgo.com/en/) and Chinese (https://rss.dappgo.com/zh/).
 
@@ -34,13 +34,13 @@ The output is research and educational material. DappGo is not a broker or an in
 
 ## Products
 
-### TW Stocks
+### Taiwan Stocks
 
 Page: https://dappgo.com/tw-stocks/
 
 After-close research on 100 Taiwan-listed stocks and 5 ETFs (0050, 006208, 0056, 00878, 00919): daily signal scores, trend charts with moving averages, RSI and MACD, a sector rotation map, institutional flows, announcements and AI summary. Not real-time. Free with ads. Optional Remove Ads and DappGo Pro. For information only, not investment advice.
 
-#### Which stocks does TW Stocks cover?
+#### Which stocks does Taiwan Stocks cover?
 100 stocks listed on the Taiwan Stock Exchange and 5 ETFs (0050, 006208, 0056, 00878, 00919). Coverage may change.
 
 #### How often is it updated?
@@ -159,7 +159,7 @@ Market data providers and exchange data, public company filings and announcement
 
 Yes. Some text, audio and video are produced with AI. AI-written content can be wrong, and none of it is personal advice.
 
-More: data sources and AI use policy (https://dappgo.com/data-and-ai/), how DappGo works (https://dappgo.com/how-dappgo-works/) and the app pages for US Stocks (https://dappgo.com/us-stocks/), TW Stocks (https://dappgo.com/tw-stocks/) and Options Explorer (https://dappgo.com/options/).
+More: data sources and AI use policy (https://dappgo.com/data-and-ai/), how DappGo works (https://dappgo.com/how-dappgo-works/) and the app pages for US Stocks (https://dappgo.com/us-stocks/), Taiwan Stocks (https://dappgo.com/tw-stocks/) and Options Explorer (https://dappgo.com/options/).
 
 ## Data sources and AI use policy
 
