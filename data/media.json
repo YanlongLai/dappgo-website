@@ -7,9 +7,76 @@
       "spotify": "https://open.spotify.com/show/2iYrfZJ93IDUMTUwZDUCsS",
       "tunein": "https://tunein.com/radio/p4879003",
       "title": "DappGo US Stocks Podcast",
-      "description": "Every Monday and Thursday, about 7 minutes on what US stock headlines said and what prices actually did. We tell the story, check it against the numbers, and leave price levels to check next time. The next episode comes back to them and says where prices actually closed. Headlines are loud. Numbers are honest. Narrated with an AI voice; every number is checked against DappGo data. For information only, not investment advice.",
+      "description": "Every Monday and Thursday, on what US stock headlines said and what prices actually did. We tell the story, check it against the numbers, and leave price levels to check next time. The next episode comes back to them and says where prices actually closed. Headlines are loud. Numbers are honest. Narrated with an AI voice; every number is checked against DappGo data. For information only, not investment advice.",
       "cover": "https://rss.dappgo.com/en/cover.png",
       "episodes": [
+        {
+          "slug": "2026-12-31",
+          "number": 13,
+          "title": "Ep 13 · Loud doubts, quiet buyers?",
+          "short_title": "Loud doubts, quiet buyers?",
+          "description": "Episode 13, covering Dec 28 (Mon) to Dec 30 (Wed). Loud doubts, quiet buyers? 5 stories: “Do export rules help the chip fund?”, “Is nuclear's slide a mood or a trend?”, “Is a loan rattling Oracle?”, “Real problem or just a bad mood?”, “Is flash storage losing its shine?”. Next time we check: For Oracle, we will watch whether it closes below its 20-day average of $109. For Nvidia, we will watch whether it closes below its 20-day average of $136. And for Sandisk, we will watch whether it closes above its 20-day average of $90. For information only, not investment advice. New episodes every Monday and Thursday: follow to hear how these levels turn out.",
+          "lede": "Cloudflare rose 5.1% over the period, while a leveraged chip fund fell 8.3%. Wow, so the market really split?",
+          "covers": "Covers Mon Dec 28 to Wed Dec 30",
+          "published_utc": "2026-12-31T12:28:03Z",
+          "duration_s": 332,
+          "audio": "https://rss.dappgo.com/en/episodes/2026-12-31.mp3",
+          "audio_bytes": 5316902,
+          "cover": "https://rss.dappgo.com/en/episodes/2026-12-31.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "Opening"
+            },
+            {
+              "t": "00:50",
+              "s": 50,
+              "name": "What we checked last time"
+            },
+            {
+              "t": "01:22",
+              "s": 82,
+              "name": "Do export rules help the chip fund?"
+            },
+            {
+              "t": "01:52",
+              "s": 112,
+              "name": "Is nuclear's slide a mood or a trend?"
+            },
+            {
+              "t": "02:29",
+              "s": 149,
+              "name": "Is a loan rattling Oracle?"
+            },
+            {
+              "t": "03:13",
+              "s": 193,
+              "name": "Real problem or just a bad mood?"
+            },
+            {
+              "t": "04:03",
+              "s": 243,
+              "name": "Is flash storage losing its shine?"
+            },
+            {
+              "t": "04:43",
+              "s": 283,
+              "name": "A cautious close to the year"
+            }
+          ],
+          "checks": {
+            "last": null,
+            "next": {
+              "head": "Next time we check (Mon Jan 4)",
+              "items": [
+                "For Oracle, we will watch whether it closes below its 20-day average of $109.",
+                "For Nvidia, we will watch whether it closes below its 20-day average of $136.",
+                "And for Sandisk, we will watch whether it closes above its 20-day average of $90."
+              ]
+            }
+          }
+        },
         {
           "slug": "2026-12-28",
           "number": 12,
@@ -904,9 +971,76 @@
       "spotify": "https://open.spotify.com/show/5qoipAJSyD0PS6WMmXWiIU",
       "tunein": "https://tunein.com/radio/p4879004",
       "title": "DappGo 台股播客",
-      "description": "每週一、四，用約 7 分鐘把這幾天的台股新聞和數字對一遍：先講發生什麼事，再看股價怎麼走，最後留下下次要對答案的價位。下一集回來看：後來收在哪裡，跟當時說的一不一樣。新聞很吵，數字很誠實。本節目使用 AI 合成語音朗讀，所有數字都經過 DappGo 資料核對。內容僅供參考，非投資建議。",
+      "description": "每週一、四，把這幾天的台股新聞和數字對一遍：先講發生什麼事，再看股價怎麼走，最後留下下次要對答案的價位。下一集節目後段對答案：後來收在哪裡，跟當時說的一不一樣。新聞很吵，數字很誠實。本節目使用 AI 合成語音朗讀，所有數字都經過 DappGo 資料核對。內容僅供參考，非投資建議。",
       "cover": "https://rss.dappgo.com/zh/cover.png",
       "episodes": [
+        {
+          "slug": "2026-12-31",
+          "number": 14,
+          "title": "第 14 集｜反彈之後：誰的漲勢是真的？",
+          "short_title": "反彈之後：誰的漲勢是真的？",
+          "description": "第 14 集，涵蓋 12 月 28 日（週一）到 12 月 30 日（週三）。反彈之後：誰的漲勢是真的？5 則新聞：「川湖封關前，漲勢夠扎實嗎？」、「瑞昱的新題材，股價吃下了嗎？」、「矽晶圓報價看漲，台勝科跟得上嗎？」、「載板連袂漲停，南電補得回跌幅嗎？」、「股后雙觸漲停，創意的買盤延續嗎？」。下次要對答案的事：川湖要看收盤會不會跌破 20 日均線 6,173.25 元。南電要看收盤能不能站回 20 日均線 566.55 元。創意則看下次完整收盤，是否高於 6,855 元。內容僅供參考，非投資建議。每週一、四更新，訂閱就能在下一集一起對答案。",
+          "lede": "同樣是漲，瑞昱和南電的處境差很多。怎麼說？",
+          "covers": "涵蓋 12/28（一）到 12/30（三）",
+          "published_utc": "2026-12-31T11:55:32Z",
+          "duration_s": 300,
+          "audio": "https://rss.dappgo.com/zh/episodes/2026-12-31.mp3",
+          "audio_bytes": 4795707,
+          "cover": "https://rss.dappgo.com/zh/episodes/2026-12-31.png",
+          "chapters": [
+            {
+              "t": "00:00",
+              "s": 0,
+              "name": "開場"
+            },
+            {
+              "t": "00:43",
+              "s": 43,
+              "name": "上次留的觀察題"
+            },
+            {
+              "t": "01:09",
+              "s": 69,
+              "name": "川湖封關前，漲勢夠扎實嗎？"
+            },
+            {
+              "t": "01:41",
+              "s": 101,
+              "name": "瑞昱的新題材，股價吃下了嗎？"
+            },
+            {
+              "t": "02:22",
+              "s": 142,
+              "name": "矽晶圓報價看漲，台勝科跟得上嗎？"
+            },
+            {
+              "t": "03:00",
+              "s": 180,
+              "name": "載板連袂漲停，南電補得回跌幅嗎？"
+            },
+            {
+              "t": "03:35",
+              "s": 215,
+              "name": "股后雙觸漲停，創意的買盤延續嗎？"
+            },
+            {
+              "t": "04:10",
+              "s": 250,
+              "name": "漲幅和位置要分開看"
+            }
+          ],
+          "checks": {
+            "last": null,
+            "next": {
+              "head": "下一集要對答案（1/4 週一）",
+              "items": [
+                "川湖要看收盤會不會跌破 20 日均線 6,173.25 元。",
+                "南電要看收盤能不能站回 20 日均線 566.55 元。",
+                "創意則看下次完整收盤，是否高於 6,855 元。"
+              ]
+            }
+          }
+        },
         {
           "slug": "2026-12-28",
           "number": 13,
@@ -1742,6 +1876,12 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "ijpwWja5jYg",
+          "title": "Ep 13 · Loud doubts, quiet buyers?",
+          "published_utc": "2026-12-31T12:38:10Z",
+          "kind": "video"
+        },
+        {
           "id": "FAcaDsE8EEk",
           "title": "NBA 2K25 career mode ends with 2026. Why, if you play alone?",
           "published_utc": "2026-12-31T03:30:37Z",
@@ -1824,12 +1964,6 @@
           "title": "Nvidia AI chips went missing at a Foxconn unit. Where did they go?",
           "published_utc": "2026-12-23T02:25:40Z",
           "kind": "video"
-        },
-        {
-          "id": "GjX0UCiw41Y",
-          "title": "Tech down 5%, so what is dragging it?",
-          "published_utc": "2026-12-22T20:30:32Z",
-          "kind": "short"
         }
       ]
     },
@@ -1838,6 +1972,24 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "iFXMS5wIPYw",
+          "title": "第 14 集｜反彈之後：誰的漲勢是真的？",
+          "published_utc": "2026-12-31T12:38:11Z",
+          "kind": "video"
+        },
+        {
+          "id": "olG5ulemsl0",
+          "title": "快停火了，223名礦工卻困在地底，怎麼上來？",
+          "published_utc": "2026-12-31T12:15:35Z",
+          "kind": "short"
+        },
+        {
+          "id": "XRxDPb_p5_4",
+          "title": "球賽多了新家？愛爾達多一個地方看",
+          "published_utc": "2026-12-31T10:45:28Z",
+          "kind": "short"
+        },
         {
           "id": "2fyi0vzCyTQ",
           "title": "美國炸完古巴：第一階段，不是結束",
@@ -1908,24 +2060,6 @@
           "id": "hccPcY9BpZE",
           "title": "手機鏡頭裡藏了什麼",
           "published_utc": "2026-12-30T00:30:33Z",
-          "kind": "short"
-        },
-        {
-          "id": "cGbKZnTmX4A",
-          "title": "俄羅斯飛彈飛進芬蘭，會打起來嗎？",
-          "published_utc": "2026-12-29T23:35:26Z",
-          "kind": "short"
-        },
-        {
-          "id": "HnzE6YndyUo",
-          "title": "川普不簽，晶片法案為什麼還會生效？",
-          "published_utc": "2026-12-29T17:20:33Z",
-          "kind": "short"
-        },
-        {
-          "id": "k3JPuML_poQ",
-          "title": "電腦裡那個金屬盒子是什麼",
-          "published_utc": "2026-12-29T13:45:32Z",
           "kind": "short"
         }
       ]
@@ -2247,6 +2381,18 @@
       }
     ],
     "zh": [
+      {
+        "id": "olG5ulemsl0",
+        "title": "快停火了，223名礦工卻困在地底，怎麼上來？",
+        "published_utc": "2026-12-31T12:15:35Z",
+        "kind": "short"
+      },
+      {
+        "id": "XRxDPb_p5_4",
+        "title": "球賽多了新家？愛爾達多一個地方看",
+        "published_utc": "2026-12-31T10:45:28Z",
+        "kind": "short"
+      },
       {
         "id": "2fyi0vzCyTQ",
         "title": "美國炸完古巴：第一階段，不是結束",
