@@ -1876,6 +1876,24 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "Wn33ITD1z0c",
+          "title": "223 miners stuck underground, hours before a truce",
+          "published_utc": "2026-12-31T19:00:30Z",
+          "kind": "short"
+        },
+        {
+          "id": "2XkbmynRB2E",
+          "title": "Why ban cars Americans can barely buy?",
+          "published_utc": "2026-12-31T17:30:30Z",
+          "kind": "short"
+        },
+        {
+          "id": "AUYFJKe35CA",
+          "title": "A fake job test, part of a $6.3 billion theft",
+          "published_utc": "2026-12-31T14:30:19Z",
+          "kind": "short"
+        },
+        {
           "id": "ijpwWja5jYg",
           "title": "Ep 13 · Loud doubts, quiet buyers?",
           "published_utc": "2026-12-31T12:38:10Z",
@@ -1946,24 +1964,6 @@
           "title": "New memory fabs are going up. So why is memory still short?",
           "published_utc": "2026-12-26T00:00:13Z",
           "kind": "video"
-        },
-        {
-          "id": "yi4kBmcobCg",
-          "title": "Ep 11 · Stories versus prices: who leads?",
-          "published_utc": "2026-12-24T13:10:56Z",
-          "kind": "video"
-        },
-        {
-          "id": "Yo6_dTx4Gs0",
-          "title": "Citi picks Meta, yet shares dipped",
-          "published_utc": "2026-12-24T02:30:26Z",
-          "kind": "short"
-        },
-        {
-          "id": "mxmXFIqsFAM",
-          "title": "Nvidia AI chips went missing at a Foxconn unit. Where did they go?",
-          "published_utc": "2026-12-23T02:25:40Z",
-          "kind": "video"
         }
       ]
     },
@@ -1972,6 +1972,18 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "3AI8oYqA5uM",
+          "title": "美國幾乎買不到中國車，為何還要立法擋15年？",
+          "published_utc": "2026-12-31T17:20:32Z",
+          "kind": "short"
+        },
+        {
+          "id": "OAxd5rnmXxY",
+          "title": "國泰金徵人了，超過一半的缺看什麼？",
+          "published_utc": "2026-12-31T13:45:28Z",
+          "kind": "short"
+        },
         {
           "id": "iFXMS5wIPYw",
           "title": "第 14 集｜反彈之後：誰的漲勢是真的？",
@@ -2049,24 +2061,30 @@
           "title": "同一家銀行兩個價：中信310億買安泰，最大股東為何少拿？",
           "published_utc": "2026-12-30T01:52:57Z",
           "kind": "video"
-        },
-        {
-          "id": "RoNe954SzlE",
-          "title": "喝完的寶特瓶，能變成衣服",
-          "published_utc": "2026-12-30T01:45:39Z",
-          "kind": "short"
-        },
-        {
-          "id": "hccPcY9BpZE",
-          "title": "手機鏡頭裡藏了什麼",
-          "published_utc": "2026-12-30T00:30:33Z",
-          "kind": "short"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "Wn33ITD1z0c",
+        "title": "223 miners stuck underground, hours before a truce",
+        "published_utc": "2026-12-31T19:00:30Z",
+        "kind": "short"
+      },
+      {
+        "id": "2XkbmynRB2E",
+        "title": "Why ban cars Americans can barely buy?",
+        "published_utc": "2026-12-31T17:30:30Z",
+        "kind": "short"
+      },
+      {
+        "id": "AUYFJKe35CA",
+        "title": "A fake job test, part of a $6.3 billion theft",
+        "published_utc": "2026-12-31T14:30:19Z",
+        "kind": "short"
+      },
       {
         "id": "FAcaDsE8EEk",
         "title": "NBA 2K25 career mode ends with 2026. Why, if you play alone?",
@@ -2381,6 +2399,18 @@
       }
     ],
     "zh": [
+      {
+        "id": "3AI8oYqA5uM",
+        "title": "美國幾乎買不到中國車，為何還要立法擋15年？",
+        "published_utc": "2026-12-31T17:20:32Z",
+        "kind": "short"
+      },
+      {
+        "id": "OAxd5rnmXxY",
+        "title": "國泰金徵人了，超過一半的缺看什麼？",
+        "published_utc": "2026-12-31T13:45:28Z",
+        "kind": "short"
+      },
       {
         "id": "olG5ulemsl0",
         "title": "快停火了，223名礦工卻困在地底，怎麼上來？",
