@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "built_at_utc": "2026-12-30T22:45:56Z",
+  "built_at_utc": "2026-12-31T09:20:57Z",
   "source": "https://dappgo.com/reports/",
   "markets": {
     "us": {
@@ -131,10 +131,10 @@
       ]
     },
     "tw": {
-      "report_date": "2026-12-30",
-      "generated_at_utc": "2026-12-30T08:35:45Z",
+      "report_date": "2026-12-31",
+      "generated_at_utc": "2026-12-31T08:37:44Z",
       "schema_version": "1.2.0",
-      "data_hash": "8e44ac491d7aa4d874f5a4cbc356cae2af1c41f8e9b462730626d3bace2d0414",
+      "data_hash": "1661289714dd4fd01d044895b81dd314931102c53fae2750d568312aa28944aa",
       "coverage": {
         "covered": 105,
         "expected": 105,
@@ -142,81 +142,81 @@
       },
       "web_url": "https://dappgo.com/tw-stocks/",
       "regime": "risk_off",
-      "breadth_score": 0.543,
-      "advance_decline_ratio": 1.17,
+      "breadth_score": 0.524,
+      "advance_decline_ratio": 0.5,
       "vol_regime": "high",
       "breadth": {
         "n": 105,
-        "up": 54,
-        "above_ma20": 57,
+        "up": 33,
+        "above_ma20": 55,
         "with_ma20": 105
       },
       "gainers": [
         {
-          "symbol": "2059",
-          "name": "川湖",
-          "return_pct": 14.26,
-          "close": 6250
+          "symbol": "2345",
+          "name": "智邦",
+          "return_pct": 25.42,
+          "close": 1875
         },
         {
           "symbol": "3653",
           "name": "健策",
-          "return_pct": 12.64,
-          "close": 5570
+          "return_pct": 21.88,
+          "close": 5460
         },
         {
-          "symbol": "4938",
-          "name": "和碩",
-          "return_pct": 12.1,
-          "close": 94.5
+          "symbol": "2059",
+          "name": "川湖",
+          "return_pct": 18.77,
+          "close": 6200
         },
         {
-          "symbol": "6505",
-          "name": "台塑化",
-          "return_pct": 11.4,
-          "close": 82.1
+          "symbol": "3037",
+          "name": "欣興",
+          "return_pct": 17.86,
+          "close": 627
         }
       ],
       "losers": [
         {
           "symbol": "3661",
           "name": "世芯-KY",
-          "return_pct": -15.97,
-          "close": 3920
-        },
-        {
-          "symbol": "7750",
-          "name": "新代",
-          "return_pct": -13.13,
-          "close": 1555
-        },
-        {
-          "symbol": "6515",
-          "name": "穎崴",
-          "return_pct": -10.49,
-          "close": 2645
+          "return_pct": -5.6,
+          "close": 3965
         },
         {
           "symbol": "6531",
           "name": "愛普*",
-          "return_pct": -7.96,
-          "close": 428
+          "return_pct": -2.84,
+          "close": 410
+        },
+        {
+          "symbol": "2887",
+          "name": "台新新光金",
+          "return_pct": -2.54,
+          "close": 30.65
+        },
+        {
+          "symbol": "3481",
+          "name": "群創",
+          "return_pct": -2.12,
+          "close": 30.05
         }
       ],
       "picks": [
         {
           "symbol": "2890",
           "name": "永豐金",
-          "score": 65,
+          "score": 66,
           "signals": {
             "en": [
-              "Below MA20 8.3%",
-              "RSI 35 near oversold",
+              "Below MA20 7.1%",
+              "RSI 36 near oversold",
               "Golden KD cross"
             ],
             "zh": [
-              "低於 MA20 -8.3%",
-              "RSI 35 接近超賣",
+              "低於 MA20 -7.1%",
+              "RSI 36 接近超賣",
               "KD 黃金交叉"
             ]
           }
@@ -224,33 +224,33 @@
         {
           "symbol": "2880",
           "name": "華南金",
-          "score": 65,
+          "score": 64,
           "signals": {
             "en": [
-              "Below MA20 7.7%",
-              "RSI 35 near oversold",
+              "Below MA20 8.3%",
+              "RSI 33 near oversold",
               "Golden KD cross"
             ],
             "zh": [
-              "低於 MA20 -7.7%",
-              "RSI 35 接近超賣",
+              "低於 MA20 -8.3%",
+              "RSI 33 接近超賣",
               "KD 黃金交叉"
             ]
           }
         },
         {
-          "symbol": "2409",
-          "name": "友達",
+          "symbol": "3481",
+          "name": "群創",
           "score": 62,
           "signals": {
             "en": [
-              "Below MA20 6.5%",
-              "RSI 40 near oversold",
+              "Below MA20 5.9%",
+              "RSI 41 near oversold",
               "MACD bullish turn"
             ],
             "zh": [
-              "低於 MA20 -6.5%",
-              "RSI 40 接近超賣",
+              "低於 MA20 -5.9%",
+              "RSI 41 接近超賣",
               "MACD 翻多"
             ]
           }
@@ -409,11 +409,11 @@
       "market": "tw",
       "symbol": "2317",
       "name": "鴻海",
-      "source": "FTNN 新聞網",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5WMy0xT01BdWhuYUhOaUhCNmlfbkhIaW93QVYycU1RN3RjQTkzdTM5UWlrQ0hrTFNWc0VxMzBmTV9oM21ybnY1SVhkbw?oc=5",
-      "published_at_utc": "2026-12-30T07:37:00Z",
+      "source": "vocus.cc",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1zY2ZMRDlhUGJOTXZ1dUZzR1M4azljYVlOa2tvTnlKZ1Rub1lxRi1kR25GRjY2Nk81R2VDdkJ5aXVaUGMtMDAwYTJkZ0x3QzB1cU5lelZJQ0w5ZEFsTnfSAWNBVV95cUxOdTljMjU5SXBLRG10YzQxbkFBc09DaFFqeXlfZEFKRElwVS1LVGd0cDhqWlkxVjBESWwyRnQ0Sjh3c0NoRXA0TV8zTnVxYjA1NkRTck9SNjFZVGUtWEpyRzZwUkE?oc=5",
+      "published_at_utc": "2026-12-31T04:44:26Z",
       "title": {
-        "original": "鴻海11月營收狂飆49％、前11月突破10兆！緯創砸逾百億擴產又獲ETF青睞 外資卻示警1風險",
+        "original": "鴻海股價224元封關盤中跌0.66%！壽險點名8檔避風港，2027能翻身嗎？",
         "en": null
       },
       "news_url": "https://news.dappgo.com/tw/?stock=2317"
@@ -422,11 +422,11 @@
       "market": "tw",
       "symbol": "2330",
       "name": "台積電",
-      "source": "CMoney投資網誌",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVUxoSTJXS1d5NlNqNmdDeXBDQnJSZlNwQkd5M1pIZGhuY2xIR2l4U21ydFBEQkVid3dxVk1OLXNHQ2NyeGZtZkY3azZmc0pEbEp4bkU4Z3lvRlY3cUJyS3ZVUEFpc09adngyRUY2ZnVNcEVoOVlwY2dEdWpwYjhzOXlYcFgwbjNydXBmOFBxUzU?oc=5",
-      "published_at_utc": "2026-12-30T07:43:55Z",
+      "source": "FTNN 新聞網",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBjMzVwQ2F3OUZiSGZCenBBeHBBZXlRdW5zT0hoWWFyNVkwdUlIa1REQV9jVEVlR1FPdWtja0xDcHY5c2pPUmE2Q29sbw?oc=5",
+      "published_at_utc": "2026-12-31T08:15:00Z",
       "title": {
-        "original": "【即時新聞】台積電盤中最高上漲20元！力撐台股開低走高至平盤震盪",
+        "original": "台股封關留下黑色句點！台積電獲大摩喊3088元目標價湧366億奪成交王AI晶片新商機再點名「這檔」逆勢飆揚",
         "en": null
       },
       "news_url": "https://news.dappgo.com/tw/?stock=2330"
@@ -435,11 +435,11 @@
       "market": "tw",
       "symbol": "3231",
       "name": "緯創",
-      "source": "理財周刊",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNUkc1V09odzAtaXRtd3A2Y0dXUFlzb1dPQTZma2I4Sk5RejdqMXhBZUpxOVg2YVlMUHdiQUt1ckU0NDNWcXdFZXdPNEhLTE9tUWVieUpCV1FsTWRjN3p2ZkhrUDF2V1FhNGtDNk9ubFhCZlpyUHNMU3ZVeFBNejY2dlB6MFJxTGRlVnNvbFYxcWxiRFlWb0E?oc=5",
-      "published_at_utc": "2026-12-30T06:24:57Z",
+      "source": "CMoney投資網誌",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxORDlBaUNOLXhzbVM4ODhaTTZFV09nVTJnaUYwcERuZTBpMTVDTE5sV3ZPTUdJVXlXWlUza0xoQW4yTFhnckpNN045U19Ec09rc2x4Nk9QdzVMbFpXT0dKbFZJRVNRMUloV19OeExLLTQxMFlUclpMNW1Lc0VqQ0ZPMW1Jb3RZMjVSMU1VOWJjdXo?oc=5",
+      "published_at_utc": "2026-12-31T07:47:09Z",
       "title": {
-        "original": "緯創營收創高動能續強 法人上看278元",
+        "original": "【即時新聞】緯創受惠VR200伺服器商機，2026年出貨預估達2000櫃！",
         "en": null
       },
       "news_url": "https://news.dappgo.com/tw/?stock=3231"
@@ -448,11 +448,11 @@
       "market": "tw",
       "symbol": "2382",
       "name": "廣達",
-      "source": "UDN Money",
-      "url": "https://money.udn.com/money/story/5612/9970460",
-      "published_at_utc": "2026-12-30T03:38:48Z",
+      "source": "Yahoo新聞",
+      "url": "https://news.google.com/rss/articles/CBMi-wJBVV95cUxQT3JtSTRyT2JZdGNfUWQzWnFiRkktai02b1JZNDhFa08tYmg5V1o1eDRKSG1TLVZRdm1Fd21pa1U4T0QyRkxfeFVvNjktZ3NReGtaUGZRMHZmcDdvb2RVT084U1h2ZVJuRmIwU0V1TmtHUld6Q1BqNXNqdldHWVBlQ0VESE5XWW45OF9kTXA1cU42bXJqMnhhRlBsYjFhODN3ZktKSFhDeEczcUVTcG9saWZhUDZPQmRVWl9LWm5LRlVKYTMyWWtDSk5oWFJLdUg2bjlDY0huaTZxaDcwMjhlMjlqVy1lWk9MSlVyNm9TQmZYLUhoNmY2S1JnTGhLR255emYxNE1TbkJRcU4xSzhRblJvSHlPRmNZZUw4c1dTQ2VrbVZRbmUtNGFYSDQ3YmllZUVMYzFDSkVCdTFDYlFXaFpQWk01SmljNExzMWRBLTRLRjBzNXlqLWJla0owZHJEWUhjMWxLUDdTeDd0S3ZXT21kNi01b3NsZlNF?oc=5",
+      "published_at_utc": "2026-12-30T22:50:00Z",
       "title": {
-        "original": "研調：2026～2031年全球伺服器出貨年複合成長率估9%",
+        "original": "AI伺服器還能旺多久？DIGITIMES：明年成長放緩，鴻海、廣達接單仍看俏",
         "en": null
       },
       "news_url": "https://news.dappgo.com/tw/?stock=2382"
@@ -461,11 +461,11 @@
       "market": "tw",
       "symbol": "3036",
       "name": "文曄",
-      "source": "聚財網",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9mTzNpY2h1RE5McXRUeWlXaVpEMnMwekR3azlFRVUwaWhGZWpuM2hKYkZWTnR4aFpjUDBXY2dfLTdvRlg3dkpVa2RMSDY?oc=5",
-      "published_at_utc": "2026-12-29T16:37:47Z",
+      "source": "永豐金證券",
+      "url": "https://news.google.com/rss/articles/CBMi0gRBVV95cUxOdEgxWDZVLU9RZG9ldk9sOGxSUEhDNVhXLXdGTWpqZldXYXVaSVprbzFJczJBQU1ocWtHdFRwMW0tb0NfTWtKX1RfTTVtTVA2VkVRLUJMU1kzODJtWElRdXZLRDhWc25BY3lsNTZ3cTRxeTNscmc1THUxRnJtZnRvdnNMQU9QRkVrMnRBQzBXQVZLQnpHRWU0YS1WU2Z1NWZuMDItUmtGb0NzM29mYzlRbzM2NnZVc21yLVZnc3FSUFZIMy02cU5SSFM2LUl2OEQzNTJReVAwS0hQZWtick5xUjhyc2tHQ0daSDZjeXV6ZFh3ZW1nQ2E2bUg3aHNRbE1EeTdKTFQ5b1ZwM1VCRG1VUW9YTkhpY3dLZldYLTVKZzJLSmttYU5pUjVlUS1WRlVyd2VYZEczTGV1WFZPV2NUand0dFRidGZjVFlra3hhUFRQNEV5NlM5cS1PTFMyT3c2SzUzUHZqNUJXcXNjYl9NRnZ5Z2xwbmhZYndVdWxDU21rTS1yNV9wQTVvTUxzRWk4N3BVb0ZTT1lpS010QkxidDRsTnB0Y2lIcDI1NUl4eFdER1pIamJIX3BXRFJQZGR2Q3c2bzNldDFDZXFrYXBES25XakxzVHF1WW5DcGFuYUctUEdKMl8xT0dIa3NNbERHM1l0eEtWMy1ZX24tbHZlR1FXV28wS3JTaUJHSGVFMlo5eDNlRmczNm9scEY2bTJQOTV3Q3U0R051M1N1YVJQRXcwemZ5S0RHVGVtNDMyMGlrZVVLY05kZ0o0bHVnMTRVVEE?oc=5",
+      "published_at_utc": "2026-12-30T07:32:54Z",
       "title": {
-        "original": "電子通路股出頭天！00919換股題材助攻，文曄、大聯大雙漲逾8%",
+        "original": "三大法人買賣超 – 外資買超(2891)中信金、(2383)台光電，投信買超(3036)文曄、(8299)群聯，法人合計買超26.31億元",
         "en": null
       },
       "news_url": "https://news.dappgo.com/tw/?stock=3036"
