@@ -1876,6 +1876,18 @@
       "url": "https://www.youtube.com/@DappGo",
       "items": [
         {
+          "id": "E8Ijoq-VnMw",
+          "title": "Britain: born in 2009 or later? Shops can never sell you cigarettes",
+          "published_utc": "2027-01-01T17:30:31Z",
+          "kind": "short"
+        },
+        {
+          "id": "YJNFWPy88rA",
+          "title": "Tankers are getting hit. Why didn't your gas jump?",
+          "published_utc": "2027-01-01T17:00:32Z",
+          "kind": "short"
+        },
+        {
           "id": "Wn33ITD1z0c",
           "title": "223 miners stuck underground, hours before a truce",
           "published_utc": "2026-12-31T19:00:30Z",
@@ -1952,18 +1964,6 @@
           "title": "Ep 12 · Calendar noise or real signal?",
           "published_utc": "2026-12-28T12:13:11Z",
           "kind": "video"
-        },
-        {
-          "id": "0algmPysaxo",
-          "title": "Amazon opens door to AI shopping",
-          "published_utc": "2026-12-26T02:30:42Z",
-          "kind": "short"
-        },
-        {
-          "id": "OSN8J689SO4",
-          "title": "New memory fabs are going up. So why is memory still short?",
-          "published_utc": "2026-12-26T00:00:13Z",
-          "kind": "video"
         }
       ]
     },
@@ -1972,6 +1972,24 @@
       "id": "UC9efehdNhqM4P3LJEw_v-pA",
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
+        {
+          "id": "fK8uWjHSkro",
+          "title": "英國新法上路：生日只差一天，其中一人終身不能被賣菸",
+          "published_utc": "2027-01-01T17:20:27Z",
+          "kind": "short"
+        },
+        {
+          "id": "b5O-E7EOuqw",
+          "title": "只送一杯飲料，外送員最少拿多少？",
+          "published_utc": "2027-01-01T13:45:29Z",
+          "kind": "short"
+        },
+        {
+          "id": "_-QRR3MQRPY",
+          "title": "台新新光合併，提款和網銀停到1月2日下午2點",
+          "published_utc": "2027-01-01T10:45:59Z",
+          "kind": "short"
+        },
         {
           "id": "ftdvInKnzfw",
           "title": "一份假面試作業，牽出63億美元失竊案",
@@ -2043,30 +2061,24 @@
           "title": "車子沒電，車門打不開？車裡的拉柄在哪",
           "published_utc": "2026-12-30T17:20:39Z",
           "kind": "short"
-        },
-        {
-          "id": "zn5huaLdx3c",
-          "title": "路邊那排車誰做的",
-          "published_utc": "2026-12-30T13:45:25Z",
-          "kind": "short"
-        },
-        {
-          "id": "wriMRRmOipE",
-          "title": "手機晶片是誰做的？",
-          "published_utc": "2026-12-30T10:45:30Z",
-          "kind": "short"
-        },
-        {
-          "id": "HHupFKAOtCU",
-          "title": "泡麵為什麼一泡熱水就能吃？",
-          "published_utc": "2026-12-30T02:15:37Z",
-          "kind": "short"
         }
       ]
     }
   },
   "shorts_archive": {
     "en": [
+      {
+        "id": "E8Ijoq-VnMw",
+        "title": "Britain: born in 2009 or later? Shops can never sell you cigarettes",
+        "published_utc": "2027-01-01T17:30:31Z",
+        "kind": "short"
+      },
+      {
+        "id": "YJNFWPy88rA",
+        "title": "Tankers are getting hit. Why didn't your gas jump?",
+        "published_utc": "2027-01-01T17:00:32Z",
+        "kind": "short"
+      },
       {
         "id": "Wn33ITD1z0c",
         "title": "223 miners stuck underground, hours before a truce",
@@ -2399,6 +2411,24 @@
       }
     ],
     "zh": [
+      {
+        "id": "fK8uWjHSkro",
+        "title": "英國新法上路：生日只差一天，其中一人終身不能被賣菸",
+        "published_utc": "2027-01-01T17:20:27Z",
+        "kind": "short"
+      },
+      {
+        "id": "b5O-E7EOuqw",
+        "title": "只送一杯飲料，外送員最少拿多少？",
+        "published_utc": "2027-01-01T13:45:29Z",
+        "kind": "short"
+      },
+      {
+        "id": "_-QRR3MQRPY",
+        "title": "台新新光合併，提款和網銀停到1月2日下午2點",
+        "published_utc": "2027-01-01T10:45:59Z",
+        "kind": "short"
+      },
       {
         "id": "ftdvInKnzfw",
         "title": "一份假面試作業，牽出63億美元失竊案",
