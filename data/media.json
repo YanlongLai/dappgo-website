@@ -1973,6 +1973,12 @@
       "url": "https://www.youtube.com/@DappGoTW",
       "items": [
         {
+          "id": "ftdvInKnzfw",
+          "title": "一份假面試作業，牽出63億美元失竊案",
+          "published_utc": "2027-01-01T04:00:39Z",
+          "kind": "short"
+        },
+        {
           "id": "3AI8oYqA5uM",
           "title": "美國幾乎買不到中國車，為何還要立法擋15年？",
           "published_utc": "2026-12-31T17:20:32Z",
@@ -2055,12 +2061,6 @@
           "title": "泡麵為什麼一泡熱水就能吃？",
           "published_utc": "2026-12-30T02:15:37Z",
           "kind": "short"
-        },
-        {
-          "id": "OWCaP6D0UP4",
-          "title": "同一家銀行兩個價：中信310億買安泰，最大股東為何少拿？",
-          "published_utc": "2026-12-30T01:52:57Z",
-          "kind": "video"
         }
       ]
     }
@@ -2399,6 +2399,12 @@
       }
     ],
     "zh": [
+      {
+        "id": "ftdvInKnzfw",
+        "title": "一份假面試作業，牽出63億美元失竊案",
+        "published_utc": "2027-01-01T04:00:39Z",
+        "kind": "short"
+      },
       {
         "id": "3AI8oYqA5uM",
         "title": "美國幾乎買不到中國車，為何還要立法擋15年？",
